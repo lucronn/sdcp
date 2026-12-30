@@ -1,0 +1,117 @@
+{
+  "notebook": "6f6929b9b267e0605abb3c23d69b7afcc0882cd98e33470c91c2c5c1d5c024f1",
+  "registration": "a8586f3bae709988eff96ab2d2a5d5c85c1f4f98794548d5236197eef484a079",
+  "games": {
+    "rps": {
+      "original_request": "f419b5102f6ae02dbed19621ed64f995163730b34d077234e87c2fda64c94c3c",
+      "frame": 4,
+      "variants": {
+        "recorded": {
+          "text": "Start your opening round with a single tap of Space. After you finish, repeat that tap for another go.",
+          "action": [
+            "skip",
+            {}
+          ],
+          "timed": false
+        },
+        "change_start": {
+          "text": "Tap Space to begin your first run. After you finish, repeat that tap for another go.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "timed": false
+        },
+        "change_retry": {
+          "text": "Start your opening round with a single tap of Space. If you lose, tap Space again to start over.",
+          "action": [
+            "skip",
+            {}
+          ],
+          "timed": false
+        },
+        "change_both": {
+          "text": "Tap Space to begin your first run. If you lose, tap Space again to start over.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "timed": true
+        },
+        "usual": {
+          "text": "Press Space to start or retry after game over.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "timed": true
+        }
+      }
+    },
+    "tpunch": {
+      "original_request": "d55e7a48223e86574f1ffa444046e4da07f38d3df5c98e0b48f21729539abdb5",
+      "frame": 4,
+      "variants": {
+        "recorded": {
+          "text": "One tap of Space launches your first attempt. Once you lose, a new tap of Space sends you back to the start for another go.",
+          "action": [
+            "skip",
+            {}
+          ],
+          "timed": false
+        },
+        "change_start": {
+          "text": "Tap Space to begin your first run. Once you lose, a new tap of Space sends you back to the start for another go.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space"
+            }
+          ],
+          "timed": false
+        },
+        "change_retry": {
+          "text": "One tap of Space launches your first attempt. If you lose, tap Space again to start over.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "timed": true
+        },
+        "change_both": {
+          "text": "Tap Space to begin your first run. If you lose, tap Space again to start over.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "timed": true
+        },
+        "usual": {
+          "text": "Press Space to start or retry after game over.",
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "timed": true
+        }
+      }
+    }
+  }
+}

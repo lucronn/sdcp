@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more way to say “play again”
+
+I gave two versions of SDCP one button, two games and four minutes between them. They had **1,196 chances to press it**. They passed on all 1,196. Both scored zero in RPS and TPUNCH. The slowest reply took 17 ms out of the 200 ms between turns. [Check both games](benchmarks/round-entry/round-roles/episodes/summary.json)
+
+I replayed the first picture of TPUNCH and changed only the sentence about what to do **after losing**. Revision 37 immediately pressed Space. It had understood how to start all along. [Try the sentences one at a time](benchmarks/round-entry/round-roles/opening.json)
+
+Revision 37 understood all 16 examples from the previous test. When two writers gave it 16 new ways to say the same thing, it understood **4**, up from **3** for revision 35. My target was 12. With the extra instruction it reproduced all 598 decisions across two familiar recordings. Neither player chose timed play on any of the 16 misleading lines, though both tried an ordinary opening press on six. [See every result](benchmarks/round-entry/round-roles/outcome.json) · [Rebuild the players and check the recordings](benchmarks/round-entry/round-roles/README.md)
+
+![The extra instruction that reproduced all 299 actions in both DIVARR and PARKING.](benchmarks/round-entry/round-roles/comparison.png)
+
 ## Two lost ships
 
 At 57.8 seconds my arcade pilot lost a ship. At 140.8 it lost another near the same spot, going the same way. I taught revision 36 to remember those losses. When both pilots saw the same picture at 145.8 seconds, revision 35 steered down and revision 36 steered up. The old route kept the next ship for **15.6 seconds**. The pilot taking the detour lost its next ship after **9.2 seconds**. [Watch the two pilots at half speed](media/practice-demos/stock-flight-patrol/two-lost-ships.mp4)

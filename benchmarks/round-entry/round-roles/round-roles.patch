@@ -1,0 +1,167 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10517,36 +10517,111 @@
+                          r"(?P<used>space|enter|return|[a-z0-9]))[.!;\n]\s*")
+ 
+ 
+-def round_command(text, key, *, retry=False, shared=False):
+-    """Read a whole command as a bound act and its purpose, in either order."""
+-    explicit = rf"(?:the )?{key}(?: (?:key|button))?"
+-    subject = (rf"(?:{explicit}|it|(?:the |that |this )?same (?:key|button)|that (?:button|key))"
+-               if retry else explicit)
+-    stroke = r"(?:press|tap|hit|push|use|pressing|tapping|hitting|pushing|using)"
+-    act = (rf"(?:(?:{stroke} )?{subject}|give {subject} (?:a|another|one more) (?:tap|press)|"
+-           rf"(?:a|one|your first|another) (?:press|tap) (?:of|on) {subject})(?: (?:once|again|once more))?")
++NEXT_ROUND = (rf"(?:another|(?:a |the )?(?:new|next|fresh|second)) (?:{ROUND_UNIT}|go|one)|"
++              r"(?:a |the )?(?:rematch|fresh start|restart|retry)")
++ROUND_REPEAT = rf"(?:{ROUND_RETRY}|(?:start|begin|play|try|have|take) (?:{NEXT_ROUND})|{NEXT_ROUND})"
++ROUND_END = re.compile(
++    rf"\b(?:(?:at|on|after) (?:the |a )?game[ -]over screen|{ROUND_EVENT}|"
++    rf"(?:once|when|after|if) (?:it|(?:(?:this|that|the|your|a) )?{ROUND_UNIT}) "
++    rf"(?:ends|finishes|is (?:over|done|finished))|after (?:the |a |your ){ROUND_UNIT})\b")
++
++
++def round_gesture(text, key, retry):
++    """Only a repeat can borrow a subject from the previously verified gesture."""
++    button = rf"(?:the )?{key}(?: (?:key|button))?"
++    stroke = r"(?:quick |single |short |brief )?(?:tap|press|push)"
+     if retry:
+-        act = rf"(?:{act}|(?:another|one more|a second) (?:tap|press)|(?:{stroke} )?(?:again|once more))"
+-    purpose = ROUND_RETRY if retry else ROUND_OPEN
+-    finite = (rf"(?:restarts|retries|replays)(?: (?:it|(?:the |your ){ROUND_UNIT}))?|"
+-              rf"(?:starts|begins) (?:over|again|another {ROUND_UNIT}|a (?:fresh|new) {ROUND_UNIT})|"
+-              rf"(?:gets|puts) you back in|gives you a fresh start" if retry else
+-              rf"(?:starts|begins|launches)(?: {ROUND_ARTICLE}{ROUND_UNIT})?|kicks (?:things|it) off")
+-    # The game-end event modifies only replay. Removing it cannot prove either
+-    # role: the remaining clause must still bind a gesture to the declared key.
+-    event = re.search(rf"\b(?:{ROUND_EVENT})\b", text) if retry else None
++        button = rf"(?:{button}|(?:(?:the |that |this )?same|that|this) (?:key|button))"
++        if re.fullmatch(rf"(?:(?:one more|another|a second|the same) {stroke}|"
++                        r"do (?:the same(?: thing)?|that again)|repeat (?:it|that|the (?:tap|press|action))|"
++                        r"(?:(?:tap|press|hit|push) )?(?:again|once more))", text):
++            return True
++    verb = r"(?:press and release|press|tap|hit|push|use|pressing|tapping|hitting|pushing|using)"
++    subject = rf"(?:{button}|it)" if retry else button
++    act = (rf"(?:{verb} {subject}|{button}|give {subject} (?:a|another|one more) {stroke}|"
++           rf"(?:a|one|your first|another|one more) {stroke} (?:of|on) {subject}|"
++           rf"(?:a|one|another) {button} {stroke})")
++    suffix = r"(?: once| again| once more)?" if retry else r"(?: once)?"
++    return bool(re.fullmatch(rf"(?:just |simply |you can )?{act}{suffix}", text))
++
++
++def round_command(text, key, *, retry=False, shared=False, prompted=False):
++    """Bind a whole short command to its purpose, including a question immediately before it."""
++    event = ROUND_END.search(text) if retry else None
+     if event:
+         text = ' '.join((text[:event.start()].rstrip(' ,') + ' ' + text[event.end():].lstrip(' ,')).split())
+-    if event and re.fullmatch(act, text):
++    if not retry:
++        opening = re.match(r"(?:at|on|from) (?:the )?(?:start|title|opening) screen,? ", text)
++        if opening:
++            text = text[opening.end():]
++            prompted = True
++    if (event or prompted) and round_gesture(text, key, retry):
+         return True
+-    if shared and retry and re.fullmatch(rf"(?:to )?(?:{purpose}|{finite})", text):
++    if retry:
++        purpose = ROUND_REPEAT
++        result = (rf"(?:restarts|retries|replays)(?: (?:it|(?:the |your ){ROUND_UNIT}))?|"
++                  rf"(?:starts|begins|launches) (?:over|again|{NEXT_ROUND})|"
++                  rf"(?:gets|puts|takes) you (?:back in(?: the game)?|into (?:{NEXT_ROUND}))|"
++                  rf"gives you (?:{NEXT_ROUND})")
++        if shared and re.fullmatch(rf"(?:to )?(?:{purpose}|{result})", text):
++            return True
++    else:
++        purpose = ROUND_OPEN
++        result = (rf"(?:starts|begins|launches)(?: {ROUND_ARTICLE}{ROUND_UNIT})?|kicks (?:things|it) off|"
++                  rf"(?:gets|puts|takes) you (?:started|going|into (?:the |your ){ROUND_UNIT})|"
++                  r"and you are (?:in|off)")
++    # Match the purpose at one edge only. The entire remaining span must be
++    # one gesture, so e.g. an extra key or a wait cannot be silently discarded.
++    tail = re.search(rf" (?:(?:(?:to|for) )?(?:{purpose})|{result})$", text)
++    if tail and round_gesture(text[:tail.start()], key, retry):
+         return True
+-    direct = rf"{act} (?:(?:to |for )?(?:{purpose})|(?:{finite}))"
+-    inverted = rf"(?:to |for )?(?:{purpose})(?:,? (?:by |with |when you )?|, ?){act}"
+-    if re.fullmatch(direct, text) or re.fullmatch(inverted, text):
++    target = rf"(?:(?:to|for) )?(?:{purpose})"
++    if not retry:
++        target = rf"(?:{ROUND_ARTICLE}{ROUND_UNIT} (?:starts|begins|launches)|{target})"
++    lead = re.match(rf"{target}(?:,? (?:(?:by|with|when you|on) )?|, ?)", text)
++    if lead and round_gesture(text[lead.end():], key, retry):
+         return True
+-    if not retry:
+-        return bool(re.fullmatch(rf"{ROUND_ARTICLE}{ROUND_UNIT} (?:starts|begins|launches) when you {act}", text))
++    if retry:
++        offer = re.fullmatch(rf"(?:{NEXT_ROUND}) is (?:just )?(.+) away", text)
++        return bool(offer and round_gesture(offer[1], key, True))
++    return False
++
++
++def round_heading(heading, key):
++    """Resolve adjacent prompts first, then test a single complete opening/retry split."""
++    heading = ' '.join(heading.replace("’", "'").split())
++    heading = re.sub(r"\b(it|that)'s\b", r"\1 is", heading)
++    heading = re.sub(r"\byou're\b", "you are", heading)
++    phrases = []
++    ready = False
++    for part, stop in re.findall(r"([^.!?;]+)([.!?;]*)", heading):
++        part = part.strip(' ,')
++        if '?' in stop:
++            if not ready and not phrases and re.fullmatch(
++                    rf"(?:are you )?ready(?: to (?:play|start|begin)| for (?:your |the )?first {ROUND_UNIT})?", part):
++                ready = True
++            elif phrases and re.fullmatch(
++                    rf"(?:(?:the |your )?{ROUND_UNIT} (?:is )?(?:over|done|finished)|game-over|"
++                    rf"lost(?: (?:a|the|your) {ROUND_UNIT})?|died|"
++                    rf"(?:(?:do you )?want|up for|ready for|how about) (?:{NEXT_ROUND}|another)"
++                    rf"(?: (?:{ROUND_END.pattern}))?|(?:play|try|go) again)", part):
++                phrases.append('after game over,')
++            else:
++                return False
++        elif part:
++            phrases.append(part + (';' if stop else ''))
++    text = ' '.join(phrases).rstrip(';')
++    # Both purposes can precede their one shared gesture.
++    pair = re.fullmatch(rf"(?:to )?(?:{ROUND_OPEN}) (?:or|and) (?:to )?(?:{ROUND_REPEAT})"
++                        rf"(?: (?:{ROUND_END.pattern}))?"
++                        r",? (?:by |with )?(.+)", text)
++    if pair and round_gesture(pair[1], key, False):
++        return True
++    for join in re.finditer(r"\s*;\s*|,?\s+(?:and then|and|then|or)\s+|,\s+", text):
++        left, right = text[:join.start()].strip(' ,;'), text[join.end():].strip(' ,;')
++        if round_command(left, key, prompted=ready) and round_command(
++                right, key, retry=True, shared=';' not in join[0]):
++            return True
+     return False
+ 
+ 
+@@ -10579,26 +10654,8 @@
+                          r"(?:space|enter|return|[a-z0-9])(?: key)? (?:to|for)\b", legend)
+             or re.search(r"(?:\]\s*|\b(?:to|and|or|then) +)(?:quit|exit|pause|reset|mute|unmute)\b", legend)):
+         return ''
+-    heading = re.sub(r',?\s*\n\s*', ' ', heading)
+-    phrases = []
+-    for part, stop in re.findall(r"([^.!?;]+)([.!?;]*)", heading):
+-        part = ' '.join(part.lower().split()).strip(' ,')
+-        if '?' in stop:
+-            if re.fullmatch(r"(?:are you )?ready(?: to (?:play|start|begin))?", part):
+-                continue
+-            if re.fullmatch(rf"(?:game[ -]over|lost(?: (?:a|the|your) {ROUND_UNIT})?|died)", part):
+-                phrases.append('after game over,')
+-                continue
+-            return ''
+-        if part:
+-            phrases.append(part + (';' if stop else ''))
+-    text = ' '.join(phrases).rstrip(';')
+-    # A single split must account for the complete heading. Extra commands or
+-    # conditional qualifications survive on one side and fail its full match.
+-    for join in re.finditer(r"\s*;\s*|,?\s+(?:and then|and|then|or)\s+|,\s+", text):
+-        left, right = text[:join.start()].strip(' ,;'), text[join.end():].strip(' ,;')
+-        if (round_command(left, key) and round_command(right, key, retry=True, shared=';' not in join[0])):
+-            return f'{key} is the only button. press {key} to start or retry. ' + legend
++    if round_heading(heading, key):
++        return f'{key} is the only button. press {key} to start or retry. ' + legend
+     return ''
+ 
+ 
