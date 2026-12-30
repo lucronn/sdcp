@@ -30,7 +30,7 @@ An earlier version also accepted an instruction to start after game over and tre
 
 I verified all **4,784 replies, 4,768 receipts and 19,136 pictures**. Revision 32 matched all 4,485 decisions on the other fifteen games. In AERIALBAR the player still tried only short taps. Its score stayed at zero. These are local practice results. [Comparison](comparison.json) · [Replay checker](compare.py)
 
-The slowest reply in the recorded replay took 18.603 ms against the 200 ms limit. The notebook rebuilt identically twice. I verified all 34 modules in a clean install and over the previous player. The installed suite passed 1,112 tests and the regression suite passed 230. Revision 31 passed the five control cases. Revision 32 passed all nine tests, including lost pictures, failed receipts, held input and episode reset. [Installed suite](tests.json) · [Regressions](regressions.json) · [Earlier control](control.json) · [Revision 32](release-tests.json)
+The slowest reply in the recorded replay took 18.603 ms within the test’s 200 ms decision interval. The notebook rebuilt identically twice. I verified all 34 modules in a clean install and over the previous player. The installed suite passed 1,112 tests and the regression suite passed 230. Revision 31 passed the five control cases. Revision 32 passed all nine tests, including lost pictures, failed receipts, held input and episode reset. [Installed suite](tests.json) · [Regressions](regressions.json) · [Earlier control](control.json) · [Revision 32](release-tests.json)
 
 The games and crisp-game-lib are by ABA Games. [Game selection](../one-key/README.md) · [Game license](../one-key/LICENSE.txt) · [Runtime license](../one-key/runtime-LICENSE.txt)
 

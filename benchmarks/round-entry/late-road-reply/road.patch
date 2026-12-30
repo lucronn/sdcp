@@ -1,0 +1,162 @@
+--- a/moving_lanes.py
++++ b/moving_lanes.py
+@@ -1377,6 +1377,7 @@
+         self.pending = None
+         self.last_frame = 0
+         self.acknowledged = False
++        self.relocating = False
+         self.entered = None
+         self.curb_since = None
+ 
+@@ -1394,11 +1395,43 @@
+         self.centers, self.pitch = centers, pitch
+         return True
+ 
+-    def locate(self, now):
++    def occupied_lane(self, before, now, center, seconds):
++        lane = traffic_lane(before, now, center, self.pitch, seconds)
++        if lane is None:
++            return None
++        # The marker itself splits the measured open interval. Rejoin it only
++        # for a stationary, separately identified silhouette with open sides.
++        edges = []
++        for picture in (before, now):
++            marker = road_pieces(picture, center, self.pitch, self.color, self.x)
++            if len(marker) != 1:
++                return None
++            x, width = marker[0]
++            if abs(x - self.x) > 2:
++                return None
++            obstacles = road_traffic(picture, center, self.pitch)
++            outline = next(((a, b) for a, b in obstacles if a <= x < b), None)
++            if outline is None:
++                return None
++            left, right = outline
++            tolerance = .20 * self.pitch
++            if (abs(left - (x - width / 2)) > tolerance
++                    or abs(right - (x + width / 2)) > tolerance):
++                return None
++            edges.append(outline)
++        if any(abs(a - b) > 2 for a, b in zip(*edges)):
++            return None
++        for i, (first, second) in enumerate(zip(lane.spans, lane.spans[1:])):
++            if (first[1], second[0]) == edges[-1]:
++                lane.spans[i:i+2] = [(first[0], second[1])]
++                return lane
++        return None
++
++    def locate(self, now, *, before=None, seconds=None, step=None, tick=None, elapsed=None):
+         # The routes are straight. A reset may move the marker back to the curb.
+         possible = {0, self.row}
+-        if self.pending is not None:
+-            possible.add(self.row + 1)
++        if self.pending is not None or self.relocating:
++            possible.add(min(self.row + 1, len(self.centers) - 1))
+         found = []
+         for row in possible:
+             x = self.x if row else None
+@@ -1410,6 +1443,19 @@
+         if len(found) != 1:
+             return False
+         row = found[0]
++        if self.relocating:
++            if before is None or any(t is None for t in (seconds, step, tick, elapsed)):
++                return False
++            # A missed grid invalidates the departure-time projection. Measure
++            # the occupied row from this strip before planning another hop.
++            if 0 < row < len(self.centers) - 1:
++                lane = self.occupied_lane(before, now, self.centers[row], seconds)
++                until_hop = step + tick
++                margin = self.radius + 1 + until_hop / seconds
++                if lane is None or lane.clearance(self.x, 0, until_hop) < margin:
++                    return False
++                self.entered = lane, elapsed
++            self.relocating = False
+         if self.pending is not None:
+             if row == self.row + 1:
+                 self.entered = self.pending[1:]
+@@ -1424,7 +1470,8 @@
+     def advance(self, before, now, seconds, step, tick, elapsed):
+         if not self.centers and not self.calibrate(before, now):
+             return False
+-        if not self.locate(now) or self.row == len(self.centers) - 1:
++        if (not self.locate(now, before=before, seconds=seconds, step=step, tick=tick, elapsed=elapsed)
++                or self.row == len(self.centers) - 1):
+             return False
+         ahead = self.centers[self.row + 1:-1]
+         # The final step leaves traffic for the far curb.
+@@ -1456,25 +1503,67 @@
+         self.pending = (self.last_frame, lanes[0] if lanes else None, elapsed)
+         return True
+ 
++    def hop_delivered(self, obs, sent, frame, grid, fps):
++        receipt = obs.last_action
++        if not isinstance(receipt, dict):
++            return False
++        ran, counted = receipt.get("run_frame"), receipt.get("received_frame")
++        if (receipt.get("tool") != "press_key" or receipt.get("ok") is not True
++                or type(receipt.get("frame")) is not int or receipt["frame"] != frame
++                or receipt.get("error") is not None
++                or any(receipt.get(k) for k in ("refused", "dropped", "replaced", "notice"))
++                or type(ran) is not int or type(counted) is not int
++                or not sent <= ran <= counted < frame or counted < frame - grid):
++            return False
++        # The effective frame is pictured before application. The key and its
++        # one-frame program, however, must already be visible in input state.
++        if (not isinstance(obs.held, dict) or obs.held.get("keys") != [self.key]
++                or obs.held.get("buttons") != [] or type(obs.program_left_s) not in (float, int)
++                or not math.isclose(obs.program_left_s, 1 / fps, abs_tol=.001)
++                or not isinstance(obs.program, list) or len(obs.program) != 2
++                or not all(isinstance(step, dict) and type(step.get("start_frame")) is int
++                           and type(step.get("end_frame")) is int for step in obs.program)):
++            return False
++        down, release = obs.program
++        watchdog = obs.info.get("watchdog_frames")
++        if type(watchdog) is not int or watchdog <= 0:
++            return False
++        return (down.get("keys") == [self.key] and down.get("buttons") == []
++                and down.get("start_frame") == frame and down.get("end_frame") == frame + 1
++                and release.get("keys") == [] and release.get("buttons") == []
++                and release.get("start_frame") == frame + 1
++                and release.get("end_frame") == frame + 1 + watchdog
++                and all(step.get("x") is None and step.get("y") is None for step in obs.program))
++
+     def decide(self, obs):
+-        from action_receipt import applied
+ 
+         skip = "skip", {}
+         frame, fps = obs.frame, obs.info.get("fps")
+         grid = obs.info.get("grid_frames")
+         if (type(frame) is not int or frame <= self.last_frame or type(fps) is not int or fps <= 0
+-                or type(grid) is not int or grid < 3):
++                or type(grid) is not int or grid < 3 or frame % grid
++                or not math.isclose(obs.elapsed_s * fps, frame, abs_tol=.001)):
+             return skip
+         self.last_frame = frame
+         if self.pending is not None and not self.acknowledged:
+             sent = self.pending[0]
+-            if frame != sent + grid or not applied(obs.last_action or {}, "press_key", sent, frame):
+-                return skip
+-            self.acknowledged = True
++            self.acknowledged = self.hop_delivered(obs, sent, frame, grid, fps)
++            if not self.acknowledged or frame != sent + grid:
++                self.pending = self.entered = self.curb_since = None
++                self.relocating = True
++            return skip
+         recent = obs.frames
+-        if (obs.program_left_s or obs.held.get("keys") or obs.held.get("buttons")
++        # The SDK default for a new, input-free observation is an empty
++        # dictionary. Recovery needs the explicit release of both modalities.
++        held = obs.held
++        default_idle = held == {} and not self.relocating and self.pending is None
++        if (obs.program_left_s or not isinstance(held, dict)
++                or not default_idle and (held.get("keys") != [] or held.get("buttons") != [])
++                or not isinstance(obs.program, list)
++                or any(not isinstance(step, dict) or step.get("keys") != []
++                       or step.get("buttons") != [] for step in obs.program)
+                 or not recent or len(recent) != grid or not obs.image or recent[-1][1] != obs.image
+-                or any(not jpeg or abs(t * fps - (frame - grid + i)) > .001
++                or any(not jpeg or not math.isclose(t * fps, frame - grid + i, abs_tol=.001)
+                        for i, (t, jpeg) in enumerate(recent, 1))):
+             return skip
+         size = obs.info.get("width"), obs.info.get("height")

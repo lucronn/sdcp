@@ -9,7 +9,7 @@ import sys
 from IPython.core.interactiveshell import InteractiveShell
 
 
-def check(benchmarks, source, lab, original):
+def check(benchmarks, source, lab, original, module="agent.py"):
     sys.path.insert(0, str(source))
     from notebook_imports import packed_source, python_cells
 
@@ -25,9 +25,10 @@ def check(benchmarks, source, lab, original):
     expected = dict(python_cells(after))
     assert expected.keys() == old_modules.keys() and len(expected) == 34
     changed = {name for name in expected if expected[name] != old_modules[name]}
-    assert changed == {"agent.py"}
-    cell, = (item for item in after["cells"] if item["id"] == "agent")
-    assert "".join(cell["source"]) == packed_source("agent.py", expected["agent.py"])
+    assert changed == {module}
+    cell_id = Path(module).stem.replace("_", "-")
+    cell, = (item for item in after["cells"] if item["id"] == cell_id)
+    assert "".join(cell["source"]) == packed_source(module, expected[module])
     assert {k: sha256(v).hexdigest() for k, v in expected.items()} == build["files"]
     programs = ["".join(c["source"]) for c in after["cells"][:-2]]
     execute = run_path(str(benchmarks / "notebook-headroom/verify_cells.py"))["execute"]
@@ -40,6 +41,7 @@ if __name__ == "__main__":
     cli = ArgumentParser(description=__doc__)
     for field in ("benchmarks", "source", "lab", "original"):
         cli.add_argument(field, type=lambda p: Path(p).resolve())
+    cli.add_argument("--module", choices=("agent.py", "moving_lanes.py"), default="agent.py")
     if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):
         cli.error("Run python -I -B with assertions enabled")
     print(json.dumps(check(**vars(cli.parse_args())), indent=2))

@@ -14,6 +14,10 @@ SDCP measures the rendered screen on the machine running the application. An age
 
 **What changes if I tap Space?** A small vision model trained on sixteen games cut screen prediction error by 34% on twelve others compared with repeating the last motion. Telling it the next move made the average error 0.9% worse. [Compare forecasts and outcomes](benchmarks/round-entry/press-forecast/README.md) · [Train in Colab](https://colab.research.google.com/github/lucronn/sdcp/blob/main/benchmarks/round-entry/press-forecast/train.ipynb)
 
+**Kaggle practice, revision 34.** I delayed the first hop in a road game by a quarter of a second. The old player waited out the game after crossing one row. The new player read the late receipt and crossed all eight in **9.5 seconds**. [Watch the 46-second comparison](https://lucronn.github.io/sdcp/#replay-61534605797b257b) · [Run the same delay](benchmarks/round-entry/late-road-reply/README.md) · [Check the measured result](benchmarks/round-entry/late-road-reply/live.json)
+
+I also checked 24 choices on twelve practice games. Tapping once earned more points in 2 cases and skipping it won 5. [See the same pictures and two different choices](benchmarks/round-entry/one-less-tap/README.md)
+
 **Kaggle practice, revision 33.** Waiting for the swing turned a zero into **38 points**. On twelve new games, rewording one instruction cut the number of games with points from ten to five. SDCP beat my last ranked player five times and tied seven times. [Watch the comparison](https://lucronn.github.io/sdcp/#replay-ac59c46f68b3ab68) · [Test and rebuild steps](benchmarks/round-entry/restart-phrases/README.md) · [Twelve first attempts](benchmarks/round-entry/restart-phrases/transfer/summary.json)
 
 **Reading the controls.** A small model I fine-tuned on Colab recognized 15 of 24 fresh instructions, up from two. It missed nine and accepted one bad instruction. [Colab experiment](benchmarks/round-entry/control-reader/README.md) · [Train the reader](https://colab.research.google.com/github/lucronn/sdcp/blob/main/benchmarks/round-entry/control-reader/train.ipynb)

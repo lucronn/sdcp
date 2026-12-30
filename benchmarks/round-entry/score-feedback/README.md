@@ -29,7 +29,7 @@ At one minute I wanted at least four positive scores, one win over revision 28, 
 
 The judge missed one current score each for revision 29 and the timer on ANTLION, and one each for the single start on MONJUM, ROLFRG and FLOATER. Of the 7,176 pictures revision 29 saw, its reader agreed with the judge on 7,159, skipped 16 in ROLFRG and returned one value the judge left ungraded. [Reading counts](summary.json)
 
-I checked the shared opening pictures for all 90 pairs, 43,056 pictures overall and 10,728 delivery receipts. Every run passed on its first try. The slowest live reply took 37.366 ms across the six players and 22.874 ms for revision 29. All 10,764 replies matched on replay. Replay took at most 12.442 ms per reply against a 200 ms limit. [Scores, timings and evidence hashes](summary.json) · [Recorded pictures and replies](games)
+I checked the shared opening pictures for all 90 pairs, 43,056 pictures overall and 10,728 delivery receipts. Every run passed on its first try. The slowest live reply took 37.366 ms across the six players and 22.874 ms for revision 29. All 10,764 replies matched on replay. Replay took at most 12.442 ms per reply with a 200 ms cutoff for this replay. [Scores, timings and evidence hashes](summary.json) · [Recorded pictures and replies](games)
 
 ## Which timing should I repeat?
 
@@ -74,7 +74,7 @@ I checked the reader on 17 development recordings. It matched the judge on 9,324
 
 The two builds and the notebook rebuilt by the installed project matched byte for byte. The serialized notebook used 723,744 of 1,048,576 bytes. All 34 Python modules matched on a clean install and again over stale files. I checked the notebook that Kaggle returned on 120 recordings. [Private CPU checks](qualified.json) · [Local checks](qualification.json) · [Installation](restore.json)
 
-- The installed suite passed 1,112 tests, followed by 230 regression tests, 718 earlier focused tests and 15 new ones. In the first run of an earlier launch test a reply took 230.01 ms against a 200 ms limit. I kept the failure and ran the same suite again. All eight tests passed. The slowest of 120 calls across five further runs took 73.97 ms. [First attempt and repeats](timing-retry.json)
+- The installed suite passed 1,112 tests, followed by 230 regression tests, 718 earlier focused tests and 15 new ones. In the first run of an earlier launch test a reply took 230.01 ms and missed the test’s 200 ms cutoff. I kept the failure and ran the same suite again. All eight tests passed. The slowest of 120 calls across five further runs took 73.97 ms. [First attempt and repeats](timing-retry.json)
 - The notebook matched 6,109 earlier actions, 447 puzzle moves and all 596 starter turns, including the controls and pictures. Across 114 familiar recordings the notebook reproduced all 16,986 replies and kept the previous score of 745 out of 912. [Earlier streams](history.json) · [Puzzles](retention.json) · [Starters](stock-comparison.json) · [Familiar recordings](familiar.json)
 - Changing instructions still exposes gaps. SDCP reproduced the full expected sequence in 78 of 96 wording tests. Recompressing the opening pictures changed six decisions across two of 54 cases. [Wording](audit.json) · [JPEG tests](stability.json)
 
@@ -82,7 +82,7 @@ The games and crisp-game-lib are by ABA Games. The earlier study pins the game s
 
 ## Reproduce the rematches
 
-Follow the [previous build](../one-key/README.md#rebuild-and-replay) through its first shell block. Use the same shell, Python 3.12 and the original practice SDK. Start these commands in this folder. These checks restore the recordings, start the SDK server with the exact local notebook and compare the replies. The scorer uses the complete number on two consecutive pictures in the same counter. It reports the highest such reading through frames 596 and 1,196. Each 60-second game runs at 20 frames per second with a reply every four frames and a 200 ms limit.
+Follow the [previous build](../one-key/README.md#rebuild-and-replay) through its first shell block. Use the same shell, Python 3.12 and the original practice SDK. Start these commands in this folder. These checks restore the recordings, start the SDK server with the exact local notebook and compare the replies. The scorer uses the complete number on two consecutive pictures in the same counter. It reports the highest such reading through frames 596 and 1,196. Each 60-second game runs at 20 frames per second. For this test I required a reply every four frames (200 ms).
 
 ```sh
 set -e
@@ -122,7 +122,7 @@ cmp familiar.json "$OUT/familiar29.json"
 
 I ran the notebook privately on a Kaggle CPU with networking off. Kaggle returned all 34 source files byte for byte and built all eight native helpers. I replayed the downloaded notebook locally. It matched 447 puzzle moves, 16,986 replies on the 114 older recordings and all 1,794 on the familiar rematches. The CPU check produced the expected placeholder output. Only a ranked entry gets a leaderboard score. [Kaggle run](returned/hosted.json) · [File hashes](returned/files.json) · [Puzzles](returned/retention.json) · [Older recordings](returned/familiar.json) · [Rematches](returned/repeat.json)
 
-The first replay of the download finished all 114 recordings. The slowest reply took 95.698 ms. When I repeated the check from the public files, one reply on recording 32 took 228.789 ms. The test stopped there. I kept that failure, let the other replay jobs finish and ran all 114 again. All 16,986 commands matched and the slowest reply took 132.362 ms. The limit was 200 ms throughout. [Per-recording times for all three runs](returned/recheck-timings.json)
+The first replay of the download finished all 114 recordings. The slowest reply took 95.698 ms. When I repeated the check from the public files, one reply on recording 32 took 228.789 ms. The test stopped there. I kept that failure, let the other replay jobs finish and ran all 114 again. All 16,986 commands matched and the slowest reply took 132.362 ms. All three replays used the same 200 ms test cutoff. [Per-recording times for all three runs](returned/recheck-timings.json)
 
 Continue in the same shell. The preparation step reproduces the exact file downloaded from Kaggle, including how it stores the cell text. It checks the SHA-256 of each notebook. Keep the original notebooks under `$PREVIOUS`.
 
@@ -141,7 +141,7 @@ cmp returned/familiar.json "$OUT/hosted-familiar.json"
 
 ## Reproduce the draw and restore the six games
 
-Continue in the same shell. Each replay checks the pictures, clocks, preceding receipts, controls, scores, timing choices and commands against the retained run. Reply latency is measured again with the same 200 ms limit.
+Continue in the same shell. Each replay checks the pictures, clocks, preceding receipts, controls, scores, timing choices and commands against the retained run. Reply latency is measured again against the same 200 ms replay cutoff.
 
 ```sh
 LOCK="0b49b3f4eff998dcdfdac56286a51b5d5fd54a952a8bb3f4c79ac3765932ad12"

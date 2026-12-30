@@ -20,6 +20,8 @@ PARENTS = {
                         "9241e5f8ebda6d8c719bd424bbe42841b7a85c4a38be57d31277363c635d3094"),
     "release-label": ("84b8f408ff66063a1bcf711d978255c5efd28121b967eb71c04bd662b8b2e082",
                       "7d148ead17fe2f98a458b6a07a953eb3f32ae65e3472ac8dd97c183287809fcd"),
+    "restart-phrases": ("c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
+                        "86bed35fef13135422abbdd73b7bf8fe856baf64cb916835139eb490a11b0a71"),
 }
 
 
@@ -54,11 +56,13 @@ def build(parent, source, kit, benchmarks, output, patch=HERE / "turn.patch", *,
         files = {p.name: digest(p) for p in sorted(modules.iterdir())}
         assert files.keys() == receipt["files"].keys()
         changed = {key for key, pin in files.items() if pin != receipt["files"][key]}
-        assert changed == {"agent.py"}
-        data = (modules / "agent.py").read_bytes()
-        compile(data, "agent.py", "exec")
-        cell, = (item for item in book["cells"] if item["id"] == "agent")
-        cell["source"] = packed_source("agent.py", data).splitlines(keepends=True)
+        module = "moving_lanes.py" if family == "restart-phrases" else "agent.py"
+        assert changed == {module}
+        data = (modules / module).read_bytes()
+        compile(data, module, "exec")
+        cell_id = Path(module).stem.replace("_", "-")
+        cell, = (item for item in book["cells"] if item["id"] == cell_id)
+        cell["source"] = packed_source(module, data).splitlines(keepends=True)
         notebook = stage / "sdcp-contest.ipynb"
         notebook.write_text(json.dumps(book, indent=1) + "\n")
         assert {k: sha256(v).hexdigest() for k, v in python_cells(read(notebook))} == files

@@ -1,0 +1,53 @@
+{
+  "bbfdf9b244ce36c34f10737cfd3f8c94716c0be8e076a44034ef593fdfe86b83": {
+    "patch": "5c9444c3b594e0313f5bcec1329ed826bc8d07e75ab8462cbe48c2f5cca723f1",
+    "module": "c28e73c4726bfbc6b9ea346598f3442884aaea79c175c03c4900b18a4956d61a",
+    "installed": 1112,
+    "regressions": 230,
+    "failures": {
+      "traffic": {
+        "log": "08cdcefa482ee4f9165798b8ecf2ade1441a9a777bd028bc23ab5b920eb1fd3e",
+        "tests": 12,
+        "failures": [
+          "FAIL: test_arrival_and_reset (__main__.Traffic.test_arrival_and_reset)"
+        ]
+      },
+      "marker": {
+        "log": "417a627ef7cfe9b4e23ded13e16478f0a16a6b150439a6d56a3dacac199b66c3",
+        "tests": 6,
+        "failures": [
+          "ERROR: test_landing_and_reset (__main__.Marker.test_landing_and_reset)"
+        ]
+      },
+      "edge": {
+        "log": "2d2b197fbd4abdbcc62e381a297b735c46d0fbdc2353cb985803fc65d788ae5b",
+        "tests": 6,
+        "failures": [
+          "ERROR: test_landing_and_reset (__main__.Edge.test_landing_and_reset)"
+        ]
+      }
+    }
+  },
+  "9a5dff87b4aac1deaaa756db6c9cf3532d855498640c4294c428e83f39bf8103": {
+    "patch": "44fbb03f1919015566ae0e1f1641f59ea3a27ed4bd0a14f515d6cedba694e0aa",
+    "module": "41ff4f3cf3153867ba9427e6959f776f8ba44a469a4efff84addb420ffca129b",
+    "installed": 1112,
+    "regressions": 230,
+    "failures": {
+      "original-traffic": {
+        "log": "794b74b631ee8fd347b6dde8ed7630810b12d632d40eb465ef39a670cff4e80c",
+        "tests": 12,
+        "failures": [
+          "FAIL: test_arrival_and_reset (__main__.Traffic.test_arrival_and_reset)",
+          "FAIL: test_directions (__main__.Traffic.test_directions) (side='top')",
+          "FAIL: test_directions (__main__.Traffic.test_directions) (side='bottom')",
+          "FAIL: test_directions (__main__.Traffic.test_directions) (side='left')",
+          "FAIL: test_directions (__main__.Traffic.test_directions) (side='right')",
+          "FAIL: test_gap (__main__.Traffic.test_gap)",
+          "FAIL: test_no_marker_after_step (__main__.Traffic.test_no_marker_after_step)",
+          "FAIL: test_receipt (__main__.Traffic.test_receipt)"
+        ]
+      }
+    }
+  }
+}

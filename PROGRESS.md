@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One late hop
+
+I held up the first hop in each run of Parcel Dash by a quarter of a second. The game kept moving. The first hop registered for both. My old player waited the other 24 seconds for a receipt it had already seen.
+
+Revision 34 read the receipt, waited for the key to come up and checked the robot’s new row against the traffic. The old player finished **1 of 8 rows**. The new one reached **all 8 in 9.5 seconds**. They saw the same first 120 pictures. The replay pauses where they choose different moves. [Watch both sides](media/practice-demos/late-road-reply/one-late-hop.mp4) · [Original camera and key records](benchmarks/round-entry/late-road-reply/live.json) · [Rebuild and repeat the race](benchmarks/round-entry/late-road-reply/README.md)
+
+I ran this on one familiar practice game. Without the delay, both versions made the same 149 moves. The fix also recovered when I simulated a longer delay or a refusal. [Timing and refusal tests](benchmarks/round-entry/late-road-reply/recovered.json) · [Changes to the player](benchmarks/round-entry/late-road-reply/road.patch)
+
+## What one missed tap costs
+
+I replayed twelve games and left out one Space tap at a time. Both players saw the same pictures until the tap was due. Every later command matched. Ten seconds later tapping had won **2** comparisons, skipping had won **5**, and **17 of 24** were tied.
+
+In TEETER, tapping at 12.2 seconds won 9–8. Tapping at 30.2 seconds lost 17–19. Same game, same key. Timing turns out to be part of the game.
+
+![Original game pictures comparing the timer and one skipped tap.](benchmarks/round-entry/one-less-tap/comparison.png)
+
+I wanted six decisions across four games where one move earned more points, with wins for both choices. I got **7 decisions across 6 games**. These are training examples from known practice games. [All twelve scores and how to reproduce them](benchmarks/round-entry/one-less-tap/README.md) · [Five- and ten-second results](benchmarks/round-entry/one-less-tap/results.json) · [Registered comparison](https://github.com/lucronn/sdcp/issues/399#issuecomment-8212855280)
+
 ## What changes if I tap Space?
 
 I trained a tiny vision model on sixteen games and gave it twelve others. It sees four pictures and knows whether Space is down. It has to predict where the screen will change over a fifth of a second.

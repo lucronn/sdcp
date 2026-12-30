@@ -1,0 +1,36 @@
+--- a/test_traffic.py
++++ b/test_traffic.py
+@@ -162,10 +162,29 @@
+ 
+     def test_arrival_and_reset(self):
+         player = Agent()
+-        for i, row in enumerate((0, 1, 2, 0, 1, 2, 3, 4), 1):
+-            self.assertEqual(decision(player, camera(i * 4, row=row)), ("press_key", "ArrowUp"))
+-        self.assertEqual(decision(player, camera(36, row=5)), ("skip", None))
+-        self.assertEqual(decision(player, camera(40, row=5)), ("skip", None))
++        # The delivery packet pictures the old row. The key has just gone down.
++        released = camera()
++        for row, landed in zip((0, 1, 2, 0, 1, 2, 3, 4), (1, 2, 0, 1, 2, 3, 4, 5)):
++            self.assertEqual(decision(player, released), ("press_key", "ArrowUp"))
++            frame = released.frame + 4
++            delivery = camera(frame, row=row)
++            delivery.info["watchdog_frames"] = 200
++            delivery.held = dict(keys=["ArrowUp"], buttons=[], pointer=None)
++            delivery.program_left_s = .05
++            release = dict(start_frame=frame + 1, end_frame=frame + 201, keys=[], buttons=[], x=None, y=None)
++            delivery.program = [dict(release, keys=["ArrowUp"], start_frame=frame, end_frame=frame + 1), release]
++            self.assertEqual(decision(player, delivery), ("skip", None))
++            released = camera(frame + 4, row=landed)
++            released.info["watchdog_frames"] = 200
++            released.last_action["tool"] = "skip"
++            released.held = dict(keys=[], buttons=[], pointer=None)
++            released.program = [release]
++        self.assertEqual(decision(player, released), ("skip", None))
++        final = camera(released.frame + 4, row=5)
++        final.info["watchdog_frames"] = 200
++        final.held, final.program = released.held, released.program
++        final.last_action["tool"] = "skip"
++        self.assertEqual(decision(player, final), ("skip", None))
+ 
+     def test_no_marker_after_step(self):
+         player = Agent()
