@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught SDCP to walk
+
+The instructions said “Hold to walk.” My AI sent 118 commands to press Space and scored two points. I have since read the instructions.
+
+After the tap to start, SDCP now holds Space for 1.3 seconds to walk. It scored **27 points with 39 press commands**. The bars under the two games show when Space was down. [Watch both players in slow motion](media/practice-demos/combined-movement/hold-to-walk.mp4)
+
+Revision 30 also includes the fixes for board turns and fast score changes. I ran all three together on twelve familiar games, one seed each. Three scores improved over revision 29 and nine tied. Against a timer tapping every 0.4 seconds, SDCP went from three wins to six. The timer still won three.
+
+Revision 30’s leaderboard score is unknown. My latest ranked entry scored **0.161** on December 29, 2026 at 05:41 UTC. My best remains **0.164** from December 28. [Competition leaderboard](https://www.kaggle.com/competitions/generalist-gaming-agent/leaderboard)
+
+[All twelve scores](benchmarks/round-entry/combined/README.md) · [Four live runs](benchmarks/round-entry/combined/live.json) · [Compare the two builds](benchmarks/round-entry/combined/qualification.json) · [Walking change](benchmarks/round-entry/combined/movement.patch) · [Private Kaggle check](benchmarks/round-entry/combined/qualified.json)
+
 ## I taught SDCP when to leave Space alone
 
 A single tap to start ROLFRG scored **276**. My AI managed **146** with 73 taps. Strong case for the off switch.

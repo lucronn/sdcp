@@ -25,13 +25,17 @@ def recheck(args):
     build = read(args.root / "build.json")
     build["helpers"] = sorted(read(args.root / "retention.json")["native"])
     assert len(build["helpers"]) == 8
-    assert build["notebook"] == CANDIDATE
+    successor = getattr(args, "successor", None)
+    if successor:
+        assert build["previous"] == CANDIDATE
+    expected = successor or CANDIDATE
+    assert build["notebook"] == expected
     if args.release_only:
-        assert digest(args.r29) == CANDIDATE
-        identity = {"release": CANDIDATE}
+        assert digest(args.r29) == expected
+        identity = {"release": expected}
     else:
         hosted = read(args.root / "returned/hosted.json")
-        assert hosted["release_notebook"] == CANDIDATE and hosted["status"] == "COMPLETE"
+        assert hosted["release_notebook"] == expected and hosted["status"] == "COMPLETE"
         assert build["files"] == read(args.root / "returned/files.json")
         assert digest(args.r29) == hosted["returned_sha256"]
         identity = {"download": hosted["returned_sha256"]}
@@ -54,9 +58,10 @@ def recheck(args):
                         rows[key] = dict(result=pin, camera=role, requests=match["requests"],
                                          score=grade[0]["score"], matched=match["turns"])
             compare.tour.installed(path, args.r29, build)
-    expected = read(study / "one-key/familiar.json")
-    assert len(rows) == 114 and rows == expected["recordings"]
-    return dict(registration=compare.tour.REGISTRATION, reference=RELEASES["r28"], **identity,
+    baseline = read(study / "one-key/familiar.json")
+    assert len(rows) == 114 and rows == baseline["recordings"]
+    reference = CANDIDATE if successor else RELEASES["r28"]
+    return dict(registration=compare.tour.REGISTRATION, reference=reference, **identity,
                 games=len(rows), matched=sum(item["matched"] for item in rows.values()),
                 confirmed_actions=sum(item["score"] for item in rows.values()), maximum=8 * len(rows),
                 recordings=rows)
@@ -65,6 +70,7 @@ def recheck(args):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--release-only", action="store_true", help="Replay the original release before uploading")
+    parser.add_argument("--successor", help="Expected notebook SHA-256 for a direct successor to revision 29")
     for name in ("root", "benchmarks", "kit", "source", "r19", "r24", "before", "notebook", "current", "r29"):
         parser.add_argument(name, type=lambda path: Path(path).resolve())
     if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):

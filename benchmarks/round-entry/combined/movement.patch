@@ -1,0 +1,86 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10490,8 +10490,14 @@
+     return controls, goal
+ 
+ 
++def single_key_play(controls, goal):
++    """Return the original (key, tap, hold) binding for control checks."""
++    plan = single_key_plan(controls, goal)
++    return plan[0] if plan else None
++
++
+ @lru_cache(maxsize=32)
+-def single_key_play(controls, goal):
++def single_key_plan(controls, goal):
+     """Require one binding for entry, a repeatable play action and a fresh attempt."""
+     if not re.search(r"\b(?:retry|restart|try again|play again)\b", controls):
+         return None
+@@ -10516,6 +10522,7 @@
+                         rf"(?: is | *[:=-] *){key_word}|use (?:only|just) {key_word})")
+     legend = False
+     keys, functions, gestures = set(), set(), set()
++    holds = []
+     script = re.sub(r"(\[(?:tap|hold|press|release)\])\s+", r"\1 ", controls)
+     script = re.sub(r"\n+(?=(?:press |tap |hold |use |release ))", ". ", script)
+     script = re.sub(r"\s+", " ", script).strip()
+@@ -10545,6 +10552,9 @@
+                 purpose = obj[1]
+         else:
+             return None
++        if verb == "hold":
++            # Keep the complete instruction, including a repeated verb and its object.
++            holds.append(label[2] if label else binding[3])
+         purpose = purpose.removesuffix(" after game over")
+         for action in re.split(r"\s*(?:,|/|\band\b|\bor\b)\s*", purpose):
+             if re.fullmatch(r"(?:start|begin|launch)(?: the game)?", action):
+@@ -10566,7 +10576,10 @@
+     if "release" in gestures and "hold" not in gestures:
+         return None
+     key, = keys
+-    return {"enter": "Enter", "return": "Enter", "space": "Space"}.get(key, key), "tap" in gestures, "hold" in gestures
++    key = {"enter": "Enter", "return": "Enter", "space": "Space"}.get(key, key)
++    walking = (gestures == {"hold"} and len(holds) == 1
++               and holds[0] in ("walk", "run", "move", "advance"))
++    return (key, "tap" in gestures, "hold" in gestures), walking
+ 
+ 
+ def shooting_lane(jpeg):
+@@ -10997,7 +11010,7 @@
+ 
+     RELEASED = (0, 0)
+ 
+-    def __init__(self, key, tap, hold, controls, goal):
++    def __init__(self, key, tap, hold, controls, goal, *, walking=False):
+         self.key = key
+         self.scoring = score_objective(goal)
+         self.strip = self.points = self.number = None
+@@ -11013,8 +11026,11 @@
+         elif hold and not self.lift:
+             self.plans = ((32, 26), (16, 8), (48, 44), (24, 10), (12, 6), (20, 16), (40, 18))
+             if self.scoring and not self.shooting:
+-                # Probe a low duty cycle too. Long holds can pin a body at an edge.
+-                self.plans = ((8, 2), (16, 8), (32, 26), (24, 10), (12, 6), (48, 44), (20, 16), (40, 18))
++                # A brief tap spends most of a walk standing still. Try sustained movement first.
++                probes = ((8, 2), (16, 8), (32, 26))
++                if walking:
++                    probes = probes[::-1]
++                self.plans = probes + ((24, 10), (12, 6), (48, 44), (20, 16), (40, 18))
+         else:
+             self.plans = tuple((gap, 2) for gap in (20, 8, 32, 12, 48, 16, 24, 40))
+         self.history = deque(maxlen=32)
+@@ -11760,10 +11776,11 @@
+             return self.paddle.decide(obs, game_thumbnail, component_boxes)
+         if not command and not any((self.direct_click, self.pointer_start, self.keys, self.puzzle, self.runner,
+                                     self.ordered, self.flood, self.group_game, self.toggles, self.path)):
+-            binding = single_key_play(*original)
+-            if binding:
++            plan = single_key_plan(*original)
++            if plan:
+                 if self.timing is None:
+-                    self.timing = OneKeyTiming(*binding, *original)
++                    binding, walking = plan
++                    self.timing = OneKeyTiming(*binding, *original, walking=walking)
+                 return self.timing.decide(obs, tools)
+         # Recovered keys alone must not trigger an exploratory move or start.
+         if controls != original[0] and (self.keys or self.opening) and not any((
