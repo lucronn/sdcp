@@ -1,0 +1,48 @@
+--- a/agent.py
++++ b/agent.py
+@@ -12508,4 +12508,20 @@
+     def departed(self, stamp):
+-        delta = ImageChops.difference(self.picture, self.content(stamp))
+-        return sum(delta.histogram(mask=self.ink)[32:]) * 4 >= self.pixels * 3
++        current = self.content(stamp)
++        delta = ImageChops.difference(self.picture, current)
++        changed = sum(delta.histogram(mask=self.ink)[32:])
++        if changed * 4 >= self.pixels * 3:
++            return True
++        # A new field can have the same shade as the old lettering. Require
++        # a broad background change and the disappearance of the letter edges.
++        background = sum(delta.histogram()[32:]) - changed
++        if background * 4 < current.width * current.height - self.pixels:
++            return False
++
++        def edges(image):
++            light = image.filter(ImageFilter.MaxFilter(3))
++            dark = image.filter(ImageFilter.MinFilter(3))
++            return sum(ImageChops.difference(light, dark).histogram(mask=self.ink)[32:])
++
++        original = edges(self.picture)
++        return original * 2 >= self.pixels and edges(current) * 4 <= original
+ 
+@@ -12517,3 +12533,9 @@
+         keys, walking, paired = binding
+-        super().__init__(*keys, controls, goal, walking=walking, paired=paired)
++        _, _, legend = labelled_button(controls)
++        super().__init__(*keys, legend, goal, walking=walking, paired=paired)
++        # In a mixed control, tapping may steer before a hold fires. Holding
++        # to turn an already launched projectile has the opposite role.
++        gesture = r"(?:tap|press)" if keys[1] else "hold"
++        steer = r"(?:turn|steer|rotate|pivot|aim|(?:change|adjust|set|choose) (?:the )?(?:angle|direction|heading))"
++        self.steering = self.scoring and bool(re.search(rf"\[{gesture}\] {steer}\b", " ".join(legend.split())))
+         self.brief = controls, goal
+@@ -12529,3 +12551,5 @@
+     def choose(self):
+-        return self.rhythm if not self.attempts else super().choose()
++        if self.steering or self.rise or self.attempts:
++            return super().choose()
++        return self.rhythm
+ 
+@@ -12557,3 +12581,3 @@
+             self.interrupted = bool(changed)
+-            return
++            return super().attempt(obs, changed, busy)
+         if self.finished is not None:

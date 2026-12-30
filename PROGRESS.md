@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The title was gone
+
+The game started. SDCP was still waiting for the title to disappear. I had it look for the edges of the letters. Only **14 of 332** marks still had one. [Watch it spot the difference in slow motion](media/practice-demos/opening-timing/the-title-was-gone.mp4) · [Inspect the frames and key presses](benchmarks/round-entry/opening-timing/film.json)
+
+It squeezed 31 more presses into ROLLS. Still one point. In PARKING it was down 10 to 2 at halftime and won 22 to 10 in the last second. [See all eight games](benchmarks/round-entry/opening-timing/README.md)
+
+I changed the wording about restarting. The new player kept the same opening moves in **8 of 8** games, up from **0 of 8**. It won three, tied three and lost two. I had allowed one loss, so I kept revision 50. [Compare all 4,784 replies](benchmarks/round-entry/opening-timing/summary.json) · [Check the decision](benchmarks/round-entry/opening-timing/outcome.json)
+
+## What does 32 out of 48 buy on Kaggle?
+
+I got SDCP from **3/48 to 32/48** on six practice games. My public Kaggle score went from **0.164 to 0.161**. I got very good at those six games. [See both submissions](benchmarks/first-moves/leaderboard.json)
+
+I built a scorer around Kaggle’s human references and sixteen games per split. The two ranked notebooks made the same progress in the first 30 seconds of all four sample games. That leaves me with a low-confidence estimate of **0.1625**. [Run the scorer](benchmarks/public-calibration/README.md) · [Check the forecast](benchmarks/public-calibration/r50.json)
+
+Then I let both the last ranked notebook and revision 52 play for ten minutes per game. All **11,996** decision pictures and replies matched. Even the lower reading put the four games alone at 0.1738, above the ranked notebook’s 0.161 for all sixteen. The scorer flags that mismatch and withholds the adjustment. [Inspect the calculation](benchmarks/public-calibration/ten-minutes.json) · [Check the runs](benchmarks/public-calibration/receipts.json)
+
 ## One more
 
 I taught SDCP 19 more ways to read the instructions. Then I had two other agents write new instructions. Both versions got **22 out of 30**. [Read the blind test](benchmarks/round-entry/round-clauses/README.md)
