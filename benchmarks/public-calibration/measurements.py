@@ -105,8 +105,9 @@ def summarize(panel, rules):
         raise ValueError("all four sample games and reference rules required")
     if seconds not in (30, 600) or not panel["source_sha256"]:
         raise ValueError("expected measured 30 or 600 second runs")
-    for source in panel["source_sha256"]:
-        digest(source)
+    sources = panel["source_sha256"]
+    if not isinstance(sources, list) or len({digest(source) for source in sources}) != len(sources):
+        raise ValueError("expected distinct practice digests")
     values = {}
     for game, row in games.items():
         if (row["unit"] != UNITS[game] or type(row["seed"]) is not int
@@ -115,6 +116,8 @@ def summarize(panel, rules):
             raise ValueError(f"{game}: invalid units, seed, cadence or evidence")
         value = row["value"]
         if game == "cavebots" and type(value) in (int, float):
+            if not 0 <= value <= seconds:
+                raise ValueError("cavebots: survival outside the measured game window")
             # The visible survival counter credits completed seconds.
             value = math.floor(value)
         values[game] = normalize(value, rules[game])

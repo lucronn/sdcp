@@ -43,6 +43,43 @@ class CalibrationTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "no earlier"):
             estimate(opening(old, "installed"), anchors, self.rules)
 
+    def test_ranked_record_cannot_be_relabelled(self):
+        for anchor in self.anchors:
+            panel = opening(self.sample)
+            panel["source_sha256"] = anchor["source_sha256"]
+            with self.subTest(ref=anchor["ref"]), self.assertRaisesRegex(ValueError, "practice digest"):
+                estimate(panel, self.anchors, self.rules)
+
+        # The two sides correspond to distinct notebooks in this historical snapshot.
+        snapshot = read(self.root / self.history[1]["sample"])
+        snapshot["runs"]["challenger"]["practice_sha256"] = self.anchors[0]["source_sha256"][0]
+        with tempfile.TemporaryDirectory() as scratch:
+            path = Path(scratch) / "changed.json"
+            path.write_text(json.dumps(snapshot))
+            history = [dict(item, sample=str(path)) for item in self.history]
+            with self.assertRaisesRegex(ValueError, "practice digest"):
+                ranked_runs(self.root, history, self.rules)
+
+    def test_survival_must_fit_measured_window(self):
+        for panel in (opening(self.sample), read(self.root / "public-calibration/ranked.json")):
+            for value in (-1, panel["seconds"] + .1, 10000):
+                panel["games"]["cavebots"]["value"] = value
+                with self.subTest(seconds=panel["seconds"], value=value), self.assertRaisesRegex(
+                        ValueError, "survival"):
+                    summarize(panel, self.rules)
+            panel["games"]["cavebots"]["value"] = panel["seconds"]
+            summarize(panel, self.rules)
+
+    def test_full_runs_cannot_reuse_an_opening_or_each_other(self):
+        sample = read(self.root / "round-entry/opening-timing/sample.json")
+        ranked = read(self.root / "public-calibration/ranked.json")
+        trial = read(self.root / "public-calibration/challenger.json")
+        for conflict in (opening(sample), ranked):
+            duplicate = copy.deepcopy(trial)
+            duplicate["source_sha256"][1] = conflict["source_sha256"][0]
+            with self.assertRaisesRegex(ValueError, "practice digest"):
+                estimate(sample, self.anchors, self.rules, [ranked, duplicate])
+
     def test_duplicate_or_unmatched_releases(self):
         with self.assertRaisesRegex(ValueError, "duplicate"):
             ranked_runs(self.root, self.history * 2, self.rules)
@@ -100,7 +137,10 @@ class CalibrationTest(unittest.TestCase):
         trial["seconds"] = 600
         for row in trial["games"].values():
             row.update(value=10000, turns=2999)
+        trial["games"]["cavebots"]["value"] = 599
+        trial["source_sha256"] = ["a" * 64]
         ranked = copy.deepcopy(trial)
+        ranked["source_sha256"] = ["b" * 64]
         ranked["notebook"] = self.anchors[1]["notebook"]
         report = estimate(self.sample, self.anchors, self.rules, [ranked, trial])
         paired = report["full_game_check"]["paired"]["scenarios"]["sum_across_lives"]

@@ -22,6 +22,19 @@ def benchmarks_dir():
     return HERE.parents[2] / "sdcp-progress" / "benchmarks"
 
 
+def verify_sources(anchors, *panels):
+    """One practice file records a single notebook and duration, even across split reports."""
+    aliases = {row["returned_notebook"]: row["notebook"] for row in anchors
+               if "returned_notebook" in row}
+    owners = {}
+    for row in (*anchors, *panels):
+        book = row["notebook"]
+        identity = (aliases.get(book, book), row["seconds"])
+        for source in row["source_sha256"]:
+            if owners.setdefault(source, identity) != identity:
+                raise ValueError("practice digest reused across notebooks or game durations")
+
+
 def ranked_runs(root, history, rules):
     """Join submission records by ID. A team row shows the best score to date."""
     anchors = []
@@ -71,6 +84,7 @@ def ranked_runs(root, history, rules):
         used.add(ref)
     if not anchors:
         raise ValueError("no scored submissions")
+    verify_sources(anchors)
     return sorted(anchors, key=lambda row: row["submitted_at_utc"])
 
 
@@ -134,6 +148,8 @@ def estimate(sample, anchors, rules, full=None):
     candidate = summarize(panel, rules)
     if candidate["seconds"] != 30:
         raise ValueError("estimate uses 30 second openings. Supply ten-minute pairs via --full")
+    full_runs = [summarize(item, rules) for item in full] if full else []
+    verify_sources(anchors, candidate, *full_runs)
     # Retrospective estimates use only earlier submissions, even for an old notebook.
     for index, anchor in enumerate(anchors):
         if anchor["notebook"] == candidate["notebook"] or anchor.get("returned_notebook") == candidate["notebook"]:
@@ -162,8 +178,8 @@ def estimate(sample, anchors, rules, full=None):
         report["limits"].append("Incompatible opening and public total. Using the historical mean.")
     elif weight is None:
         report["limits"].append("Past openings supply no variation to estimate transfer. Using the historical mean.")
-    if full:
-        ranked, trial = [summarize(item, rules) for item in full]
+    if full_runs:
+        ranked, trial = full_runs
         matches = [a for a in anchors if a["notebook"] == ranked["notebook"]]
         if (len(matches) != 1 or candidate["notebook"] != trial["notebook"]
                 or trial["seconds"] != 600):

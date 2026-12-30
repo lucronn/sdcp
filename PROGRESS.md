@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it five more ways to press Space
+
+I gave SDCP 30 new ways to start a game. It understood **25**, up from 20. Then I ran six games. Both versions started the same four. The other two got a minute each to admire the title screen. [See the instructions and scores](benchmarks/round-entry/repeated-controls/README.md)
+
+![Recorded game screens with both players’ scores](benchmarks/round-entry/repeated-controls/comparison.png)
+
+I kept revision 50. The Kaggle estimate is **0.1625** from two public scores, 0.164 and 0.161. I also fixed the scorer so a 30-second game can’t claim ten minutes of survival. [Check the estimate](benchmarks/round-entry/repeated-controls/estimate.json) · [Run the scorer](benchmarks/public-calibration/README.md)
+
 ## I saved two moves and spent them upstairs
 
 SDCP was standing next to the stairs. It went up, came back and did it again. I got it to turn left on the second trip. It arrived **0.8 seconds sooner** with 19 battery left instead of 17. [See both decisions](benchmarks/maze-return-stairs/comparison.png)
