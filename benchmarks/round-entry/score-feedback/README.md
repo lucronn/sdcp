@@ -45,7 +45,7 @@ I checked the reader on 17 development recordings. It matched the judge on 9,324
 
 ## Packaging checks
 
-The two builds and the notebook rebuilt by the installed project matched byte for byte. The serialized notebook used 723,744 of 1,048,576 bytes. All 34 Python modules matched on a clean install and again over stale files. The next comparison needs the notebook from a completed private Kaggle CPU run. [Local checks](qualification.json) · [Installation](restore.json)
+The two builds and the notebook rebuilt by the installed project matched byte for byte. The serialized notebook used 723,744 of 1,048,576 bytes. All 34 Python modules matched on a clean install and again over stale files. I checked the notebook that Kaggle returned on 120 recordings. [Private CPU checks](qualified.json) · [Local checks](qualification.json) · [Installation](restore.json)
 
 - The installed suite passed 1,112 tests, followed by 230 regression tests, 718 earlier focused tests and 15 new ones. In the first run of an earlier launch test a reply took 230.01 ms against a 200 ms limit. I kept the failure and ran the same suite again. All eight tests passed. The slowest of 120 calls across five further runs took 73.97 ms. [First attempt and repeats](timing-retry.json)
 - The notebook matched 6,109 earlier actions, 447 puzzle moves and all 596 starter turns, including the controls and pictures. Across 114 familiar recordings the notebook reproduced all 16,986 replies and kept the previous score of 745 out of 912. [Earlier streams](history.json) · [Puzzles](retention.json) · [Starters](stock-comparison.json) · [Familiar recordings](familiar.json)
@@ -89,4 +89,23 @@ Set `R19`, `R24`, `R25` and `R26` to the [older notebooks](../board-openings/REA
 ```sh
 python -I -B familiar_replay.py . ../.. "$KIT" "$SOURCE" "$R19" "$R24" "$R25" "$R26" "$R27" "$R29" --release-only > "$OUT/familiar29.json"
 cmp familiar.json "$OUT/familiar29.json"
+```
+
+## Check the Kaggle download
+
+I ran the notebook privately on a Kaggle CPU with networking off. Kaggle returned all 34 source files byte for byte and built all eight native helpers. I replayed the downloaded notebook locally. It matched 447 puzzle moves, 16,986 replies on the 114 older recordings and all 1,794 on the familiar rematches. The CPU check produced the expected placeholder output. Only a ranked entry gets a leaderboard score. [Kaggle run](returned/hosted.json) · [File hashes](returned/files.json) · [Puzzles](returned/retention.json) · [Older recordings](returned/familiar.json) · [Rematches](returned/repeat.json)
+
+Continue in the same shell. The preparation step reproduces the exact file downloaded from Kaggle, including how it stores the cell text. It checks the SHA-256 of each notebook. Keep the original notebooks under `$PREVIOUS`.
+
+```sh
+HOSTED="returned/hosted.json"
+PREVIOUS="$BOOKS"
+BOOKS="$OUT/players29"
+python -I -B qualify.py ../.. . "$OUT/qualified29.json" --returned returned
+cmp qualified.json "$OUT/qualified29.json"
+python -I -B draw.py prepare ../.. "$PREVIOUS" "$R29" "$HOSTED" "$BOOKS"
+python -I -B repeat.py ../.. "$KIT" "$SOURCE" "$CACHE" "$MODS" "$BOOKS/r29.ipynb" rematch --hosted "$HOSTED" > "$OUT/hosted-rematches.json"
+cmp returned/repeat.json "$OUT/hosted-rematches.json"
+python -I -B familiar_replay.py . ../.. "$KIT" "$SOURCE" "$R19" "$R24" "$R25" "$R26" "$R27" "$BOOKS/r29.ipynb" > "$OUT/hosted-familiar.json"
+cmp returned/familiar.json "$OUT/hosted-familiar.json"
 ```
