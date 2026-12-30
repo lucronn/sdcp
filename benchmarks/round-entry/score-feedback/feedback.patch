@@ -1,0 +1,333 @@
+diff --git a/agent.py b/agent.py
+--- a/agent.py
++++ b/agent.py
+@@ -10516,7 +10516,8 @@
+                         rf"(?: is | *[:=-] *){key_word}|use (?:only|just) {key_word})")
+     legend = False
+     keys, functions, gestures = set(), set(), set()
+-    script = re.sub(r"\n+(?=(?:press |tap |hold |use |release ))", ". ", controls)
++    script = re.sub(r"(\[(?:tap|hold|press|release)\])\s+", r"\1 ", controls)
++    script = re.sub(r"\n+(?=(?:press |tap |hold |use |release ))", ". ", script)
+     script = re.sub(r"\s+", " ", script).strip()
+     script = re.sub(r"\[(tap|hold|press|release)\]", r". [\1] ", script)
+     parts = re.split(r"[.!;\n]+|, *(?:and )?(?=(?:tap|press|hold|release|use) )", script)
+@@ -10535,6 +10536,13 @@
+             keys.add(key)
+         elif label and legend:
+             verb, purpose = label.groups()
++            # A repeated legend verb can introduce an object, never another command.
++            if purpose.startswith(verb + " "):
++                obj = re.fullmatch(verb + r" (?:an? |the )?([a-z]{2,})", purpose)
++                if not obj or re.fullmatch(r"left|right|up|down|backspace|delete|insert|home|end|"
++                                           r"control|capslock|pageup|pagedown|release|escape|reset", obj[1]):
++                    return None
++                purpose = obj[1]
+         else:
+             return None
+         purpose = purpose.removesuffix(" after game over")
+@@ -10548,7 +10556,7 @@
+                     return None
+                 functions.add("retry")
+             elif (re.match(r"[a-z]{2,}", action)
+-                  and not re.search(r"\b(?:press|tap|hold|start|launch|begin|restart|retry|key|button|"
++                  and not re.search(r"\b(?:press|tap|hold|release|start|launch|begin|restart|retry|key|button|"
+                                     r"once|only|again|space|enter|return|[b-z])\b", action)):
+                 gestures.add(verb if verb in ("hold", "release") else "tap")
+             else:
+@@ -10668,11 +10676,161 @@
+         return arriving + gravity - impulse * .5 > offset * .3
+
+
++def score_objective(goal):
++    """Only use a rising counter when it agrees with the stated objective."""
++    if re.search(r"\b(?:low(?:est)?|less|few(?:er|est)?|below|under|lose|avoid|reduce|decrease|"
++                 r"minimi[sz]\w*|spend|penalt\w*|time limit|without|except|ignore|instead|never|not)\b", goal):
++        return False
++    return bool(re.search(r"\b(?:high(?:est)? (?:possible )?score|(?:maximi[sz]e|raise|increase) "
++                          r"(?:(?:the|your) )?(?:points|score)|(?:as many|most) points)\b", goal))
++
++
++# Five rows of ink, most significant bit on the left. The square forms
++# include forms seen on development cameras. The narrow forms are plain block type.
++SCORE_DIGITS = {
++    5: {
++        (14, 19, 21, 25, 14): 0, (14, 17, 17, 17, 14): 0,
++        (12, 20, 4, 4, 31): 1, (4, 12, 4, 4, 14): 1,
++        (14, 17, 6, 8, 31): 2, (14, 17, 2, 4, 31): 2,
++        (14, 17, 6, 17, 14): 3, (30, 1, 14, 1, 30): 3,
++        (6, 10, 18, 31, 2): 4, (2, 6, 10, 31, 2): 4,
++        (31, 16, 30, 1, 30): 5, (14, 16, 30, 17, 14): 6,
++        (31, 1, 2, 4, 4): 7, (31, 17, 2, 4, 4): 7, (31, 17, 2, 4, 8): 7,
++        (14, 17, 14, 17, 14): 8, (14, 17, 15, 1, 14): 9,
++    },
++    3: {
++        (7, 5, 5, 5, 7): 0, (2, 5, 5, 5, 2): 0,
++        (2, 6, 2, 2, 7): 1, (7, 1, 7, 4, 7): 2, (7, 1, 7, 1, 7): 3,
++        (5, 5, 7, 1, 1): 4, (7, 4, 7, 1, 7): 5, (7, 4, 7, 5, 7): 6,
++        (7, 1, 2, 2, 2): 7, (7, 1, 1, 1, 1): 7,
++        (7, 5, 7, 5, 7): 8, (7, 5, 7, 1, 7): 9,
++    },
++}
++
++
++def score_digit(mask, columns):
++    grid = mask.resize((columns, 5), Image.Resampling.BOX)
++    rows = grid.point(threshold(127)).convert("1").tobytes()
++    return SCORE_DIGITS[columns].get(tuple(row >> (8 - columns) for row in rows))
++
++
++def score_crop(jpeg, size, box):
++    from jpeg_rows import read_rectangle
++
++    patch = read_rectangle(jpeg, *size, 1, box)
++    if patch is None:
++        with Image.open(BytesIO(jpeg)) as image:
++            patch = image.crop(box)
++    return patch.convert("L")
++
++
++@dataclass(frozen=True)
++class ScoreStrip:
++    """Find a single opening zero and follow a left-aligned number in the same ink."""
++
++    size: tuple
++    box: tuple
++    width: int
++    columns: int
++    ink: bytes
++
++    @classmethod
++    def locate(cls, frames, size):
++        w, h = size
++        if not (80 <= w <= 4096 and 80 <= h <= 2160):
++            return None
++        prior = found = None
++        for _, jpeg in frames:
++            header = score_crop(jpeg, size, (0, 0, w, h // 6))
++            hist = header.histogram()
++            background = hist.index(max(hist))
++            mask = header.point([255 if abs(i - background) >= 60 else 0 for i in range(256)])
++            bounds = mask.crop((0, 0, w // 2, header.height)).getbbox()
++            if bounds is None:
++                prior = None
++                continue
++            x, y, end, bottom = bounds
++            width, height = end - x, bottom - y
++            if not (6 <= width <= 80 and 8 <= height <= 80 and .48 <= width / height <= 1.2):
++                return None
++            columns = 3 if width < .8 * height else 5
++            if score_digit(mask.crop(bounds), columns) != 0:
++                return None
++            # A lone second counter could be another player's score.
++            right = mask.crop((w // 2, 0, w, header.height)).getbbox()
++            if right and right[2] - right[0] <= 1.4 * width and abs(right[3] - right[1] - height) <= 2:
++                return None
++            if prior is not None and prior != bounds:
++                return None
++            if prior == bounds and found is None:
++                colors = header.crop(bounds).histogram(mask.crop(bounds))
++                foreground = colors.index(max(colors))
++                tolerance = max(20, abs(foreground - background) // 4)
++                ink = bytes(255 if abs(i - foreground) <= tolerance else 0 for i in range(256))
++                box = (x, y, min(w, x + width * 11), bottom)
++                found = cls(size, box, width, columns, ink)
++            prior = bounds
++        return found
++
++    def read(self, jpeg):
++        patch = score_crop(jpeg, self.size, self.box)
++        mask = channel_mask(patch, self.ink)
++        columns = mask.resize((mask.width, 1), Image.Resampling.BOX).tobytes()
++        value = None
++        end = 0
++        for span in re.finditer(rb"[^\x00]+", columns):
++            left, right = span.span()
++            if left - end >= self.width:
++                # A missing digit between two aligned groups leaves a partial number.
++                if (end and left - end < 2 * self.width and abs(right - left - self.width) <= 1
++                        and score_digit(mask.crop((left, 0, right, mask.height)), self.columns) is not None):
++                    return None
++                break
++            if ((end == 0 and left > 1) or left - end > .65 * self.width
++                    or abs(right - left - self.width) > max(1, self.width // 8)):
++                return None
++            digit = score_digit(mask.crop((left, 0, right, mask.height)), self.columns)
++            if digit is None or value == 0:
++                return None
++            value = (value or 0) * 10 + digit
++            end = right
++        return value if end + self.width <= mask.width else None
++
++    def erase_change(self, delta, digits):
++        """Suppress the changed digits, preserving game motion elsewhere in the header."""
++        x, y, _, bottom = self.box
++        w, h = self.size
++        span = self.width + (digits - 1) * 1.65 * self.width
++        delta.paste(0, (x * delta.width // w - 1, y * delta.height // h - 1,
++                        ceil((x + span) * delta.width / w) + 1, ceil(bottom * delta.height / h) + 1))
++
++
++class AttemptScore:
++    """Accept only complete, repeated readings after a fresh zero in this life."""
++
++    def __init__(self):
++        self.last = None
++        self.zero = self.peak = self.at = None
++
++    def observe(self, frame, number):
++        if number is not None and number == self.last:
++            if self.zero is None and number == 0:
++                self.zero = frame
++            if self.zero is not None and (self.peak is None or number > self.peak):
++                self.peak = number
++                self.at = frame
++        self.last = number
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+
+-    def __init__(self, key, tap, hold, controls):
++    def __init__(self, key, tap, hold, controls, goal):
+         self.key = key
++        self.scoring = score_objective(goal)
++        self.strip = self.points = self.number = None
++        self.scores = {}
++        self.attempts = 0
+         self.lift = JumpTiming() if tap and re.search(r"\b(?:jump|leap|hop|flap|rise)\b", controls) else None
+         self.shooting = bool(hold and not tap and re.search(r"\b(?:shoot|fire)\b", controls)
+                              and re.search(r"\brelease\b[^.!;]*\b(?:run|walk|move|advance)\b", controls))
+@@ -10682,6 +10840,9 @@
+             self.plans = ((20, 8), (12, 2), (32, 22), (24, 2), (8, 2), (40, 36), (16, 10), (32, 2))
+         elif hold and not self.lift:
+             self.plans = ((32, 26), (16, 8), (48, 44), (24, 10), (12, 6), (20, 16), (40, 18))
++            if self.scoring and not self.shooting:
++                # Probe a low duty cycle too. Long holds can pin a body at an edge.
++                self.plans = ((8, 2), (16, 8), (32, 26), (24, 10), (12, 6), (48, 44), (20, 16), (40, 18))
+         else:
+             self.plans = tuple((gap, 2) for gap in (20, 8, 32, 12, 48, 16, 24, 40))
+         self.history = deque(maxlen=32)
+@@ -10697,7 +10858,10 @@
+         self.interrupted = False
+
+     def choose(self):
+-        """Try three rhythms, then alternate unexplored timings with the best observed mean."""
++        """Explore first. Repeat the highest confirmed score and break ties by active time."""
++        if not self.history:
++            # Slow restarts can leave every trial unrated. Still vary the next rhythm.
++            return self.plans[self.attempts % len(self.plans)]
+         totals, samples = Counter(), Counter()
+         for rhythm, duration in self.history:
+             totals[rhythm] += duration
+@@ -10708,7 +10872,7 @@
+                     return rhythm
+             if self.count % 4 == 0:
+                 return min(self.plans, key=samples.get)
+-        return max(samples, key=lambda rhythm: totals[rhythm] / samples[rhythm])
++        return max(samples, key=lambda rhythm: (self.scores.get(rhythm, 0), totals[rhythm] / samples[rhythm]))
+
+     def movement(self, obs):
+         """Measure change on all four fresh pictures, including small moving objects."""
+@@ -10720,11 +10884,17 @@
+                     raise ValueError("Unexpected game picture")
+                 source.draft("L", (160, 100))
+                 view = source.convert("L").resize((160, 100), Image.Resampling.BOX)
++            frame = round(seconds * 20)
++            number = self.strip.read(jpeg) if self.strip else None
++            if self.points and frame > self.launch:
++                self.points.observe(frame, number)
+             if self.stamp is not None:
+-                delta = ImageChops.difference(self.stamp, view).histogram()
+-                if sum(delta[16:]) >= 3:
+-                    changes.append(round(seconds * 20))
+-            self.stamp = view
++                delta = ImageChops.difference(self.stamp, view)
++                if number is not None and self.number is not None and number != self.number:
++                    self.strip.erase_change(delta, len(str(max(number, self.number))))
++                if sum(delta.histogram()[16:]) >= 3:
++                    changes.append(frame)
++            self.stamp, self.number = view, number
+         return changes
+
+     def confirmed(self, obs):
+@@ -10735,14 +10905,15 @@
+         if (obs.frame != self.frame + 4 or receipt.get("refused")
+                 or not applied(receipt, self.previous, self.frame, obs.frame)):
+             return False
+-        if self.press is None:
+-            return True
++        active = [p for p in obs.program if p.get("keys") or p.get("buttons")]
++        if self.press is None or obs.frame >= self.press[1]:
++            self.press = None
++            released = (not active and obs.held.get("keys") == [] and obs.held.get("buttons") == []
++                        and obs.program_left_s == 0)
++            return self.launch is None or released
+         start, stop = self.press
+-        if obs.frame >= stop:
+-            self.press = None
+-            return True
+-        active = [p for p in obs.program if p.get("keys") or p.get("buttons")]
+         return (obs.held.get("keys") == [self.key] and obs.held.get("buttons") == []
++                and obs.program_left_s == (stop - obs.frame) / 20
+                 and len(active) == 1 and active[0].get("keys") == [self.key]
+                 and not active[0].get("buttons") and active[0].get("start_frame") == start
+                 and active[0].get("end_frame") == stop)
+@@ -10768,10 +10939,14 @@
+             if self.changes < 2 or not changed:
+                 return
+             if self.pending is not None:
+-                self.history.append(self.pending)
++                rhythm, active, points = self.pending
++                self.history.append((rhythm, active))
++                if points is not None:
++                    self.scores[rhythm] = max(self.scores.get(rhythm, 0), points)
+                 self.count += 1
+                 self.pending = None
+             self.plan = self.choose()
++            self.attempts += 1
+             if self.lift:
+                 self.lift.reset()
+             interval, hold = self.plan
+@@ -10789,7 +10964,9 @@
+             # the next accepted press is followed by fresh moving pictures.
+             # An interval longer than the entire attempt earns no credit.
+             # Still try a different rhythm on the next confirmed restart.
+-            self.pending = self.plan, self.last_change - self.launch if self.played else 0
++            duration = self.last_change - self.launch if self.played else 0
++            points = self.points.peak if self.points and self.played else None
++            self.pending = self.plan, duration, points
+             self.plan = None
+             self.changes = 0
+             self.launch = frame + 4
+@@ -10818,14 +10995,21 @@
+                 return wait
+             busy = (obs.held.get("keys") != [] or obs.held.get("buttons") != [] or obs.program_left_s != 0
+                     or any(p.get("keys") or p.get("buttons") for p in obs.program))
++            if self.scoring and not self.frame:
++                self.strip = ScoreStrip.locate(obs.frames, (obs.info.get("width"), obs.info.get("height")))
++            if self.strip and (obs.info.get("width"), obs.info.get("height")) != self.strip.size:
++                self.interrupted = True
++                return wait
+             changed = self.movement(obs)
+-        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError):
++        except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, OverflowError):
+             self.interrupted = True
+             return wait
+         self.frame, self.previous = obs.frame, "skip"
+         hold = self.attempt(obs, changed, busy)
+         if hold is None:
+             return wait
++        if self.strip and self.plan is None:
++            self.points = AttemptScore()
+         self.press = obs.frame + 4, obs.frame + 4 + hold
+         self.previous = "press_key"
+         return "press_key", {"key": self.key, "hold_ms": hold * 50}
+@@ -11337,7 +11521,7 @@
+             binding = single_key_play(*original)
+             if binding:
+                 if self.timing is None:
+-                    self.timing = OneKeyTiming(*binding, original[0])
++                    self.timing = OneKeyTiming(*binding, *original)
+                 return self.timing.decide(obs, tools)
+         # Recovered keys alone must not trigger an exploratory move or start.
+         if controls != original[0] and (self.keys or self.opening) and not any((

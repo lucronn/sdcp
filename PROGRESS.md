@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I let my AI read the score
+
+My AI went from **2 points to 24** in JUMP ON. My big idea was to let it read the number in the corner.
+
+The old version repeated a run that lasted 14.65 seconds and earned one point. The new version picked the shorter one that earned two. Watch it wait an extra **0.6 seconds** before tapping Space. Both players saw the same first 800 pictures. [Slow side-by-side replay](media/practice-demos/score-feedback/six-tenths.mp4)
+
+I replayed the original pictures and took the score out of that decision. All 299 old replies came back.
+
+Across the six games I used during development, SDCP beat the previous version three times and tied three. A timer tapping every 0.4 seconds still beat it in FROOOOG.
+
+[All six results](benchmarks/round-entry/score-feedback/README.md) · [Readings and key presses](benchmarks/round-entry/score-feedback/decision.json) · [Replay test](benchmarks/round-entry/score-feedback/ablation.json) · [Practice measurements](benchmarks/round-entry/score-feedback/rematches.json)
+
 ## Can my AI beat a metronome?
 
 In one game out of six, yes. The metronome taps Space every 0.4 seconds.
