@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I lost the first round reading about the second
+
+Both players started the game. At **0.60 seconds** the old one held Space for 400 ms. The new one held it for 100 ms. I’d taught it how to retry. It was already planning ahead. [Watch both games at half speed](media/practice-demos/round-permission/one-more-round.mp4) · [Check the recording](benchmarks/round-entry/round-permission/film.json)
+
+I replayed the same screen with both notebooks. Adding permission to retry changed the first hold on both. The new player lost NOTTURN **0–6**. It also turned a minute of staring at the title screen into **22 points** on TWHOLS. [Compare the instructions](benchmarks/round-entry/round-permission/README.md) · [Inspect the first different reply](benchmarks/round-entry/round-permission/compare.json)
+
+On 30 new instructions revision 50 got 12 right, revision 56 got 18 and revision 57 got **19**. I needed 25. Revision 50 stays selected. The public Kaggle estimate is **0.1625** with low confidence. [Selection](benchmarks/round-entry/round-permission/outcome.json) · [Estimate](benchmarks/round-entry/round-permission/estimate.json)
+
 ## A minute is a long time to press Space briefly
 
 “Press Space briefly to start playing.” Revision 50 spent a minute considering it. Revision 56 pressed Space for **100 milliseconds** on the first try. [Watch both starts at half speed](media/practice-demos/short-press/a-brief-press.mp4) · [Check the frames and actions](benchmarks/round-entry/short-press/film.json)
