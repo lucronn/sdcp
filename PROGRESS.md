@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Eight missed turns
+
+I delayed one reply per player by 1.65 seconds. Both missed eight turns. The counter was still showing the right answer when they got back. Revision 42 skipped. Revision 43 pressed Space and won the COUNT opening **1–0**. [Check both live runs](benchmarks/round-entry/sampled-history/opening.json)
+
+![Both players see a single diamond. The earlier player misses the point and the new player gets it.](benchmarks/round-entry/sampled-history/comparison.png)
+
+The browser drops some older pictures while the player thinks. I fixed how SDCP checks the times on the pictures it gets back. Across two practice games it recovered **20 of 20** presses after long delays. Previously it missed all 20. [Repeat the timing tests](benchmarks/round-entry/sampled-history/README.md)
+
+I also gave revision 42 a full ten minutes on DMISSILE. It scored 19 and spent the last **8 minutes 53 seconds** looking at the start screen. Revision 43 reproduced all 2,999 decisions, including that one. [See the ten-minute run](benchmarks/round-entry/sampled-history/duration.json)
+
 ## One plus two
 
 The first target took almost four seconds to appear. My old player gave up after 1.2. Revision 42 waited and won the DMISSILE practice rematch **19–0**. [Watch both games in slow motion](media/practice-demos/visual-cues/one-plus-two.mp4)

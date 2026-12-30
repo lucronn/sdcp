@@ -1,0 +1,45 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11693,7 +11693,7 @@
+         return changes
+ 
+     def valid_timeline(self, obs, missed):
+-        """History is complete up to eight pictures, then evenly sampled."""
++        """Check the complete history schedule or the organizer's bounded camera buffer."""
+         if missed % 4 or obs.elapsed_s != obs.frame / 20 or obs.held.get("pointer") is not None:
+             return False
+         # A slow reply takes effect on the grid strictly after its counted frame.
+@@ -11704,11 +11704,28 @@
+             return False
+         if any(t != (obs.frame - 3 + i) / 20 for i, (t, _) in enumerate(obs.frames)):
+             return False
+-        for index, (seconds, jpeg) in enumerate(obs.history):
+-            offset = index if missed <= 8 else round(index * (missed - 1) / 7)
+-            if not jpeg or seconds != (self.frame + 1 + offset) / 20:
+-                return False
+-        return True
++        if not obs.history:
++            return True
++        if any(not jpeg for _, jpeg in obs.history):
++            return False
++        first = self.frame + 1
++        times = [seconds for seconds, _ in obs.history]
++        targets = range(missed) if missed <= 8 else [round(i * (missed - 1) / 7) for i in range(8)]
++        if times == [(first + offset) / 20 for offset in targets]:
++            return True
++
++        # The browser retains the newest eight pictures, four of which are
++        # the current frames. Older ones thin by powers of two from handoff.
++        span = missed + 4
++        if span <= 32:
++            return False
++        stride = 2
++        while span // stride > 32:
++            stride *= 2
++        kept = list(range(0, missed - 4, stride)) + list(range(missed - 4, missed))
++        # The game samples from those pictures, breaking ties toward the past.
++        nearest = [min(kept, key=lambda offset: abs(offset - target)) for target in targets]
++        return times == [(first + offset) / 20 for offset in nearest]
+ 
+     def delivery_program(self, obs):
+         """Reconcile one outstanding reply with the observed keyboard program."""
