@@ -1,0 +1,1266 @@
+{
+  "notebook": "f463acef98bc43e866474eaf1798a9473840e4f615ab5ac3ad98a80ddd41f159",
+  "source_replay": "c54fb01456fe07c6105a2d57118a6049b1be364e91d9f9b57c90cabb514f6317",
+  "totals": {
+    "cases": 23,
+    "next_press": 0,
+    "complete": 0,
+    "failed_by_next_press": 23,
+    "lost_later": 0,
+    "matched_decisions": 1687
+  },
+  "by_schedule": {
+    "200+200": {
+      "eligible": 241,
+      "active": 31,
+      "first": {
+        "cases": 11,
+        "next_press": 0,
+        "complete": 0,
+        "failed_by_next_press": 11,
+        "lost_later": 0,
+        "matched_decisions": 520
+      },
+      "held": {
+        "cases": 2,
+        "next_press": 0,
+        "complete": 0,
+        "failed_by_next_press": 2,
+        "lost_later": 0,
+        "matched_decisions": 353
+      }
+    },
+    "200+400": {
+      "eligible": 76,
+      "active": 31,
+      "first": {
+        "cases": 8,
+        "next_press": 0,
+        "complete": 0,
+        "failed_by_next_press": 8,
+        "lost_later": 0,
+        "matched_decisions": 463
+      },
+      "held": {
+        "cases": 2,
+        "next_press": 0,
+        "complete": 0,
+        "failed_by_next_press": 2,
+        "lost_later": 0,
+        "matched_decisions": 351
+      }
+    }
+  },
+  "coverage": {
+    "count": {
+      "200+200": {
+        "eligible": 1,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 1,
+        "active": 0
+      }
+    },
+    "dmissile": {
+      "200+200": {
+        "eligible": 0,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "bwalls": {
+      "200+200": {
+        "eligible": 0,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "liftup": {
+      "200+200": {
+        "eligible": 0,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "boarding": {
+      "200+200": {
+        "eligible": 0,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "mortar": {
+      "200+200": {
+        "eligible": 1,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "rolls": {
+      "200+200": {
+        "eligible": 35,
+        "active": 21
+      },
+      "200+400": {
+        "eligible": 23,
+        "active": 21
+      }
+    },
+    "rwheel": {
+      "200+200": {
+        "eligible": 26,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 11,
+        "active": 0
+      }
+    },
+    "scaffold": {
+      "200+200": {
+        "eligible": 30,
+        "active": 10
+      },
+      "200+400": {
+        "eligible": 17,
+        "active": 10
+      }
+    },
+    "survivor": {
+      "200+200": {
+        "eligible": 39,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 8,
+        "active": 0
+      }
+    },
+    "teeter": {
+      "200+200": {
+        "eligible": 59,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "throwm": {
+      "200+200": {
+        "eligible": 1,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 0,
+        "active": 0
+      }
+    },
+    "tilted": {
+      "200+200": {
+        "eligible": 17,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 1,
+        "active": 0
+      }
+    },
+    "ttfence": {
+      "200+200": {
+        "eligible": 3,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 2,
+        "active": 0
+      }
+    },
+    "twhols": {
+      "200+200": {
+        "eligible": 29,
+        "active": 0
+      },
+      "200+400": {
+        "eligible": 13,
+        "active": 0
+      }
+    }
+  },
+  "cases": [
+    {
+      "game": "count",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 92,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 20,
+      "last_match": 88,
+      "matched_actions": "20b5e598bb04735d9c38c28dc6b901ce45b1826f6cc8fe7a8fccf259e7645428",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 92,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "count",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 28,
+      "next_press": 92,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 19,
+      "last_match": 88,
+      "matched_actions": "df137061d31f5ac5a5ee4773769031fb92418787231707eb05d29e77dd4668b4",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 92,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "mortar",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 816,
+      "middle": 824,
+      "delivery": 832,
+      "next_press": 832,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 818,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 205,
+      "last_match": 824,
+      "matched_actions": "6c4bc9b302e9488ed629b499a1742e42acb824a32b418894d007ea6e33d78083",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 832,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rolls",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 16,
+      "middle": 24,
+      "delivery": 32,
+      "next_press": 32,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 24,
+      "hold_ms": 400,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 400,
+          "key": "Space"
+        }
+      ],
+      "matched": 5,
+      "last_match": 24,
+      "matched_actions": "48f639ef9e55537b6dd8d545675d669566b9ab9892193eb722edb206e9d290e8",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 32,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 400,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rolls",
+      "schedule": "200+200",
+      "selection": "held",
+      "request": 516,
+      "middle": 524,
+      "delivery": 532,
+      "next_press": 544,
+      "active_through_both": true,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 538,
+      "hold_ms": 1100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 1100,
+          "key": "Space"
+        }
+      ],
+      "matched": 133,
+      "last_match": 540,
+      "matched_actions": "177be22607b702018fd8fb292fe2c0ea6a25351c4602e1dc768b0e8891a468b2",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 544,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 1100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rolls",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 256,
+      "middle": 264,
+      "delivery": 276,
+      "next_press": 284,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 264,
+      "hold_ms": 400,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 67,
+      "last_match": 280,
+      "matched_actions": "d714c116cc5419aefae9c1102ac80ab60873b1b22dda322dfd2836d1ca0fce94",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 284,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rolls",
+      "schedule": "200+400",
+      "selection": "held",
+      "request": 516,
+      "middle": 524,
+      "delivery": 536,
+      "next_press": 544,
+      "active_through_both": true,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 538,
+      "hold_ms": 1100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 1100,
+          "key": "Space"
+        }
+      ],
+      "matched": 132,
+      "last_match": 540,
+      "matched_actions": "a11254bf554012e3f310d654ba7cbd95807d22ebd5b2c84b601e45b45c8de208",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 544,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 1100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rwheel",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 24,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 3,
+      "last_match": 16,
+      "matched_actions": "64336a887701076fd9ed226aca09d0b56b80c365bbc9a3ffa115b1a244606c85",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 24,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "rwheel",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 148,
+      "middle": 156,
+      "delivery": 168,
+      "next_press": 176,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 150,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 40,
+      "last_match": 172,
+      "matched_actions": "356cfbfc42117d09a5f5c29a75f017c6b936827a8e369f8bfd1e3ff923cda850",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 176,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "scaffold",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 16,
+      "middle": 24,
+      "delivery": 32,
+      "next_press": 32,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 24,
+      "hold_ms": 400,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 400,
+          "key": "Space"
+        }
+      ],
+      "matched": 5,
+      "last_match": 24,
+      "matched_actions": "48f639ef9e55537b6dd8d545675d669566b9ab9892193eb722edb206e9d290e8",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 32,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 400,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "scaffold",
+      "schedule": "200+200",
+      "selection": "held",
+      "request": 864,
+      "middle": 872,
+      "delivery": 880,
+      "next_press": 892,
+      "active_through_both": true,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 886,
+      "hold_ms": 1100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 1100,
+          "key": "Space"
+        }
+      ],
+      "matched": 220,
+      "last_match": 888,
+      "matched_actions": "421cbaca235fe4db7b24312188374fe602fbfe9aaae8ee54ffa658c8b8869020",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 892,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 1100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "scaffold",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 36,
+      "middle": 44,
+      "delivery": 56,
+      "next_press": 56,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 44,
+      "hold_ms": 400,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 400,
+          "key": "Space"
+        }
+      ],
+      "matched": 10,
+      "last_match": 44,
+      "matched_actions": "b2c5c45858f436a41adc1be45e81ac382ba4f0bac8b9018241861f55458dd87b",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 56,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 400,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "scaffold",
+      "schedule": "200+400",
+      "selection": "held",
+      "request": 864,
+      "middle": 872,
+      "delivery": 884,
+      "next_press": 892,
+      "active_through_both": true,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 886,
+      "hold_ms": 1100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 1100,
+          "key": "Space"
+        }
+      ],
+      "matched": 219,
+      "last_match": 888,
+      "matched_actions": "8642ed35f8f72eb9628d90b3bcbcc140983e917b0fac892c94d66448d8685c54",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 892,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 1100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "survivor",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 24,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 3,
+      "last_match": 16,
+      "matched_actions": "64336a887701076fd9ed226aca09d0b56b80c365bbc9a3ffa115b1a244606c85",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 24,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "survivor",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 628,
+      "middle": 636,
+      "delivery": 648,
+      "next_press": 648,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 630,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 158,
+      "last_match": 636,
+      "matched_actions": "849882d98dedebe900222a33373afeb52ab6d88bd99d6c8ba15d283d66773833",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 648,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "teeter",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 24,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 3,
+      "last_match": 16,
+      "matched_actions": "64336a887701076fd9ed226aca09d0b56b80c365bbc9a3ffa115b1a244606c85",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 24,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "throwm",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 1056,
+      "middle": 1064,
+      "delivery": 1072,
+      "next_press": 1072,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 1058,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 265,
+      "last_match": 1064,
+      "matched_actions": "efcade3fbdf700277f57c22ca92fcde43785c79df53d19ea3ff78397387cf9be",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 1072,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "tilted",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 24,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 3,
+      "last_match": 16,
+      "matched_actions": "64336a887701076fd9ed226aca09d0b56b80c365bbc9a3ffa115b1a244606c85",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 24,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "tilted",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 328,
+      "middle": 336,
+      "delivery": 348,
+      "next_press": 360,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 330,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 86,
+      "last_match": 356,
+      "matched_actions": "fc11e6378b4ad009070418aa31dad29658443030aa9e70dbeeb92fd3f9fc679d",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 360,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "ttfence",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 32,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 5,
+      "last_match": 28,
+      "matched_actions": "413703d9734a0177bcc8507ec4603afa467fae6f82b0472e6e4c4a8af73ed83f",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 32,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "ttfence",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 28,
+      "next_press": 32,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "matched": 4,
+      "last_match": 28,
+      "matched_actions": "38801451ccdbc9e50269fda638124d9233b31c67082fd429b8ed45d614ce76e8",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 32,
+        "expected": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "twhols",
+      "schedule": "200+200",
+      "selection": "first",
+      "request": 8,
+      "middle": 16,
+      "delivery": 24,
+      "next_press": 24,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        200
+      ],
+      "release": 10,
+      "hold_ms": 100,
+      "history": [
+        4,
+        4
+      ],
+      "omitted_skips": 2,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 3,
+      "last_match": 16,
+      "matched_actions": "64336a887701076fd9ed226aca09d0b56b80c365bbc9a3ffa115b1a244606c85",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 24,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    },
+    {
+      "game": "twhols",
+      "schedule": "200+400",
+      "selection": "first",
+      "request": 308,
+      "middle": 316,
+      "delivery": 328,
+      "next_press": 332,
+      "active_through_both": false,
+      "delays_ms": [
+        200,
+        400
+      ],
+      "release": 310,
+      "hold_ms": 100,
+      "history": [
+        4,
+        8
+      ],
+      "omitted_skips": 3,
+      "next_action": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "matched": 79,
+      "last_match": 328,
+      "matched_actions": "e4b739cce626c74f999d853476dc56dc517a4cfc4d1d9722ad507413ef413b1d",
+      "matched_next_press": false,
+      "first_difference": {
+        "frame": 332,
+        "expected": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "actual": [
+          "skip",
+          {}
+        ]
+      }
+    }
+  ]
+}

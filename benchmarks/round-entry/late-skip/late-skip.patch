@@ -1,0 +1,151 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11612,10 +11612,13 @@
+         return max(samples, key=lambda rhythm: (self.scores.get(rhythm, 0), totals[rhythm] / samples[rhythm]))
+ 
+     def movement(self, obs):
+-        """Measure change on all four fresh pictures, including small moving objects."""
++        """Track motion at observed times. Only adjacent readings can confirm points."""
++        from itertools import chain
++
+         changes = []
+         size = (obs.info.get("width"), obs.info.get("height"))
+-        for seconds, jpeg in obs.frames:
++        previous = self.frame
++        for seconds, jpeg in chain(obs.history, obs.frames):
+             with Image.open(BytesIO(jpeg)) as source:
+                 if source.format != "JPEG" or source.size != size:
+                     raise ValueError("Unexpected game picture")
+@@ -11627,7 +11630,10 @@
+             if number != 0:
+                 self.scoreless_jumps = False
+             if self.points and frame > self.launch:
++                if frame != previous + 1:
++                    self.points.last = None
+                 self.points.observe(frame, number)
++            previous = frame
+             if self.stamp is not None:
+                 delta = ImageChops.difference(self.stamp, view)
+                 if number is not None and self.number is not None and number != self.number:
+@@ -11635,19 +11641,85 @@
+                 if sum(delta.histogram()[16:]) >= 3:
+                     changes.append(frame)
+             self.stamp, self.number = view, number
++        if obs.history and self.launch is not None and obs.frame > self.launch:
++            # Earlier changes can establish play but cannot trigger an overdue tap.
++            earlier = [f for f in changes if f <= obs.frame - 4]
++            if earlier:
++                self.last_change = earlier[-1]
++                if self.plan is None:
++                    self.changes += len(earlier)
++                    if self.study_taps and not self.attempts and earlier[0] <= self.launch + 4:
++                        self.start_delay = earlier[0] - self.launch
++                changes = changes[len(earlier):]
+         return changes
++
++    def valid_timeline(self, obs, missed):
++        """History is complete up to eight pictures, then evenly sampled."""
++        if missed % 4 or obs.elapsed_s != obs.frame / 20 or obs.held.get("pointer") is not None:
++            return False
++        # A slow reply takes effect on the grid strictly after its counted frame.
++        receipt = obs.last_action
++        if type(receipt["frame"]) is not int or not obs.frame - 4 <= receipt["received_frame"] < obs.frame:
++            return False
++        if len(obs.history) != min(missed, 8):
++            return False
++        if any(t != (obs.frame - 3 + i) / 20 for i, (t, _) in enumerate(obs.frames)):
++            return False
++        for index, (seconds, jpeg) in enumerate(obs.history):
++            offset = index if missed <= 8 else round(index * (missed - 1) / 7)
++            if not jpeg or seconds != (self.frame + 1 + offset) / 20:
++                return False
++        return True
++
++    def delivery_program(self, obs):
++        """Reconcile one outstanding reply with the observed keyboard program."""
++        missed = obs.frame - self.frame - 4
++        if self.watchdog is None:
++            # Without a release horizon only the ordinary four-frame check is available.
++            return missed == 0 and not obs.history
++        if not self.valid_timeline(obs, missed):
++            return False
++        # A skip preserves the original release. A delayed press shifts its
++        # entire program, including the neutral tail after the key comes up.
++        if self.press is None:
++            return not obs.program and self.previous == "skip"
++        start, stop = self.press
++        delay = missed if self.previous == "press_key" else 0
++        down, up = start + delay, stop + delay
++        watchdog = obs.info.get("watchdog_frames")
++        if type(watchdog) is not int or watchdog <= 0 or watchdog != self.watchdog:
++            return False
++        expected = []
++        if obs.frame < up:
++            expected.append(dict(keys=[self.key], buttons=[], x=None, y=None, start_frame=down, end_frame=up))
++        if obs.frame < up + watchdog:
++            expected.append(dict(keys=[], buttons=[], x=None, y=None, start_frame=up, end_frame=up + watchdog))
++        if obs.program != expected:
++            return False
++        if delay:
++            self.press = down, up
++            if self.launch == start:
++                self.launch = down
++            elif self.plan:
++                self.due += delay
++            if self.first_release == stop:
++                self.first_release = up
++            if self.lift and self.lift.response == start + 4:
++                self.lift.response = down + 4
++        return True
+ 
+     def confirmed(self, obs):
+         from action_receipt import applied
+         if not self.frame:
+-            return obs.frame == 4 and not obs.last_action
++            self.watchdog = obs.info.get("watchdog_frames")
++            return obs.frame == 4 and not obs.last_action and not obs.history
+         receipt = obs.last_action or {}
+-        if (obs.frame != self.frame + 4 or receipt.get("refused")
+-                or not applied(receipt, self.previous, self.frame, obs.frame)):
++        if receipt.get("refused") or not applied(receipt, self.previous, self.frame, obs.frame):
++            return False
++        if not self.delivery_program(obs):
+             return False
+         active = [p for p in obs.program if p.get("keys") or p.get("buttons")]
+         if self.press is None or obs.frame >= self.press[1]:
+-            self.press = None
+             released = (not active and obs.held.get("keys") == [] and obs.held.get("buttons") == []
+                         and obs.program_left_s == 0)
+             return self.launch is None or released
+@@ -11705,7 +11777,11 @@
+             self.changes += len(changed)
+             if frame > self.launch + 12:
+                 self.pending = None
+-            if self.changes < 2 or not changed:
++            # A sampled transition can land directly on a stationary board.
++            # A tap-and-retry game can use its ordinary one-second quiet
++            # rule once the new layout has persisted, even if motion ended.
++            settled = self.study_taps and self.launch < self.last_change <= frame - 20
++            if not settled and (self.changes < 2 or not changed):
+                 return
+             if self.pending is not None:
+                 rhythm, active, points = self.pending
+@@ -11775,7 +11851,7 @@
+         if self.shooting and changed:
+             correct = shot_alignment(obs)
+         due = frame >= self.due if correct is None else correct
+-        if quiet <= 4 and due:
++        if quiet <= 4 and due and (changed or not obs.history):
+             if self.returning:
+                 if self.returning.waiting(obs.image, frame - self.launch):
+                     return
+@@ -11803,6 +11879,9 @@
+             if self.scoring and not self.frame:
+                 self.strip = ScoreStrip.locate(obs.frames, (obs.info.get("width"), obs.info.get("height")))
+             if self.strip and (obs.info.get("width"), obs.info.get("height")) != self.strip.size:
++                self.interrupted = True
++                return wait
++            if self.watchdog is not None and not any(getattr(tool, "name", None) == "skip" for tool in tools):
+                 self.interrupted = True
+                 return wait
+             changed = self.movement(obs)

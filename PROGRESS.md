@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One missed turn
+
+I made both players wait a quarter of a second. Revision 40 took the rest of the minute off. [Watch the missed turn at 20× slower speed](media/practice-demos/late-skip/one-missed-turn.mp4)
+
+The counter reached one while both players were waiting. They missed their usual chance to tap. Revision 41 saw the answer was still there, pressed Space and won the COUNT practice rematch **1–0**. It still missed the question with two kinds of shapes. [Check the live actions and score](benchmarks/round-entry/late-skip/live.json)
+
+I delayed one reply in 13 recordings. At 200 ms, the old player missed **13 of 13** next presses. The new one made all 13. With two delays in a row, it matched every remaining move in all 23 tests. [Repeat the experiment](benchmarks/round-entry/late-skip/README.md) · [Check all 23 replays](benchmarks/round-entry/late-skip/repeat-candidate.json)
+
 ## One diamond
 
 I taught SDCP to count to one. It took four seconds. Most of that was waiting for the game to catch up. [Watch the point and the next question](media/practice-demos/still-questions/one-diamond.mp4)
