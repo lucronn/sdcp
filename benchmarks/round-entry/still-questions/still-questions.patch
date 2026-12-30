@@ -1,0 +1,182 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10850,6 +10850,14 @@
+             keys.add(key)
+         elif label and legend:
+             verb, purpose = label.groups()
++            # A separate heading already starts play. Only a bare gesture
++            # label can mean launch here, before any suffix is removed.
++            if scoped and "start" in functions and verb in ("tap", "press") and purpose == "launch":
++                if script.count("[tap]") + script.count("[press]") != 1:
++                    return None
++                gestures.add("tap")
++                actions.append((verb, purpose))
++                continue
+             # The release label can itself describe letting go. Require a
+             # single matching hold once all the gameplay actions are known.
+             if verb == purpose == "release":
+@@ -10887,7 +10895,7 @@
+     required = {"start"} if opening_only else {"start", "retry"}
+     if len(keys) != 1 or set(functions) != required or not gestures:
+         return None
+-    if rewritten and len(functions) != len(required):
++    if (scoped or rewritten) and len(functions) != len(required):
+         return None
+     if "release" in gestures and "hold" not in gestures:
+         return None
+@@ -11380,6 +11388,132 @@
+         return offset / self.excursion > 0.3
+ 
+ 
++def choice_digit(image, reference):
++    """Read the isolated trailing number on the same line as the example."""
++    _, top, right, bottom = reference
++    height = bottom - top
++    margin = max(2, height // 5)
++    row = image.crop((right, max(0, top - margin), min(image.width, right + 10 * height), bottom + margin))
++    gray = row.convert("L")
++    histogram = gray.histogram()
++    paper = histogram.index(max(histogram))
++    foreground = gray.point([255 if abs(i - paper) > 65 else 0 for i in range(256)])
++    projection = foreground.resize((foreground.width, 1), Image.Resampling.BOX)
++    spans = list(WHITE_RUNS.finditer(projection.point(threshold(12)).tobytes()))
++    if not spans:
++        return None
++    left, end = spans[-1].span()
++    digit = foreground.crop((left, 0, end, row.height))
++    if not digit.getbbox():
++        return None
++    digit = digit.crop(digit.getbbox())
++    if not (.45 * height <= digit.height <= 1.55 * height and .4 <= digit.width / digit.height <= 1.25):
++        return None
++    if len(spans) > 1 and left - spans[-2].end() < .45 * digit.height:
++        return None
++    return score_digit(digit, 3 if digit.width < .75 * digit.height else 5)
++
++
++class CountReading(NamedTuple):
++    layout: tuple
++    matches: int
++    counter: int
++
++
++def icon_question(jpeg):
++    """Find one colored example in a prompt and compare the symbols below it."""
++    from PIL import ImageStat
++
++    with Image.open(BytesIO(jpeg)) as source:
++        image = source.convert("RGB")
++    red, green, blue = image.split()
++    bright = ImageChops.lighter(red, ImageChops.lighter(green, blue))
++    dark = ImageChops.darker(red, ImageChops.darker(green, blue))
++    mask = ImageChops.subtract(bright, dark).point(threshold(34))
++    boxes = sorted((box for box in component_boxes(mask)
++                    if min(box[2] - box[0], box[3] - box[1]) >= 5), key=lambda box: box[1])
++    if not 2 <= len(boxes) <= 64:
++        return None
++    example = boxes[0]
++    _, top, _, bottom = example
++    height = bottom - top
++    if top > image.height / 3 or boxes[1][1] < bottom + height * .65:
++        return None
++    value = choice_digit(image, example)
++    if value is None:
++        return None
++
++    # JPEG softens color boundaries. Locate the symbols in color, then
++    # recover their edges from the higher resolution luminance channel.
++    gray = image.convert("L")
++    histogram = gray.histogram()
++    paper = histogram.index(max(histogram))
++    silhouette = gray.point([255 if abs(i - paper) > 36 else 0 for i in range(256)])
++
++    def symbol(box):
++        x, y, end, base = box
++        region = (max(0, x - 2), max(0, y - 2), min(image.width, end + 2), min(image.height, base + 2))
++        shape = silhouette.crop(region)
++        bounds = shape.getbbox()
++        if bounds is None:
++            shape = mask.crop(box)
++        else:
++            shape = shape.crop(bounds)
++        color = ImageStat.Stat(image.crop(box), mask.crop(box)).mean
++        return shape.resize((18, 18), Image.Resampling.BILINEAR), color
++
++    def uncovered(one, other):
++        # Tolerate one pixel of edge displacement after normalization.
++        extra = ImageChops.subtract(one, other.filter(ImageFilter.MaxFilter(3)))
++        return ImageStat.Stat(extra).mean[0]
++
++    sample, ink = symbol(example)
++    layout = [(example, glyph_shape(sample))]
++    count = 0
++    for box in boxes[1:]:
++        x, y, last, base = box
++        if not (.55 * height <= base - y <= 1.6 * height and .45 * height <= last - x <= 1.8 * height):
++            return None
++        shape, color = symbol(box)
++        layout.append((box, glyph_shape(shape)))
++        if not same_ink(ink, color):
++            continue
++        error = uncovered(sample, shape) + uncovered(shape, sample)
++        if error <= 2:
++            count += 1
++        elif error < 6:
++            return None
++    if 0 < count <= 9:
++        return CountReading(tuple(layout), count, value)
++
++
++class StopCounter:
++    """Arm on a zero, then wait as long as the same question remains visible."""
++
++    def __init__(self):
++        self.image = self.reading = None
++        self.armed = self.answered = None
++
++    def choose(self, obs):
++        # Require two pictures for a reading. Still screens often reuse the JPEG.
++        previous = self.read(obs.frames[-2][1])
++        current = self.read(obs.image)
++        if current is None or current != previous:
++            return None
++        layout, matches, counter = current
++        if counter == 0 and layout != self.answered:
++            self.armed = (layout, matches)
++        if self.armed == (layout, matches) and counter == matches:
++            self.answered, self.armed = layout, None
++            return 2
++
++    def read(self, jpeg):
++        if self.image != jpeg:
++            self.image = jpeg
++            self.reading = icon_question(jpeg)
++        return self.reading
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+ 
+@@ -11387,7 +11521,9 @@
+ 
+     def __init__(self, key, tap, hold, controls, goal, *, walking=False, paired=None):
+         self.key = key
+-        self.scoring = score_objective(goal)
++        counter = tap and not hold and re.search(r"\bstop (?:the )?(?:counter|counting|number)\b", controls)
++        self.counter = StopCounter() if counter else None
++        self.scoring = not counter and score_objective(goal)
+         self.paired = paired if self.scoring else None
+         self.scoreless_jumps = self.paired == "jump"
+         self.returning = None
+@@ -11672,7 +11808,10 @@
+             changed = self.movement(obs)
+             self.learn_turn(obs, changed)
+             self.frame, self.previous = obs.frame, "skip"
+-            hold = self.attempt(obs, changed, busy)
++            if self.counter is not None and self.launch is not None and obs.frame > self.launch:
++                hold = None if busy else self.counter.choose(obs)
++            else:
++                hold = self.attempt(obs, changed, busy)
+         except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, OverflowError):
+             self.interrupted = True
+             return wait

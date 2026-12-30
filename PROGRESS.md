@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One diamond
+
+I taught SDCP to count to one. It took four seconds. Most of that was waiting for the game to catch up. [Watch the point and the next question](media/practice-demos/still-questions/one-diamond.mp4)
+
+In COUNT, revision 40 picked out the one diamond among two triangles. It waited for the counter to read one, tapped Space and won the rematch **1–0**. In DMISSILE it finally started the game. By the time the first target appeared, it had stopped looking for movement. That one finished **0–0**. [Compare the recorded actions and scores](benchmarks/round-entry/still-questions/episodes/summary.json)
+
+The new reader solved **32 of 32** generated puzzles with a single example. The old one solved zero. Both skipped 24 incomplete puzzles. I also told it to skip questions showing two examples. The very next question in the game showed a triangle and a diamond. It wanted the sum. [See what I tested and what I missed](benchmarks/round-entry/still-questions/README.md) · [Inspect all 32 pairs](benchmarks/round-entry/still-questions/puzzles-candidate.json)
+
 ## After the first tap
 
 I taught SDCP to keep playing after it starts a game. It scored a point in BWALLS, then tried to shoot the words GAME OVER. [Watch revisions 38 and 39 side by side](media/practice-demos/first-round/after-the-tap.mp4)
