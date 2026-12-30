@@ -1,0 +1,129 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10907,6 +10907,13 @@
+     if len(actions) == 2 and len(holds) == 1:
+         if gestures == {"hold", "release"}:
+             paired = "release"
++            # Both a legend and named commands have already passed the same
++            # key, role and conflict checks. Preserve their ordered meaning.
++            purpose = re.fullmatch(r"(?:adjust|set|change|choose) (?:the )?(angle|distance|range)", holds[0])
++            if (purpose and actions[0] == ("hold", holds[0]) and actions[1][0] == "release"
++                    and actions[1][1] in ("fire", "shoot", "throw")
++                    and not re.search(r"\b(?:fire|shoot|throw) after game over\b", script)):
++                paired = purpose[1]
+         elif any(verb in ("press", "tap") and action in ("jump", "hop", "leap")
+                  for verb, action in actions):
+             paired = "jump"
+@@ -11575,17 +11582,6 @@
+ class ReleaseAim:
+     """Learn the effect of holding from objects that first appear after release."""
+ 
+-    @classmethod
+-    def read(cls, controls):
+-        parts = labelled_button(controls)
+-        if not parts or np is None:
+-            return None
+-        legend = " ".join(parts[2].split())
+-        aim = re.fullmatch(r"\[hold\] (?:adjust|set|change|choose) (?:the )?(angle|distance|range)"
+-                           r" \[release\] (?:fire|shoot|throw)[.!]?", legend)
+-        if aim:
+-            return cls(aim[1])
+-
+     def __init__(self, mode):
+         self.mode = mode
+         self.probes = (2, 8, 12, 5, 15) if mode == "angle" else (2, 8, 14, 20)
+@@ -11593,6 +11589,8 @@
+         self.tried = Counter()
+         self.pictures = deque(maxlen=8)
+         self.pending = False
++        self.check_departure = None
++        self.long_flight = None
+ 
+     @staticmethod
+     def spots(jpeg):
+@@ -11661,6 +11659,41 @@
+         if shot and (self.mode != "angle" or shot.origin):
+             self.shots[hold] = shot
+ 
++    def in_flight(self, obs, press, hold):
++        """Can the previous straight shot still occupy the lane at the next release?"""
++        shot = self.shots.get(hold)
++        if (self.mode == "angle" or not press or not shot or self.pending or len(self.shots) < 2
++                or press[1] - press[0] != hold or not 4 <= obs.frame - press[1] < 16
++                or abs(shot.dx) > 1 or shot.dy > -2.5 or len(obs.frames) != 4):
++            return False
++        track = []
++        for i, (time, jpeg) in enumerate(obs.frames):
++            if time != (obs.frame - 3 + i) / 20 or not jpeg:
++                return False
++            matches = [p for p in self.spots(jpeg) or () if shot.projectile.matches(p)]
++            if len(matches) != 1:
++                return False
++            track.append(matches[0])
++        first, last = track[0], track[-1]
++        speed = (first.y - last.y) / 3
++        if speed < 2.5 or abs(speed + shot.dy) > 2:
++            return False
++        # The launcher can move sideways between shots. Check the observed
++        # height against the release time, including any delivery delay.
++        origin_y = shot.projectile.y - 4 * shot.dy
++        expected_y = origin_y - speed * (obs.frame - press[1])
++        if abs(last.y - expected_y) > shot.projectile.height:
++            return False
++        if any(abs(p.x - first.x) > 1 or abs(p.y - (first.y - i * speed)) > 2
++               for i, p in enumerate(track)):
++            return False
++        # The press takes effect one decision later. Stop waiting when the
++        # leading edge would reach the boundary during that press.
++        remaining = (last.y - last.height / 2) / speed
++        if remaining + obs.frame - press[1] > 4 + hold:
++            self.long_flight = press[1]
++        return remaining > 4 + hold
++
+     def angle(self, jpeg):
+         """Choose the measured ray passing closest to another visible sprite."""
+         spots = self.spots(jpeg)
+@@ -11708,7 +11741,11 @@
+         self.counter = StopCounter() if counter else None
+         self.scoring = not counter and score_objective(goal)
+         self.paired = paired if self.scoring else None
+-        self.aim = ReleaseAim.read(controls) if self.paired == "release" else None
++        self.aim = None
++        if self.paired in ("angle", "distance", "range"):
++            self.paired = "release"
++            if np is not None:
++                self.aim = ReleaseAim(paired)
+         self.scoreless_jumps = self.paired == "jump"
+         self.returning = None
+         self.first_release = None
+@@ -12068,8 +12105,17 @@
+                     return
+                 aimed = self.aim.choose(obs.image, None)
+                 if aimed is not None:
++                    if self.aim.in_flight(obs, self.press, aimed):
++                        return
+                     hold = aimed
+                     interval = max(8, hold + 4)
++                    if self.aim.mode != "angle" and not self.aim.pending and self.press:
++                        # A press requested right at release precedes the
++                        # first picture of the shot. Check it on delivery.
++                        if frame == self.press[1]:
++                            self.aim.check_departure = self.press
++                        elif self.aim.long_flight == self.press[1]:
++                            interval += 4
+             self.played = True
+             self.due = frame + interval
+             if self.lift:
+@@ -12100,6 +12146,12 @@
+             changed = self.movement(obs)
+             if self.aim:
+                 self.aim.observe(obs, self.press)
++                if self.aim.check_departure:
++                    prior = self.aim.check_departure
++                    self.aim.check_departure = None
++                    hold = self.press[1] - self.press[0]
++                    if self.aim.in_flight(obs, prior, hold):
++                        self.due += 4
+             self.learn_turn(obs, changed)
+             self.frame, self.previous = obs.frame, "skip"
+             if self.counter is not None and self.launch is not None and obs.frame > self.launch:

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Wait one turn
+
+I got SDCP to fire more often by asking it to press the button less. [Watch both players in slow motion](media/practice-demos/flight-time/wait-one-turn.mp4)
+
+Four pictures told it the first shot would still be on screen when it tried to fire again. It waited 200 milliseconds. Across five openings that meant **30 fewer releases and 27 more shots**. The typical gap between shots fell from 2.4 seconds to 1.6. [Count the shots](benchmarks/round-entry/flight-time/departures.json)
+
+Revision 46 beat revision 44 in all ten one-minute comparisons. Over ten minutes it scored **589 to 230** in MORTAR and **456 to 134** in THROWM. It takes the local candidate spot. Revision 45 still beat it twice in the long MORTAR runs. [See every result and the scoreboards](benchmarks/round-entry/flight-time/README.md) · [Four Kaggle sample checks](benchmarks/round-entry/flight-time/sample.json)
+
 ## Hold to aim
 
 The game said to hold Space to aim. SDCP had been tapping it for exactly 100 milliseconds. Every time. [Watch the slow-motion comparison](media/practice-demos/release-aim/hold-to-aim.mp4)
