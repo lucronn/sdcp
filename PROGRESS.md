@@ -10,6 +10,8 @@ I taught it to try a few holds and watch where each shot went. In THROWM it saw 
 
 In MORTAR it found the widest shot and spent most of the minute getting around to scoring. It lost three times. I’d set the limit at two, so **revision 44 stays the candidate**. [All ten comparisons](benchmarks/round-entry/release-aim/README.md) · [Four Kaggle sample checks](benchmarks/round-entry/release-aim/sample.json)
 
+Then I let both players run for ten minutes. The slow starter finished **595 to 230** in MORTAR and **456 to 134** in THROWM. That was one run each at ordinary speed. [See the four scoreboards and the minute-by-minute results](benchmarks/round-entry/release-aim/README.md#ten-minutes-per-game)
+
 ## Press start again
 
 I gave SDCP ten minutes. It played for fifty seconds and spent the rest of the time admiring the title screen. I taught it to recognize that screen when it came back. [Watch the slow-motion comparison](media/practice-demos/returning-title/press-start-again.mp4)

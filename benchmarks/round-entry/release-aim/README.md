@@ -14,6 +14,23 @@ The table shows raw points confirmed on adjacent frames in the same game. In THR
 
 I checked 23,872 pictures and 5,920 delivery receipts. The last decision of each game has no following observation. All 5,940 actions matched on fresh notebook servers, with zero invalid attempts or input errors. The longest measured relay for revision 45 was 59.54 ms before the organizer added test delays. [Recorder](capture.py) · [Independent checks](live.py)
 
+## Ten minutes per game
+
+The short test left a question open. Would the wider shot make up for that slow start if the player had the full ten minutes? I repeated the ordinary condition once per player per game, using the same two layouts. The first 299 actions and 1,196 pictures matched the corresponding one-minute recording in every run.
+
+| Best by elapsed time | MORTAR 44 → 45 | THROWM 44 → 45 |
+| --- | ---: | ---: |
+| 1 minute | 14 → 22 | 31 → 41 |
+| 2 minutes | 17 → 79 | 31 → 112 |
+| 5 minutes | 18 → 208 | 122 → 456 |
+| 10 minutes | [230](ten-minutes/mortar/parent.json) → [595](ten-minutes/mortar/candidate.json) | [134](ten-minutes/throwm/parent.json) → [456](ten-minutes/throwm/candidate.json) |
+
+Revision 45 reached its MORTAR best with under two seconds left. In THROWM the best appeared in the high-score field at 268.75 seconds, just as the current score went back to zero. The next five minutes produced no new best. The ten-minute runs used ordinary timing only. The short test still has three losses under delay.
+
+![Four scoreboards at the second matching frame. MORTAR scored 230 and 595. THROWM scored 134 and 456.](ten-minutes/scorecards.png)
+
+Fresh servers reproduced all 11,996 decisions. The [verification record](ten-minutes/verified.json) gives the minute-by-minute peaks and the two original JPEG hashes behind each score. The images sit beside the two reports for each game. The four raw camera streams are local. These are points from two familiar practice games.
+
 ## What the camera changed
 
 The controls say how to shoot and leave out the duration. In both games the old player issued 148 presses in one minute. Every one lasted 100 ms, including the start. The new player waits for four frames after a verified release. At the first different decision, one second into either game, the old player asked for another tap. The new one waited for the end of that measurement. Their first 24 pictures matched. [MORTAR camera check](episodes/mortar/0/capture.json) · [THROWM camera check](episodes/throwm/0/capture.json)
@@ -98,6 +115,23 @@ do
 done
 "$PY" -I -B live.py pack "${common[@]}" "$fresh"
 "$PY" -I -B live.py check "${common[@]}" "$fresh"
+```
+
+## Repeat the ten-minute follow-up
+
+Use the same builds and paths as the one-minute panel. The [long-run script](duration.py) plays each notebook, checks the camera against the ordinary opening, reads the score and repeats every request through a new server. The check mode reuses the capture you made locally. Each of the four reports records the score history, relay times and hashes of the requests and replies.
+
+```bash
+for game in mortar throwm
+do
+    for role in parent candidate
+    do
+        "$PY" -I -B duration.py play "$BENCH" "$KIT" "$SOURCE" "$CACHE" "$BOOK44" "$BOOK45" \
+            "$OUT/long45" "$game" "$role" || exit 1
+        "$PY" -I -B duration.py check "$BENCH" "$KIT" "$SOURCE" "$CACHE" "$BOOK44" "$BOOK45" \
+            "$OUT/long45" "$game" "$role" || exit 1
+    done
+done
 ```
 
 ## Repeat the Kaggle samples
