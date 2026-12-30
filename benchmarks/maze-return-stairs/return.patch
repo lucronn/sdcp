@@ -1,0 +1,105 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2899,13 +2899,24 @@
+                            DUNGEON_KEYS[offsets.index(stairs-middle)])
+ 
+ 
++def dungeon_receipt(obs, tool):
++    receipt = getattr(obs, 'last_action', None) or {}
++    ran, received = receipt.get('run_frame'), receipt.get('received_frame')
++    return (receipt.get('frame') == obs.frame and receipt.get('ok') is True
++            and receipt.get('tool') == tool
++            and not any(receipt.get(k) for k in ('error', 'replaced', 'refused', 'notice', 'dropped'))
++            and type(ran) is int and type(received) is int and obs.frame-4 < ran <= received <= obs.frame)
++
++
+ class DungeonReversals:
+     def __init__(self):
+         self.steps = deque(maxlen=4)
++        self.receipts = deque(maxlen=4)
+         self.recovering = False
+ 
+     def clear(self):
+         self.steps.clear()
++        self.receipts.clear()
+         self.recovering = False
+ 
+     def observe(self, floor, stairs, food, charge, player):
+@@ -2925,6 +2936,38 @@
+             a, b, c, d = self.steps
+             if a[2] == c[2] and b[2] == d[2]:
+                 self.recovering = True
++
++    def note_retry(self, obs, cells, previous_key):
++        # Each ordinary arrow has a receipt on the old board, then a skip on arrival.
++        tool = 'press_key' if previous_key else 'skip'
++        if (HarvestWalk.clock(obs) != (1600, 1000) or not dungeon_receipt(obs, tool)
++                or not TerminalMazeExit.valid_board(cells)):
++            self.receipts.clear()
++            return
++        terrain = ''.join(cells).translate(DUNGEON_STATIC)
++        self.receipts.append((obs.frame, previous_key, self.steps[-1], terrain))
++
++    def retry_exit(self, frame, cells, proposed):
++        """Bank the next floor before repeating two paid moves with no gain."""
++        if self.recovering or len(self.steps) < 3 or len(self.receipts) < 4:
++            return None
++        start, away, end = self.steps[-3], self.steps[-2], self.steps[-1]
++        (floor, stairs, food), charge, player = end
++        if start[2] != player or food < floor or charge < 2 or cells[away[2]] != '.':
++            return None
++        exit_key = adjacent_stair_arrow(player, stairs)
++        if exit_key is None or proposed != adjacent_stair_arrow(player, away[2]):
++            return None
++        back = adjacent_stair_arrow(away[2], player)
++        terrain = ''.join(cells).translate(DUNGEON_STATIC)
++        expected = ((frame-12, proposed, start, terrain), (frame-8, None, away, terrain),
++                    (frame-4, back, away, terrain), (frame, None, end, terrain))
++        if tuple(self.receipts) != expected:
++            return None
++        passages = dungeon_passages(terrain.encode().translate(DUNGEON_WALLS))
++        if any(cells[n] in 'bf' for tile in (player, away[2]) for n, _ in passages[tile]):
++            return None
++        return exit_key
+ 
+     def route(self, cells, player, stairs, charge):
+         if not self.recovering:
+@@ -3549,12 +3592,7 @@
+ 
+     @staticmethod
+     def received(obs, age):
+-        receipt = getattr(obs, 'last_action', None) or {}
+-        ran, received = receipt.get('run_frame'), receipt.get('received_frame')
+-        return (receipt.get('frame') == obs.frame and receipt.get('ok') is True
+-                and receipt.get('tool') == ('skip' if age == 12 else 'press_key')
+-                and not any(receipt.get(k) for k in ('error', 'replaced', 'refused', 'notice', 'dropped'))
+-                and type(ran) is int and type(received) is int and obs.frame-4 < ran <= received <= obs.frame)
++        return dungeon_receipt(obs, 'skip' if age == 12 else 'press_key')
+ 
+     def follow(self, obs, cells, hud):
+         if self.clock(obs) != self.viewport or not hud:
+@@ -3926,6 +3964,8 @@
+                 and not (getattr(obs, 'last_action', None) or {}).get('dropped')
+                 and all(cell in '#.@bf>' for cell in cells)):
+             self.reversals.observe(hud['floor'], cells.index('>'), hud['nutrients'], charge, cells.index('@'))
++            if self.charge_trials and not self.exhausted:
++                self.reversals.note_retry(obs, cells, self.room_memory.crossings.last_reply)
+         else:
+             self.reversals.clear()
+         if require_match and not self.recognized:
+@@ -4094,6 +4134,15 @@
+             pickup_key = pictured_battery_step(obs, cells, hud, player, key, failed_route_pickup)
+             if pickup_key:
+                 key = pickup_key
++                corridor_allowed = False
++        if (key in DUNGEON_KEYS and self.charge_trials and not self.exhausted
++                and corridor_allowed and crossing_key is None
++                and (self.room_memory.reserves.target is None or charge-1 >= self.room_memory.reserves.target)
++                and self.room_memory.override is None and cells == pictured_cells
++                and self.reversals.receipts and info['remaining_s'] > 5):
++            exit_key = self.reversals.retry_exit(obs.frame, cells, key)
++            if exit_key:
++                key = exit_key
+                 corridor_allowed = False
+         if key and food is not None and floor is not None:
+             offset = {'ArrowUp': -DUNGEON_WIDTH, 'ArrowDown': DUNGEON_WIDTH,

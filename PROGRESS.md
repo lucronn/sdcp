@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I saved two moves and spent them upstairs
+
+SDCP was standing next to the stairs. It went up, came back and did it again. I got it to turn left on the second trip. It arrived **0.8 seconds sooner** with 19 battery left instead of 17. [See both decisions](benchmarks/maze-return-stairs/comparison.png)
+
+On the next floor it went up and came back. Both players were on the same square with 15 battery left. I got the exact same **221** on screen, down to the last pixel. [Compare the two runs](benchmarks/maze-return-stairs/README.md)
+
+Both attempts with the new player missed decisions. The scorer rejected both. I kept revision 50. [See what counted](benchmarks/maze-return-stairs/selection.json) · [Check the scoring rules](benchmarks/public-calibration/README.md)
+
 ## The title was gone
 
 The game started. SDCP was still waiting for the title to disappear. I had it look for the edges of the letters. Only **14 of 332** marks still had one. [Watch it spot the difference in slow motion](media/practice-demos/opening-timing/the-title-was-gone.mp4) · [Inspect the frames and key presses](benchmarks/round-entry/opening-timing/film.json)

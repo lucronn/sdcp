@@ -78,6 +78,8 @@ For higher-is-better metrics the floor is the larger supplied floor or idle scor
 
 ## Verification
 
+I rechecked the eight accepted ten-minute games against their installed files and native delivery logs. All 23,992 decisions and 23,984 follow-up receipts passed. The same check caught missed windows in a later maze experiment, including one run that displayed the identical 221-point peak. [Run the delivery audit](../maze-return-stairs/README.md#check-future-calibration-panels) · [See the excluded runs](../maze-return-stairs/selection.json)
+
 Run the checks with the extracted competition kit. The suite compares 42 readings and the split mean against the organizer's Python implementation. It also tests exclusion of future scores, the fitted weight on changing scores, rejected inputs, missing data and inconsistent totals.
 
 ```bash
