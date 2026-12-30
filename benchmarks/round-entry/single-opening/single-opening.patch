@@ -1,0 +1,150 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10626,9 +10626,8 @@
+ 
+ 
+ @lru_cache(maxsize=64)
+-def declared_round(controls):
+-    """Return canonical lifecycle text with the original legend, '' on a conflict,
+-    or None for the older, unlabelled binding format."""
++def labelled_button(controls):
++    """Keep the declared button, its instructions and its labelled gameplay separate."""
+     heading, bracket, tail = controls.partition('[')
+     if not bracket:
+         return None
+@@ -10654,6 +10653,16 @@
+                          r"(?:space|enter|return|[a-z0-9])(?: key)? (?:to|for)\b", legend)
+             or re.search(r"(?:\]\s*|\b(?:to|and|or|then) +)(?:quit|exit|pause|reset|mute|unmute)\b", legend)):
+         return ''
++    return key, heading, legend
++
++
++@lru_cache(maxsize=64)
++def declared_round(controls):
++    """Keep unlabelled controls distinct from a conflicting declaration."""
++    parts = labelled_button(controls)
++    if not parts:
++        return parts
++    key, heading, legend = parts
+     if round_heading(heading, key):
+         return f'{key} is the only button. press {key} to start or retry. ' + legend
+     return ''
+@@ -10712,6 +10721,82 @@
+     return bool(re.fullmatch(rf"(?:(?:{press}|{button}) to {replay}|(?:to )?{replay},? (?:with {button}|{press}))", text))
+ 
+ 
++def launch_instruction(heading, key):
++    """A later, unresolved restart can never authorize the first key press."""
++    text = ' '.join(heading.replace("’", "'").split()).rstrip('.!')
++    ready = re.match(rf"(?:are you )?ready(?: to (?:play|start|begin)| for (?:your |the )?"
++                     rf"(?:first {ROUND_UNIT}|{ROUND_UNIT} one))?\? ", text)
++    if ready:
++        text = text[ready.end():]
++    parts = re.split(r"[.!;] +", text)
++    if len(parts) > 2:
++        return False
++    if len(parts) == 2:
++        # Only set aside a clause explicitly about the end of play. In
++        # particular, a condition on starting must stay in the first clause.
++        later = parts[1]
++        end = ROUND_END.match(later) or re.match(r"(?:once|after|when) you finish\b", later)
++        if not end:
++            return False
++        rest = later[end.end():].lstrip(' ,')
++        if not rest or re.search(
++                r"\b(?:first|opening|initial|before|unless|only|except|until|must|instead|"
++                r"menu|pause|settings|map|exit|quit|confirm|select|choose|mouse|click|"
++                r"shift|tab|escape|arrow\w*|ctrl|alt|backspace|delete|f\d+)\b", rest):
++            return False
++        if re.search(rf"\b(?!{key}\b)(?:space|return|enter|[b-z0-9])\b", rest):
++            return False
++        if not re.search(r"\b(?:again|another|new|next|over|restart\w*|replay\w*|retry|retries|"
++                         r"rematch|attempts?|rounds?)\b", rest):
++            return False
++    start = parts[0]
++    if not re.search(r"\b(?:tap|tapping|press|pressing|hit|hitting|push|pushing)\b", start):
++        return False
++    start = re.sub(r"\bopening (?=round|game|run|match|attempt)", "first ", start)
++    start = re.sub(r"\b(round|game|run) (?:one|1)\b", r"first \1", start)
++    start = re.sub(r"\b(?:kick off|jump into)\b", "start", start)
++    start = re.sub(r"\b(?:kicks off|gets you playing)\b", "starts", start)
++    start = re.sub(r"\b(?:once|a single time) (?=to )", "", start)
++    start = re.sub(r"^(?:to )?(start|begin|play|launch)[,:] ", r"to \1, ", start)
++    return round_command(start, key, prompted=bool(ready))
++
++
++def single_opening(obs, tools, controls, goal):
++    """Take one independently supported opening, with no later input program."""
++    wait = 'skip', {}
++    try:
++        if (obs.frame != 4 or obs.elapsed_s != 0.2 or obs.info.get('fps') != 20
++                or obs.info.get('grid_frames') != 4 or len(obs.frames) != 4 or not entry_frames(obs)
++                or obs.last_action != {} or obs.held.get('keys') != [] or obs.held.get('buttons') != []
++                or obs.program != [] or obs.program_left_s != 0
++                or not any(getattr(tool, 'name', None) == 'press_key' for tool in tools)):
++            return wait
++        declaration = labelled_button(controls)
++        if not declaration:
++            return wait
++        key, heading, legend = declaration
++        if (not launch_instruction(heading, key)
++                or re.search(r"\b(?:automatic\w*|on its own|without input|free of input|"
++                             r"gated|signal|prompt|before|until|avoid starting)\b", goal)):
++            return wait
++        if not re.match(r"\[(?:tap|press|hold)\]", legend):
++            return wait
++        # Retain the actual gameplay legend and every objective restriction.
++        start = f'{key} is the only button. press {key} to start. ' + legend
++        binding = key_bindings(start, goal, scoped=True, rewritten=True, opening_only=True)
++        if not binding:
++            return wait
++        for _, jpeg in obs.frames:
++            with Image.open(BytesIO(jpeg)) as frame:
++                if frame.format != 'JPEG' or frame.size != (obs.info['width'], obs.info['height']):
++                    return wait
++                frame.draft('L', (160, 100))
++                frame.load()
++    except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, OverflowError):
++        return wait
++    return 'press_key', {'key': binding[0][0], 'hold_ms': 100}
++
++
+ @lru_cache(maxsize=32)
+ def single_key_plan(controls, goal):
+     """Require one binding for entry, a repeatable play action and a fresh attempt."""
+@@ -10720,6 +10805,10 @@
+     controls = round_replay(original) if scoped is None else scoped
+     if not re.search(r"\b(?:retry|restart|try again|play again)\b", controls):
+         return None
++    return key_bindings(controls, goal, scoped=bool(scoped), rewritten=controls != original)
++
++
++def key_bindings(controls, goal, *, scoped, rewritten, opening_only=False):
+     text = controls + " " + goal
+     if scoped and re.search(r"\b(?:only (?:play|act|move|start|enter|retry|restart)|"
+                             r"(?:play|act|move|start|enter|retry|restart) only (?:on|with|during|in)|"
+@@ -10805,9 +10894,10 @@
+                 actions.append((verb, action))
+             else:
+                 return None
+-    if len(keys) != 1 or set(functions) != {"start", "retry"} or not gestures:
+-        return None
+-    if controls != original and len(functions) != 2:
++    required = {"start"} if opening_only else {"start", "retry"}
++    if len(keys) != 1 or set(functions) != required or not gestures:
++        return None
++    if rewritten and len(functions) != len(required):
+         return None
+     if "release" in gestures and "hold" not in gestures:
+         return None
+@@ -11963,7 +12053,9 @@
+         now = obs.elapsed_s
+         original = str(obs.info.get('controls', '')).lower(), str(obs.info.get('description', '')).lower()
+         scoped = declared_round(original[0])
+-        if scoped and single_key_plan(*original):
++        if scoped is not None:
++            if not scoped or not single_key_plan(*original):
++                return single_opening(obs, tools, *original)
+             original = scoped, original[1]
+         parsed = entry_brief(*game_instructions(*original))
+         if parsed is None:

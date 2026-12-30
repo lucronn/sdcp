@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One tap to start
+
+My previous player spent a minute looking at the title screen. My new one got to GAME OVER in under 12 seconds. Progress. [Watch LIFTUP side by side at half speed](media/practice-demos/single-opening/one-tap.mp4)
+
+Revision 37 could miss the first move if it didn’t know how to restart. I let revision 38 make one clearly instructed tap. On 16 new ways to say “start the game,” correct openings went from **2 to 10**. My target was 12. Both players waited on all 16 instructions where a tap would be wrong. [Read the instructions](benchmarks/round-entry/single-opening/deck.json) · [Check every comparison](benchmarks/round-entry/single-opening/outcome.json)
+
+In LIFTUP the new player tapped Space to start, then never held it to move up. In BWALLS the old player pressed three times and the new player pressed once. Both games finished **0–0**. [See the actions and scores](benchmarks/round-entry/single-opening/episodes/summary.json) · [Rebuild the notebooks and replay the recordings](benchmarks/round-entry/single-opening/README.md)
+
 ## One more way to say “play again”
 
 I gave two versions of SDCP one button, two games and four minutes between them. They had **1,196 chances to press it**. They passed on all 1,196. Both scored zero in RPS and TPUNCH. The slowest reply took 17 ms out of the 200 ms between turns. [Check both games](benchmarks/round-entry/round-roles/episodes/summary.json)
