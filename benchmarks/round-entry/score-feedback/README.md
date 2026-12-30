@@ -4,6 +4,33 @@ In JUMP ON I went from **2 points to 24**. A timer that taps every 0.4 seconds g
 
 [Watch the slow comparison](../../../media/practice-demos/score-feedback/six-tenths.mp4) · [Measurements](rematches.json) · [The code change](feedback.patch)
 
+## Six games I set aside
+
+Revision 29 scored in all six. Against revision 28 it tied five and lost one. The timer beat it three times.
+
+I froze the notebook, scoring rules and targets before drawing three tap games and three hold games. I used the number of the first public comment to draw the games. I then posted all six names, the seeds and the order of play before the first run. Each player had one minute on the same seed. [Frozen code and targets](https://github.com/lucronn/sdcp/issues/399#issuecomment-8205707865) · [Draw](https://github.com/lucronn/sdcp/issues/399#issuecomment-8205711959) · [Registration](registration.json)
+
+Each cell shows the highest score confirmed twice in a row at **30 seconds → 60 seconds**. The timer tapped every 0.4 seconds. Revision 8 and the ranked build #389 each made zero presses and scored zero at both cutoffs in all six games. I used the notebook downloaded from the private Kaggle run for revision 29.
+
+| Game | One start | Timer | SDCP 28 | SDCP 29 |
+|---|---:|---:|---:|---:|
+| [TILTED](games/tilted/result.json) | 76 → 91 | 83 → 98 | 93 → 99 | 93 → 99 |
+| [ANTLION](games/antlion/result.json) | 2 → 10 | 2 → 5 | 6 → 27 | 2 → 2 |
+| [TTFENCE](games/ttfence/result.json) | 0 → 0 | 2505 → 2584 | 2505 → 2584 | 2505 → 2584 |
+| [MONJUM](games/monjum/result.json) | 0 → 0 | 7 → 29 | 7 → 8 | 7 → 8 |
+| [ROLFRG](games/rolfrg/result.json) | 276 → 276 | 121 → 146 | 146 → 146 | 146 → 146 |
+| [FLOATER](games/floater/result.json) | 105 → 105 | 145 → 145 | 139 → 139 | 139 → 139 |
+
+At one minute I wanted at least four positive scores, one win over revision 28, zero losses to it and two wins over the timer. The counts were **6, 0, 1 and 1**. Only the first target passed. TILTED was the sole win over the timer, by one point. [All 36 results and targets](summary.json)
+
+- ANTLION asked for a hold to walk. Revision 29 tried 100 ms taps every 400 ms first. By the time it tried a longer hold, more than 35 seconds had gone by. It made 118 presses and earned two points. Revision 28 made 39 and earned 27. [Timing choices](games/antlion/replay.json)
+- ROLFRG showed **0, 1, 2, 3** after starting. Revision 29 needed to see zero twice to assign points to a timing. It missed all nine starts there, both on TILTED and all twelve on FLOATER. I checked those pictures after play. [Score changes after each press to start](starts.json)
+- In ROLFRG the last picture showed 223 for both versions. Only 146 had appeared twice in succession. Counting 223 would turn the tie with the timer into a win. The single starting press still beat both with 276. [Recorded run](games/rolfrg/result.json)
+
+The judge missed one current score each for revision 29 and the timer on ANTLION, and one each for the single start on MONJUM, ROLFRG and FLOATER. Of the 7,176 pictures revision 29 saw, its reader agreed with the judge on 7,159, skipped 16 in ROLFRG and returned one value the judge left ungraded. [Reading counts](summary.json)
+
+I checked the shared opening pictures for all 90 pairs, 43,056 pictures overall and 10,728 delivery receipts. Every run passed on its first try. The slowest live reply took 37.366 ms across the six players and 22.874 ms for revision 29. All 10,764 replies matched on replay. Replay took at most 12.442 ms per reply against a 200 ms limit. [Scores, timings and evidence hashes](summary.json) · [Recorded pictures and replies](games)
+
 ## Which timing should I repeat?
 
 I taught SDCP to repeat the timing that earned the most points. First it had to learn what a two looked like.
@@ -95,6 +122,8 @@ cmp familiar.json "$OUT/familiar29.json"
 
 I ran the notebook privately on a Kaggle CPU with networking off. Kaggle returned all 34 source files byte for byte and built all eight native helpers. I replayed the downloaded notebook locally. It matched 447 puzzle moves, 16,986 replies on the 114 older recordings and all 1,794 on the familiar rematches. The CPU check produced the expected placeholder output. Only a ranked entry gets a leaderboard score. [Kaggle run](returned/hosted.json) · [File hashes](returned/files.json) · [Puzzles](returned/retention.json) · [Older recordings](returned/familiar.json) · [Rematches](returned/repeat.json)
 
+The first replay of the download finished all 114 recordings. The slowest reply took 95.698 ms. When I repeated the check from the public files, one reply on recording 32 took 228.789 ms. The test stopped there. I kept that failure, let the other replay jobs finish and ran all 114 again. All 16,986 commands matched and the slowest reply took 132.362 ms. The limit was 200 ms throughout. [Per-recording times for all three runs](returned/recheck-timings.json)
+
 Continue in the same shell. The preparation step reproduces the exact file downloaded from Kaggle, including how it stores the cell text. It checks the SHA-256 of each notebook. Keep the original notebooks under `$PREVIOUS`.
 
 ```sh
@@ -108,4 +137,22 @@ python -I -B repeat.py ../.. "$KIT" "$SOURCE" "$CACHE" "$MODS" "$BOOKS/r29.ipynb
 cmp returned/repeat.json "$OUT/hosted-rematches.json"
 python -I -B familiar_replay.py . ../.. "$KIT" "$SOURCE" "$R19" "$R24" "$R25" "$R26" "$R27" "$BOOKS/r29.ipynb" > "$OUT/hosted-familiar.json"
 cmp returned/familiar.json "$OUT/hosted-familiar.json"
+```
+
+## Reproduce the draw and restore the six games
+
+Continue in the same shell. Each replay checks the pictures, clocks, preceding receipts, controls, scores, timing choices and commands against the retained run. Reply latency is measured again with the same 200 ms limit.
+
+```sh
+LOCK="0b49b3f4eff998dcdfdac56286a51b5d5fd54a952a8bb3f4c79ac3765932ad12"
+PIN="262c0dcb2cf89a89f7e2fab6682d3bfe1257b6bef449c4ed5c8324812cafe4c1"
+python -I -B draw.py freeze ../.. "$KIT" "$SOURCE" "$CACHE" "$BOOKS" "$HOSTED" "$OUT/panel29"
+cmp freeze.json "$OUT/panel29/freeze.json"
+python -I -B draw.py draw ../.. "$KIT" "$SOURCE" "$CACHE" "$BOOKS" "$HOSTED" "$OUT/panel29" "$LOCK" 8205707865
+cmp registration.json "$OUT/panel29/registration.json"
+python -I -B contest.py verify ../.. "$KIT" "$SOURCE" "$CACHE" "$BOOKS" "$HOSTED" registration.json "$PIN" tilted antlion ttfence monjum rolfrg floater --modules "$MODS"
+python -I -B results.py ../.. . --registration "$PIN" > "$OUT/summary29.json"
+cmp summary.json "$OUT/summary29.json"
+python -I -B starts.py ../.. "$KIT" "$CACHE" "$MODS" . "$PIN" > "$OUT/starts.json"
+cmp starts.json "$OUT/starts.json"
 ```

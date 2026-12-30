@@ -1,0 +1,102 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10806,17 +10806,21 @@
+ 
+ 
+ class AttemptScore:
+-    """Accept only complete, repeated readings after a fresh zero in this life."""
++    """Require a verified start and consecutive readings for points in this life."""
+ 
+     def __init__(self):
+         self.last = None
+         self.zero = self.peak = self.at = None
++        self.opening = []
++        self.rising = False
+ 
+     def observe(self, frame, number):
++        if len(self.opening) < 4:
++            self.opening.append(number)
+         if number is not None and number == self.last:
+             if self.zero is None and number == 0:
+                 self.zero = frame
+-            if self.zero is not None and (self.peak is None or number > self.peak):
++            if (self.rising or self.zero is not None) and (self.peak is None or number > self.peak):
+                 self.peak = number
+                 self.at = frame
+         self.last = number
+@@ -10824,6 +10828,8 @@
+ 
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
++
++    RELEASED = (0, 0)
+ 
+     def __init__(self, key, tap, hold, controls, goal):
+         self.key = key
+@@ -10856,9 +10862,35 @@
+         self.stamp = self.previous = None
+         self.frame = 0
+         self.interrupted = False
++        self.at_delivery = None
++        self.rise = None
++
++    def check_start(self, frame, changed):
++        """Remember a counter that leaves zero as soon as the game starts moving."""
++        if self.at_delivery is None or self.points is None or frame != self.launch + 4:
++            return
++        if changed != [frame - 2, frame - 1, frame]:
++            return
++        values = self.points.opening
++        if len(values) != 4 or None in values:
++            return
++        prior, a, b, c = values
++        if prior != self.at_delivery or not 0 < a < b < c:
++            return
++        if self.attempts == 0:
++            if prior != 0:
++                return
++            self.rise = (a, b, c)
++        elif self.rise != (a, b, c) or (prior != 0 and prior <= c):
++            return
++        self.points.rising = True
+ 
+     def choose(self):
+         """Explore first. Repeat the highest confirmed score and break ties by active time."""
++        if self.attempts == 0 and self.rise:
++            a, b, c = self.rise
++            if a == b - a == c - b:
++                return self.RELEASED
+         if not self.history:
+             # Slow restarts can leave every trial unrated. Still vary the next rhythm.
+             return self.plans[self.attempts % len(self.plans)]
+@@ -10929,10 +10961,12 @@
+         # The organizer paints the application tick before applying our press.
+         # Activity returning before that tick cannot be a response to the retry.
+         if frame <= self.launch:
++            self.at_delivery = None if changed else self.number
+             if changed:
+                 self.pending = None
+             return
+         if self.plan is None:
++            self.check_start(frame, changed)
+             self.changes += len(changed)
+             if frame > self.launch + 12:
+                 self.pending = None
+@@ -10952,7 +10986,7 @@
+             interval, hold = self.plan
+             delay = min(8, interval) if hold > 2 else interval
+             self.due = self.launch - 4 + delay
+-            self.played = False
++            self.played = self.plan == self.RELEASED
+         if changed:
+             self.last_change = changed[-1]
+         correct = self.lift.observe(obs.image, frame) if self.lift and changed else None
+@@ -10971,6 +11005,8 @@
+             self.changes = 0
+             self.launch = frame + 4
+             return 2
++        if self.plan == self.RELEASED:
++            return
+         if self.shooting and changed:
+             correct = shot_alignment(obs)
+         due = frame >= self.due if correct is None else correct

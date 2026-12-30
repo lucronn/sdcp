@@ -1,0 +1,251 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10822,6 +10822,172 @@
+         self.last = number
+ 
+ 
++def same_ink(left, right):
++    return max(abs(a - b) for a, b in zip(left, right)) <= 38
++
++
++class RingBoard(NamedTuple):
++    """One group of colored rings and an isolated ring on a straight guide."""
++    pieces: dict
++    pitch: float
++    axis: int
++    incoming: tuple
++    ink: tuple
++
++    @staticmethod
++    def read(jpeg, previous_mark=None):
++        with Image.open(BytesIO(jpeg)) as photo:
++            if photo.format != "JPEG" or not 200 <= min(photo.size) <= 800 or max(photo.size) > 1024:
++                return None
++            rgb = photo.convert("RGB")
++        red, green, blue = rgb.split()
++        shade = ImageChops.darker(ImageChops.darker(red, green), blue)
++        # A long, narrow colored band supplies the path independently of its orientation.
++        width, height = rgb.size
++        short = min(width, height)
++        ink = shade.point(lambda v: 255 if v < 195 else 0)
++        tracks = []
++        for axis, size, span in ((0, (1, height), width), (1, (width, 1), height)):
++            profile = ink.resize(size, Image.Resampling.BOX).tobytes()
++            band = [i for i, value in enumerate(profile) if value * span >= 180 * short]
++            if band and band[-1] - band[0] < short / 20:
++                tracks.append((axis, (band[0] + band[-1]) / 2))
++        if len(tracks) != 1:
++            return None
++        axis, lane = tracks[0]
++        radius = round(short / 50)
++        # Neighboring rings can touch. The lighter holes stay separate even then.
++        offsets = ((radius, 0), (-radius, 0), (0, radius), (0, -radius))
++        # A bright guide can wash out a hole in one channel while another stays clear.
++        channels = []
++        for channel in (red, green, blue):
++            rim = ImageChops.offset(channel, radius, 0)
++            for dx, dy in offsets[1:]:
++                rim = ImageChops.lighter(rim, ImageChops.offset(channel, dx, dy))
++            channels.append(ImageChops.subtract(channel, rim))
++        bright = ImageChops.lighter(channels[0], ImageChops.lighter(channels[1], channels[2]))
++        holes = bright.point(threshold(42))
++        rings = {}
++        for left, top, right, bottom in component_boxes(holes):
++            if not all(0.68 * radius <= d <= 1.4 * radius for d in (right - left, bottom - top)):
++                continue
++            x, y = (left + right) // 2, (top + bottom) // 2
++            if not (radius <= x < width - radius and radius <= y < height - radius):
++                continue
++            samples = [rgb.getpixel((x + dx, y + dy)) for dx, dy in offsets]
++            color = tuple(sum(channel) // 4 for channel in zip(*samples))
++            if all(same_ink(value, color) for value in samples):
++                rings[x, y] = color
++        if not 5 <= len(rings) <= 80:
++            return None
++        distance = {point: min(hypot(x - point[0], y - point[1]) for x, y in rings if (x, y) != point)
++                    for point in rings}
++        pitch = sorted(distance.values())[len(distance) // 2]
++        if not 2 * radius <= pitch <= 4 * radius:
++            return None
++        isolated = [p for p, d in distance.items() if d > pitch * 1.35]
++        if not isolated and previous_mark is not None:
++            # A turn can put an outer piece right beside the stationary marker.
++            x, y = previous_mark
++            isolated = [p for p in rings if hypot(p[0] - x, p[1] - y) <= pitch / 5]
++        if len(isolated) != 1 or abs(isolated[0][1 - axis] - lane) > pitch / 5:
++            return None
++        mark = isolated[0]
++        color = rings.pop(mark)
++        return RingBoard(rings, pitch, axis, mark, color)
++
++    def grid(self, center):
++        cells = {}
++        for (x, y), pigment in self.pieces.items():
++            u = (x - center[0]) / self.pitch
++            v = (y - center[1]) / self.pitch
++            cell = round(u), round(v)
++            if cell in cells or max(abs(u - cell[0]), abs(v - cell[1])) > 0.25:
++                return None
++            cells[cell] = pigment
++        if (0, 0) in cells:
++            return cells
++
++
++def quarter_turn(cells, direction):
++    return {(-direction * y, direction * x): value for (x, y), value in cells.items()}
++
++
++def same_layout(before, after):
++    return before.keys() == after.keys() and all(same_ink(color, after[p]) for p, color in before.items())
++
++
++class BoardTurn(NamedTuple):
++    center: tuple
++    direction: int
++    reach: int
++
++    @staticmethod
++    def learn(before, after):
++        """Require one transform that accounts for every visible piece."""
++        if before is None or after is None or before.axis != after.axis:
++            return None
++        if (abs(before.pitch - after.pitch) > before.pitch / 8
++                or not same_ink(before.ink, after.ink)
++                or hypot(before.incoming[0] - after.incoming[0],
++                         before.incoming[1] - after.incoming[1]) > before.pitch / 5):
++            return None
++        matches = []
++        for center in before.pieces:
++            start = before.grid(center)
++            finish = after.grid(center)
++            if not start or not finish or same_layout(start, finish):
++                continue
++            for direction in (-1, 1):
++                if same_layout(quarter_turn(start, direction), finish):
++                    reach = round(abs(before.incoming[before.axis] - center[before.axis]) / before.pitch)
++                    matches.append(BoardTurn(center, direction, reach))
++        if len(matches) == 1:
++            return matches[0]
++
++    def choose(self, scene):
++        if scene is None:
++            return None
++        cells = scene.grid(self.center)
++        if not cells:
++            return None
++        axis = scene.axis
++        along, across = ((scene.incoming[i] - self.center[i]) / scene.pitch for i in (axis, 1 - axis))
++        if abs(across - round(across)) > 0.25:
++            return None
++        if abs(along) < 1.5:
++            return 0
++        toward = 1 if along > 0 else -1
++        lane = round(across)
++        ranks = []
++        for _ in range(4):
++            edge = max((p[axis] * toward for p in cells if p[1 - axis] == lane), default=None)
++            if edge is None:
++                ranks.append((0, 0, 0))
++            elif edge + 1 >= self.reach or edge + 1 >= abs(along):
++                ranks.append((-1, 0, 0))
++            else:
++                position = (edge + 1) * toward
++                point = (position, lane) if axis == 0 else (lane, position)
++                rank = self.match(cells, point, scene.ink)
++                ranks.append((1, rank, -abs(edge + 1)))
++            cells = quarter_turn(cells, self.direction)
++        return ranks.index(max(ranks))
++
++    @staticmethod
++    def match(cells, point, ink):
++        """Prefer a landing that extends a connected group of the same color."""
++        seen = {point}
++        todo = [point]
++        while todo:
++            x, y = todo.pop()
++            for adjacent in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
++                if adjacent not in seen and adjacent in cells and same_ink(cells[adjacent], ink):
++                    seen.add(adjacent)
++                    todo.append(adjacent)
++        return len(seen) - 1
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+ 
+@@ -10856,6 +11022,9 @@
+         self.stamp = self.previous = None
+         self.frame = 0
+         self.interrupted = False
++        self.study_taps = self.scoring and tap and not hold
++        self.start_delay = 0
++        self.resume = self.before_turn = self.turn = None
+ 
+     def choose(self):
+         """Explore first. Repeat the highest confirmed score and break ties by active time."""
+@@ -10917,6 +11086,33 @@
+                 and len(active) == 1 and active[0].get("keys") == [self.key]
+                 and not active[0].get("buttons") and active[0].get("start_frame") == start
+                 and active[0].get("end_frame") == stop)
++
++    def learn_turn(self, obs, changed):
++        """A short response can be a board turn during the same life."""
++        if not self.study_taps or self.plan or self.launch is None:
++            return
++        if obs.frame == self.launch and self.resume and not changed:
++            self.before_turn = obs.image
++        if obs.frame != self.launch + 4:
++            return
++        if not self.attempts and changed:
++            self.start_delay = changed[0] - self.launch
++        source, self.before_turn = self.before_turn, None
++        saved, self.resume = self.resume, None
++        if (not saved or source is None or self.pending is None or len(changed) != 1
++                or changed[0] - self.launch >= self.start_delay):
++            return
++        before = RingBoard.read(source)
++        if before is None:
++            return
++        after = RingBoard.read(obs.image, before.incoming)
++        turn = BoardTurn.learn(before, after)
++        if turn is None:
++            return
++        self.turn = turn
++        self.launch, self.plan, self.points, self.changes = saved
++        self.pending = None
++        self.played = True
+ 
+     def attempt(self, obs, changed, busy):
+         frame = obs.frame
+@@ -10959,7 +11155,16 @@
+         if busy:
+             return
+         quiet = frame - self.last_change
++        if self.turn:
++            steps = self.turn.choose(RingBoard.read(obs.image))
++            if steps:
++                return 2
++            if steps == 0 or quiet < 20:
++                return
++            self.turn = None
+         if quiet >= 20:
++            if self.start_delay > 1:
++                self.resume = self.launch, self.plan, self.points, self.changes
+             # Wait one full second of stillness. Commit this result only if
+             # the next accepted press is followed by fresh moving pictures.
+             # An interval longer than the entire attempt earns no credit.
+@@ -11001,11 +11206,12 @@
+                 self.interrupted = True
+                 return wait
+             changed = self.movement(obs)
++            self.learn_turn(obs, changed)
++            self.frame, self.previous = obs.frame, "skip"
++            hold = self.attempt(obs, changed, busy)
+         except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, OverflowError):
+             self.interrupted = True
+             return wait
+-        self.frame, self.previous = obs.frame, "skip"
+-        hold = self.attempt(obs, changed, busy)
+         if hold is None:
+             return wait
+         if self.strip and self.plan is None:

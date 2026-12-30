@@ -2,6 +2,42 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught SDCP when to leave Space alone
+
+A single tap to start ROLFRG scored **276**. My AI managed **146** with 73 taps. Strong case for the off switch.
+
+SDCP was waiting to see zero twice so it could tell a new game had started. The score went 0, 1, 2, 3. It missed all nine starts.
+
+I taught it to look for those first few numbers again after a restart. When the points went up in equal steps, it tried leaving Space alone for one life. That earned 276. On its second life it tried one tap a second and reached **460**. [Watch the decision in slow motion](media/practice-demos/rising-score/one-two-three.mp4)
+
+I made this change on a copy of revision 29 and tested it on nine familiar games. ROLFRG was the only game where it changed a move. I played that one again on the same seed and checked all 2,691 decisions across the nine games.
+
+[Scores and timings](benchmarks/round-entry/rising-score/experiment.json) · [What the player saw](benchmarks/round-entry/rising-score/README.md) · [Player code](benchmarks/round-entry/rising-score/rising.patch) · [The original six-game draw](benchmarks/round-entry/score-feedback/summary.json)
+
+## The gray tile SDCP missed
+
+I changed how SDCP sees color. On one familiar game it went from **0 points to 49**. It also went from 68 taps to 20. Apparently the space bar was fine.
+
+Watch the gray tile. It stays put while the others turn. That’s how SDCP finds the center of the board. Later a yellow line runs through it, and my first attempt loses track of the board. [Slow side-by-side replay](media/practice-demos/tap-response/the-gray-tile.mp4)
+
+Both players saw the same first 500 pictures. At 24.8 seconds the new one could see all eleven tiles and checked four possible landings. Waiting was the only way to put the incoming yellow next to another yellow.
+
+I ran both versions live on FORFOUR. On the other five development games, both matched every move from revision 29. This experiment uses a separate copy of the player.
+
+[The decision at 24.8 seconds](benchmarks/round-entry/tap-response/contrast.json) · [Six familiar games](benchmarks/round-entry/tap-response/README.md) · [Scores and replay checks](benchmarks/round-entry/tap-response/compare.json) · [Player code](benchmarks/round-entry/tap-response/turn.patch)
+
+## I tried the same player on six new games
+
+I let SDCP read the score so it could learn from a bad run. That took it from 2 to 24 points on JUMP ON, a game I used during development. [The 0.6-second wait in JUMP ON](media/practice-demos/score-feedback/six-tenths.mp4)
+
+Then I froze the code and drew six new games. Each got one minute. SDCP scored in **all six**, tied its previous version five times and lost once. On ANTLION it pressed Space 118 times and scored 2. The old player pressed it 39 times and scored 27.
+
+I wanted two wins against a timer that taps every 0.4 seconds. I got one. By one point.
+
+I checked all 10,764 decisions across 36 runs. The notebook passed a private Kaggle CPU run. These game scores came from the practice SDK.
+
+[Draw and rules](https://github.com/lucronn/sdcp/issues/399#issuecomment-8205711959) · [All 36 runs](benchmarks/round-entry/score-feedback/summary.json) · [Results and missed targets](benchmarks/round-entry/score-feedback/README.md#six-games-i-set-aside) · [Scores after each start](benchmarks/round-entry/score-feedback/starts.json)
+
 ## I let my AI read the score
 
 My AI went from **2 points to 24** in JUMP ON. My big idea was to let it read the number in the corner.
