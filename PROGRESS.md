@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## It was my turn
+
+I told SDCP it could play again if it lost. It took that as a reason to wait before starting. Fixing that got it from **zero to five games with points** on six fresh practice boards. [Watch JUMPON at half speed](media/practice-demos/round-modifiers/first-try.mp4) · [Video measurements](benchmarks/round-entry/round-modifiers/film.json)
+
+Then I told it only I could make the first move. It pressed Space. [All six scores](benchmarks/round-entry/round-modifiers/README.md) · [The 48 instruction tests](benchmarks/round-entry/round-modifiers/held-candidate.json)
+
+I kept revision 50. The new player followed **17 of 24** valid starts, three short of the target, and missed that restriction on all six control layouts. [Selection](benchmarks/round-entry/round-modifiers/outcome.json)
+
 ## Five decisions cost five games
 
 I fixed a bug where asking the same question two ways could make SDCP hold the thruster for 13 times as long. The fix matched all **1,794** decisions on the old recordings. [Watch the two requests and a fresh run](media/practice-demos/score-intent/space-and-thrust.mp4) · [Video measurements](benchmarks/round-entry/score-intent/film.json)
