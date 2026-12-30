@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The game starts with Space
+
+SDCP had 299 chances to press Space. It declined all of them. In four different games. [Watch two games side by side](media/practice-demos/scoring-conditions/first-move.mp4) · [Video measurements](benchmarks/round-entry/scoring-conditions/film.json)
+
+In one test, my player read “before time runs out” as a reason to wait. Once I fixed that, it got **22 of 24** valid starts right, up from **6**. On six practice games it scored in **five**, up from **one**. [Opening test](benchmarks/round-entry/scoring-conditions/held-candidate.json) · [All six games](benchmarks/round-entry/scoring-conditions/README.md)
+
+I kept revision 50 for now. On identical pictures, rephrasing one goal changed a 100 ms key press into a 1,300 ms one. This seems relevant when the key operates a thruster. [Replay check](benchmarks/round-entry/scoring-conditions/canonical.json) · [Selection](benchmarks/round-entry/scoring-conditions/outcome.json)
+
 ## A fifth of a second earlier
 
 I watched SDCP get 0 and 340 by pressing the same key at the same times. I gave it a way to see an approaching turn. This time it scored **15 and 0**. [Watch the turn in slow motion](media/practice-demos/visible-turns/seeing-the-turn.mp4) · [Check the frames](benchmarks/round-entry/visible-turns/film.json)
