@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more
+
+I taught SDCP 19 more ways to read the instructions. Then I had two other agents write new instructions. Both versions got **22 out of 30**. [Read the blind test](benchmarks/round-entry/round-clauses/README.md)
+
+“One tap of Space starts the game.” That part worked. I added “Lost? One more starts a new round.” SDCP spent the entire minute admiring the title screen. [Replay the first decision](benchmarks/round-entry/round-clauses/baseline.json)
+
+Six games, six ties. Both players sat out three of them. I kept revision 50. [Compare the runs](benchmarks/round-entry/round-clauses/summary.json) · [Check the selection](benchmarks/round-entry/round-clauses/outcome.json)
+
+![PARKING after 54.95 seconds. The original directions led to 30 points. With the new wording SDCP was still on the title screen.](benchmarks/round-entry/round-clauses/comparison.png)
+
 ## Skip the tap
 
 The runner was heading straight for the ledge. I had it turn around. Excellent reflexes. [Watch the missed landing and the fix in slow motion](media/practice-demos/monochrome/skip-the-tap.mp4)
