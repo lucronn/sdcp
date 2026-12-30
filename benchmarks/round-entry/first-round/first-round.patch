@@ -1,0 +1,129 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10761,40 +10761,30 @@
+     return round_command(start, key, prompted=bool(ready))
+ 
+ 
+-def single_opening(obs, tools, controls, goal):
+-    """Take one independently supported opening, with no later input program."""
+-    wait = 'skip', {}
++def opening_binding(obs, tools, controls, goal):
++    """A valid start and gesture legend do not imply permission to restart."""
+     try:
+         if (obs.frame != 4 or obs.elapsed_s != 0.2 or obs.info.get('fps') != 20
+                 or obs.info.get('grid_frames') != 4 or len(obs.frames) != 4 or not entry_frames(obs)
+                 or obs.last_action != {} or obs.held.get('keys') != [] or obs.held.get('buttons') != []
+                 or obs.program != [] or obs.program_left_s != 0
+                 or not any(getattr(tool, 'name', None) == 'press_key' for tool in tools)):
+-            return wait
++            return None
+         declaration = labelled_button(controls)
+         if not declaration:
+-            return wait
++            return None
+         key, heading, legend = declaration
+         if (not launch_instruction(heading, key)
+                 or re.search(r"\b(?:automatic\w*|on its own|without input|free of input|"
+                              r"gated|signal|prompt|before|until|avoid starting)\b", goal)):
+-            return wait
++            return None
+         if not re.match(r"\[(?:tap|press|hold)\]", legend):
+-            return wait
++            return None
+         # Retain the actual gameplay legend and every objective restriction.
+         start = f'{key} is the only button. press {key} to start. ' + legend
+-        binding = key_bindings(start, goal, scoped=True, rewritten=True, opening_only=True)
+-        if not binding:
+-            return wait
+-        for _, jpeg in obs.frames:
+-            with Image.open(BytesIO(jpeg)) as frame:
+-                if frame.format != 'JPEG' or frame.size != (obs.info['width'], obs.info['height']):
+-                    return wait
+-                frame.draft('L', (160, 100))
+-                frame.load()
++        return key_bindings(start, goal, scoped=True, rewritten=True, opening_only=True)
+     except (AttributeError, IndexError, KeyError, OSError, TypeError, ValueError, OverflowError):
+-        return wait
+-    return 'press_key', {'key': binding[0][0], 'hold_ms': 100}
++        return None
+ 
+ 
+ @lru_cache(maxsize=32)
+@@ -11698,11 +11688,51 @@
+         return "press_key", {"key": self.key, "hold_ms": hold * 50}
+ 
+ 
++class FirstRound(OneKeyTiming):
++    """Use the play gesture only during the motion following a confirmed start."""
++
++    def __init__(self, binding, controls, goal, info):
++        keys, walking, paired = binding
++        super().__init__(*keys, controls, goal, walking=walking, paired=paired)
++        self.brief = controls, goal
++        self.size = info.get("width"), info.get("height")
++        # A single life offers no opportunity to test a longer hold on a retry.
++        self.rhythm = (16, 8) if keys[2] and not keys[1] else (8, 2)
++
++    def confirmed(self, obs):
++        size = obs.info.get("width"), obs.info.get("height")
++        return size == self.size and obs.elapsed_s == obs.frame / 20 and super().confirmed(obs)
++
++    def choose(self):
++        return self.rhythm
++
++    def attempt(self, obs, changed, busy):
++        if self.launch is None:
++            # Keep the opening even when the title was animated. Such motion
++            # cannot establish a subsequent response to the press.
++            self.interrupted = bool(changed)
++            return super().attempt(obs, changed, busy)
++        if obs.frame <= self.launch:
++            self.interrupted = bool(changed)
++            return
++        if self.plan is None:
++            if obs.frame > self.launch + 12:
++                self.interrupted = True
++                return
++        elif (changed[0] if changed else obs.frame) - self.last_change >= 20:
++            # Stop here, before the ordinary timing policy would issue a retry.
++            self.interrupted = True
++            return
++        if changed:
++            return super().attempt(obs, changed, busy)
++
++
+ class UnfamiliarGame:
+     def __init__(self):
+         from directed import DirectedDrag
+         self.drag = DirectedDrag()
+         self.brief = None
++        self.first_round = None
+         self.title = None
+         self.attempt = None
+         self.start_attempts = 0
+@@ -12055,7 +12085,12 @@
+         scoped = declared_round(original[0])
+         if scoped is not None:
+             if not scoped or not single_key_plan(*original):
+-                return single_opening(obs, tools, *original)
++                if self.first_round is None:
++                    binding = opening_binding(obs, tools, *original)
++                    if not binding:
++                        return 'skip', {}
++                    self.first_round = FirstRound(binding, *original, obs.info)
++                return self.first_round.decide(obs, tools)
+             original = scoped, original[1]
+         parsed = entry_brief(*game_instructions(*original))
+         if parsed is None:
+@@ -12507,6 +12542,11 @@
+         self.elapsed = obs.elapsed_s
+         controls = str(obs.info.get('controls', '')).lower()
+         goal = str(obs.info.get('description', '')).lower()
++        first_round = self.unfamiliar.first_round
++        if first_round is not None:
++            if (controls, goal) != first_round.brief:
++                first_round.interrupted = True
++            return Action(*first_round.decide(obs, tools))
+         if supports_cave_controls(controls, goal):
+             cave = self.cave.decide(obs, require_match=not cave_brief(obs.info))
+             if cave is not None:

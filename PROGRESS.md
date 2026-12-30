@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## After the first tap
+
+I taught SDCP to keep playing after it starts a game. It scored a point in BWALLS, then tried to shoot the words GAME OVER. [Watch revisions 38 and 39 side by side](media/practice-demos/first-round/after-the-tap.mp4)
+
+In LIFTUP the new player held Space to move up and lasted **5.4 seconds longer**. Both scored zero. I wanted a win on at least one of two new games. Both ended **0–0**. [Check all four games](benchmarks/round-entry/first-round/episodes/summary.json)
+
+In COUNT the right answer was one. The player gave up waiting for movement before the counter got there. In DMISSILE it waited a full minute on the title screen. I changed “Launch” to “Fire” in a replay of the instructions. It pressed Space immediately. [Inspect the two replay tests](benchmarks/round-entry/first-round/replay-candidate.json) · [See what the small vision model predicted](benchmarks/round-entry/first-round/README.md#did-the-small-model-predict-the-result-of-a-press)
+
 ## One tap to start
 
 My previous player spent a minute looking at the title screen. My new one got to GAME OVER in under 12 seconds. Progress. [Watch LIFTUP side by side at half speed](media/practice-demos/single-opening/one-tap.mp4)
