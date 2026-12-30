@@ -1,0 +1,216 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11421,7 +11421,7 @@
+ 
+ 
+ def icon_question(jpeg):
+-    """Find one colored example in a prompt and compare the symbols below it."""
++    """Count board symbols matching either example in a separated prompt row."""
+     from PIL import ImageStat
+ 
+     with Image.open(BytesIO(jpeg)) as source:
+@@ -11434,14 +11434,18 @@
+                     if min(box[2] - box[0], box[3] - box[1]) >= 5), key=lambda box: box[1])
+     if not 2 <= len(boxes) <= 64:
+         return None
+-    example = boxes[0]
+-    _, top, _, bottom = example
++    _, top, _, bottom = boxes[0]
+     height = bottom - top
+-    if top > image.height / 3 or boxes[1][1] < bottom + height * .65:
+-        return None
+-    value = choice_digit(image, example)
+-    if value is None:
+-        return None
++    if top > image.height / 3:
++        return None
++    examples = [box for box in boxes if box[1] < bottom + height * .65]
++    items = boxes[len(examples):]
++    if not items or len(examples) > 2:
++        return None
++
++    def symbol_size(box):
++        x, y, end, base = box
++        return .55 * height <= base - y <= 1.6 * height and .45 * height <= end - x <= 1.8 * height
+ 
+     # JPEG softens color boundaries. Locate the symbols in color, then
+     # recover their edges from the higher resolution luminance channel.
+@@ -11450,9 +11454,31 @@
+     paper = histogram.index(max(histogram))
+     silhouette = gray.point([255 if abs(i - paper) > 36 else 0 for i in range(256)])
+ 
+-    def symbol(box):
++    # Subsampled color can join two examples across a narrow paper gap.
++    # Resolve the row in luminance and keep each crop clear of its neighbor.
++    left = min(box[0] for box in examples)
++    right = max(box[2] for box in examples)
++    if len(examples) == 2 or right - left > 1.8 * height:
++        row = silhouette.crop((left, top, right, max(box[3] for box in examples)))
++        examples = sorted((left + x, top + y, left + end, top + base)
++                          for x, y, end, base in component_boxes(row)
++                          if min(end - x, base - y) >= 5)
++        if len(examples) != 2 or any(not symbol_size(box) or not mask.crop(box).getbbox() for box in examples):
++            return None
++        first, second = examples
++        if (not 0 <= second[0] - first[2] <= height
++                or abs(first[1] - second[1]) > .25 * height
++                or abs(first[3] - second[3]) > .25 * height
++                or items[0][1] < max(first[3], second[3]) + .65 * height):
++            return None
++    value = choice_digit(image, examples[-1])
++    if value is None:
++        return None
++
++    def symbol(box, margin=2):
+         x, y, end, base = box
+-        region = (max(0, x - 2), max(0, y - 2), min(image.width, end + 2), min(image.height, base + 2))
++        region = (max(0, x - margin), max(0, y - margin),
++                  min(image.width, end + margin), min(image.height, base + margin))
+         shape = silhouette.crop(region)
+         bounds = shape.getbbox()
+         if bounds is None:
+@@ -11467,22 +11493,34 @@
+         extra = ImageChops.subtract(one, other.filter(ImageFilter.MaxFilter(3)))
+         return ImageStat.Stat(extra).mean[0]
+ 
+-    sample, ink = symbol(example)
+-    layout = [(example, glyph_shape(sample))]
++    def difference(one, other):
++        return uncovered(one, other) + uncovered(other, one)
++
++    padding = 0 if len(examples) == 2 else 2
++    samples = [symbol(box, padding) for box in examples]
++    if len(samples) == 2:
++        (first, ink), (second, other_ink) = samples
++        if same_ink(ink, other_ink) and difference(first, second) < 6:
++            return None
++    layout = [(box, glyph_shape(sample)) for box, (sample, _) in zip(examples, samples)]
+     count = 0
+-    for box in boxes[1:]:
+-        x, y, last, base = box
+-        if not (.55 * height <= base - y <= 1.6 * height and .45 * height <= last - x <= 1.8 * height):
++    for box in items:
++        if not symbol_size(box):
+             return None
+         shape, color = symbol(box)
+         layout.append((box, glyph_shape(shape)))
+-        if not same_ink(ink, color):
+-            continue
+-        error = uncovered(sample, shape) + uncovered(shape, sample)
+-        if error <= 2:
++        matched = False
++        for sample, ink in samples:
++            if not same_ink(ink, color):
++                continue
++            error = difference(sample, shape)
++            if error >= 6:
++                continue
++            if error > 2 or matched:
++                return None
++            matched = True
++        if matched:
+             count += 1
+-        elif error < 6:
+-            return None
+     if 0 < count <= 9:
+         return CountReading(tuple(layout), count, value)
+ 
+@@ -11556,7 +11594,7 @@
+         self.launch = None
+         self.press = None
+         self.last_change = 0
+-        self.changes = 0
++        self.opening_motion = []
+         self.stamp = self.previous = None
+         self.frame = 0
+         self.interrupted = False
+@@ -11641,15 +11679,16 @@
+                 if sum(delta.histogram()[16:]) >= 3:
+                     changes.append(frame)
+             self.stamp, self.number = view, number
+-        if obs.history and self.launch is not None and obs.frame > self.launch:
+-            # Earlier changes can establish play but cannot trigger an overdue tap.
++        if self.launch is not None and obs.frame > self.launch:
++            # A transition can precede the first moving object by several seconds.
++            # Keep the two observation times even when both arrive in history.
++            if self.plan is None and len(self.opening_motion) < 2:
++                self.opening_motion = (self.opening_motion + changes)[:2]
+             earlier = [f for f in changes if f <= obs.frame - 4]
+             if earlier:
+                 self.last_change = earlier[-1]
+-                if self.plan is None:
+-                    self.changes += len(earlier)
+-                    if self.study_taps and not self.attempts and earlier[0] <= self.launch + 4:
+-                        self.start_delay = earlier[0] - self.launch
++                if self.study_taps and not self.attempts and earlier[0] <= self.launch + 4:
++                    self.start_delay = earlier[0] - self.launch
+                 changes = changes[len(earlier):]
+         return changes
+ 
+@@ -11753,7 +11792,7 @@
+         if turn is None:
+             return
+         self.turn = turn
+-        self.launch, self.plan, self.points, self.changes = saved
++        self.launch, self.plan, self.points, self.opening_motion = saved
+         self.pending = None
+         self.played = True
+ 
+@@ -11774,14 +11813,15 @@
+             return
+         if self.plan is None:
+             self.check_start(frame, changed)
+-            self.changes += len(changed)
+-            if frame > self.launch + 12:
++            moving = len(self.opening_motion) == 2
++            deadline = self.launch + 12
++            if frame > deadline and not (moving and self.opening_motion[1] <= deadline):
+                 self.pending = None
+             # A sampled transition can land directly on a stationary board.
+             # A tap-and-retry game can use its ordinary one-second quiet
+             # rule once the new layout has persisted, even if motion ended.
+             settled = self.study_taps and self.launch < self.last_change <= frame - 20
+-            if not settled and (self.changes < 2 or not changed):
++            if not settled and (not moving or not changed):
+                 return
+             if self.pending is not None:
+                 rhythm, active, points = self.pending
+@@ -11824,7 +11864,7 @@
+             self.turn = None
+         if quiet >= 20:
+             if self.start_delay > 1:
+-                self.resume = self.launch, self.plan, self.points, self.changes
++                self.resume = self.launch, self.plan, self.points, self.opening_motion
+             # Wait one full second of stillness. Commit this result only if
+             # the next accepted press is followed by fresh moving pictures.
+             # An interval longer than the entire attempt earns no credit.
+@@ -11843,7 +11883,7 @@
+             )
+             self.pending = self.plan, duration, points
+             self.plan = None
+-            self.changes = 0
++            self.opening_motion = []
+             self.launch = frame + 4
+             return 2
+         if self.plan == self.RELEASED:
+@@ -11851,7 +11891,9 @@
+         if self.shooting and changed:
+             correct = shot_alignment(obs)
+         due = frame >= self.due if correct is None else correct
+-        if quiet <= 4 and due and (changed or not obs.history):
++        # An on-time beat can use the last change at the preceding boundary.
++        # A missed beat still requires fresh activity.
++        if quiet <= 4 and due and (changed or not obs.history or frame == self.due):
+             if self.returning:
+                 if self.returning.waiting(obs.image, frame - self.launch):
+                     return
+@@ -11934,7 +11976,8 @@
+             self.interrupted = bool(changed)
+             return
+         if self.plan is None:
+-            if obs.frame > self.launch + 12:
++            first = self.opening_motion[0] if self.opening_motion else obs.frame
++            if first > self.launch + 12:
+                 self.interrupted = True
+                 return
+         elif (changed[0] if changed else obs.frame) - self.last_change >= 20:

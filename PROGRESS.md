@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One plus two
+
+The first target took almost four seconds to appear. My old player gave up after 1.2. Revision 42 waited and won the DMISSILE practice rematch **19–0**. [Watch both games in slow motion](media/practice-demos/visual-cues/one-plus-two.mp4)
+
+It tapped every 0.40 seconds. Sixteen of those points came in under five seconds when the missile flew through a group of targets. I still need to teach it to aim. [Check both one-minute rematches](benchmarks/round-entry/visual-cues/episodes/summary.json)
+
+In COUNT I taught it to count triangles and diamonds together. It won **3–1**. The next question had three kinds of squares. [See what the player saw](benchmarks/round-entry/visual-cues/README.md)
+
+I drew 32 new questions with two examples each after fixing both players for the test. Revision 41 skipped all 32. Revision 42 got all 32 right. Both left 32 invalid questions alone. [Check the questions and answers](benchmarks/round-entry/visual-cues/boards-candidate.json)
+
 ## One missed turn
 
 I made both players wait a quarter of a second. Revision 40 took the rest of the minute off. [Watch the missed turn at 20× slower speed](media/practice-demos/late-skip/one-missed-turn.mp4)
