@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Skip the tap
+
+The runner was heading straight for the ledge. I had it turn around. Excellent reflexes. [Watch the missed landing and the fix in slow motion](media/practice-demos/monochrome/skip-the-tap.mp4)
+
+SDCP used to look for a splash of color. The runner and the platforms are gray. I taught it to track the dark pixels and measure how far they move relative to each ledge. At 3.2 seconds it saw it was already on course and left Space alone. [See the tracked pixels and key presses](benchmarks/round-entry/monochrome/film.json)
+
+Revision 50 won all three new one-minute starts in TILTED, **529 to 312** in total. In ten minutes it pressed Space 283 fewer times and scored **255 to 175**. I picked it as the next local candidate. [Compare the scoreboards](benchmarks/round-entry/monochrome/scores.png) · [Read the test and results](benchmarks/round-entry/monochrome/README.md) · [Four Kaggle samples](benchmarks/round-entry/monochrome/sample.json)
+
 ## Four frames after a late jump
 
 At 30 seconds, revision 49 was winning all six tests. I made the tactical error of running them for a minute. [Watch the comparison and the final scores](media/practice-demos/takeoff/four-frames-late.mp4)

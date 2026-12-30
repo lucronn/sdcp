@@ -1,0 +1,166 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11110,12 +11110,53 @@
+                 elif .14 * width < w < .65 * width and h < min(w / 2.3, .12 * height):
+                     bars.append((left / width, right / width, top / height, bottom / height, channel))
+         if len(bodies) != 1 or not bars or len(bars) > 8:
++            if np.count_nonzero(colored) < .01 * colored.size:
++                return cls.monochrome(field)
+             return None
+         x, foot, size, color = bodies[0]
+         if any(bar[-1] == color for bar in bars):
+             return None
+         return cls(x, foot, size, color, tuple(bar[:4] for bar in bars))
+ 
++    @classmethod
++    def monochrome(cls, field):
++        """A single dark runner among lighter ledges on a bright background."""
++        gray = np.asarray(Image.fromarray(field).convert("L"))
++        height, width = gray.shape
++        margin = round(.09 * height)
++        y, x = np.nonzero(gray[margin:] < 128)
++        if not 20 <= len(x) <= 80 or not (7 <= np.ptp(x) <= 13 and 7 <= np.ptp(y) <= 13):
++            return None
++
++        # Remove long vertical walls. Join sloped steps by projection, so
++        # each visible surface contributes one elevation near its center.
++        ink = (gray >= 128) & (gray < 190)
++        ink[:, ink.sum(axis=0) > .55 * height] = False
++        ledges = []
++        bands = np.flatnonzero(np.diff(np.pad(ink.sum(axis=1) >= 4, 1)))
++        for top, bottom in bands.reshape(-1, 2):
++            if not 3 <= bottom - top <= .16 * height:
++                continue
++            strip = ink[top:bottom]
++            bounds = np.flatnonzero(np.diff(np.pad(strip.any(axis=0), 1)))
++            for left, right in bounds.reshape(-1, 2):
++                if right - left < .11 * width:
++                    continue
++                edge = top + np.median(strip[:, left:right].argmax(axis=0))
++                ledges.append((left / width, right / width, edge / height, bottom / height))
++        if not 1 <= len(ledges) <= 10:
++            return None
++        return cls(float(x.min() + x.max() + 1) / (2 * width),
++                   (margin + int(y.max()) + 1) / height, (int(np.ptp(y)) + 1) / height,
++                   -1, tuple(ledges))
++
++    def scroll(self, old):
++        offsets = [top - y for left, right, top, _ in self.ledges
++                   for l, r, y, _ in old.ledges
++                   if abs(l - left) < .035 and abs(r - right) < .035 and abs(top - y) < .08]
++        if offsets:
++            return float(np.median(offsets))
++
+     def supported(self):
+         margin = .4 * self.size
+         return any(left - margin <= self.x <= right + margin and abs(self.foot - top) < .018
+@@ -11134,24 +11175,27 @@
+ 
+     def __init__(self):
+         self.previous = None
++        self.reset_motion()
++
++    def reset_motion(self):
+         self.speed = None
+         self.turns = 0
+         self.steer = False
+         self.takeoff = None
++        self.crossing = 0
+ 
+     def observe(self, jpeg, frame, press):
+         view = JumpField.read(jpeg)
+         previous = self.previous
+         self.previous = (frame, view) if view else None
+         if not view or not previous or previous[0] + 4 != frame or previous[1].color != view.color:
+-            self.speed = None
+-            self.steer = False
+-            self.turns = 0
+-            self.takeoff = None
++            self.reset_motion()
+             return None
+         old = previous[1]
+         dx = view.x - old.x
+         response = press and press[0] + 4 == frame
++        if view.color == -1:
++            return self.runner(view, old, frame, dx, response)
+         if response:
+             # A turn alone could be a bounce. Require an ascent as well as
+             # a change in horizontal direction just after an accepted tap.
+@@ -11171,6 +11215,77 @@
+             return None
+         speed = abs(self.speed) if dx > 0 else -abs(self.speed)
+         return self.timing(view, speed, frame - self.takeoff)
++
++    def runner(self, view, old, frame, dx, response):
++        scroll = view.scroll(old)
++        if scroll is None or abs(dx) > .06:
++            self.reset_motion()
++            return None
++        rise = old.foot + scroll - view.foot
++        if response:
++            self.turns += 1
++            self.takeoff = frame - 4
++            if self.speed and self.speed * dx < 0 and abs(dx) > .009 and rise > .015:
++                self.steer = True
++                # A rising reversal is already an airborne turn even if
++                # the ground launch was outside the observed interval.
++                self.turns = max(self.turns, 2)
++        self.speed = dx / 4
++        if not self.steer:
++            return None
++        if view.supported() and rise < .012:
++            self.turns = 0
++            return self.run_up(view)
++        age = frame - self.takeoff
++        if self.crossing:
++            if self.turns < 2:
++                return age >= 20
++            if self.turns == 2:
++                return dx * self.crossing < 0
++        if self.turns < 2:
++            # Turn earlier when the next higher ledge is behind us.
++            across = [(left, right) for left, right, top, _ in view.ledges
++                      if .015 < view.foot - top < .16]
++            behind = any(0 < (view.x - right if dx > 0 else left - view.x) < .24
++                         for left, right in across)
++            return age >= (8 if behind else 16)
++        if self.crossing and dx * self.crossing > 0:
++            if any(left < view.x < right and -.04 < top - view.foot < .06
++                   for left, right, top, _ in view.ledges):
++                self.crossing = 0
++            else:
++                return False
++
++        # After the second lift a tap turns the runner. Stay on course
++        # unless travelling away from the closest reachable support.
++        ahead = view.x + 4 * self.speed
++        options = []
++        for left, right, top, _ in view.ledges:
++            clearance = top - view.foot
++            if not -.02 <= clearance <= .30:
++                continue
++            gap = max(left - ahead, ahead - right, 0)
++            if gap <= .18:
++                options.append((clearance + .45 * gap, left, right))
++        if not options:
++            return False
++        _, left, right = min(options)
++        return (self.speed < 0 and ahead < left + .012 or
++                self.speed > 0 and ahead > right - .012)
++
++    def run_up(self, view):
++        """Approach the lip of a side platform before crossing an open gap."""
++        self.crossing = 0
++        for left, right, top, _ in view.ledges:
++            if not left - .02 < view.x < right + .02 or abs(view.foot - top) >= .018:
++                continue
++            if left < .1 and right < .4:
++                self.crossing = 1
++                return self.speed > 0 and view.x + 8 * self.speed >= right
++            if right > .9 and left > .6:
++                self.crossing = -1
++                return self.speed < 0 and view.x + 8 * self.speed <= left
++        return True
+ 
+     def timing(self, view, speed, age):
+         # Coordinates are fractions of the field, time is in 20 Hz frames.
