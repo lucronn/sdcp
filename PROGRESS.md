@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five decisions cost five games
+
+I fixed a bug where asking the same question two ways could make SDCP hold the thruster for 13 times as long. The fix matched all **1,794** decisions on the old recordings. [Watch the two requests and a fresh run](media/practice-demos/score-intent/space-and-thrust.mp4) · [Video measurements](benchmarks/round-entry/score-intent/film.json)
+
+Then I gave it six games with new instructions. It matched **1,789 of 1,794** decisions. The five it missed were all the first move. [All six scores](benchmarks/round-entry/score-intent/README.md) · [Decision replay](benchmarks/round-entry/score-intent/canonical.json)
+
+Removing the bit about being allowed to play again got it to start three of those five. Apparently I was getting ahead of myself. Revision 50 stays selected. [Opening test](benchmarks/round-entry/score-intent/diagnosis.json) · [Selection](benchmarks/round-entry/score-intent/outcome.json)
+
 ## The game starts with Space
 
 SDCP had 299 chances to press Space. It declined all of them. In four different games. [Watch two games side by side](media/practice-demos/scoring-conditions/first-move.mp4) · [Video measurements](benchmarks/round-entry/scoring-conditions/film.json)
