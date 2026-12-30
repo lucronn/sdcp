@@ -1,0 +1,129 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11965,43 +11965,120 @@
+         return "press_key", {"key": self.key, "hold_ms": hold * 50}
+ 
+ 
++class OpeningLayout(NamedTuple):
++    """Compare the opening and controls together, below the changing score strip."""
++    picture: Image.Image
++    ink: Image.Image
++    pixels: int
++
++    @staticmethod
++    def content(stamp):
++        return stamp.crop((0, stamp.height // 5, *stamp.size))
++
++    @classmethod
++    def read(cls, stamp, brief):
++        controls, goal = brief
++        _, heading, _ = labelled_button(controls)
++        # The opening parser can set aside an unresolved clause about a loss.
++        # Only reuse a standalone start instruction and affirmative replay offer.
++        if re.search(r"[.!?;]", heading.strip().rstrip(".!")):
++            return None
++        objective = (r"(?:(?:get|reach|achieve) (?:the )?highest (?:possible )?score(?: you can)?|"
++                     r"maximi[sz]e (?:the |your )?score|score as many points as possible)")
++        offer = r"you (?:can|may) (?:play|try) again after (?:a )?game[ -]over"
++        if not re.fullmatch(rf"{objective}[.!] {offer}[.!]?", " ".join(goal.split())):
++            return None
++
++        picture = cls.content(stamp)
++        histogram = picture.histogram()
++        background = histogram.index(max(histogram))
++        ink = picture.point([255 if abs(value - background) >= 48 else 0 for value in range(256)])
++        # Require two separated blocks with several rows of visible marks.
++        density = ink.resize((1, ink.height), Image.Resampling.BOX).tobytes()
++        bands = [m.span() for m in re.finditer(rb"[\x06-\xff]{3,}", density)]
++        if len(bands) < 2 or bands[-1][0] - bands[0][1] < 8:
++            return None
++        pixels = ink.histogram()[255]
++        if 80 <= pixels <= picture.width * picture.height // 3:
++            return cls(picture, ink, pixels)
++
++    def departed(self, stamp):
++        delta = ImageChops.difference(self.picture, self.content(stamp))
++        return sum(delta.histogram(mask=self.ink)[32:]) * 4 >= self.pixels * 3
++
++
+ class FirstRound(OneKeyTiming):
+-    """Use the play gesture only during the motion following a confirmed start."""
++    """Keep watching a quiet round only when its own opening can authorize play."""
+ 
+     def __init__(self, binding, controls, goal, info):
+         keys, walking, paired = binding
+         super().__init__(*keys, controls, goal, walking=walking, paired=paired)
+         self.brief = controls, goal
+         self.size = info.get("width"), info.get("height")
+-        # A single life offers no opportunity to test a longer hold on a retry.
+         self.rhythm = (16, 8) if keys[2] and not keys[1] else (8, 2)
++        self.title = self.finished = None
++        self.departed = False
+ 
+     def confirmed(self, obs):
+         size = obs.info.get("width"), obs.info.get("height")
+         return size == self.size and obs.elapsed_s == obs.frame / 20 and super().confirmed(obs)
+ 
+     def choose(self):
+-        return self.rhythm
++        return self.rhythm if not self.attempts else super().choose()
++
++    def watch_title(self, obs, busy):
++        if busy:
++            return
++        if any(jpeg != obs.image for _, jpeg in obs.frames):
++            return
++        if self.title.content(self.stamp) != self.title.picture:
++            return
++        # The timing learner accepts this result only after a new launch response.
++        self.pending, self.finished = self.finished, None
++        self.departed = False
++        self.plan = self.returning = self.first_release = None
++        self.opening_motion = []
++        self.launch = obs.frame + 4
++        return 2
+ 
+     def attempt(self, obs, changed, busy):
+         if self.launch is None:
+             # Keep the opening even when the title was animated. Such motion
+             # cannot establish a subsequent response to the press.
+             self.interrupted = bool(changed)
++            if (self.scoring and self.watchdog and not changed
++                    and all(jpeg == obs.image for _, jpeg in obs.frames)):
++                self.title = OpeningLayout.read(self.stamp, self.brief)
+             return super().attempt(obs, changed, busy)
+         if obs.frame <= self.launch:
+             self.interrupted = bool(changed)
+             return
++        if self.finished is not None:
++            return self.watch_title(obs, busy)
++        if self.title and not self.departed:
++            self.departed = self.title.departed(self.stamp)
+         if self.plan is None:
+             first = self.opening_motion[0] if self.opening_motion else obs.frame
+             if first > self.launch + 12:
+                 self.interrupted = True
+                 return
++            if self.title and not self.departed:
++                if obs.frame >= self.launch + 12:
++                    self.interrupted = True
++                return
+         elif (changed[0] if changed else obs.frame) - self.last_change >= 20:
+-            # Stop here, before the ordinary timing policy would issue a retry.
+-            self.interrupted = True
+-            return
++            if not (self.title and self.departed and self.played and self.press[0] > self.launch):
++                self.interrupted = True
++                return
++            points = self.points.peak if self.points else None
++            self.finished = self.plan, self.last_change - self.launch, points
++            return self.watch_title(obs, busy)
+         if changed:
++            # A return can itself look like the next moving target, even if
++            # nothing moved between the opening transition and this packet.
++            if self.title and not self.title.departed(self.stamp):
++                self.interrupted = True
++                return
+             return super().attempt(obs, changed, busy)
+ 
+ 

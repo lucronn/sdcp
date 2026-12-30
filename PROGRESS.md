@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Press start again
+
+I gave SDCP ten minutes. It played for fifty seconds and spent the rest of the time admiring the title screen. I taught it to recognize that screen when it came back. [Watch the slow-motion comparison](media/practice-demos/returning-title/press-start-again.mp4)
+
+Same seed, same instructions. Revision 44 played nine rounds of DMISSILE and raised its best from **19 to 48**. The other two practice games got two extra rounds each and exactly zero extra points. [Check all three games](benchmarks/round-entry/returning-title/README.md)
+
+I also found out it forgot all eight completed DMISSILE results. The next target took longer to appear than the player was willing to wait before discarding a score. [See the timing and score from each round](benchmarks/round-entry/returning-title/rounds.json)
+
 ## Eight missed turns
 
 I delayed one reply per player by 1.65 seconds. Both missed eight turns. The counter was still showing the right answer when they got back. Revision 42 skipped. Revision 43 pressed Space and won the COUNT opening **1–0**. [Check both live runs](benchmarks/round-entry/sampled-history/opening.json)
