@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I saved seven moves and hit a wall
+
+I gave SDCP a shorter route through the maze. It walked into a wall and still got upstairs **2.8 seconds earlier**. The wall held. [See both routes](benchmarks/maze-retry-charge/comparison.png) · [Picture measurements](benchmarks/maze-retry-charge/picture.json)
+
+The next stairs were three moves away. It had two left. Both players finished with a best score of **221**, so I kept revision 50. All 2,999 decisions in each game replayed exactly. [What each move cost](benchmarks/maze-retry-charge/README.md) · [Comparison](benchmarks/maze-retry-charge/discovery.json)
+
 ## It was my turn
 
 I told SDCP it could play again if it lost. It took that as a reason to wait before starting. Fixing that got it from **zero to five games with points** on six fresh practice boards. [Watch JUMPON at half speed](media/practice-demos/round-modifiers/first-try.mp4) · [Video measurements](benchmarks/round-entry/round-modifiers/film.json)

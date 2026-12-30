@@ -1,0 +1,87 @@
+{
+  "notebooks": {
+    "parent": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+    "trial": "85385290b44daa264f3bbf5c042b526a604c251b8ad91b711e3c7b39648789d9"
+  },
+  "reports": {
+    "build.json": "3bf3b7653a40ebec962edd44aa7e57eccb6e0e8de3c45d27105f470c15f519ab",
+    "imports.json": "1190fda4dda3bf8062599365128d82a721a1806a389327a38ccd2a46e3c04cca",
+    "parent-unit.json": "c7ae25d23e130617057f5d30ad30e64126f4567e80ce44d5100dbfba3ce76e84",
+    "trial-unit.json": "5474c396a97d7a43515ba6c6b6ee8affb4a7f90a75b399dc4e126b0e7460578b",
+    "parent.json": "03296ba401bc6a95e3f194ea26a7555ef57c56ede14c2977394559479f82a337",
+    "capture.json": "e0a9eab384f1d1f13ddf2dec73fdddd141961a2e66e0d77204890e9a0df9a713",
+    "checks/qualification.json": "72708890d838670ebd056455770f9487318f47ffe46953af8d559b25380643d4"
+  },
+  "helpers": {
+    "maze-return-stairs/play.py": "d3bce5cd86f093bc12bf791d50c8f8a3b7ce480c8f9cedba1fff6a9c1c4fee61",
+    "maze-return-stairs/replay.py": "7f75635e892222f0fab4f2059dc6cf0c2fb0e44d64c15aa92b6b8aa10e0ed465",
+    "maze-return-stairs/interrupted.py": "7c559f1c8bdad63a4fa6f909e5074fe982ec62c2d8af440bca8060c6a76f5b94",
+    "maze-return-stairs/audit.py": "6796a02617264d780aafa15ca77ebbbea220904bb62cdcb030e1008ebd24a41c",
+    "round-entry/opening-timing/qualify.py": "fea574368007aecc330d8d4b49cbcf2c2accb4b9786062ed8a6403b7a5aab54e",
+    "round-entry/stock-flight/score.py": "ce58dc4ea3bae7d55e840d44ea970c9c3b17efd93043bb3b3c8825ad4af77b24",
+    "maze-flower-approach/shared-arrow/ten-minutes/camera_seek.py": "a1511d854c0e851190b98600e44213bb09f2cddbe80359b30514dc98234ade9c",
+    "maze-flower-approach/shared-arrow/ten-minutes/camera_stream.py": "2739049ac9aee2d7d5ffe762e9c4733c9ac912af545a11c91fd48a367c7f305b"
+  },
+  "scripts": {
+    "test_reserve.py": "c08d12ad8f7ae0712f0aaafca6d6edc94589cdd2cc94fb2bad65e974ec17af08",
+    "record.py": "0a1ac609cc8e2641b889fcccae196f2b884464cf4565b9d2d06a95847caa6547",
+    "capture_check.py": "6f99e5ae0012bb5010511863c64770ea974c427cf6b2b82936a08ac0d4fa737f",
+    "opening-timing.patch": "75aa990727cf73827c142ccac2c705b40bb437a7f03c011e792a4f7d74d07e74"
+  },
+  "controlled_changes": {
+    "remembered": [
+      "ArrowLeft",
+      "ArrowUp"
+    ],
+    "fork_remembered": [
+      "ArrowLeft",
+      "ArrowUp"
+    ],
+    "fork_recheck": [
+      "ArrowLeft",
+      "ArrowRight"
+    ],
+    "stairs_three": [
+      "ArrowLeft",
+      "ArrowUp"
+    ],
+    "stairs_two": [
+      "ArrowLeft",
+      "ArrowUp"
+    ],
+    "stairs_one": [
+      "ArrowLeft",
+      "ArrowRight"
+    ]
+  },
+  "board": {
+    "day": "2026-12-23",
+    "salt": "selected-entry-dec23",
+    "seed": 2813565030,
+    "seconds": 600,
+    "decisions": 2999,
+    "receipts": 2998,
+    "first_changed_frame": 9652,
+    "old": "ArrowLeft",
+    "new": "ArrowUp",
+    "prior_peak": 221,
+    "minimum_peak": 238,
+    "arrival_floor": 13,
+    "minimum_charge_gain": 2,
+    "minimum_nutrients": 17
+  },
+  "transfer": {
+    "pairs": 4,
+    "seconds": 240,
+    "decisions": 1199,
+    "receipts": 1198,
+    "wins": 1,
+    "losses": 0,
+    "samples": 4,
+    "dates": "2032-01-01 plus ((comment + 89 * index) % 366) days for index 0..3",
+    "salt": "maze-retry-charge-{comment}"
+  },
+  "technical_retries": 1,
+  "errors_allowed": 0,
+  "missing_allowed": 0
+}
