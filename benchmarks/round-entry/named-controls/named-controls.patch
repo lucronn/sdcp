@@ -1,0 +1,68 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10625,12 +10625,54 @@
+     return False
+ 
+ 
++def written_button(controls):
++    """Peel complete gameplay sentences from the end, preserving the entire opening."""
++    if len(controls) > 2560:
++        return None
++    text = re.sub(r"\bspace[ -]?bar\b", "space", controls.strip())
++    declaration = SOLE_BUTTON.match(text)
++    key = None
++    if declaration:
++        key = next(v for v in declaration.groups() if v)
++        text = text[declaration.end():]
++    command = re.compile(r"(tap|press|hold|release) (?:the )?(space|enter|return|[a-z0-9])"
++                         r"(?: key)? (?:to|for) ([^.!?;\n]+)[.!;]?")
++    gestures = set()
++    legend = []
++    conflict = False
++    # A launch can itself be a gameplay gesture. Split only where the
++    # complete prefix independently describes starting with the same key.
++    for boundary in reversed(list(re.finditer(r"[.!?;\n]\s*", text))):
++        if boundary.end() == len(text):
++            continue
++        match = command.fullmatch(" ".join(text[boundary.end():].split()))
++        if not match:
++            break
++        verb, button, action = match.groups()
++        key = key or button
++        gesture = "tap" if verb == "press" else verb
++        if key != button or gesture in gestures:
++            conflict = True
++        gestures.add(gesture)
++        legend.append(f'[{verb}] {action}')
++        text = text[:boundary.end()].rstrip()
++        if round_heading(text, key) or launch_instruction(text, key):
++            if conflict:
++                return ''
++            return f'{key} is the only button. {text}\n' + '\n'.join(reversed(legend))
++        if len(legend) == 3:
++            break
++    return '' if declaration and gestures else None
++
++
+ @lru_cache(maxsize=64)
+ def labelled_button(controls):
+-    """Keep the declared button, its instructions and its labelled gameplay separate."""
++    """Keep the declared button, its instructions and its gameplay separate."""
++    if '[' not in controls:
++        controls = written_button(controls)
++        if not controls:
++            return controls
+     heading, bracket, tail = controls.partition('[')
+-    if not bracket:
+-        return None
+     heading = re.sub(r"\bspace[ -]?bar\b", "space", heading.lstrip())
+     declaration = SOLE_BUTTON.match(heading)
+     if declaration is None:
+@@ -12295,6 +12337,7 @@
+         from directed import DirectedDrag
+         self.drag = DirectedDrag()
+         self.brief = None
++        self.timing = None
+         self.first_round = None
+         self.title = None
+         self.attempt = None

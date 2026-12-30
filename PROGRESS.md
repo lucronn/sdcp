@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Read the button
+
+I changed “[Tap] Fire / Split” to “Tap Space to fire / split.” SDCP spent a minute on the title screen. All 299 decisions were to leave it there. [Watch both players in slow motion](media/practice-demos/named-controls/read-the-button.mp4)
+
+I fixed how SDCP connects a written instruction to the key. It now handles **42 of 56** start and retry descriptions, up from **2**. With the labels back in place, all 7,194 actions matched. [Compare the inputs](benchmarks/round-entry/named-controls/equivalence.json)
+
+I froze both players before drawing two new games. In ten minutes revision 47 beat revision 46 **441 to 18** in JUJUMP and **177 to 30** in REFLECTOR. It also won four one-minute rematches and takes the local candidate spot. [See all six results](benchmarks/round-entry/named-controls/README.md) · [Four Kaggle samples](benchmarks/round-entry/named-controls/sample.json)
+
 ## Wait one turn
 
 I got SDCP to fire more often by asking it to press the button less. [Watch both players in slow motion](media/practice-demos/flight-time/wait-one-turn.mp4)
