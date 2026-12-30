@@ -1,0 +1,587 @@
+{
+  "registration": "00cfce393522c79f96351262ed5b33c0c4189196ad65c1582570b9a3f2b7add1",
+  "game": "rwheel",
+  "order": [
+    "r32",
+    "r33",
+    "r389",
+    "periodic",
+    "usual"
+  ],
+  "invalid": [
+    {
+      "role": "usual",
+      "attempt": 1,
+      "reason": "ValueError",
+      "turns": 298,
+      "records": {
+        "practice.json": "d70ad4d4092da8cc3615e8c23955cbfaaf122335c00d1b7e8d4ee39986b29450",
+        "gga_run_details.json": "5e0dd55e2fc11aee1638693ced2877071fb239d121199d7216a95b12df9238cd",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "b3c5ee698168927facf511a177d46075104d23b8366b246c00464634e7d80c9a",
+        "pictures.json": "3929a7596212ba54a2ee6a11f437ee64b30c48fc6e4663fd7d9011506f69e5bd",
+        "camera-requests.jsonl": "061fc5da8a1e9d1ff17c7e1d3ea702fe221647b5ffdef04e059c4cd48e742753"
+      },
+      "log": "cfdc13e3bb8391b31e566f6555eb5dcefe66eb20a2af5ddfb640a9000d6afdba",
+      "clock": {
+        "game_s": 60.0,
+        "steps": 298,
+        "agent_errors": 0,
+        "dropped": 0,
+        "refused": 0,
+        "missed_reply_clocks": {
+          "gaps": 1,
+          "measured": 1,
+          "unavailable": 0,
+          "missed_observations": 1
+        },
+        "decision_grid": {
+          "first_frame": 4,
+          "last_frame": 1196,
+          "grid_frames": 4,
+          "observed_points": 298,
+          "unobserved_points": 1,
+          "gaps": 1,
+          "unobserved_with_timed_reply": 1,
+          "examples": [
+            {
+              "first_frame": 8,
+              "last_frame": 8,
+              "reply_received_frame": 8
+            }
+          ],
+          "missed_points": {
+            "already_rendered": 1,
+            "wall_clock_only": 0,
+            "unresolved": 0
+          },
+          "gap_receipts": [
+            {
+              "issued_frame": 4,
+              "next_frame": 12,
+              "already_rendered": 1,
+              "wall_clock_only": 0,
+              "unresolved": 0,
+              "run_frame": 8,
+              "received_frame": 8,
+              "wall_latency_s": 0.155
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "players": {
+    "r32": {
+      "notebook": "84b8f408ff66063a1bcf711d978255c5efd28121b967eb71c04bd662b8b2e082",
+      "agent": "77fb6072fa3e3ab6e846af33e60a6c30e8852aa157f6b12a12051ea73c35c7d1",
+      "seed": 3443253486,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1,
+      "calls": {
+        "skip": 299
+      },
+      "first_action": null,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "a1e4e07bb9d31f0394c0a111a746c285a9543ef7117a6144dd3274127d6ef94e",
+      "relay_ms": {
+        "median": 3.305,
+        "p95": 9.647,
+        "maximum": 40.042
+      },
+      "evidence": {
+        "practice.json": "edde0000201485ef1a49d19690a521d5ca2be57dcc221060969cf1bc6d3a9e5b",
+        "gga_run_details.json": "6fa9ad211e2941da41f8d81667ff5fdd00933f54fc8e861d55b1a5a729361a11",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "943f77e6739b7579946971443a59afcc045da5c7d3c9fd9b475ce0db479db240",
+        "pictures.json": "d21b8342070d6534d3e77aa7d557a6a7cc21576c1df577ee77ffbda9f6bb9259",
+        "camera-requests.jsonl": "68095391e669dac9ab75a26627769c52020dff4dde6818dee7394ed16dbf483a"
+      }
+    },
+    "r33": {
+      "notebook": "c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
+      "agent": "3b4ca1a398aff658328782cdc69f0bbe2ed86c11660380c9377e24c2166add1d",
+      "seed": 3443253486,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 988,
+      "calls": {
+        "press_key": 79,
+        "skip": 220
+      },
+      "first_action": 4,
+      "scores": {
+        "30": {
+          "points": 19,
+          "frame": 148,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 146,
+              "points": 12,
+              "counter": "score"
+            },
+            {
+              "frame": 148,
+              "points": 19,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 105,
+          "frame": 903,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 146,
+              "points": 12,
+              "counter": "score"
+            },
+            {
+              "frame": 148,
+              "points": 19,
+              "counter": "score"
+            },
+            {
+              "frame": 901,
+              "points": 70,
+              "counter": "score"
+            },
+            {
+              "frame": 903,
+              "points": 105,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "f190e47f9ee67e88264e1ddd372e48cb2306df971bd4a09610c2a7fe622c3cb8",
+      "relay_ms": {
+        "median": 8.465,
+        "p95": 21.806,
+        "maximum": 54.556
+      },
+      "evidence": {
+        "practice.json": "d404db3a3ec86c2bdc8a7f153dd5ad66bef2f67f1098295533347dd02162a519",
+        "gga_run_details.json": "33cd72b540723e57d2f8a83f1d5c0f4afade6fff8a290829c82d4e2b2c9d5f5a",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "f70785b8f6b04a480e3a1b1eeeed15434970b258c56d3a21ba9052d33f93e79c",
+        "pictures.json": "28756132028b703189e89534ddd95f001e6684514a200cc0c7b9722d5b751e79",
+        "camera-requests.jsonl": "c435e545617cd1680fa5a1f5ab7f75080687ae3b9481ef474b7616e9a24deceb"
+      }
+    },
+    "r389": {
+      "notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "agent": "bdf326bafb6da637d3314afc74c50253bbebd13f32c5b1e07dd1742fb31bf860",
+      "seed": 3443253486,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1,
+      "calls": {
+        "skip": 299
+      },
+      "first_action": null,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "faee67020ddfb3e034c0e15eca71a4abb239160f31492d70e86b579c2b49dbef",
+      "relay_ms": {
+        "median": 2.641,
+        "p95": 14.81,
+        "maximum": 34.863
+      },
+      "evidence": {
+        "practice.json": "4e2a3c0ebdaddd1af3d3152a35fa446250187088f42933b5754ea69ef5b7df4f",
+        "gga_run_details.json": "c167f2cef192568f72169d4c047136fb8996bea16428315544a274ef817324eb",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "135251c37bde84f8730d87f5d69e91e363821fd8aed239d53887f5e905dcdfb2",
+        "pictures.json": "d21b8342070d6534d3e77aa7d557a6a7cc21576c1df577ee77ffbda9f6bb9259",
+        "camera-requests.jsonl": "3bcb878cc3464d29a217e7b413055390a6cdbcafc69e3a39ad3b52dfc0efa560"
+      }
+    },
+    "periodic": {
+      "notebook": "4513e4701a60cff6b2d5a4b3d95e1e5c3c87a61aa9656c5e595d158a82a72dd6",
+      "agent": "303b96da95ef0cf08237273921eb0e67554cb8153550352c62df0a4e445f5d0d",
+      "seed": 3443253486,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 999,
+      "calls": {
+        "press_key": 150,
+        "skip": 149
+      },
+      "first_action": 4,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 1,
+          "frame": 673,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 673,
+              "points": 1,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "1077ec4f82612b066db761c1c8513d48d61100f9761070003a13908a4d9ead34",
+      "relay_ms": {
+        "median": 2.431,
+        "p95": 9.115,
+        "maximum": 58.09
+      },
+      "evidence": {
+        "practice.json": "8c60398909fe76e94ed69cf6abb38caf3f2dce85aa9e797fb8b244b6004ff3fa",
+        "gga_run_details.json": "5bc92d4e19f4188b401ee421bf41035f1ed47939e5a562f631f57f37cf74be97",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "bf4ec74c15c9d7e17ab9001ac8dcedc7b001519b530ea591ccb9ea2af52fa4fc",
+        "pictures.json": "4f93170a9a8a0d3281039b9de9163348f3cb0a5183c8ec5f5296c3bee58e545d",
+        "camera-requests.jsonl": "921b60d7bf8eda5f2496abfbabd89a86afabeff4a496370a7b263296c8f1c923"
+      }
+    },
+    "usual": {
+      "notebook": "c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
+      "agent": "3b4ca1a398aff658328782cdc69f0bbe2ed86c11660380c9377e24c2166add1d",
+      "seed": 3443253486,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 988,
+      "calls": {
+        "press_key": 79,
+        "skip": 220
+      },
+      "first_action": 4,
+      "scores": {
+        "30": {
+          "points": 19,
+          "frame": 148,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 146,
+              "points": 12,
+              "counter": "score"
+            },
+            {
+              "frame": 148,
+              "points": 19,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 105,
+          "frame": 903,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 146,
+              "points": 12,
+              "counter": "score"
+            },
+            {
+              "frame": 148,
+              "points": 19,
+              "counter": "score"
+            },
+            {
+              "frame": 901,
+              "points": 70,
+              "counter": "score"
+            },
+            {
+              "frame": 903,
+              "points": 105,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "d90dfcdfa91747ce0027f6e54dea02e189a797e3e96f3a9fae3984274e93271d",
+      "relay_ms": {
+        "median": 6.398,
+        "p95": 16.907,
+        "maximum": 30.261
+      },
+      "evidence": {
+        "practice.json": "48000e7dae968ad571cbbe6fde2a86e642e0953a0fc4d158bbc44a2e82bd0b59",
+        "gga_run_details.json": "200605ccd9fdf6cc976b3c55cfe1443f2459205d0e225b78d057f30e1217bb45",
+        "submission.parquet": "a3ea20e9662764857ef6b2d7e9f339283e1e3179c28baa19314e0cb7a8ae6e52",
+        "turns.jsonl": "8b882bb40a8568e8613af080ea204d3b5a04e7d1c1f59553675b224d81bd5aff",
+        "pictures.json": "66ce8602cb7145696405bd9e164ab7adf826f95f1be6f64328a97a77260571df",
+        "camera-requests.jsonl": "37b78edd6b23dfc3e3a84dd41768a4c94322fc67807e80a61bff9fd3d4a032fd"
+      }
+    }
+  },
+  "comparisons": {
+    "r32-r33": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r32-r389": {
+      "first_difference": null,
+      "matched_pictures": 1196,
+      "first_exact_difference": null
+    },
+    "r32-periodic": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r32-usual": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r33-r389": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "after": [
+        "skip",
+        {}
+      ]
+    },
+    "r33-periodic": {
+      "first_difference": 12,
+      "matched_pictures": 16,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r33-usual": {
+      "first_difference": null,
+      "matched_pictures": 1196,
+      "first_exact_difference": null
+    },
+    "r389-periodic": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r389-usual": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "periodic-usual": {
+      "first_difference": 12,
+      "matched_pictures": 16,
+      "first_exact_difference": 4,
+      "before": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "after": [
+        "skip",
+        {}
+      ]
+    }
+  },
+  "actions_sha256": {
+    "r32": "39564f2992dc4023a6cf1229870a1fd8a88404ecc0a4fa91b9d2036252694fe9",
+    "r33": "dad450c3b70303140e580d8828bedfb1edd6283e40362521ce0493693d7001d6",
+    "r389": "39564f2992dc4023a6cf1229870a1fd8a88404ecc0a4fa91b9d2036252694fe9",
+    "periodic": "3cf0153128ce0100b827b382ae4442d7c93cbfa8f2597f301edd72acb63d5419",
+    "usual": "dad450c3b70303140e580d8828bedfb1edd6283e40362521ce0493693d7001d6"
+  },
+  "archive": {
+    "sha256": "168a56f2aa74a05d2e3fa8eae2a60b245f93e68c32e5818de0fadcb4ccd4ecc0",
+    "bytes": 8976784,
+    "pictures": 1979,
+    "roles": 5
+  }
+}

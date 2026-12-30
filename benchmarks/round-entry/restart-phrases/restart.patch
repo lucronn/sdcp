@@ -1,0 +1,209 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10496,12 +10496,67 @@
+     return plan[0] if plan else None
+ 
+ 
++def round_replay(controls):
++    """Resolve another press of the launch key at the end of a round."""
++    if "?" in controls or re.search(r"\b(?:any\s+key|default|settings|menu)\b", controls):
++        return controls
++    if not re.search(r"\b(?:again|restart\w*|retry|another|over|ends?|dying|losing|lose|die|loss|death)\b", controls):
++        return controls
++
++    # Match a complete launch and replay, keeping the surrounding instructions
++    # intact so the caller can reject extra bindings and other restrictions.
++    joined = re.sub(r",\s+", ", ", controls)
++    parts = re.split(r"([.!;\n]+|(?=\[(?:tap|press|hold|release)\]))", joined)
++    for i in range(0, len(parts), 2):
++        text = " ".join(parts[i].split())
++        if not re.search(r"\b(?:start|begin|launch|play)s?\b", text):
++            continue
++        clauses = re.split(r",? (?:and,? (?:then )?|then |or (?=retry|restart|play again|try again))"
++                           r"|, (?=(?:after|when|again)\b|(?:space|enter|return|[a-z0-9]) to )", text, maxsplit=1)
++        if len(clauses) == 2:
++            opening, replay = clauses
++            last = i
++        elif i + 2 < len(parts):
++            opening, replay = text, " ".join(parts[i + 2].split())
++            last = i + 2
++        else:
++            continue
++        key, _ = round_binding(opening)
++        if not key:
++            continue
++        key = "return" if key == "Enter" and "return" in opening else key.lower()
++        if replay_with_key(replay, key, shared=last == i):
++            parts[i:last + 1] = [f"press {key} to start or retry"]
++            return "".join(parts)
++    return controls
++
++
++def replay_with_key(text, key, *, shared):
++    """A repeated gesture needs either an explicit retry or a game-end event."""
++    end = (r"(?:(?:after|on|upon|at) (?:dying|losing|a loss|death|game over|(?:the )?game over screen)"
++           r"|(?:once|after|when|if) (?:you (?:die|lose)|(?:the |your |a )?(?:game|round|run) (?:ends|is over)))")
++    event = re.fullmatch(end + r",? (.+)", text) or re.fullmatch(r"(.+?) " + end, text)
++    if event:
++        text = event[1]
++    button = rf"(?:(?:the )?{key}(?: key)?|the same (?:key|button)|it)"
++    press = rf"(?:press|tap|hit|push|use) (?:{button}(?: again)?|again)"
++    replay = (r"(?:retry|restart(?: (?:it|the game))?|try again|play again|start over"
++              r"|(?:start|begin|play) (?:another|a new) (?:round|game|run))")
++    if shared and re.fullmatch(rf"(?:to )?{replay}", text):
++        return True
++    if event and re.fullmatch(rf"(?:again|{press}|{button} again|(?:{key} )?restarts (?:it|the game))", text):
++        return True
++    return bool(re.fullmatch(rf"(?:(?:{press}|{button}) to {replay}|(?:to )?{replay},? (?:with {button}|{press}))", text))
++
++
+ @lru_cache(maxsize=32)
+ def single_key_plan(controls, goal):
+     """Require one binding for entry, a repeatable play action and a fresh attempt."""
++    controls = re.sub(r"\bspace[ -]?bar\b", "space", controls)
++    original = controls
++    controls = round_replay(original)
+     if not re.search(r"\b(?:retry|restart|try again|play again)\b", controls):
+         return None
+-    controls = re.sub(r"\bspace[ -]?bar\b", "space", controls)
+     text = controls + " " + goal
+     if re.search(r"\b(?:cannot|not|no|never|disabled|except|instead|unless|only once|once only|only (?:after|at)|"
+                  r"if|wait|when|until|before|after (?!game over\b)|while|provided|forbidden|"
+@@ -10583,6 +10638,8 @@
+                 return None
+     if len(keys) != 1 or set(functions) != {"start", "retry"} or not gestures:
+         return None
++    if controls != original and len(functions) != 2:
++        return None
+     if "release" in gestures and "hold" not in gestures:
+         return None
+     key, = keys
+@@ -11030,6 +11087,50 @@
+         return len(seen) - 1
+ 
+ 
++def jump_marker(jpeg, ink=None):
++    """Follow one compact patch of color against its local row background."""
++    from thrust_flight import field_bounds
++
++    if np is None:
++        return None
++    view = game_thumbnail(jpeg, 224)
++    field = np.asarray(view.crop(field_bounds(view)), dtype=np.int16)
++    height, width = field.shape[:2]
++    area = field[height // 5:height * 7 // 8]
++    sky = np.median(area[:, ::3], axis=1)[:, None, :]
++    mask = (np.abs(area - sky).max(axis=2) > 58) & (np.ptp(area, axis=2) > 70)
++    if ink is not None:
++        mask &= np.abs(area - ink).max(axis=2) < 50
++    rows, cols = np.nonzero(mask)
++    if (len(cols) < 8 or np.ptp(cols) >= width / 6 or np.ptp(rows) >= height / 6):
++        return None
++    color = np.median(area[mask], axis=0) if ink is None else ink
++    return float(np.median(cols)) / width, color
++
++
++class JumpReturn:
++    """Delay a first hold until a visible mover has nearly retraced its path."""
++
++    def __init__(self):
++        self.marker = None
++        self.excursion = 0.0
++
++    def waiting(self, image, age):
++        if self.marker is None:
++            self.marker = jump_marker(image)
++            return self.marker is not None
++        origin, color = self.marker
++        current = jump_marker(image, color)
++        if current is None or age >= 100:
++            return False
++        offset = current[0] - origin
++        if abs(offset) > abs(self.excursion):
++            self.excursion = offset
++        if abs(self.excursion) < 0.12:
++            return age < 20
++        return offset / self.excursion > 0.3
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+ 
+@@ -11039,6 +11140,8 @@
+         self.key = key
+         self.scoring = score_objective(goal)
+         self.paired = paired if self.scoring else None
++        self.scoreless_jumps = self.paired == "jump"
++        self.returning = None
+         self.first_release = None
+         self.repeat_opening = False
+         self.strip = self.points = self.number = None
+@@ -11135,6 +11238,9 @@
+                 view = source.convert("L").resize((160, 100), Image.Resampling.BOX)
+             frame = round(seconds * 20)
+             number = self.strip.read(jpeg) if self.strip else None
++            # An unreadable digit also ends the evidence for an all-zero opening.
++            if number != 0:
++                self.scoreless_jumps = False
+             if self.points and frame > self.launch:
+                 self.points.observe(frame, number)
+             if self.stamp is not None:
+@@ -11223,7 +11329,18 @@
+                     self.scores[rhythm] = max(self.scores.get(rhythm, 0), points)
+                 self.count += 1
+                 self.pending = None
+-            self.plan = self.choose()
++            # Try a new duration only after two different completed tap rhythms
++            # and a clean restart. Stop probing as soon as points appear.
++            probes = ((16, 8), (32, 26), (48, 44))
++            if (self.scoreless_jumps and self.attempts == self.count and 2 <= self.count < 2 + len(probes)
++                    and self.history[0][0] != self.history[1][0] and not busy
++                    and frame == self.launch + 4 and self.at_delivery == 0):
++                self.plan = probes[self.count - 2]
++            else:
++                self.plan = self.choose()
++            if self.scoreless_jumps:
++                self.first_release = None
++            self.returning = JumpReturn() if self.paired == "jump" and self.plan[1] > 2 else None
+             self.attempts += 1
+             if self.lift:
+                 self.lift.reset()
+@@ -11233,7 +11350,7 @@
+             self.played = self.plan == self.RELEASED
+         if changed:
+             self.last_change = changed[-1]
+-        correct = self.lift.observe(obs.image, frame) if self.lift and changed else None
++        correct = self.lift.observe(obs.image, frame) if self.lift and changed and self.plan[1] == 2 else None
+         if busy:
+             return
+         quiet = frame - self.last_change
+@@ -11251,6 +11368,8 @@
+             # the next accepted press is followed by fresh moving pictures.
+             # An interval longer than the entire attempt earns no credit.
+             # Still try a different rhythm on the next confirmed restart.
++            if self.scoreless_jumps and (self.first_release is None or self.first_release >= self.last_change):
++                self.scoreless_jumps = False
+             duration = self.last_change - self.launch if self.played else 0
+             points = self.points.peak if self.points and self.played else None
+             # Both readings of the new peak must follow the first gameplay release.
+@@ -11272,6 +11391,10 @@
+             correct = shot_alignment(obs)
+         due = frame >= self.due if correct is None else correct
+         if quiet <= 4 and due:
++            if self.returning:
++                if self.returning.waiting(obs.image, frame - self.launch):
++                    return
++                self.returning = None
+             self.played = True
+             interval, hold = self.plan
+             self.due = frame + interval
+@@ -11309,7 +11432,8 @@
+         if self.strip and self.plan is None:
+             self.points = AttemptScore()
+         self.press = obs.frame + 4, obs.frame + 4 + hold
+-        if self.paired == "release" and self.plan == (8, 2) and self.first_release is None:
++        if self.plan and self.first_release is None and (
++                self.scoreless_jumps or (self.paired == "release" and self.plan == (8, 2))):
+             self.first_release = self.press[1]
+         self.previous = "press_key"
+         return "press_key", {"key": self.key, "hold_ms": hold * 50}

@@ -1,0 +1,593 @@
+{
+  "registration": "00cfce393522c79f96351262ed5b33c0c4189196ad65c1582570b9a3f2b7add1",
+  "game": "parking",
+  "order": [
+    "periodic",
+    "usual",
+    "r32",
+    "r33",
+    "r389"
+  ],
+  "invalid": [
+    {
+      "role": "usual",
+      "attempt": 1,
+      "reason": "ValueError",
+      "turns": 298,
+      "records": {
+        "practice.json": "4580d8a17882262d8ad97193a0600be76326f2014cd97f7d9c7a055e8aac7c8c",
+        "gga_run_details.json": "0f267c500816ffb3f43ad5bb8ab51144dc2431f8fb2344ae61977ab550acdfe1",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "527e4b4194c8cbdfdd92ff718fa17b920fe6b1704bb4c65ab1f0a9c9e7ca0f16",
+        "pictures.json": "c4455514770cb43b1b82baa2d29d371104564ca12db1f3d10e0f19b482f4db0e",
+        "camera-requests.jsonl": "8f3700dcf9ff2689da313ae82886e5233f2fe5980d87a1b9e540d18068f8639c"
+      },
+      "log": "320a081d2b087ca7c8a93436444bae0e87e948927614c24f550c3d5643463b3d",
+      "clock": {
+        "game_s": 60.0,
+        "steps": 298,
+        "agent_errors": 0,
+        "dropped": 0,
+        "refused": 0,
+        "missed_reply_clocks": {
+          "gaps": 1,
+          "measured": 1,
+          "unavailable": 0,
+          "missed_observations": 1
+        },
+        "decision_grid": {
+          "first_frame": 4,
+          "last_frame": 1196,
+          "grid_frames": 4,
+          "observed_points": 298,
+          "unobserved_points": 1,
+          "gaps": 1,
+          "unobserved_with_timed_reply": 1,
+          "examples": [
+            {
+              "first_frame": 1092,
+              "last_frame": 1092,
+              "reply_received_frame": 1092
+            }
+          ],
+          "missed_points": {
+            "already_rendered": 0,
+            "wall_clock_only": 1,
+            "unresolved": 0
+          },
+          "gap_receipts": [
+            {
+              "issued_frame": 1088,
+              "next_frame": 1096,
+              "already_rendered": 0,
+              "wall_clock_only": 1,
+              "unresolved": 0,
+              "handout_frame_range": [
+                1089,
+                1089
+              ],
+              "wall_limit_ms_range": [
+                150.0,
+                150.0
+              ],
+              "run_frame": 1090,
+              "received_frame": 1092,
+              "wall_latency_s": 0.198
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "players": {
+    "r32": {
+      "notebook": "84b8f408ff66063a1bcf711d978255c5efd28121b967eb71c04bd662b8b2e082",
+      "agent": "77fb6072fa3e3ab6e846af33e60a6c30e8852aa157f6b12a12051ea73c35c7d1",
+      "seed": 4112022704,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1,
+      "calls": {
+        "skip": 299
+      },
+      "first_action": null,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "d9f656139fb4cb3632c3438ca9c1707062f8982d551f63c770068fc8f8504dec",
+      "relay_ms": {
+        "median": 2.489,
+        "p95": 7.662,
+        "maximum": 32.539
+      },
+      "evidence": {
+        "practice.json": "2e9686dd5293967b5e2e7eb3b8a0ed0ac697520d8a26a88eb807dab3ee6ce155",
+        "gga_run_details.json": "a5abc74185e722d4e6d045482971f7d5c9361d75cb8e878c7681e015f11be1b9",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "e17860fb5397db07a95a8e0f0a76380a575967efadbd029e3fb49a2dd771087f",
+        "pictures.json": "21a38450ee4cf17adc8456ad6d4f69009ebfb151a2de9e30e64ca67a3620ef73",
+        "camera-requests.jsonl": "fcb6c5da1922bfefae96981ac090c5822b54e5591422653990f644ce3fd98b6b"
+      }
+    },
+    "r33": {
+      "notebook": "c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
+      "agent": "3b4ca1a398aff658328782cdc69f0bbe2ed86c11660380c9377e24c2166add1d",
+      "seed": 4112022704,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1,
+      "calls": {
+        "skip": 299
+      },
+      "first_action": null,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "5ffb39c9e9a38e4d092440a06bf42d31a5c118880f58dc03c422df2f32cbb364",
+      "relay_ms": {
+        "median": 2.534,
+        "p95": 5.718,
+        "maximum": 33.435
+      },
+      "evidence": {
+        "practice.json": "bf2ca169720dbfcd4ec1809edbe33c046737d2eeb32f9ef4c72ee550816f4ee0",
+        "gga_run_details.json": "926d8a2b6b13521c0e334e64ff97105998edfc1756b3dfd01b73ed060fe40f38",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "d0d5b711a339681efac7a3e5e5dc245de2ca8f9eb6a50ad7105a28a482ca2a98",
+        "pictures.json": "21a38450ee4cf17adc8456ad6d4f69009ebfb151a2de9e30e64ca67a3620ef73",
+        "camera-requests.jsonl": "b61980a4fc8a7041e865f71ef282bbaf0a142d4f4d57fcf385d9e0ac43990990"
+      }
+    },
+    "r389": {
+      "notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "agent": "bdf326bafb6da637d3314afc74c50253bbebd13f32c5b1e07dd1742fb31bf860",
+      "seed": 4112022704,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1,
+      "calls": {
+        "skip": 299
+      },
+      "first_action": null,
+      "scores": {
+        "30": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 0,
+          "frame": 2,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "fb4bf7d37b6cf4115e29cab60c66e8929e41ca06a10300bcc0d99cfabac5b5b2",
+      "relay_ms": {
+        "median": 2.825,
+        "p95": 8.56,
+        "maximum": 44.357
+      },
+      "evidence": {
+        "practice.json": "dbf376bbb43e61e5281547e5aa7a12f8e32f6e0b83c3673871ad89c9057722c0",
+        "gga_run_details.json": "042cb447cd2a64f8cebce0ea13967e9bd6fb0ff1b8a26b111eae59702925cf96",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "3cdaf4d29ef337882c724b632651992caa171e2b04a0d41099e80cce09a5a93e",
+        "pictures.json": "21a38450ee4cf17adc8456ad6d4f69009ebfb151a2de9e30e64ca67a3620ef73",
+        "camera-requests.jsonl": "0e4b4f0769426f4a7e9d85f2b38ee79e6915f40a6934a885238158cad89b5aeb"
+      }
+    },
+    "periodic": {
+      "notebook": "4513e4701a60cff6b2d5a4b3d95e1e5c3c87a61aa9656c5e595d158a82a72dd6",
+      "agent": "303b96da95ef0cf08237273921eb0e67554cb8153550352c62df0a4e445f5d0d",
+      "seed": 4112022704,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1159,
+      "calls": {
+        "press_key": 150,
+        "skip": 149
+      },
+      "first_action": 4,
+      "scores": {
+        "30": {
+          "points": 4,
+          "frame": 588,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 167,
+              "points": 1,
+              "counter": "score"
+            },
+            {
+              "frame": 247,
+              "points": 3,
+              "counter": "score"
+            },
+            {
+              "frame": 588,
+              "points": 4,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 4,
+          "frame": 588,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 167,
+              "points": 1,
+              "counter": "score"
+            },
+            {
+              "frame": 247,
+              "points": 3,
+              "counter": "score"
+            },
+            {
+              "frame": 588,
+              "points": 4,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "f0473a3cae8b8b01ace6b9488d29ccf226b69b663e0e7f6f8e7d7464e7fbd831",
+      "relay_ms": {
+        "median": 5.031,
+        "p95": 20.825,
+        "maximum": 44.735
+      },
+      "evidence": {
+        "practice.json": "24413e8436e860b06699c9335232208d7e4cf989b6f3d4ea77fb6aa18dfb6b21",
+        "gga_run_details.json": "9acd130c52f89acad191d9e166cb0958b2612c8f857caf764dd9228ebadf36a4",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "a805ee7638dc9997fd3844dd8299aa8c5db3831468cf217689ef249755897036",
+        "pictures.json": "7817ee0e82d46b2bdc1c6e28688eb3b038f8d931e6c39e1f496b0e7611729f84",
+        "camera-requests.jsonl": "e629143532a8f475f7f4e4784daa9f639b301587630892ec746bd110021ddb0c"
+      }
+    },
+    "usual": {
+      "notebook": "c81683654d1c15579ee4da5d97fe278567c49f8eb1f013a2d2bc00ad79938546",
+      "agent": "3b4ca1a398aff658328782cdc69f0bbe2ed86c11660380c9377e24c2166add1d",
+      "seed": 4112022704,
+      "steps": 299,
+      "receipts": 298,
+      "pictures": 1196,
+      "distinct": 1108,
+      "calls": {
+        "press_key": 118,
+        "skip": 181
+      },
+      "first_action": 4,
+      "scores": {
+        "30": {
+          "points": 4,
+          "frame": 588,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 167,
+              "points": 1,
+              "counter": "score"
+            },
+            {
+              "frame": 247,
+              "points": 3,
+              "counter": "score"
+            },
+            {
+              "frame": 588,
+              "points": 4,
+              "counter": "score"
+            }
+          ]
+        },
+        "60": {
+          "points": 30,
+          "frame": 1099,
+          "source": "score",
+          "unconfirmed_peak": null,
+          "unread": 0,
+          "records": [
+            {
+              "frame": 2,
+              "points": 0,
+              "counter": "score"
+            },
+            {
+              "frame": 167,
+              "points": 1,
+              "counter": "score"
+            },
+            {
+              "frame": 247,
+              "points": 3,
+              "counter": "score"
+            },
+            {
+              "frame": 588,
+              "points": 4,
+              "counter": "score"
+            },
+            {
+              "frame": 1046,
+              "points": 10,
+              "counter": "score"
+            },
+            {
+              "frame": 1094,
+              "points": 20,
+              "counter": "score"
+            },
+            {
+              "frame": 1099,
+              "points": 30,
+              "counter": "score"
+            }
+          ]
+        }
+      },
+      "browser": "148.0.7778.96",
+      "ordered_requests": "7f1ea95f165a9c3e199b836ae726d933ff0424069d4d16d7fa2d1ed4e851b7a9",
+      "relay_ms": {
+        "median": 8.193,
+        "p95": 22.916,
+        "maximum": 31.852
+      },
+      "evidence": {
+        "practice.json": "4c1ada10464767a67b773deb8cda8ee6633e0fc75278b7ff08d89a4cda361a57",
+        "gga_run_details.json": "05bf80cac1107b409ace7d9ec803e1f0bbead30bc1e8398597a26a99ea146cb1",
+        "submission.parquet": "b9deac905ad7f2ebcfe644041889963647ed2b6b15461ad52b786c8f783332be",
+        "turns.jsonl": "3b8a92ff992df85c655282f1801a0764fe28ed21f78a338f2e5acfec12a4f430",
+        "pictures.json": "a52d1d9b2abe34d1f8440c655edca715cda12debb0f37dbc2f1209cebbfedfff",
+        "camera-requests.jsonl": "7da70a99b981eeace4cf80e1054a5f76928f2df9796f181f04ef213bdcee4db8"
+      }
+    }
+  },
+  "comparisons": {
+    "r32-r33": {
+      "first_difference": null,
+      "matched_pictures": 1196,
+      "first_exact_difference": null
+    },
+    "r32-r389": {
+      "first_difference": null,
+      "matched_pictures": 1196,
+      "first_exact_difference": null
+    },
+    "r32-periodic": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r32-usual": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r33-r389": {
+      "first_difference": null,
+      "matched_pictures": 1196,
+      "first_exact_difference": null
+    },
+    "r33-periodic": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r33-usual": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r389-periodic": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "r389-usual": {
+      "first_difference": 4,
+      "matched_pictures": 8,
+      "first_exact_difference": 4,
+      "before": [
+        "skip",
+        {}
+      ],
+      "after": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ]
+    },
+    "periodic-usual": {
+      "first_difference": 796,
+      "matched_pictures": 800,
+      "first_exact_difference": 4,
+      "before": [
+        "press_key",
+        {
+          "hold_ms": 100,
+          "key": "Space"
+        }
+      ],
+      "after": [
+        "skip",
+        {}
+      ]
+    }
+  },
+  "actions_sha256": {
+    "r32": "39564f2992dc4023a6cf1229870a1fd8a88404ecc0a4fa91b9d2036252694fe9",
+    "r33": "39564f2992dc4023a6cf1229870a1fd8a88404ecc0a4fa91b9d2036252694fe9",
+    "r389": "39564f2992dc4023a6cf1229870a1fd8a88404ecc0a4fa91b9d2036252694fe9",
+    "periodic": "3cf0153128ce0100b827b382ae4442d7c93cbfa8f2597f301edd72acb63d5419",
+    "usual": "47a58c49c1d0e64ec5eb10c0fd2d8f4b0806513f4e5f3591dc0517b05135d290"
+  },
+  "archive": {
+    "sha256": "66c71ae74c201d9e029f50195f697ae56de8fad534617fd1a9e472685cc30911",
+    "bytes": 6843752,
+    "pictures": 1478,
+    "roles": 5
+  }
+}

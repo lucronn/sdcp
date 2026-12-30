@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I taught it to wait for the swing
+
+In AERIALBAR, SDCP tried six different gaps between taps. After 63 presses it had zero points. The game said “Hold” to fly.
+
+I tried holding the button. Still zero.
+
+Then I let SDCP watch the blue acrobat and wait for the swing back. It tried the same 400 ms press 3.2 seconds later, scored **38 points** and immediately died. [Watch the slow replay](media/practice-demos/restart-phrases/watch-the-swing.mp4) · [Timing comparison](benchmarks/round-entry/restart-phrases/timing.json)
+
+To see if it actually read the score, I changed one digit in one picture. All 101 earlier moves matched. A six made it keep tapping. A zero made it wait. [Score experiment](benchmarks/round-entry/restart-phrases/intervene.json) · [Sixteen familiar games](benchmarks/round-entry/restart-phrases/comparison.json)
+
+I froze revision 33 and drew twelve new games. It scored on **10 of 12** with the usual instructions and **5 of 12** when I changed how I said “play again”. I’d aimed for six. It beat my last ranked player on five games and tied on seven. A timer beat it six times. [All twelve first attempts](benchmarks/round-entry/restart-phrases/transfer/summary.json) · [How to reproduce them](benchmarks/round-entry/restart-phrases/README.md)
+
+I fine-tuned a small model on Colab to read the controls. It recognized **15 of 24** valid instructions. My old reader recognized two. Between them they also accepted two of the 24 instructions they should have rejected. I kept the model out of the player. [Open in Colab](https://colab.research.google.com/github/lucronn/sdcp/blob/main/benchmarks/round-entry/control-reader/train.ipynb) · [How I tested it](benchmarks/round-entry/control-reader/README.md) · [All 48 decisions](benchmarks/round-entry/control-reader/results.json)
+
 ## I lost to a timer
 
 I gave my AI one button. It lost 29–8 to a timer.

@@ -29,9 +29,17 @@ def recheck(args):
     reference = RELEASES["r28"]
     if successor:
         reference = CANDIDATE
-        if build["previous"] != reference:
-            parent = study / "combined/build.json"
-            assert digest(parent) == "f17f4bf4ba6b56ab1dee8a21e836619391e1446097bfd1d50cf15f42900a39bf"
+        parents = (
+            ("combined", "f17f4bf4ba6b56ab1dee8a21e836619391e1446097bfd1d50cf15f42900a39bf"),
+            ("paired-controls", "9241e5f8ebda6d8c719bd424bbe42841b7a85c4a38be57d31277363c635d3094"),
+            ("release-label", "7d148ead17fe2f98a458b6a07a953eb3f32ae65e3472ac8dd97c183287809fcd"),
+        )
+        for family, pin in parents:
+            if build["previous"] == reference:
+                break
+            parent = study / family / "build.json"
+            assert digest(parent) == pin
+            assert read(parent)["previous"] == reference
             reference = read(parent)["notebook"]
         assert build["previous"] == reference
     expected = successor or CANDIDATE
@@ -75,7 +83,7 @@ def recheck(args):
 if __name__ == "__main__":
     parser = ArgumentParser(description=__doc__)
     parser.add_argument("--release-only", action="store_true", help="Replay the original release before uploading")
-    parser.add_argument("--successor", help="Expected notebook SHA-256 for a successor to revision 29 or 30")
+    parser.add_argument("--successor", help="Expected notebook SHA-256 for a successor to revisions 29–32")
     for name in ("root", "benchmarks", "kit", "source", "r19", "r24", "before", "notebook", "current", "r29"):
         parser.add_argument(name, type=lambda path: Path(path).resolve())
     if not (__debug__ and sys.flags.isolated and sys.dont_write_bytecode):

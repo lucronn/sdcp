@@ -18,6 +18,8 @@ PARENTS = {
                  "f17f4bf4ba6b56ab1dee8a21e836619391e1446097bfd1d50cf15f42900a39bf"),
     "paired-controls": ("cf0156ab44feef663d4ce5d7fdcbcad71ebca372c1042f531f4353a16fb05ea3",
                         "9241e5f8ebda6d8c719bd424bbe42841b7a85c4a38be57d31277363c635d3094"),
+    "release-label": ("84b8f408ff66063a1bcf711d978255c5efd28121b967eb71c04bd662b8b2e082",
+                      "7d148ead17fe2f98a458b6a07a953eb3f32ae65e3472ac8dd97c183287809fcd"),
 }
 
 
