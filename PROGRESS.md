@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A minute is a long time to press Space briefly
+
+“Press Space briefly to start playing.” Revision 50 spent a minute considering it. Revision 56 pressed Space for **100 milliseconds** on the first try. [Watch both starts at half speed](media/practice-demos/short-press/a-brief-press.mp4) · [Check the frames and actions](benchmarks/round-entry/short-press/film.json)
+
+I fixed two starts that failed last time. SDCP scored **5** and **41**. With a new instruction it went from **0 to 104** in DIVARR. Three ties, including one game where both players watched the title screen. [Compare all six games](benchmarks/round-entry/short-press/README.md)
+
+The new reader understood **24 of 30** fresh instructions, up from 16. I set the cutoff at 25 before the test. Revision 50 stays selected. The public Kaggle estimate is **0.1625** with low confidence. [Selection result](benchmarks/round-entry/short-press/outcome.json) · [Check the estimate](benchmarks/round-entry/short-press/estimate.json)
+
 ## I taught it five more ways to press Space
 
 I gave SDCP 30 new ways to start a game. It understood **25**, up from 20. Then I ran six games. Both versions started the same four. The other two got a minute each to admire the title screen. [See the instructions and scores](benchmarks/round-entry/repeated-controls/README.md)
