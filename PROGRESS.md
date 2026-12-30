@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four frames after a late jump
+
+At 30 seconds, revision 49 was winning all six tests. I made the tactical error of running them for a minute. [Watch the comparison and the final scores](media/practice-demos/takeoff/four-frames-late.mp4)
+
+I delayed one key press. Revision 49 uses four pictures to work out which way the block was moving before the key took effect. With a quarter-second delay, that took the score from **462 to 1,234**. [See what it measured](benchmarks/round-entry/takeoff/takeoff.json)
+
+At a minute it had won three of the four familiar timings and lost both new ones. Under the ordinary clock both players reached **1,775** in ten minutes. I kept **revision 48** as the local candidate. [All results and the selection rules](benchmarks/round-entry/takeoff/README.md) · [Scoreboards](benchmarks/round-entry/takeoff/scores.png) · [Four Kaggle samples](benchmarks/round-entry/takeoff/sample.json)
+
 ## Turn in midair
 
 I checked 446 jumps. Every press of Space turned the block around. This explained how SDCP kept missing platforms it was heading straight for. [Watch both players in slow motion](media/practice-demos/landing/turn-in-midair.mp4)

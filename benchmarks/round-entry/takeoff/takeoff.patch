@@ -1,0 +1,87 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11138,8 +11138,26 @@
+         self.turns = 0
+         self.steer = False
+         self.takeoff = None
+-
+-    def observe(self, jpeg, frame, press):
++        self.estimated = False
++
++    def reacquire(self, frames, view):
++        """Estimate motion before a late key takes effect from this packet alone."""
++        if len(frames) != 4 or view.supported():
++            return
++        track = [JumpField.read(image) for _, image in frames[:-1]]
++        if any(not p or p.color != view.color or p.supported() for p in track):
++            return
++        track.append(view)
++        speed = (view.x - track[0].x) / 3
++        consistent = all(abs(b.x - a.x - speed) < .005 for a, b in zip(track, track[1:]))
++        if consistent and .022 < abs(speed) * 4 < .065:
++            # Airborne already. Treat the unobserved launch as one jump
++            # until the next ledge lets us count from a known takeoff.
++            self.estimated = True
++            self.speed = speed
++            self.turns = 1
++
++    def observe(self, jpeg, frame, press, frames=()):
+         view = JumpField.read(jpeg)
+         previous = self.previous
+         self.previous = (frame, view) if view else None
+@@ -11148,6 +11166,9 @@
+             self.steer = False
+             self.turns = 0
+             self.takeoff = None
++            self.estimated = False
++            if view and previous and frame > previous[0] + 4 and press and press[0] == frame:
++                self.reacquire(frames, view)
+             return None
+         old = previous[1]
+         dx = view.x - old.x
+@@ -11162,11 +11183,14 @@
+                 self.steer = True
+         elif .022 < abs(dx) < .065:
+             self.speed = dx / 4
++        # A late input can interrupt steering just before a landing.
++        # Ground contact still restores lift for the next jump.
++        if abs(dx) < .01 and view.supported():
++            self.turns = 0
++            self.estimated = False
++            return view.foot > .16 if self.steer else None
+         if not self.steer:
+             return None
+-        if view.supported() and abs(dx) < .01:
+-            self.turns = 0
+-            return view.foot > .16
+         if abs(dx) < .006 or abs(dx) > .07 or not self.turns:
+             return None
+         speed = abs(self.speed) if dx > 0 else -abs(self.speed)
+@@ -11196,12 +11220,16 @@
+                 if support is not None:
+                     # Prefer a higher landing, then a shorter flight. A
+                     # collision ends this trajectory and replenishes lift.
+-                    offer = support + .004 * t, t, after > 0 and delay == lead
++                    # While lift is uncertain, break ties toward open space.
++                    # Its press reverses the direction of arrival.
++                    next_speed = speed if after else -speed
++                    outward = self.estimated and (x - .5) * next_speed > 0
++                    offer = support + .004 * t, t, outward, after > 0 and delay == lead
+                     if best is None or offer < best:
+                         best = offer
+                     break
+         if best:
+-            return best[2]
++            return best[3]
+         edge = view.x + (lead + 4) * speed
+         return not .03 < edge < .97 or vertical + gravity * lead > 0
+ 
+@@ -12229,7 +12257,7 @@
+             self.last_change = changed[-1]
+         correct = self.lift.observe(obs.image, frame) if self.lift and changed and self.plan[1] == 2 else None
+         if self.platform and changed and self.plan[1] == 2:
+-            steer = self.platform.observe(obs.image, frame, self.press)
++            steer = self.platform.observe(obs.image, frame, self.press, obs.frames)
+             if steer is not None:
+                 correct = steer
+         if busy:
