@@ -1,0 +1,168 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11077,6 +11077,135 @@
+         return arriving + gravity - impulse * .5 > offset * .3
+ 
+ 
++class JumpField(NamedTuple):
++    x: float
++    foot: float
++    size: float
++    color: int
++    ledges: tuple
++
++    @classmethod
++    def read(cls, jpeg):
++        """A single compact piece and wide, flat supports of another color."""
++        from thrust_flight import field_bounds
++
++        view = game_thumbnail(jpeg, 320)
++        field = np.asarray(view.crop(field_bounds(view)))
++        height, width = field.shape[:2]
++        if min(width, height) < 72:
++            return None
++        colored = np.ptp(field, axis=2) > 64
++        hue = field.argmax(axis=2)
++        bodies, bars = [], []
++        for channel in range(3):
++            mask = colored & (hue == channel)
++            if not mask.any():
++                continue
++            for left, top, right, bottom in component_boxes(Image.fromarray(mask).convert('L')):
++                w, h = right - left, bottom - top
++                if mask[top:bottom, left:right].sum() < w * h * .68:
++                    continue
++                if .04 * height < h < .10 * height and .68 * h < w < 1.45 * h:
++                    bodies.append(((left + right) / (2 * width), bottom / height, h / height, channel))
++                elif .14 * width < w < .65 * width and h < min(w / 2.3, .12 * height):
++                    bars.append((left / width, right / width, top / height, bottom / height, channel))
++        if len(bodies) != 1 or not bars or len(bars) > 8:
++            return None
++        x, foot, size, color = bodies[0]
++        if any(bar[-1] == color for bar in bars):
++            return None
++        return cls(x, foot, size, color, tuple(bar[:4] for bar in bars))
++
++    def supported(self):
++        margin = .4 * self.size
++        return any(left - margin <= self.x <= right + margin and abs(self.foot - top) < .018
++                   for left, right, top, _ in self.ledges)
++
++    def contact(self, x, foot):
++        margin = .3 * self.size
++        for left, right, top, bottom in self.ledges:
++            if left - margin < x < right + margin and top <= foot <= bottom + .85 * self.size:
++                return top
++        return None
++
++
++class PlatformJump:
++    """Time a reversal only after seeing a tap change horizontal travel in flight."""
++
++    def __init__(self):
++        self.previous = None
++        self.speed = None
++        self.turns = 0
++        self.steer = False
++        self.takeoff = None
++
++    def observe(self, jpeg, frame, press):
++        view = JumpField.read(jpeg)
++        previous = self.previous
++        self.previous = (frame, view) if view else None
++        if not view or not previous or previous[0] + 4 != frame or previous[1].color != view.color:
++            self.speed = None
++            self.steer = False
++            self.turns = 0
++            self.takeoff = None
++            return None
++        old = previous[1]
++        dx = view.x - old.x
++        response = press and press[0] + 4 == frame
++        if response:
++            # A turn alone could be a bounce. Require an ascent as well as
++            # a change in horizontal direction just after an accepted tap.
++            self.turns += 1
++            self.takeoff = press[0] + 1
++            if (self.speed and self.speed * dx < 0 and .008 < abs(dx) < .045
++                    and view.foot < old.foot):
++                self.steer = True
++        elif .022 < abs(dx) < .065:
++            self.speed = dx / 4
++        if not self.steer:
++            return None
++        if view.supported() and abs(dx) < .01:
++            self.turns = 0
++            return view.foot > .16
++        if abs(dx) < .006 or abs(dx) > .07 or not self.turns:
++            return None
++        speed = abs(self.speed) if dx > 0 else -abs(self.speed)
++        return self.timing(view, speed, frame - self.takeoff)
++
++    def timing(self, view, speed, age):
++        # Coordinates are fractions of the field, time is in 20 Hz frames.
++        # Measure vertical motion relative to ledges so scroll cancels.
++        # Airborne taps lose lift until the next contact.
++        gravity = .001
++        lift = .0305 * .70 ** (self.turns - 1)
++        vertical = gravity * age - lift
++        # Compare reversing at the next handoff with later handoffs. The
++        # change is visible after four frames to delivery and a further tick.
++        lead = 5
++        best = None
++        for delay in range(lead, 46, 4):
++            for t in range(1, 47):
++                before = min(t, delay)
++                after = t - before
++                x = view.x + speed * (before - after)
++                if not 0 < x < 1:
++                    break
++                y = view.foot + before * (vertical + .5 * gravity * (before - 1))
++                y += after * (.5 * gravity * (after - 1) - lift * .70)
++                support = view.contact(x, y)
++                if support is not None:
++                    # Prefer a higher landing, then a shorter flight. A
++                    # collision ends this trajectory and replenishes lift.
++                    offer = support + .004 * t, t, after > 0 and delay == lead
++                    if best is None or offer < best:
++                        best = offer
++                    break
++        if best:
++            return best[2]
++        edge = view.x + (lead + 4) * speed
++        return not .03 < edge < .97 or vertical + gravity * lead > 0
++
++
+ def score_objective(goal):
+     """Only use a rising counter when it agrees with the stated objective."""
+     if re.search(r"\b(?:low(?:est)?|less|few(?:er|est)?|below|under|lose|avoid|reduce|decrease|"
+@@ -11796,6 +11925,9 @@
+         self.scores = {}
+         self.attempts = 0
+         self.lift = JumpTiming() if tap and re.search(r"\b(?:jump|leap|hop|flap|rise)\b", controls) else None
++        self.platform = None
++        if self.lift and self.scoring and not hold and np is not None and re.search(r"\b(?:jump|leap|hop)\b", controls):
++            self.platform = PlatformJump()
+         self.shooting = bool(hold and not tap and re.search(r"\b(?:shoot|fire)\b", controls)
+                              and re.search(r"\brelease\b[^.!;]*\b(?:run|walk|move|advance)\b", controls))
+         # Entries are (frames from one press to the next, frames held down).
+@@ -12087,6 +12219,8 @@
+             self.attempts += 1
+             if self.lift:
+                 self.lift.reset()
++            if self.platform:
++                self.platform = PlatformJump()
+             interval, hold = self.plan
+             delay = min(8, interval) if hold > 2 else interval
+             self.due = self.launch - 4 + delay
+@@ -12094,6 +12228,10 @@
+         if changed:
+             self.last_change = changed[-1]
+         correct = self.lift.observe(obs.image, frame) if self.lift and changed and self.plan[1] == 2 else None
++        if self.platform and changed and self.plan[1] == 2:
++            steer = self.platform.observe(obs.image, frame, self.press)
++            if steer is not None:
++                correct = steer
+         if busy:
+             return
+         quiet = frame - self.last_change

@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Turn in midair
+
+I checked 446 jumps. Every press of Space turned the block around. This explained how SDCP kept missing platforms it was heading straight for. [Watch both players in slow motion](media/practice-demos/landing/turn-in-midair.mp4)
+
+SDCP now checks where it would land if it tapped now or waited another 200 milliseconds. In ten minutes of JUJUMP, I counted **121 landings** from the video, up from **57**. The best score went from **441 to 1,775**. [Compare the scoreboards](benchmarks/round-entry/landing/scores.png) · [See the test and the player](benchmarks/round-entry/landing/README.md)
+
+Revision 48 won all five one-minute comparisons and takes the local candidate spot. Delaying a single reply by 250 milliseconds still cut its score from 1,234 to 462. I used the same practice game and seed throughout. [All five comparisons](benchmarks/round-entry/landing/episodes/summary.json) · [Four Kaggle samples](benchmarks/round-entry/landing/sample.json)
+
 ## Read the button
 
 I changed “[Tap] Fire / Split” to “Tap Space to fire / split.” SDCP spent a minute on the title screen. All 299 decisions were to leave it there. [Watch both players in slow motion](media/practice-demos/named-controls/read-the-button.mp4)
