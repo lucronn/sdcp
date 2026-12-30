@@ -1,0 +1,696 @@
+{
+  "freeze": "d7572979994026f3e3723dd07f7ec6de7e8e50c43d00e13fc70ffa8a97fba956",
+  "export_error": {
+    "vision": 1.1920928955078125e-07,
+    "action": 1.1920928955078125e-07
+  },
+  "summary": {
+    "totals": {
+      "steps": 17940,
+      "incomplete": 120,
+      "duplicates": 7890,
+      "roles": 60,
+      "examples": 9930,
+      "moving": 6145
+    },
+    "all_mse": {
+      "still": 0.02241462315458929,
+      "recent": 0.022324355218225057,
+      "vision": 0.014810630989156692,
+      "action": 0.014943360574149822
+    },
+    "moving_mse": {
+      "still": 0.03585975234597232,
+      "recent": 0.03501863961359824,
+      "vision": 0.02342345284259573,
+      "action": 0.023651774522457356
+    },
+    "wins": [
+      "gpress"
+    ],
+    "moving_games": 12,
+    "basic_gain": 0.330625210534617,
+    "command_gain": -0.008961777866878462,
+    "pairs": {
+      "counts": {
+        "correct": 17,
+        "reversed": 1,
+        "identical": 5
+      },
+      "total": 23,
+      "different": 18,
+      "after_first_second": 4
+    },
+    "checks": {
+      "basic_gain": true,
+      "command_gain": false,
+      "games": false,
+      "pairs": true,
+      "time": true
+    },
+    "passed": false
+  },
+  "games": {
+    "divarr": {
+      "result": "bd485b1b23f09c4c08865c69b2c2bc03c3fdf1be5a895df8cd5db998721d033f",
+      "archive": "50ef0eac38d291d3ee2d3569028268702728ec28942e801cd2b465af6bc22b12",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "divarr_4",
+          "paired": 0.05659135656715089,
+          "swapped": 0.06229232303183503,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "divarr_12",
+          "paired": 0.0060177294597135444,
+          "swapped": 0.0060637403688499295,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 579,
+      "all_mse": {
+        "still": 0.019304144637254817,
+        "recent": 0.019656519680645388,
+        "vision": 0.012980831425122874,
+        "action": 0.013059199992047394
+      },
+      "moving_mse": {
+        "still": 0.02963969703371249,
+        "recent": 0.029899038469647286,
+        "vision": 0.0198417324277643,
+        "action": 0.01998017223486749
+      }
+    },
+    "boarding": {
+      "result": "2b4a5fca6069b77a756cd3e4ff19acb2fd6c2eb3b9ebecb13ab64b27b2ced1c0",
+      "archive": "084b793cd90378c3482f0e807f682bb062cb201ddf429086d3a603448177cc1c",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 891,
+      "examples": 594,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "boarding_4",
+          "paired": 0.05452396515188719,
+          "swapped": 0.06214522294097855,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 297,
+      "all_mse": {
+        "still": 0.018831613970926715,
+        "recent": 0.021840626623494057,
+        "vision": 0.01406243813609556,
+        "action": 0.014287390424220106
+      },
+      "moving_mse": {
+        "still": 0.03766322794185343,
+        "recent": 0.043681253246988114,
+        "vision": 0.028082363938673388,
+        "action": 0.028571555962107816
+      }
+    },
+    "twhols": {
+      "result": "3cbf33f9811784db3c7ed7ae1e37e064740eea068400283a41f61c311581c335",
+      "archive": "f104b7910f8db7d607865217fe9b3ef1725050c480a785a65d3c4c1a1eb19e44",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "twhols_4",
+          "paired": 0.04514375200421483,
+          "swapped": 0.05078994614651862,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "twhols_12",
+          "paired": 0.012998784978054683,
+          "swapped": 0.012996819384380725,
+          "outcome": "reversed"
+        }
+      ],
+      "moving": 550,
+      "all_mse": {
+        "still": 0.010195009727177656,
+        "recent": 0.017599471857094522,
+        "vision": 0.008677358501107141,
+        "action": 0.00897584115401563
+      },
+      "moving_mse": {
+        "still": 0.016478842995383523,
+        "recent": 0.027950112082741476,
+        "vision": 0.013892685732408972,
+        "action": 0.014305439910623538
+      }
+    },
+    "parking": {
+      "result": "ddc043118172b434ece482ff0ac3d3561b735185f8d43c37dba5459978e654fd",
+      "archive": "66c71ae74c201d9e029f50195f697ae56de8fad534617fd1a9e472685cc30911",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 792,
+      "examples": 693,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "parking_4",
+          "paired": 0.12248466332607244,
+          "swapped": 0.13047512091925306,
+          "outcome": "correct"
+        },
+        {
+          "frame": 796,
+          "rows": [
+            198,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "parking_796",
+          "paired": 0.0013647154954724084,
+          "swapped": 0.0013647154954724084,
+          "outcome": "identical"
+        }
+      ],
+      "moving": 374,
+      "all_mse": {
+        "still": 0.02722800779136228,
+        "recent": 0.015257029787974614,
+        "vision": 0.014166514260786285,
+        "action": 0.014338803905301924
+      },
+      "moving_mse": {
+        "still": 0.05045189678987717,
+        "recent": 0.02756933120482745,
+        "vision": 0.025825184842816082,
+        "action": 0.026198168236526993
+      }
+    },
+    "survivor": {
+      "result": "055c356fe665af0ace95c684e004b3cbe2ca513e67a05db0c897720880ea7030",
+      "archive": "095a3decc9b85e0bf999ea80967361ad022b3fc9b2530cfcc5abf14f12c807b2",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 601,
+      "examples": 884,
+      "pairs": [
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "survivor_12",
+          "paired": 0.019592080067046054,
+          "swapped": 0.019592080067046054,
+          "outcome": "identical"
+        },
+        {
+          "frame": 24,
+          "rows": [
+            300,
+            592
+          ],
+          "ms": [
+            0,
+            100
+          ],
+          "key": "survivor_24",
+          "paired": 0.02783116146286184,
+          "swapped": 0.02783116146286184,
+          "outcome": "identical"
+        }
+      ],
+      "moving": 697,
+      "all_mse": {
+        "still": 0.03576811881086945,
+        "recent": 0.03354039429539469,
+        "vision": 0.01979103327263202,
+        "action": 0.019897197101533648
+      },
+      "moving_mse": {
+        "still": 0.045364443369883205,
+        "recent": 0.04127184568210859,
+        "vision": 0.024378999781935248,
+        "action": 0.024594503858281897
+      }
+    },
+    "rolls": {
+      "result": "d8f270fa8a181416ca4ec95f1b912ee364e9e2a7f2ce8d78d4f58fbd04a10fa6",
+      "archive": "22d559c7e15fb5b2bded3643841e4a9fcdf3f87f76195e5011f6a1b9ba16ef47",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "rolls_4",
+          "paired": 0.23572374988411612,
+          "swapped": 0.2465289435740633,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            400
+          ],
+          "key": "rolls_12",
+          "paired": 0.018025307418600096,
+          "swapped": 0.01820295578717178,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 556,
+      "all_mse": {
+        "still": 0.009446024599708239,
+        "recent": 0.013521214625698644,
+        "vision": 0.008571736340819798,
+        "action": 0.008688212812796473
+      },
+      "moving_mse": {
+        "still": 0.015103445807806879,
+        "recent": 0.021454691715377703,
+        "vision": 0.013572578001327409,
+        "action": 0.013782325893392386
+      }
+    },
+    "colorroll": {
+      "result": "fb90cabb670e4bcc15ade78e8084cef4e788504006ea6adac67504c19105fc89",
+      "archive": "2f48fcb4a1f8af724156d697b9d40dd395da21abea2341ab9f58c83e09effa0a",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "colorroll_4",
+          "paired": 0.020399365443929195,
+          "swapped": 0.025536490345634388,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "colorroll_12",
+          "paired": 0.04030670045834158,
+          "swapped": 0.04049596137070312,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 592,
+      "all_mse": {
+        "still": 0.06822144515871063,
+        "recent": 0.05947826715904896,
+        "vision": 0.0459383700342979,
+        "action": 0.046271179499372206
+      },
+      "moving_mse": {
+        "still": 0.1024474066656989,
+        "recent": 0.08931787078445022,
+        "vision": 0.06896571182703938,
+        "action": 0.06948363680968611
+      }
+    },
+    "scaffold": {
+      "result": "b59b35efc594103d27dfc9a1cc863cc5e71d6e0355ea568b6f9ed20839803cce",
+      "archive": "ad83af189e411f57c4539b7b930ba15bd157ffc3039dd5d82cee522f680a1a38",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "scaffold_4",
+          "paired": 0.06490342605848672,
+          "swapped": 0.0724743291625001,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            400
+          ],
+          "key": "scaffold_12",
+          "paired": 0.007880988052024834,
+          "swapped": 0.008075865757532512,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 511,
+      "all_mse": {
+        "still": 0.002552541383071744,
+        "recent": 0.004074168768454725,
+        "vision": 0.0026577964798660406,
+        "action": 0.0027533299820378197
+      },
+      "moving_mse": {
+        "still": 0.004440722680138515,
+        "recent": 0.006425326770998959,
+        "vision": 0.004449286275189837,
+        "action": 0.004618595681258998
+      }
+    },
+    "gpress": {
+      "result": "075c83eca2d96ff36b1d7a9af5a79dbbaf0586e6ebf025bb7d970fe1e14414bb",
+      "archive": "251197a7d6b2346964fe5ac3e23a5efa28fde21ea3161301a3d0a4be43f6adb6",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            592
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "gpress_4",
+          "paired": 0.1383728067161667,
+          "swapped": 0.14633200350734343,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "gpress_12",
+          "paired": 0.050008999130063604,
+          "swapped": 0.05731164827497631,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 567,
+      "all_mse": {
+        "still": 0.02781488613819513,
+        "recent": 0.03339774235831605,
+        "vision": 0.01884689182014694,
+        "action": 0.018699130263506596
+      },
+      "moving_mse": {
+        "still": 0.04361099431544175,
+        "recent": 0.05202945931247933,
+        "vision": 0.029362139127616965,
+        "action": 0.029100315917231823
+      }
+    },
+    "pinclimb": {
+      "result": "e4d4fc12b44ef308cc8752e43dc0a10d32d4dda4f978a28853993940fd0cec52",
+      "archive": "65af1e41674e21bd14a1a83c04a37915871405cb22674f4af1e198f7701f3d09",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 730,
+      "examples": 755,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "pinclimb_4",
+          "paired": 0.01770305370384193,
+          "swapped": 0.023288746883510215,
+          "outcome": "correct"
+        },
+        {
+          "frame": 548,
+          "rows": [
+            136,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "pinclimb_548",
+          "paired": 0.0004390220504332716,
+          "swapped": 0.0004390220504332716,
+          "outcome": "identical"
+        }
+      ],
+      "moving": 450,
+      "all_mse": {
+        "still": 0.003724326834773386,
+        "recent": 0.004533004255484271,
+        "vision": 0.0025438985299337433,
+        "action": 0.0025492340617432672
+      },
+      "moving_mse": {
+        "still": 0.006248592800564236,
+        "recent": 0.007552876790364583,
+        "vision": 0.004234547076087393,
+        "action": 0.004264782664335674
+      }
+    },
+    "rwheel": {
+      "result": "0895a3b64af004ffdd341ac31f30a360038f5898e6c4c4dfba33b63c3cabdf4c",
+      "archive": "168a56f2aa74a05d2e3fa8eae2a60b245f93e68c32e5818de0fadcb4ccd4ecc0",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 596,
+      "examples": 889,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "rwheel_4",
+          "paired": 0.06387647997863484,
+          "swapped": 0.07076282181168994,
+          "outcome": "correct"
+        },
+        {
+          "frame": 12,
+          "rows": [
+            2,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "rwheel_12",
+          "paired": 0.018173508329984926,
+          "swapped": 0.01851238115700873,
+          "outcome": "correct"
+        }
+      ],
+      "moving": 517,
+      "all_mse": {
+        "still": 0.032575717578454545,
+        "recent": 0.029993075702268175,
+        "vision": 0.019177443448910425,
+        "action": 0.019264199176988833
+      },
+      "moving_mse": {
+        "still": 0.05601511204496343,
+        "recent": 0.04770741564162234,
+        "vision": 0.030950566753994765,
+        "action": 0.030992575615539895
+      }
+    },
+    "notturn": {
+      "result": "771311d04527f3ed8e468362a26cf05c2217ca868b4b6564225bd0b74a086c46",
+      "archive": "8679ef92b7f62ae310d251a9abdcebbe4b1bb584a7c91a24a69c73190328fc5b",
+      "roles": 5,
+      "steps": 1495,
+      "incomplete": 10,
+      "duplicates": 704,
+      "examples": 781,
+      "pairs": [
+        {
+          "frame": 4,
+          "rows": [
+            0,
+            297
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "notturn_4",
+          "paired": 0.08005861764583085,
+          "swapped": 0.08731202685724623,
+          "outcome": "correct"
+        },
+        {
+          "frame": 444,
+          "rows": [
+            110,
+            594
+          ],
+          "ms": [
+            100,
+            0
+          ],
+          "key": "notturn_444",
+          "paired": 0.0016286269597337358,
+          "swapped": 0.0016286269597337358,
+          "outcome": "identical"
+        }
+      ],
+      "moving": 455,
+      "all_mse": {
+        "still": 0.013313641224566863,
+        "recent": 0.015000747504826545,
+        "vision": 0.010313259620161566,
+        "action": 0.010536608516233992
+      },
+      "moving_mse": {
+        "still": 0.02285264570634444,
+        "recent": 0.025364453661572802,
+        "vision": 0.017525638326295046,
+        "action": 0.017929221485635628
+      }
+    }
+  },
+  "timing": {
+    "first_ms": 1.891334,
+    "count": 240,
+    "p50_ms": 1.808646,
+    "p95_ms": 2.1575854,
+    "maximum_ms": 2.758875
+  },
+  "predictions": "d314e5123d3271b2442319645a7ac479abaffeaa3a2934ef9febbc7665ba03ff"
+}

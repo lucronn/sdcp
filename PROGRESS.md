@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## What changes if I tap Space?
+
+I trained a tiny vision model on sixteen games and gave it twelve others. It sees four pictures and knows whether Space is down. It has to predict where the screen will change over a fifth of a second.
+
+Its prediction error was **34% lower** than the error from repeating the last motion. Then I told it what I was about to press. It got slightly worse.
+
+![The model forecasts the effect of tapping Space or waiting in two games, then compares each prediction with the recorded screen change.](benchmarks/round-entry/press-forecast/comparison.png)
+
+I found 23 spots where two players had seen and done the same things and then made different moves. Five pairs looked identical afterward. The model matched **17 of the other 18** to the right move. All 18 came in the first 0.6 seconds. Apparently I’ve given it a great deal of practice at starting games.
+
+I kept it out of the player. Adding the next move reduced error on just one of the twelve games. [Train in Colab](https://colab.research.google.com/github/lucronn/sdcp/blob/main/benchmarks/round-entry/press-forecast/train.ipynb) · [Method and figures](benchmarks/round-entry/press-forecast/README.md) · [Results for 9,930 forecasts](benchmarks/round-entry/press-forecast/results.json) · [The 23 pairs](benchmarks/round-entry/press-forecast/pairs.npz)
+
 ## I taught it to wait for the swing
 
 In AERIALBAR, SDCP tried six different gaps between taps. After 63 presses it had zero points. The game said “Hold” to fly.
