@@ -1,0 +1,189 @@
+--- a/agent.py
++++ b/agent.py
+@@ -11552,6 +11552,151 @@
+         return self.reading
+ 
+ 
++class Spot(NamedTuple):
++    x: float
++    y: float
++    width: int
++    height: int
++    color: tuple
++
++    def matches(self, other):
++        return (abs(self.width - other.width) <= 3 and abs(self.height - other.height) <= 3
++                and max(abs(a - b) for a, b in zip(self.color, other.color)) <= 48)
++
++
++class Shot(NamedTuple):
++    dx: float
++    dy: float
++    width: int
++    projectile: Spot
++    origin: Spot | None
++
++
++class ReleaseAim:
++    """Learn the effect of holding from objects that first appear after release."""
++
++    @classmethod
++    def read(cls, controls):
++        parts = labelled_button(controls)
++        if not parts or np is None:
++            return None
++        legend = " ".join(parts[2].split())
++        aim = re.fullmatch(r"\[hold\] (?:adjust|set|change|choose) (?:the )?(angle|distance|range)"
++                           r" \[release\] (?:fire|shoot|throw)[.!]?", legend)
++        if aim:
++            return cls(aim[1])
++
++    def __init__(self, mode):
++        self.mode = mode
++        self.probes = (2, 8, 12, 5, 15) if mode == "angle" else (2, 8, 14, 20)
++        self.shots = {}
++        self.tried = Counter()
++        self.pictures = deque(maxlen=8)
++        self.pending = False
++
++    @staticmethod
++    def spots(jpeg):
++        image = game_thumbnail(jpeg, 320)
++        if not 80 <= image.height <= 480:
++            return None
++        rgb = np.asarray(image)
++        bright = np.ptp(rgb, axis=2) > 74
++        if np.count_nonzero(bright) > bright.size // 4:
++            return None
++        # Split touching sprites with contrasting colors before tracing their edges.
++        red = rgb[:, :, 0] > rgb[:, :, 2]
++        objects = []
++        for mask in (bright & red, bright & ~red):
++            for l, t, r, b in component_boxes(Image.fromarray(mask.astype(np.uint8) * 255)):
++                if not (4 <= r - l <= 96 and 4 <= b - t <= 48):
++                    continue
++                pixels = rgb[t:b, l:r][mask[t:b, l:r]]
++                color = tuple(map(int, pixels.mean(axis=0)))
++                objects.append(Spot((l + r) / 2, (t + b) / 2, r - l, b - t, color))
++                if len(objects) > 48:
++                    return None
++        return objects
++
++    @staticmethod
++    def measure(pictures):
++        """Require a new object, a consistent appearance and motion on adjacent frames."""
++        if len(pictures) != 5 or not all(pictures):
++            return None
++        prior, start, middle, end = (ReleaseAim.spots(pictures[i]) for i in (0, 2, 3, 4))
++        if prior is None or not start or not middle or not end:
++            return None
++        shots = []
++        for first in start:
++            for last in end:
++                dx, dy = (last.x - first.x) / 2, (last.y - first.y) / 2
++                if not 2.5 <= hypot(dx, dy) <= 18 or not first.matches(last):
++                    continue
++                if not any(first.matches(p) and hypot(first.x + dx - p.x, first.y + dy - p.y) <= 2
++                           for p in middle):
++                    continue
++                x, y = first.x - 2 * dx, first.y - 2 * dy
++                if any(first.matches(p) and hypot(x - p.x, y - p.y) < 8 for p in prior):
++                    continue
++                nearby = [p for p in prior if hypot(x - p.x, y - p.y) <= 22]
++                origin = nearby[0] if len(nearby) == 1 else None
++                shots.append(Shot(dx, dy, last.width, last, origin))
++        return shots[0] if len(shots) == 1 else None
++
++    def observe(self, obs, press):
++        if not self.pending:
++            return
++        down, up = press
++        for seconds, jpeg in (*obs.history, *obs.frames):
++            frame = round(seconds * 20)
++            if up <= frame <= up + 4:
++                self.pictures.append((frame, jpeg))
++        if obs.frame < up + 4:
++            return
++        self.pending = False
++        hold = up - down
++        self.tried[hold] += 1
++        if [frame for frame, _ in self.pictures] != list(range(up, up + 5)):
++            return
++        shot = self.measure([jpeg for _, jpeg in self.pictures])
++        if shot and (self.mode != "angle" or shot.origin):
++            self.shots[hold] = shot
++
++    def angle(self, jpeg):
++        """Choose the measured ray passing closest to another visible sprite."""
++        spots = self.spots(jpeg)
++        if not spots:
++            return None
++        choices = []
++        for hold, shot in self.shots.items():
++            sources = [p for p in spots if shot.origin.matches(p)]
++            if len(sources) != 1:
++                continue
++            source, = sources
++            speed = hypot(shot.dx, shot.dy)
++            for obj in spots:
++                if obj == source or shot.projectile.matches(obj):
++                    continue
++                x, y = obj.x - source.x, obj.y - source.y
++                along = (x * shot.dx + y * shot.dy) / speed
++                if along < 24:
++                    continue
++                miss = abs(x * shot.dy - y * shot.dx) / speed
++                choices.append((miss + along / 16 + hold / 2, hold))
++        return min(choices)[1] if choices else None
++
++    def choose(self, jpeg, fallback):
++        for hold in self.probes:
++            if hold not in self.shots and self.tried[hold] < 2:
++                self.pending = True
++                self.pictures.clear()
++                return hold
++        if len(self.shots) < 2:
++            return fallback
++        if self.mode == "angle":
++            return self.angle(jpeg) or fallback
++        return max(self.shots, key=lambda h: (self.shots[h].width, -h))
++
++
+ class OneKeyTiming:
+     """Test a rhythm on each life. Learn from confirmed motion, a stop and a fresh start."""
+ 
+@@ -11563,6 +11708,7 @@
+         self.counter = StopCounter() if counter else None
+         self.scoring = not counter and score_objective(goal)
+         self.paired = paired if self.scoring else None
++        self.aim = ReleaseAim.read(controls) if self.paired == "release" else None
+         self.scoreless_jumps = self.paired == "jump"
+         self.returning = None
+         self.first_release = None
+@@ -11915,8 +12061,16 @@
+                 if self.returning.waiting(obs.image, frame - self.launch):
+                     return
+                 self.returning = None
++            interval, hold = self.plan
++            if self.aim and self.watchdog:
++                # Keep the verified press record until its last sample arrives.
++                if self.aim.pending:
++                    return
++                aimed = self.aim.choose(obs.image, None)
++                if aimed is not None:
++                    hold = aimed
++                    interval = max(8, hold + 4)
+             self.played = True
+-            interval, hold = self.plan
+             self.due = frame + interval
+             if self.lift:
+                 # Four frames until delivery and four more until its first observed effect.
+@@ -11944,6 +12098,8 @@
+                 self.interrupted = True
+                 return wait
+             changed = self.movement(obs)
++            if self.aim:
++                self.aim.observe(obs, self.press)
+             self.learn_turn(obs, changed)
+             self.frame, self.previous = obs.frame, "skip"
+             if self.counter is not None and self.launch is not None and obs.frame > self.launch:

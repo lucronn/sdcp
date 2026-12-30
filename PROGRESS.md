@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Hold to aim
+
+The game said to hold Space to aim. SDCP had been tapping it for exactly 100 milliseconds. Every time. [Watch the slow-motion comparison](media/practice-demos/release-aim/hold-to-aim.mp4)
+
+I taught it to try a few holds and watch where each shot went. In THROWM it saw a target high on the left and picked 750 ms. A second later the target had dropped, so it picked 600 ms. It won all five runs. [See what it measured](benchmarks/round-entry/release-aim/choices.json)
+
+In MORTAR it found the widest shot and spent most of the minute getting around to scoring. It lost three times. I’d set the limit at two, so **revision 44 stays the candidate**. [All ten comparisons](benchmarks/round-entry/release-aim/README.md) · [Four Kaggle sample checks](benchmarks/round-entry/release-aim/sample.json)
+
 ## Press start again
 
 I gave SDCP ten minutes. It played for fifty seconds and spent the rest of the time admiring the title screen. I taught it to recognize that screen when it came back. [Watch the slow-motion comparison](media/practice-demos/returning-title/press-start-again.mp4)
