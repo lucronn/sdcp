@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Local x86 Linux reproduced Kaggle's advantage for the two fitted tile readers
+
+An independent x86-64 Linux host ran the organizer, both frozen tile readers and the original two two-minute Glitched 15 shuffles. Kaggle CPU and local Linux each scored **0 and 11** with the single reader and **15 and 15** with the digit and whole-label ensemble. The Mac scored 15 in every game. Linux reproduced both gains across the four independently regraded episodes. [Per-reader scores](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/scores.json) · [Numbered Kaggle CPU request](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/numbered-save.json)
+
+The new Linux run delivered the same program on the same effective frame in **2,027 of 2,334** shared acknowledgements. The four opening pictures differed from Kaggle by 0.037–0.039 RGB intensity levels on the 0–255 scale. The recorded Mac opening differences were 0.524–0.525. The Linux and Kaggle processes both used Playwright 1.60.0. [Linux timing and renderer measurements](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/linux.json) · [Mac comparison](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/mac.json)
+
 ## Kaggle tested fitted pointer regions and button substitutions against v5
 
 On an offline RTX PRO 6000, Flash-Next played three public Game Gym titles on two seeds with four sets of pointer marks. A 768-parameter model ranked visible regions for the actor and coach. The organizer confirmed **97 marked inputs** from that player across its six one-minute games. It won **2**, tied **1** and lost **3** against v5. Its Orchard Keeper scores were 78 and 0 against 139 and 105. The published comparison includes the size-only and delayed-ranking controls and the original seeds. The registered decision retained v5. [Six paired scores and fitted weight identity](benchmarks/ranked-vision/dec31/fitted-pointer-and-button-trials/pointer-comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/fitted-pointer-and-button-trials/pointer-collection.json)
