@@ -1,0 +1,167 @@
+--- a/agent.py
++++ b/agent.py
+@@ -2487,6 +2487,40 @@
+     return exit_key
+ 
+ 
++def confirmed_maze_turn(obs, previous_frame):
++    from action_receipt import applied
++
++    if (HarvestWalk.clock(obs) != (1600, 1000) or type(previous_frame) is not int
++            or previous_frame + 4 != obs.frame):
++        return False
++    receipt = getattr(obs, 'last_action', None) or {}
++    tool = receipt.get('tool')
++    return (tool in ('skip', 'press_key') and not receipt.get('refused')
++            and applied(receipt, tool, previous_frame, obs.frame))
++
++
++def last_charge_stairs(cells, player, stairs, charge, proposed):
++    """Bank a floor on the last step when every pictured pickup is farther away."""
++    if (type(charge) is not int or not 1 <= charge <= 3 or proposed not in DUNGEON_KEYS
++            or not TerminalMazeExit.valid_board(cells)
++            or cells.index('@') != player or cells.index('>') != stairs):
++        return proposed
++    routes = dungeon_routes(cells, player)
++    if stairs not in routes or routes[stairs][0] != charge:
++        return proposed
++    if any(distance <= charge and cells[tile] in 'bf' for tile, (distance, _) in routes.items()):
++        return proposed
++    walls = bytes(cell == '#' for cell in cells)
++    neighbors = dungeon_passages(walls)[player]
++    destination = next((tile for tile, key in neighbors if key == proposed), None)
++    if destination is None or cells[destination] != '.':
++        return proposed
++    # Keep an equally short route even if the planner broke the tie differently.
++    if dungeon_routes(cells, stairs)[destination][0] == charge - 1:
++        return proposed
++    return routes[stairs][1]
++
++
+ def bank_adjacent_stairs(cells, player, stairs, charge, proposed):
+     """Leave with the remaining charge when a detour has no nearby refill."""
+     if proposed not in DUNGEON_KEYS or not 2 <= charge <= 24:
+@@ -2619,6 +2653,52 @@
+     return choice
+ 
+ 
++def flower_exit_step(cells, player, stairs, charge, proposed):
++    """Price a catch on the exit path when the battery fallback cannot finish."""
++    # Leave short rescues to the local interception planner.
++    if (type(charge) is not int or not 10 < charge <= 50 or proposed not in DUNGEON_KEYS
++            or 'f' not in cells or not 1 <= cells.count('b') <= 5
++            or not TerminalMazeExit.valid_board(cells)
++            or cells.index('@') != player or cells.index('>') != stairs):
++        return proposed
++    walls = bytes(cell == '#' for cell in cells)
++    passages = dungeon_passages(walls)
++    options = {key: tile for tile, key in passages[player]}
++    if len(options) != 2 or proposed not in options or cells[options[proposed]] != '.':
++        return proposed
++    behind = options[proposed]
++    step = player - behind
++    if player + step not in options.values() or cells[player + step] != '.':
++        return proposed
++
++    batteries = tuple(i for i, cell in enumerate(cells) if cell == 'b')
++    budget, _, refill = dungeon_charge_plan(walls, batteries, player, stairs, charge)
++    if budget >= 0 or refill != proposed:
++        return proposed
++    paths = dungeon_routes(cells, player)
++    length, toward = paths.get(stairs, (0, None))
++    if toward == proposed or not charge < length <= charge + 10:
++        return proposed
++
++    flowers = sorted((distance, tile) for tile, (distance, _) in paths.items() if cells[tile] == 'f')
++    if not flowers:
++        return proposed
++    distance, target = flowers[0]
++    if (distance > charge or distance % 2 == 0 or player + distance * step != target
++            or len(flowers) > 1 and flowers[1][0] == distance):
++        return proposed
++    # In a straight passage an odd separation permits a catch without waiting.
++    for tile in range(player + step, target, step):
++        if cells[tile] != '.' or len(passages[tile]) != 2:
++            return proposed
++        if not any(dest == tile + step for dest, _ in passages[tile]):
++            return proposed
++    to_exit = dungeon_routes(cells, stairs)
++    if to_exit[behind][0] <= length or distance + to_exit[target][0] != length:
++        return proposed
++    return toward
++
++
+ def dungeon_charge_route(cells, player, stairs, charge):
+     """Choose the route that delivers the most charge to the next floor."""
+     batteries = tuple(i for i, c in enumerate(cells) if c == 'b')
+@@ -2630,7 +2710,7 @@
+     return first_step or recharge_step or dungeon_direction(cells, player, stairs)
+ 
+ 
+-def bloom_parity_move(cells, player, stairs, charge, radius, approach):
++def bloom_parity_move(cells, player, stairs, charge, radius, approach, *, minimum=2):
+     """Spend a turn at a wall to change parity with a moving flower."""
+     if charge is None or charge < 2 or not any(c == 'f' for c in cells):
+         return None
+@@ -2641,7 +2721,7 @@
+     if not flowers:
+         return None
+     distance, target = flowers[0]
+-    if distance % 2 or distance > radius or distance >= charge:
++    if distance % 2 or not minimum <= distance <= radius or distance >= charge:
+         return None
+     # A free square preserves the parity difference when both pieces move.
+     # Only a visibly solid neighbour can spend the turn in place.
+@@ -3007,7 +3087,7 @@
+                 break
+             target = required
+ 
+-    def route(self, cells, player, stairs, charge, proposed, headings):
++    def route(self, cells, player, stairs, charge, proposed, headings, *, protect=False):
+         target = self.target
+         if target is None or not 0 < charge <= 50 or proposed not in DUNGEON_KEYS:
+             return None
+@@ -3037,6 +3117,16 @@
+             future = _waypoint_charge(walls, left, dest, stairs, after)[0]
+         else:
+             future = -1
++        # A remembered one-unit minimum can leave the next room unplayable.
++        # Recheck each empty step so a reversal cannot spend the saving.
++        if protect and target == 1 and budget >= 3 and TerminalMazeExit.valid_board(cells):
++            if future == 1 and cells[dest] == '.':
++                return first
++            # Waiting against a wall spends charge too. Keep the wait for a
++            # nearby catch, but preserve three moves over a distant flower.
++            if (dest == player and future == 2 and all(cells[tile] != 'b' for tile, _ in neighbors)
++                    and bloom_parity_move(cells, player, stairs, charge, 4, False, minimum=4) == proposed):
++                return first
+         return proposed if future >= target else first
+ 
+ 
+@@ -4075,13 +4165,25 @@
+                     key = bank_adjacent_stairs(cells, player, stairs, charge, key)
+             elif not self.use_charge_route and 2 <= charge <= 3 and food >= floor:
+                 key = bank_retry_stairs(pictured_cells, player, stairs, charge, key)
+-        budget_move = self.room_memory.reserves.route(cells, player, stairs, charge, key, self.chase.heading)
++        confirmed = (self.room_memory.visit is not None and cells == pictured_cells
++                     and hud.get('score') == floor * food and confirmed_maze_turn(obs, prior_frame))
++        protect = bool(self.trials or self.charge_trials) and confirmed
++        budget_move = self.room_memory.reserves.route(
++            cells, player, stairs, charge, key, self.chase.heading, protect=protect)
+         redirected = budget_move is not None and budget_move != key
+         key = budget_move or key
++        if confirmed and (self.active_charge_route or budget_move is not None):
++            approach = flower_exit_step(cells, player, stairs, charge, key)
++            if approach != key:
++                key = approach
++                redirected = True
+         recalled = self.flower_visits.route(cells, player, stairs, charge, self.room_memory.recall_target, key)
+         crossing_key = self.room_memory.crossings.key()
+         corridor_allowed = not redirected and recalled is None and (crossing_key is None or crossing_key == key)
+         key = crossing_key or recalled or key
++        if (protect and 1 <= charge <= 3 and food > floor and self.room_memory.reserves.target is None
++                and recalled is None and crossing_key is None):
++            key = last_charge_stairs(cells, player, stairs, charge, key)
+         finish_key = deadline_stair_step(getattr(obs, 'info', None) or {}, pictured_cells, player, stairs, hud, key)
+         if finish_key != key:
+             key = finish_key

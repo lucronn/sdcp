@@ -1,0 +1,504 @@
+{
+  "game": "blarglike",
+  "minutes": 4.0,
+  "game_s": 240.0,
+  "seed": 1891831725,
+  "raw_score": null,
+  "gateway_row": {
+    "game_id": "blarglike",
+    "score": 0.0
+  },
+  "displayed_peak": {
+    "seconds": 173.2,
+    "frame": 3464,
+    "battery": 0,
+    "nutrients": 35,
+    "floor": 21,
+    "score": 735
+  },
+  "steps": 1199,
+  "agent_errors": 0,
+  "refused": 0,
+  "dropped": 0,
+  "last_observation_s": 239.8,
+  "rendering": {
+    "load_s": 15.8,
+    "episode_wall_s": 240.0,
+    "wall_s": 480.0,
+    "speed": 1.0,
+    "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+    "browser": "148.0.7778.96",
+    "webgl": "enabled",
+    "cpus": 10,
+    "wall_left_before_teardown_s": 224.2
+  },
+  "decision_grid": {
+    "first_frame": 4,
+    "last_frame": 4796,
+    "grid_frames": 4,
+    "observed_points": 1199,
+    "unobserved_points": 0,
+    "gaps": 0,
+    "unobserved_with_timed_reply": 0,
+    "examples": [],
+    "missed_points": {
+      "already_rendered": 0,
+      "wall_clock_only": 0,
+      "unresolved": 0
+    },
+    "gap_receipts": []
+  },
+  "wall_capped_s": null,
+  "notebook_sha256": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+  "source_sha256": "b00eb5e0eb489acd282b3a3a18d5d37da5d31f4e4b11f4bfdda07a19508ed81a",
+  "missed_reply_clocks": {
+    "gaps": 0,
+    "measured": 0,
+    "unavailable": 0,
+    "missed_observations": 0
+  },
+  "frame_hashes": {
+    "frames": 1199,
+    "jpeg_bytes": 550872758
+  },
+  "maze_attempts": [
+    {
+      "ordinal": 1,
+      "origin": "first_opening",
+      "status": "depleted",
+      "opening": {
+        "frame": 60,
+        "seconds": 3.0,
+        "image": "maze-001-opening.jpg",
+        "sha256": "bca6d7e5f35f3f2a3f120cc60c989e92035be629cbb91e66d80c2a6ee2dbc267",
+        "battery": 50,
+        "nutrients": 1,
+        "floor": 1,
+        "score": 0
+      },
+      "first_observed_frame": 60,
+      "peak": {
+        "frame": 3464,
+        "seconds": 173.2,
+        "image": "maze-001-peak.jpg",
+        "sha256": "7887bb1bb3a5312785ceddd24dc978481650c3ab59313e7565f9b871f017314f",
+        "battery": 0,
+        "nutrients": 35,
+        "floor": 21,
+        "score": 735
+      },
+      "depletion": {
+        "frame": 3464,
+        "seconds": 173.2,
+        "image": "maze-001-depletion.jpg",
+        "sha256": "7887bb1bb3a5312785ceddd24dc978481650c3ab59313e7565f9b871f017314f",
+        "battery": 0,
+        "nutrients": 35,
+        "floor": 21,
+        "score": 735
+      },
+      "restart": null
+    },
+    {
+      "ordinal": 2,
+      "origin": "verified_restart",
+      "status": "open",
+      "opening": {
+        "frame": 3520,
+        "seconds": 176.0,
+        "image": "maze-002-opening.jpg",
+        "sha256": "5be1a44b4f27d68d277cbbc0c11621e86f27bd40290ac23a50790cee6681c5c0",
+        "battery": 50,
+        "nutrients": 1,
+        "floor": 1,
+        "score": 0
+      },
+      "first_observed_frame": 3520,
+      "peak": {
+        "frame": 4792,
+        "seconds": 239.6,
+        "image": "maze-002-peak.jpg",
+        "sha256": "802e9025f39940fafee67ef0f12eea611654ed4abae32cbe31991836aceb09a0",
+        "battery": 15,
+        "nutrients": 9,
+        "floor": 6,
+        "score": 54
+      },
+      "depletion": null,
+      "restart": {
+        "issued_frame": 3464,
+        "acknowledged_frame": 3468
+      }
+    }
+  ],
+  "maze_retry_scores": {
+    "verified_restarts": 1,
+    "first_uncertain_attempt": null,
+    "first_eligible_opening": null,
+    "peak": null
+  },
+  "opening_layout": null,
+  "maze_motion": {
+    "measured_steps": 1032,
+    "straight_available": 697,
+    "continued": 227,
+    "turned": 470,
+    "expected_straight_under_uniform_choice": 224.6666666666674,
+    "examples": {
+      "turned": {
+        "tiles": [
+          133,
+          103,
+          104
+        ],
+        "open_exits": [
+          73,
+          133,
+          104
+        ],
+        "pictures": [
+          {
+            "frame": 72,
+            "file": "motion-72-60536f752b32.jpg",
+            "sha256": "60536f752b3204fe694f38719c9236d2d4f826d62323e6e9d5e20bedb56b3b95"
+          },
+          {
+            "frame": 76,
+            "file": "motion-76-5ff6d8286994.jpg",
+            "sha256": "5ff6d82869942e5ff58c75f2dc91383e1de4d7fe00393b9b82a265125c077c5c"
+          },
+          {
+            "frame": 80,
+            "file": "motion-80-fd7e5d88ada1.jpg",
+            "sha256": "fd7e5d88ada10b336b001b5cb9cd1e1904b3e0547e23652f86614d768dd87cae"
+          }
+        ]
+      },
+      "continued": {
+        "tiles": [
+          225,
+          226,
+          227
+        ],
+        "open_exits": [
+          225,
+          227
+        ],
+        "pictures": [
+          {
+            "frame": 88,
+            "file": "motion-88-b99ddfa625a8.jpg",
+            "sha256": "b99ddfa625a856f32b0e2e6b76e21313636bd2c6d34d0b7ee11c2839d93c0985"
+          },
+          {
+            "frame": 92,
+            "file": "motion-92-7cb1e7f58386.jpg",
+            "sha256": "7cb1e7f583868de830889c2903de41d5d2e64612f8788cd813443e8d71a9df39"
+          },
+          {
+            "frame": 96,
+            "file": "motion-96-c0999427816a.jpg",
+            "sha256": "c0999427816a934d9f2d6af254d4b9d087eaf11b8f0ff801d4a9e6fae7a205f3"
+          }
+        ]
+      }
+    }
+  },
+  "arrow_feedback": {
+    "issued": 691,
+    "observed": 686,
+    "unresolved": {
+      "unreadable_baseline": 2,
+      "superseded": 2,
+      "episode_ended": 1
+    },
+    "apply_to_visible_ms": {
+      "median": 50.0,
+      "p95": 50.0,
+      "minimum": 50.0,
+      "maximum": 50.0
+    },
+    "visible_to_decision_ms": {
+      "median": 150.0,
+      "p95": 150.0,
+      "minimum": 150.0,
+      "maximum": 150.0
+    }
+  },
+  "floor_transitions": [
+    {
+      "old_floor": 1,
+      "new_floor": 2,
+      "last_old_frame": 264,
+      "first_new_frame": 265,
+      "last_old_sha256": "81c19843aabacdd05527c4dd17d7ed318d1a59c9c04f58dce876d094ce5f5aae",
+      "first_new_sha256": "e55a3d04af28c131bd1cee2b67d4804f9a8f978d2536b36bd4151c625bc14b09",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 2,
+      "new_floor": 3,
+      "last_old_frame": 404,
+      "first_new_frame": 405,
+      "last_old_sha256": "f82f4d366e660a9f9a982fbbeee4d0cfda73e14f16aa5e86661b706c2945d481",
+      "first_new_sha256": "31c14e7e2010fdc8826434c32f7fa0b51a589fc5298dd1a653f466b05b2e6deb",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 3,
+      "new_floor": 4,
+      "last_old_frame": 576,
+      "first_new_frame": 577,
+      "last_old_sha256": "b75b1d6cbe1a2d4fcc7017e64e25d66b8c3130b8f62d4b3c9e95f216e1a5255b",
+      "first_new_sha256": "e7545c87ce17b9985275611d59b9b4fbe80d4a02792b1bf5fed990a83b882f56",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 4,
+      "new_floor": 5,
+      "last_old_frame": 588,
+      "first_new_frame": 589,
+      "last_old_sha256": "c6be1bb7f8e5e305cef83516e29f6c332158509f716a10d4b750411d6c303456",
+      "first_new_sha256": "15d8ab285d9feb6fad37aade8605d7de4a3497b45eb91ecc9b760fe009a7098d",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 5,
+      "new_floor": 6,
+      "last_old_frame": 848,
+      "first_new_frame": 849,
+      "last_old_sha256": "89a24541f86a1c16923dea0117db193f77863f4fe15bd06b1cbcf2cd76ed85a3",
+      "first_new_sha256": "2f50f1b7260d252a3373f7e56b78840268968f21b08453f324319a4def4e551c",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 6,
+      "new_floor": 7,
+      "last_old_frame": 1196,
+      "first_new_frame": 1197,
+      "last_old_sha256": "e479150b7a20aef6bec45723eb7532b90045a6de7989a73add33687828a15bb6",
+      "first_new_sha256": "317d5b2e26b61c9a134a63b382e06f4e3ce697187fe6b3f6fe61dbe1f8b3735e",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 7,
+      "new_floor": 8,
+      "last_old_frame": 1228,
+      "first_new_frame": 1229,
+      "last_old_sha256": "d8ff36e66c6fb6b87490428c9afb6e84d6b9d2be72e8c7af401589f858d23608",
+      "first_new_sha256": "fe0dc469cf004748b4b17c210e61cb2637451bd80dd378bafd29f2c49985ae2b",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 8,
+      "new_floor": 9,
+      "last_old_frame": 1344,
+      "first_new_frame": 1345,
+      "last_old_sha256": "08418c0da29c35aefcd14584426b8be4a368a4568662e1b0b6ef296c70502ff2",
+      "first_new_sha256": "32da9dd62a39884d6fe2728de060b10a38dc54ce98d810201bdb8bc6dcfe6d8c",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 9,
+      "new_floor": 10,
+      "last_old_frame": 1368,
+      "first_new_frame": 1369,
+      "last_old_sha256": "8fc3ba43f4a92f6410ae395b210ab95e9075efef1cb6ce09062770a2ce38ff99",
+      "first_new_sha256": "266549aba5ebef3470386dd8d7364d0def2c5b9c8099994e5ebddcaad8c8b4a5",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 10,
+      "new_floor": 11,
+      "last_old_frame": 1436,
+      "first_new_frame": 1437,
+      "last_old_sha256": "df897e45e3005095f3e32887ebb60c753204e638c2a43f4c7ad57019a640ea69",
+      "first_new_sha256": "b2ff6143f3153bd5bfd0665f7f4ffa3fbc0ecb6b757055a40e325c44a932ae10",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 11,
+      "new_floor": 12,
+      "last_old_frame": 1536,
+      "first_new_frame": 1537,
+      "last_old_sha256": "62dd33ca89f956e129c88c8d9ff8221597376e3ce3b6bcb931caaa0fd22c1b65",
+      "first_new_sha256": "ebcb00c5a6f776c4b001bbd75e86d061895141b324c4fadc068cfaa0f87c31e9",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 12,
+      "new_floor": 13,
+      "last_old_frame": 1824,
+      "first_new_frame": 1825,
+      "last_old_sha256": "f227610d1e9a3f8309592d8caae5d1d119386b6872ee11b23de3741bb2eec925",
+      "first_new_sha256": "435aea6660c3053aff24ed980e029d0f5a80cf710e607423e745ec6335a4d3ce",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 13,
+      "new_floor": 14,
+      "last_old_frame": 2056,
+      "first_new_frame": 2057,
+      "last_old_sha256": "9f5ac4a1d2dc6d389a84e9941637116485d2315ceaf02be8671bdb77185c4d22",
+      "first_new_sha256": "f3b7f58487ac8f85ed729f5fcac0eefa08fc59ec928029509a8fb329c54c5ad2",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 14,
+      "new_floor": 15,
+      "last_old_frame": 2084,
+      "first_new_frame": 2085,
+      "last_old_sha256": "d35a2d5ac1f4b643af8303d3f538b78ed655e785e5e01dbc7aedfa4aa1a552d3",
+      "first_new_sha256": "5dd860da23054983e32ff27faeec50ac1453bb81f918ecc504148b72fb55de38",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 15,
+      "new_floor": 16,
+      "last_old_frame": 2200,
+      "first_new_frame": 2201,
+      "last_old_sha256": "380ae30f3c5e0f05ffaeff7c1681cca8b84fc996a7966b2305180f8a09984962",
+      "first_new_sha256": "576b11d5b11b6291cc4b7466e1a27012dd21f819aaacecd30db666077682bdda",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 16,
+      "new_floor": 17,
+      "last_old_frame": 2360,
+      "first_new_frame": 2361,
+      "last_old_sha256": "d644b7ccea6dee58dae43e238058e3314840203ada3a65064ea03d427b8297c0",
+      "first_new_sha256": "e0b78e95161720fbfbe2ec2689a04d66ef35050d4b2d57974260dc395d396c28",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 17,
+      "new_floor": 18,
+      "last_old_frame": 2608,
+      "first_new_frame": 2609,
+      "last_old_sha256": "9a864b39b1064b1f051fb8620e34c7ebb3dc68e5c6decfee3846fbe04d937445",
+      "first_new_sha256": "fef979b0bda560ba16f1b2837b904fb383e0f3ee473c4aa81ba564ad979039e2",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 18,
+      "new_floor": 19,
+      "last_old_frame": 2760,
+      "first_new_frame": 2761,
+      "last_old_sha256": "652edd06045d412e09eb42fde70d03cf0f29b9ab8a54f3a4f52c2a092a949232",
+      "first_new_sha256": "46ad21e8dac5116a2cd5eb5b112de90258b48a02dcd54e86b6c32aaa3af8d4ec",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 19,
+      "new_floor": 20,
+      "last_old_frame": 3100,
+      "first_new_frame": 3101,
+      "last_old_sha256": "1efdd5e981fbf5192c3e406cb3a912a21c63fc79e2b2759b60d7c4a9952b6685",
+      "first_new_sha256": "3a11eb032a415b16e9d16e837f7de8172db0f1081bdfd5b23d9ad407905b752a",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 20,
+      "new_floor": 21,
+      "last_old_frame": 3460,
+      "first_new_frame": 3461,
+      "last_old_sha256": "eec851b4eca0e6575bebef33fda74f971486d41b72293af585be71caf5a3d11b",
+      "first_new_sha256": "6d050a0fb5fcbab7f5a743527eaee3bc2f7b85f7b14e4b13e15ce308eb53644a",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 1,
+      "new_floor": 2,
+      "last_old_frame": 3844,
+      "first_new_frame": 3845,
+      "last_old_sha256": "5651ce8cb6a619750bf28942559b6801c0f201b76be7e726d4b5971f84ff3cd0",
+      "first_new_sha256": "80a0dc344068f2979a29bcb25b95d7e81862e6526bdf3c57a6b32ee21cf58e65",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 2,
+      "new_floor": 3,
+      "last_old_frame": 4004,
+      "first_new_frame": 4005,
+      "last_old_sha256": "fe5a4db407561ebbe1c4b268fce882f15bacf21502c004bbc01bd3c2ee712935",
+      "first_new_sha256": "4c7af637a4bc48780b39860d046c5ae441cccf8976f4c32c9a7bc2c36a9ec26e",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 3,
+      "new_floor": 4,
+      "last_old_frame": 4228,
+      "first_new_frame": 4229,
+      "last_old_sha256": "4726e7cd7c5224b993112a4aaafe450bdff56b2f9b029cd46ff9e977ed042c9b",
+      "first_new_sha256": "aece0396698d3d0d88d2a47b87f3e78cd544fc2b2c44189212e0bf1c99362d65",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 4,
+      "new_floor": 5,
+      "last_old_frame": 4412,
+      "first_new_frame": 4413,
+      "last_old_sha256": "f16a55683b87ecd40b73e659ad7c09704d5de57c01ef0d3c657cacc59e4528ff",
+      "first_new_sha256": "b814023650342589cf02d63e82df5cbe0338aa960b43d43dc6fe484f564991ce",
+      "before_decision_ms": 150.0
+    },
+    {
+      "old_floor": 5,
+      "new_floor": 6,
+      "last_old_frame": 4788,
+      "first_new_frame": 4789,
+      "last_old_sha256": "e41c27d2c058ddc6b9d52d2ed3b2757be8840ee95df279b481aa2a9a1e017eb9",
+      "first_new_sha256": "d8607e09470951f8efc98da9554d69de40aca1ae8a86310df926235a8c375639",
+      "before_decision_ms": 150.0
+    }
+  ],
+  "practice_score": {
+    "game": "blarglike",
+    "value": 735,
+    "unit": "points",
+    "evidence": "attempt_hud",
+    "lower_bound": false,
+    "picture": {
+      "frame": 3464,
+      "seconds": 173.2,
+      "image": "maze-001-peak.jpg",
+      "sha256": "7887bb1bb3a5312785ceddd24dc978481650c3ab59313e7565f9b871f017314f",
+      "battery": 0,
+      "nutrients": 35,
+      "floor": 21,
+      "score": 735
+    }
+  },
+  "gateway_reading": "unavailable",
+  "practice_reference": {
+    "game": "blarglike",
+    "unit": "points",
+    "minutes": 4.0,
+    "game_s": 240.0,
+    "complete": true,
+    "rule": {
+      "metric": "score",
+      "direction": "maximize",
+      "reference": 902,
+      "floor": 1
+    },
+    "raw_score": null,
+    "gateway_row": {
+      "game_id": "blarglike",
+      "score": 0.0
+    },
+    "comparisons": {
+      "observed": {
+        "value": 735,
+        "normalized": 0.8146503884572697,
+        "evidence": "attempt_hud",
+        "lower_bound": false,
+        "unavailable": null
+      }
+    }
+  },
+  "practice_date": "2033-01-09",
+  "practice_seed_salt": "maze-flower-exit-8238330426",
+  "practice_request_builder": "reuse-tool-catalog",
+  "evidence_directory": "."
+}

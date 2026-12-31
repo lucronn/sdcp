@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The battery was the wrong turn
+
+SDCP had 29 moves left. The stairs were 38 moves away. It went left for a battery. There was a flower worth ten moves on the right, on the way to the stairs. [See the same turn side by side](benchmarks/maze-flower-exit/comparison.png)
+
+I taught it to check the route before committing to the battery. **It reached floor seven with one move to spare, taking the practice score from 66 to 70.** It used that move immediately. [Read the charge counters](benchmarks/maze-flower-exit/picture.json) · [How the player chose](benchmarks/maze-flower-exit/README.md)
+
+On four fresh boards it made the same 4,796 decisions as the submitted player. Four ties. I kept revision 50. [Paired scores and replay checks](benchmarks/maze-flower-exit/selection.json)
+
 ## One move bought another floor
 
 I stopped SDCP from walking into a wall once. It reached the next stairs with exactly three moves left. Up, Right, Right. **Floor 14, zero battery, 238 points.** Last time it scored 221. [See the move side by side](benchmarks/maze-wall-waits/comparison.png) · [Check the pictures](benchmarks/maze-wall-waits/picture.json)
