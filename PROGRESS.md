@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle scored SDCP Ranked Vision at 0.342
+
+Kaggle scored submission **60761579** at **0.342**, clearing the 0.300 target and improving the previous best of 0.165 by 0.177. At 15:39 UTC on December 31, the public board ranked the team **1,951st of 4,126**. [Official score and leaderboard snapshot](benchmarks/ranked-vision/README.md#official-public-score)
+
+The scored notebook used SDCP’s revision 68 driver for Off Line and the offline Flash-Next player for unfamiliar games. SDCP drove to 3,534 points in the matched road practice run. [Watch the road controllers](media/practice-demos/ranked-vision/off-line-opening.mp4) · [Matched road measurements](benchmarks/ranked-vision/off-line.json)
+
 ## Cavebots stayed alive on two seeds
 
 SDCP’s battle HUD stayed on screen for **599.0 seconds** on both ten-minute Cavebots runs. The controller in ranked version 2 reached 283.4 seconds on the published seed and 391.2 on the fresh seed. Every decision slot was observed, and all 11,992 follow-up receipts confirmed delivery. [Watch both controllers open the same board](media/practice-demos/ranked-vision/cavebots-opening.mp4) · [Paired measurements and original frames](benchmarks/ranked-vision/README.md#two-ten-minute-cavebots-battles)

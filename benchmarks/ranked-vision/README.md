@@ -2,6 +2,12 @@
 
 Submitted version 2 uses Ertuğrul Özer’s offline vision-language player for unfamiliar games. Its dispatcher sends three public sample games to their upstream controllers. On Off Line, it uses SDCP revision 68 to read the car, track, hazards and pickups from the supplied camera and return keyboard actions through the organizer’s SDK. Private version 3 also uses the SDCP controller for Cavebots. [Upstream version 23](https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=384933581) · [Revision 68](../round-entry/known-grid/README.md) · [Version 2 build inputs](build.json) · [Version 3 GPU receipt](cavebots/gpu-save.json)
 
+## Official public score
+
+Kaggle completed submission **60761579** at a public score of **0.342**, up **0.177** from the previous best of 0.165. The account's submission history and the lookup for that reference agreed. At 15:39 UTC on December 31 the public standings placed the team **1,951st of 4,126**. The earlier board snapshot at 05:45 UTC had placed it 2,708th of 4,094. [Kaggle submission receipt](ranked-v2.json) · [Public standings snapshot](leaderboard-v2.json) · [Earlier standings](../public-calibration/leaderboard-r50.json)
+
+The ranked score averages sixteen games. The four downloadable games can contribute up to 0.250 to that average. Version 2 used SDCP for Off Line, the upstream scripts for the other three published games, and the offline general player for unfamiliar games. The instruction reader and button-press predictor were evaluated separately. [Competition scoring rules](../public-calibration/README.md) · [Instruction reader](../round-entry/control-reader/README.md) · [Button-press predictor](../round-entry/press-forecast/README.md)
+
 ## Off Line in public practice
 
 | Controller | Camera-confirmed peak | Normalized at 781 | Decisions | Missed decision slots | Refused or dropped |
