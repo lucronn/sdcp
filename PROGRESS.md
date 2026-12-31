@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four games started scoring
+
+“Start the race with a single tap of Space.” In DIVARR, revision 68 skipped all 299 turns. Revision 72 pressed Space on the first one and scored 52 points in 11.3 seconds. [Watch the full run](media/practice-demos/gesture-roles/divarr.mp4) · [Check the score and first action](benchmarks/round-entry/gesture-roles/episodes/divarr/candidate.json)
+
+Revision 72 won four one-minute pairs and tied two. On fresh instructions it got 15 of 30 right across all six control layouts, up from 6. I had set the minimum at 25, so I kept revision 68. [All twelve recordings and both checkpoints](benchmarks/round-entry/gesture-roles/README.md#six-one-minute-pairs) · [Selection](benchmarks/round-entry/gesture-roles/outcome.json) · [Registered rules](https://github.com/lucronn/sdcp/issues/399#issuecomment-8241285057)
+
+PARKING still skipped every turn. I tried simplifying just “get rolling,” then just the retry after a crash. The player understood the instruction on all six layouts once I rewrote both sentences. [Try the exact wordings](benchmarks/round-entry/gesture-roles/localize.json)
+
 ## Kaggle scored revision 50 at 0.165
 
 Kaggle finished scoring my third entry at **0.165**, up from the previous best of 0.164. At 05:45 UTC on December 31 the public board placed it 2,708th of 4,094 teams. The forecast made before submission was 0.1625. [Kaggle score and dated rank](benchmarks/public-calibration/leaderboard-r50.json) · [Original forecast](benchmarks/public-calibration/r50.json)
