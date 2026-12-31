@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The background actor caught 2,389 of 2,392 decision slots
+
+I ran the vision actor in the background while the organizer kept delivering game pictures. On eight matched one-minute Kaggle practice games, missed decisions fell from 821 to three. DIVARR rose from 57 to 172 points. PARKING fell from 938 to 335, jewel swaps fell from five trays to one, and the original player led across all eight games on the registered scoring rule. [All eight paired scores and timings](benchmarks/ranked-vision/background-actor/README.md) · [Watch the last twelve seconds of DIVARR](media/practice-demos/ranked-vision/background-actor-divarr.mp4)
+
+The trained mini instruction reader also played four local episodes with SDCP's one-button controller. DIVARR reached 52 and 56 points on the two seeds, and PARKING reached 32 and 31. [Reader gameplay and input delivery](benchmarks/ranked-vision/background-actor/mini-games.json) · [Official 0.342 submission](benchmarks/ranked-vision/ranked-v2.json)
+
 ## The ranked player scored on two unfamiliar practice games
 
 The general player from Ranked Vision version 2 reached **72 points in DIVARR** and **122 in PARKING** during two one-minute games on Kaggle’s offline GPU. SDCP revision 68 had scored zero on both seeds. The practice gateway supplied each game’s brief and camera with its title and identifier omitted. A separate referee confirmed both scores on consecutive pictures. [Gameplay and measurements](benchmarks/ranked-vision/README.md#general-player-on-divarr-and-parking) · [Watch both games](media/practice-demos/ranked-vision/divarr-parking.mp4)
