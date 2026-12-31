@@ -1,0 +1,617 @@
+{
+  "split": "d8f0b1298aa7e1410afbece6b30a04555badf938998d371789c9e674dc318d09",
+  "config": {
+    "seed": 12931,
+    "dimensions": 1024,
+    "hidden": 24,
+    "epochs": 24,
+    "batch": 48,
+    "learning_rate": 0.008,
+    "weight_decay": 0.012
+  },
+  "elapsed_s": 0.22124262497527525,
+  "runtime": {
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.12.11",
+    "torch": "2.13.0",
+    "numpy": "2.6.0",
+    "device": "cpu",
+    "torch_threads": 2
+  },
+  "trainable_parameters": 24650,
+  "encoded_briefs": {
+    "training": 830,
+    "development": 48
+  },
+  "candidates": {
+    "training": 977,
+    "development": 48
+  },
+  "unrepresented_targets": {
+    "training": {},
+    "development": {}
+  },
+  "selected_epoch": 1,
+  "development": {
+    "opening": {
+      "cost": 4,
+      "false": 0,
+      "correct": 26,
+      "threshold": 0.5,
+      "missed": 4
+    },
+    "retry": {
+      "cost": 2,
+      "false": 0,
+      "correct": 23,
+      "threshold": 0.5,
+      "missed": 2
+    }
+  },
+  "portable_development_max_error": 1.1920928955078125e-07,
+  "l2_changes": {
+    "hidden": 8.436610221862793,
+    "hidden_bias": 0.2004210203886032,
+    "heads": 0.7901217341423035,
+    "head_bias": 0.04159252718091011
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "training_loss": [
+        0.39029407501220703,
+        0.38443097472190857
+      ],
+      "development": {
+        "opening": {
+          "cost": 4,
+          "false": 0,
+          "correct": 26,
+          "threshold": 0.5,
+          "missed": 4
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 2,
+      "training_loss": [
+        0.10781391710042953,
+        0.08268731832504272
+      ],
+      "development": {
+        "opening": {
+          "cost": 5,
+          "false": 0,
+          "correct": 25,
+          "threshold": 0.5,
+          "missed": 5
+        },
+        "retry": {
+          "cost": 1,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.5,
+          "missed": 1
+        }
+      }
+    },
+    {
+      "epoch": 3,
+      "training_loss": [
+        0.03766494244337082,
+        0.02595331519842148
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.65,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 4,
+      "training_loss": [
+        0.016510771587491035,
+        0.011841859668493271
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.65,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 3,
+          "false": 0,
+          "correct": 22,
+          "threshold": 0.5,
+          "missed": 3
+        }
+      }
+    },
+    {
+      "epoch": 5,
+      "training_loss": [
+        0.009221564047038555,
+        0.006372926291078329
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.75,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 6,
+      "training_loss": [
+        0.005991991143673658,
+        0.004439557436853647
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.75,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 7,
+      "training_loss": [
+        0.004371301271021366,
+        0.0035463254898786545
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.75,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 8,
+      "training_loss": [
+        0.003457169746980071,
+        0.002790417056530714
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.85,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 9,
+      "training_loss": [
+        0.0028283726423978806,
+        0.002332666190341115
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.85,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 10,
+      "training_loss": [
+        0.002446659142151475,
+        0.0020002538803964853
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.85,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 11,
+      "training_loss": [
+        0.002108984626829624,
+        0.00175059016328305
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.85,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 12,
+      "training_loss": [
+        0.001867501181550324,
+        0.0015432587824761868
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.85,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 13,
+      "training_loss": [
+        0.001557422918267548,
+        0.0013724897289648652
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 14,
+      "training_loss": [
+        0.0014098890824243426,
+        0.0012271696468815207
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 15,
+      "training_loss": [
+        0.0012531867250800133,
+        0.0011037111980840564
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 16,
+      "training_loss": [
+        0.0011655460111796856,
+        0.000997974188067019
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 17,
+      "training_loss": [
+        0.0010026267264038324,
+        0.0009174736333079636
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 18,
+      "training_loss": [
+        0.0009170203120447695,
+        0.0008325338130816817
+      ],
+      "development": {
+        "opening": {
+          "cost": 6,
+          "false": 0,
+          "correct": 24,
+          "threshold": 0.9,
+          "missed": 6
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 19,
+      "training_loss": [
+        0.000832088990136981,
+        0.0007717733387835324
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 20,
+      "training_loss": [
+        0.0008004890405572951,
+        0.0007032922585494816
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 21,
+      "training_loss": [
+        0.0007400347967632115,
+        0.0006764759309589863
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 22,
+      "training_loss": [
+        0.0006693349569104612,
+        0.0006289691664278507
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 23,
+      "training_loss": [
+        0.0006424098392017186,
+        0.000584398047067225
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    },
+    {
+      "epoch": 24,
+      "training_loss": [
+        0.0005971533246338367,
+        0.00054304109653458
+      ],
+      "development": {
+        "opening": {
+          "cost": 7,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.95,
+          "missed": 7
+        },
+        "retry": {
+          "cost": 2,
+          "false": 0,
+          "correct": 23,
+          "threshold": 0.5,
+          "missed": 2
+        }
+      }
+    }
+  ],
+  "package": {
+    "manifest": "a86b000c41792e095cd11f63b57c5a0674ef99ff74fefe50d3a245c5857304d8",
+    "bytes": 106282,
+    "weights_bytes": 91816
+  }
+}

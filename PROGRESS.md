@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted key reader started three Game Gym games
+
+A 24,650-parameter instruction reader pressed Space on Falling Blocks and Enter on Echo Vault and Moth Watch. The organizer confirmed each key and recorded all three games in play after 12 seconds. The ordinary opening parser stayed on the three menus. Both players skipped subsequent moves. Falling Blocks reached **10 points**, and Echo Vault and Moth Watch reached zero. [Per-game score and input receipts](benchmarks/ranked-vision/dec31/opening-keys/measurements.json) · [Watch Falling Blocks](media/practice-demos/key-binding/falling-blocks.mp4)
+
+Across 54 natural control briefs, the fitted reader found 16 of 38 documented opening and retry keys and made two false opening proposals. The ordinary parser found four and made zero false proposals. That result kept the fitted reader out of the ranked player. The three menu trials were chosen after the text evaluation. A fourth game, Fair Mines, recorded skips from both players and missed decision slots in both runs. [Training](benchmarks/ranked-vision/dec31/opening-keys/training.json) · [Gameplay registration](benchmarks/ranked-vision/dec31/opening-keys/registration.json) · [Recording samples](benchmarks/ranked-vision/dec31/opening-keys/film.json)
+
 ## Two fitted camera policies scored on three held-out games
 
 SDCP fine-tuned separate tap and hold models on nine games apiece, then tested two ways to use them on four other games. On the Mac, selecting by the brief scored **7** on DIVARR and **328** on NSCLIMB. Adjusting the model weights from the motion following an accepted input scored **101** and **476**. Both methods scored **25** on PARKING and **0** on TWOLANE. The local optical control scored zero on all four. Each player had the same opening and 60 game seconds per title. Both learned players advanced to private GPU practice. [Scores, timings and receipts](benchmarks/ranked-vision/dec31/camera-policies/measurements.json) · [Training and portable model checks](benchmarks/ranked-vision/dec31/camera-policies/training.json)
