@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Camera-free steering led the fitted visual model on two held-out games
+
+The fitted visual steering model scored **4** on Sunset Racer and **0** on Ledge Runner. The camera-free control scored **21** and **17** on the same openings. All three players scored zero on Lantern Cave. The Mac organizer gave each player one minute per title. [Scores and input receipts](benchmarks/ranked-vision/dec31/spatial-transfer/comparison.json) · [Registered games and comparison](benchmarks/ranked-vision/dec31/spatial-transfer/registration.json)
+
+The fitted pointing model issued **284** clicks across Orchard Keeper and Echo Vault. The organizer acknowledged **283** on subsequent observations. The final Orchard Keeper click had no following observation. The model deferred every Moth Watch turn after the opening and its active input. All three pointing games scored zero across the fitted, camera-free and optical players. The competition player retained its existing routes. [Frozen players and weights](benchmarks/ranked-vision/dec31/spatial-transfer/players.json)
+
 ## The tap and hold models reproduced four scores on the Mac and both Kaggle runtimes
 
 The fixed camera player scored **7 on DIVARR, 25 on PARKING, 328 on NSCLIMB and 0 on TWOLANE** on each host. All four one-minute games began with matching pictures and seeds. Across the three fresh playthroughs the inputs agreed at **1,175 of 1,195** shared decisions. All twenty disagreements occurred in DIVARR. [Three-host measurements](benchmarks/ranked-vision/dec31/tap-hold-three-hosts/comparison.json) · [CPU comparison and training sources](benchmarks/ranked-vision/dec31/camera-cpu-transfer/registration.json)

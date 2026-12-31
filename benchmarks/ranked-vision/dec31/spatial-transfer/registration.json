@@ -1,0 +1,66 @@
+{
+  "salt": "sdcp-spatial-transfer-20261231",
+  "seconds": 60,
+  "clock_ms": 1798675200000,
+  "games": {
+    "sunset_racer": {
+      "role": "steering",
+      "seed": 157920709,
+      "order": [
+        "optics",
+        "prior",
+        "fitted"
+      ]
+    },
+    "moth_watch": {
+      "role": "pointing",
+      "seed": 1058362868,
+      "order": [
+        "prior",
+        "fitted",
+        "optics"
+      ]
+    },
+    "ledge_runner": {
+      "role": "steering",
+      "seed": 2869869740,
+      "order": [
+        "fitted",
+        "optics",
+        "prior"
+      ]
+    },
+    "orchard_keeper": {
+      "role": "pointing",
+      "seed": 4204612973,
+      "order": [
+        "optics",
+        "prior",
+        "fitted"
+      ]
+    },
+    "lantern_cave": {
+      "role": "steering",
+      "seed": 3552434175,
+      "order": [
+        "prior",
+        "fitted",
+        "optics"
+      ]
+    },
+    "echo_vault": {
+      "role": "pointing",
+      "seed": 2340356089,
+      "order": [
+        "fitted",
+        "optics",
+        "prior"
+      ]
+    }
+  },
+  "gym": "abishek9324/gga-game-gym/3",
+  "judge_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "training_sha256": "09082a2ee5d767a5c8e64362fcc0ad85b70f06317e382fcda591fc43ddd8ca86",
+  "local_optics": "Released v4 optical modules with a skip fallback. All arms use the same declared opening.",
+  "selection": "For each specialist, beat both controls on mean paired normalized-score share (>0.5) and achieve more wins than losses across three matched complete games. Two zeros are a tie. Fitted p95 callback latency must be below 200 ms per game and its policy must be exercised. An advancing specialist proceeds to a full-incumbent GPU comparison."
+}

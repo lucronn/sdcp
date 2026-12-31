@@ -1,0 +1,90 @@
+{
+  "schedule_sha256": "c15195f2324b3f25c8bb98324d305007aff1aea502cc43791475d75d7699eb34",
+  "runner_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+  "evaluator_sha256": "2cc1e8de19cd1600d67b9bd190debbfa48adf3b2c2caf2b56af3d7d9ba61c36e",
+  "source": {
+    "spatial_player.py": "94ae07513bb8b1d3fe5c019c3cfbe873ce91aa956c6befa3c6a9f3da4cc32f5f",
+    "opening_input.py": "18c90c5ef2432db222faf76a7991b0f8e07581492eb9533321aaceaa0393ef92",
+    "steering_player.py": "0301fe4080939323728492b5b80e446a86a942234429322e9a31871451ee28d5",
+    "pointing_player.py": "25269430b7eadf5c37a3987bacdec20291ee02468d82ffd753b11a9c04c74f2b"
+  },
+  "module_paths": {
+    "spatial_player.py": "experiments/kaggle_ranked_vision/spatial_specialists/player.py",
+    "opening_input.py": "experiments/kaggle_ranked_vision/opening_input.py",
+    "steering_player.py": "experiments/kaggle_ranked_vision/spatial_specialists/steering/steering_player.py",
+    "pointing_player.py": "experiments/kaggle_ranked_vision/spatial_specialists/pointing/pointing_player.py"
+  },
+  "weights": {
+    "prior/pointing": "3f88c33c7225424698e61f3875fa3413a97f4b34db88f793132955c304e798df",
+    "prior/steering": "09461129c2a4d212197dc157bc4922ecb39c8918bc1b925afe109cbf93a146f2",
+    "fitted/pointing": "32704334d4c9d86f672fbfe222074c7a89537bb80b100886f6901fdd0b6510b7",
+    "fitted/steering": "ab522bddf08d826592ec224b5b9527a3ea9cda53fd1c22a61d77b8c53daaaaf0"
+  },
+  "weight_paths": {
+    "prior/pointing": ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/pointing-static.npz",
+    "prior/steering": ".state/kaggle-camera-policies-20261231/spatial-specialists/steering/steering-prior.npz",
+    "fitted/pointing": ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/pointing-visual.npz",
+    "fitted/steering": ".state/kaggle-camera-policies-20261231/spatial-specialists/steering/steering-fitted.npz"
+  },
+  "players": {
+    "optics": "059d4255cd9b0405ae16e0e50614a47a6180ebd71424c7eec56d351fd0a40453",
+    "prior": "a7bdd538fe3029d375a925e439b35e033c1d7e3f009131aff45ccf5b528e1a82",
+    "fitted": "85e48608002b903ec4bf9c7b630298e14fa69030d1b566f617fb8a86012fb228"
+  },
+  "games": {
+    "sunset_racer": {
+      "role": "steering",
+      "seed": 157920709,
+      "order": [
+        "optics",
+        "prior",
+        "fitted"
+      ]
+    },
+    "moth_watch": {
+      "role": "pointing",
+      "seed": 1058362868,
+      "order": [
+        "prior",
+        "fitted",
+        "optics"
+      ]
+    },
+    "ledge_runner": {
+      "role": "steering",
+      "seed": 2869869740,
+      "order": [
+        "fitted",
+        "optics",
+        "prior"
+      ]
+    },
+    "orchard_keeper": {
+      "role": "pointing",
+      "seed": 4204612973,
+      "order": [
+        "optics",
+        "prior",
+        "fitted"
+      ]
+    },
+    "lantern_cave": {
+      "role": "steering",
+      "seed": 3552434175,
+      "order": [
+        "prior",
+        "fitted",
+        "optics"
+      ]
+    },
+    "echo_vault": {
+      "role": "pointing",
+      "seed": 2340356089,
+      "order": [
+        "fitted",
+        "optics",
+        "prior"
+      ]
+    }
+  }
+}
