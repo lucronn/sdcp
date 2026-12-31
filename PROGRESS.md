@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three fitted specialists improved Glitched 15 and lost points on two other games
+
+The combined digit, tap and hold models and private Ranked Vision v4 played four matched games on the same offline Kaggle GPU. On the numbered puzzle, Glitched 15, the fitted player placed **2 tiles** and v4 placed **1**. The fitted player scored **1 versus 12** on SCREEN, **0 versus 0** on AERIALBAR and **180 versus 315** on Radius Raid. Both players used the offline vision model on Radius Raid.
+
+The fitted player won one game, lost two and tied one. Its mean paired score share was **0.402** across the four games. V4 retained its place in this comparison. [Scores and decision timings](benchmarks/ranked-vision/dec31/combined-specialists-v4/comparison.json) · [Registered comparison](benchmarks/ranked-vision/dec31/combined-specialists-v4/registration.json) · [Offline GPU and loaded weights](benchmarks/ranked-vision/dec31/combined-specialists-v4/gpu-save.json)
+
 ## The one-minute Cavebots judge missed a gain that appeared by minute five
 
 Both Cavebots controllers showed **59 seconds** of uninterrupted battle at the one-minute cutoff on two seeds. The first difference appeared at minute five on the original seed and minute four on the second seed. At ten minutes, the upstream controller showed **283 and 391 seconds** and SDCP showed **599 seconds on both**. All 11,992 actions with a following observation were acknowledged.
