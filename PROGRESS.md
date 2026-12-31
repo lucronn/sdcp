@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## V5 beat the scored v2 notebook on two matched GPU arcade games
+
+Lucron’s submission **60761579** earned **0.342** with Ranked Vision v2. On the same one-minute public arcade openings, the offline Kaggle GPU scored v2 and v5 at **72 and 80** on DIVARR, and **122 and 377** on PARKING. V2 missed 260 decision slots and v5 missed 2. Both model servers were warm. The comparisons used the same game program, brief, seed, opening picture and Chromium version for each title. [Paired scores and exact practice conditions](benchmarks/ranked-vision/dec31/scored-v2-and-v5-arcade-replays/measurements.json) · [Scored v2 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686)
+
+The Mac organizer replayed all **930** acknowledged programs at their original effective frames and reproduced all four raw scores. The two practice references were 72 and 122, v2’s scores on these openings. Capping each fraction at one gave both players full credit on both titles. The frozen sixteen-game judge uses four published games and twelve community substitutes to study transfer to the leaderboard. [Regraded v2 camera archive](benchmarks/local-competition-judge/replays/ranked-v2-comparison.tar.gz) · [Regraded v5 camera archive](benchmarks/ranked-vision/dec31/v5-input-replay/points-practice.tar.gz)
+
 ## V5 gained points on five of six matched Open Jam games
 
 The parent arms from two completed Kaggle GPU saves used the same six openings and seeds. V5 earned more raw points on 5 games and tied on Bridge the Gap. Its mean capped practice fraction was **0.8047**, compared with **0.6902** for v4. Roads improved from 646 to 1,818 even though v5 missed 175 decision slots and v4 missed 52. Each game ran for two minutes with a warmed Flash-Next model, against the community bot reference for that duration. [Regraded scores, source versions, input timing and opening-camera hashes](benchmarks/ranked-vision/dec31/v4-v5-open-jam/comparison.json)
