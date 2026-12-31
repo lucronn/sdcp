@@ -57,3 +57,18 @@ The instruction reader and button-press forecast remain trained offline experime
 The first private save stopped when the bundled PyTorch runtime reported CUDA unavailable. Kaggle had also mounted a gzip archive from cache-builder version 76. I verified its 7,215,554,546-byte size and prefix against the public artifact and ran a CUDA tensor operation on the account’s RTX PRO 6000. The second save used the tested GPU image and cache. [First-save result](first-save.json) · [Qualified inputs](build.json)
 
 Private version 2 returned all 41 matching cells. The model warmed up at 505 seconds and correctly named two images, “Red” and “Blue,” with networking disabled. The organizer emitted its required ordinary-save placeholder. Kaggle accepted ranked submission 60761579 at 08:21 UTC on December 31. [GPU responses and parquet receipt](gpu-save.json)
+
+## General player on DIVARR and PARKING
+
+I ran two one-minute games where SDCP revision 68 had scored zero. DIVARR uses taps and PARKING uses holds. Both used the previously registered seed, English controls and 20 Hz clock. The organizer supplied the brief, camera, held inputs and delivery receipts. The game ID, title and genre were omitted from the player’s observations. [Registered games and seeds](../round-entry/gesture-roles/registration.json) · [Earlier SDCP episodes](../round-entry/gesture-roles/README.md)
+
+| Game | SDCP r68 points | SDCP r72 points | Ranked v2 practice points | Successful model responses during play | Decisions | Missed slots |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| DIVARR | 0 | 52 | 72 | 86 | 127 | 172 |
+| PARKING | 0 | 0 | 122 | 89 | 211 | 88 |
+
+The practice gateway’s raw-score fields were empty. The referee read 72 on DIVARR frames 336 and 337 and 122 on PARKING frames 666 and 667. It reconciled all 336 follow-up receipts with the issued actions. The median reply took 301 ms in DIVARR and 41 ms in PARKING against a 200 ms decision interval. Each game was measured on one seed. [DIVARR score frame](general-practice/divarr-score.jpg) · [PARKING score frame](general-practice/parking-score.jpg) · [Independent regrade and reply timings](general-practice/measurements.json)
+
+The separate private GPU notebook preserved all 41 submitted player cells. Kaggle returned all 43 rehearsal cells and Flash-Next was ready at 336.361 seconds, inside the 810-second startup window. The model named the red and blue startup images before either game. The table counts successful model responses logged during each game. The archive contains the original delivered JPEGs, turn ledgers, gateway receipts and model-server log excerpts. [GPU and startup responses](general-practice/gpu-save.json) · [Download the two episodes](general-practice/episodes.tar.gz) · [Pixel-font referee](../round-entry/one-key/counter.py)
+
+The six-second recording pairs consecutive camera frames from each game at their original 20 frames per second. The two clocks show DIVARR from 16.80 to 22.75 seconds and PARKING from 30.30 to 36.25 seconds. [Watch the camera excerpts](../../media/practice-demos/ranked-vision/divarr-parking.mp4) · [Game license](../round-entry/one-key/LICENSE.txt) · [Runtime license](../round-entry/one-key/runtime-LICENSE.txt)

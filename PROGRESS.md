@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The ranked player scored on two unfamiliar practice games
+
+The general player from Ranked Vision version 2 reached **72 points in DIVARR** and **122 in PARKING** during two one-minute games on Kaggle’s offline GPU. SDCP revision 68 had scored zero on both seeds. The practice gateway supplied each game’s brief and camera with its title and identifier omitted. A separate referee confirmed both scores on consecutive pictures. [Gameplay and measurements](benchmarks/ranked-vision/README.md#general-player-on-divarr-and-parking) · [Watch both games](media/practice-demos/ranked-vision/divarr-parking.mp4)
+
+Flash-Next returned 86 successful responses during DIVARR and 89 during PARKING. The game clock advanced while the player decided. It missed 172 of 299 decision slots in DIVARR and 88 in PARKING. All 336 actions with a following observation had a successful delivery receipt. [Camera frames, actions and model logs](benchmarks/ranked-vision/general-practice/episodes.tar.gz)
+
 ## Kaggle scored SDCP Ranked Vision at 0.342
 
 Kaggle scored submission **60761579** at **0.342**, clearing the 0.300 target and improving the previous best of 0.165 by 0.177. At 15:39 UTC on December 31, the public board ranked the team **1,951st of 4,126**. [Official score and leaderboard snapshot](benchmarks/ranked-vision/README.md#official-public-score)
