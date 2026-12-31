@@ -1,0 +1,435 @@
+{
+ "registered_utc": "2026-12-31T21:49:27.527401+00:00",
+ "training": {
+  "buoy_run": {
+   "split": "train",
+   "spec": {
+    "title": "Buoy Run",
+    "genre": "Racing",
+    "description": "Steer a drifting boat through the yellow rings in order. A yellow dot beside the boat points to the next ring. Grey rocks stop the boat. Each ring adds 3 seconds. Score is the number of rings passed; maximize it.",
+    "controls": "Press Enter to start, and again after a game over. Up arrow speeds up, Left and Right turn, Down brakes (WASD also works).",
+    "entry": "Racing/buoy_run/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "original",
+    "scoring": {
+     "metric": "rings_passed",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 20,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "game.js": "bd4e3100cf75521b6a2f6556806dc7d661832dd3cc2be676acb154e9d0382af8",
+    "index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+   },
+   "reader": {
+    "path": "Racing/buoy_run/game.js",
+    "sha256": "bd4e3100cf75521b6a2f6556806dc7d661832dd3cc2be676acb154e9d0382af8",
+    "js": "const g=globalThis.__gym; return g?g():{state:'loading',value:0};"
+   },
+   "seeds": {
+    "sdcp-gesture-demonstrations-a": 3928284986,
+    "sdcp-gesture-demonstrations-b": 18048057
+   },
+   "seed": 3420487591,
+   "order": [
+    "teacher_only",
+    "interleaved"
+   ]
+  },
+  "brick_breaker": {
+   "split": "train",
+   "spec": {
+    "title": "Brick Breaker",
+    "genre": "Arcade",
+    "description": "Bounce the ball off your paddle to break every brick. You have a few lives. Score is shown at the top left; maximize it.",
+    "controls": "Press Space to start and to launch the ball. Left and Right arrows move the paddle. Before starting, Up and Down arrows change the level.",
+    "entry": "Arcade/brick_breaker/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "gym",
+    "scoring": {
+     "metric": "score",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 8315,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "LICENSE.upstream": "f57c728322b21e4103d485dccf31b59ff48a220df2ecc6cea77349ec15a422e3",
+    "breakout.css": "6133e01e9b276e61139c5c9170a26bdacf36bce30031b979a905b4f2ed7ad60e",
+    "breakout.js": "c276a70bf9d3dc16249c1c6192c3a563b544a992070fb65867b5050755be06cd",
+    "game.js": "87e7219f32df8348ab26ce7d6bd86313daa2be29cf26a3639f848345bfde0350",
+    "index.html": "157c7eacdec6901ef375c369c4a342f2b79390b75f809c99aece0fe7c94ccc1d",
+    "levels.js": "f172ec6c4fa3f3bd20e7916a476f0fa07ee742c783eab67122d5474a944fc029"
+   },
+   "reader": {
+    "path": "Arcade/brick_breaker/breakout.js",
+    "sha256": "c276a70bf9d3dc16249c1c6192c3a563b544a992070fb65867b5050755be06cd",
+    "js": "const g=globalThis.__gymGame; if(!g||!g.score){return {state:'loading',value:0};} const p=g.is('game'); return {state:p?'playing':(g.score.score>0?'terminal':'menu'),value:g.score.score||0};"
+   },
+   "seeds": {
+    "sdcp-gesture-demonstrations-a": 2474147027,
+    "sdcp-gesture-demonstrations-b": 2181371562
+   },
+   "seed": 3988565256,
+   "order": [
+    "interleaved",
+    "teacher_only"
+   ]
+  },
+  "rooftop_runner": {
+   "split": "train",
+   "spec": {
+    "title": "Rooftop Runner",
+    "genre": "Platformer",
+    "description": "Run and jump across city rooftops, collect orbs and land on enemies. You have three hearts. Score is shown on screen; maximize it.",
+    "controls": "Press Enter to start, and again after a run ends. A and D or the arrow keys move, Space, W or Up jumps (hold for a higher jump). P pauses.",
+    "entry": "Platformer/rooftop_runner/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "gym",
+    "scoring": {
+     "metric": "score",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 220,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "LICENSE.upstream": "ea4d5e92a80a78afbfd4a63a019484fd619677a9156fec496d193bd0edd8a27c",
+    "index.html": "06e60d95c244d829759fc85bff58664b1ba544e1682d7bcac9e2c79c7367f19f",
+    "src/audio.js": "4190034ed04fc4859b405c693729930594a563e9f0acd5abb50c8dc8ad43d9e5",
+    "src/config.js": "ec9daa4bc291042b1e8db6825e18c861f01bd6d3cd5ed80eb88d3fd845613a4a",
+    "src/entities.js": "31836036d08593f12ed40f5979b20df8a2039374b78da13ee356ba0ec366e7ba",
+    "src/game.js": "130bbca2c0f5c9f78de676aeeb33ba9a94e3d8c276e42d601badc812b346d88e",
+    "src/i18n.js": "00ccfbce4f1baa809a41548f255b7398ab906e8eced6f6e6c977f8684931ce08",
+    "src/loop.js": "170ecfdc9eabba2c6bd12989d1a4794b00c876ec43c8c5ac67c31ed25542ce3a",
+    "src/main.js": "b5879e58c75aba3df68a980aba16450ece326dc55b75133e05b690072bd5b9f7",
+    "src/player.js": "c5f92a24641cdf9f7c36532cb52dae69290f186437925aa99a900ba54a46c902",
+    "src/render.js": "4ac56953558ed1395726390f94fbf37a0594b245487b8a69920a86f46abdf842",
+    "src/rng.js": "5d22dd95be7a40a7aaf6ce51b42fffe8131a49f0319dc78d00ce4ffe3c3be858",
+    "src/scoring.js": "2f77fc2b20978324bf4d6a7c0bd98803f15ef0dad444ddf200f84059a2938b75",
+    "src/world.js": "e8a2f54c4b029c46fbff3b281edf334808b09d961a3700b2a39a948a443a2b99",
+    "style.css": "58d6dc500f3533fccc20ec12528fb43cf8fb34c7ffe4d4782eddabbd7460cf45"
+   },
+   "reader": {
+    "path": "Platformer/rooftop_runner/src/main.js",
+    "sha256": "b5879e58c75aba3df68a980aba16450ece326dc55b75133e05b690072bd5b9f7",
+    "js": "return {state:game.state==='title'?'menu':(game.state==='over'?'terminal':'playing'),value:Math.floor(game.score)};"
+   },
+   "seeds": {
+    "sdcp-gesture-demonstrations-a": 2775063420,
+    "sdcp-gesture-demonstrations-b": 2359340942
+   },
+   "seed": 3021460721,
+   "order": [
+    "teacher_only",
+    "interleaved"
+   ]
+  },
+  "polarity_gates": {
+   "split": "train",
+   "spec": {
+    "title": "Polarity Gates",
+    "genre": "Arcade",
+    "description": "Walls come from the right, each with a pink gap and a green gap. Fly through the gap that has the same colour as your ship. Three crashes end the run. Score is the number of walls passed; maximize it.",
+    "controls": "Press Enter to start, and again after a game over. Up and Down arrows (or W and S) move the ship. Space changes its colour.",
+    "entry": "Arcade/polarity_gates/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "original",
+    "scoring": {
+     "metric": "walls_passed",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 41,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "game.js": "5dede3e2f0b84de17d2fde1a13479a76c87a0e68f65754db83881106a00a6fd9",
+    "index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+   },
+   "reader": {
+    "path": "Arcade/polarity_gates/game.js",
+    "sha256": "5dede3e2f0b84de17d2fde1a13479a76c87a0e68f65754db83881106a00a6fd9",
+    "js": "const g=globalThis.__gym; return g?g():{state:'loading',value:0};"
+   },
+   "seeds": {
+    "sdcp-gesture-demonstrations-a": 3544696671,
+    "sdcp-gesture-demonstrations-b": 4203705261
+   },
+   "seed": 3258452178,
+   "order": [
+    "interleaved",
+    "teacher_only"
+   ]
+  },
+  "ice_slide": {
+   "split": "train",
+   "spec": {
+    "title": "Ice Slide",
+    "genre": "Puzzle",
+    "description": "You slide on ice until a rock or the edge stops you. Slide over every gem to finish the level. Score is the number of gems collected; each gem counts once. Maximize it.",
+    "controls": "Press Enter to start, and again after a game over. Arrow keys or WASD push you. R goes back to the start of the level if you are stuck.",
+    "entry": "Puzzle/ice_slide/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "original",
+    "scoring": {
+     "metric": "gems_collected",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 1094,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "game.js": "5ba16f59d3dda3f8d2d5bf9de036c3a3ce7ac1f136cee5da30b4fb042a9bca15",
+    "index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+   },
+   "reader": {
+    "path": "Puzzle/ice_slide/game.js",
+    "sha256": "5ba16f59d3dda3f8d2d5bf9de036c3a3ce7ac1f136cee5da30b4fb042a9bca15",
+    "js": "const g=globalThis.__gym; return g?g():{state:'loading',value:0};"
+   },
+   "seeds": {
+    "sdcp-gesture-demonstrations-a": 1058850836,
+    "sdcp-gesture-demonstrations-b": 2801708565
+   },
+   "seed": 2978210637,
+   "order": [
+    "teacher_only",
+    "interleaved"
+   ]
+  }
+ },
+ "evaluation": {
+  "sunset_racer": {
+   "spec": {
+    "title": "Sunset Racer",
+    "genre": "Racing",
+    "description": "Drive a car around a winding circuit against the clock. Checkpoints add time and points, and overtaking cars adds points. Leaving the road or hitting something slows you down. Score is shown at the top centre; maximize it.",
+    "controls": "Press Enter to start, and again after time runs out. Up arrow accelerates, Down brakes, Left and Right steer (WASD also works). P pauses.",
+    "entry": "Racing/sunset_racer/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "public",
+    "scoring": {
+     "metric": "score",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 12566,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "LICENSE.upstream": "c42670fad80090aa8e6d516334ad1ec05513f659e87ca9116d03f4451b456246",
+    "css/style.css": "66c294a4f1ac8d4ba8e9e2853a8df6199f8d36814459cdf5fc6b20edfc8353ef",
+    "index.html": "c6f8a97dc4b4649394e224215226a6707e00ed15ec235ee32d55ef09962923cf",
+    "src/audio.js": "6c9b8f51d2f93585bab250a9c8d144c00c8b2bd5316eff5ee72263d22da9a629",
+    "src/config.js": "96e0e7500e6183416cac635f9ab99795daf518e34a565dd3d601c846632bf611",
+    "src/font.js": "0695ebd0406cffa86ed8910adca427cdd54c2f16fa609a0baa4a60685833704b",
+    "src/game.js": "fae143e18eea0691eb80f7818e2f1c08f9fc1b42c6ae0a725e680ad810ebb8c3",
+    "src/input.js": "616422b6239c7aa424e3707be508017834693dcee0983cb787fabc522bf3a1bc",
+    "src/main.js": "e4bd0e3f8e82bfff80dd068913e738703a6d9ca073b23154396fc04b7cd3a3ae",
+    "src/renderer.js": "fcfcc04fa1f70f82cc3f3a8ecae97dc159dc22c3ce751b0725ee9070c7852df7",
+    "src/sprites.js": "fd06c13ef59d736b6bbc09360e599f17463ef7a6da3efc5ed6835ea9ef0d6197",
+    "src/track.js": "e894d2d6a005a32ef611dcfef84e94e2ff2e94005b48938a431a7edc06ce8fbe",
+    "src/utils.js": "e1235f8dabd38b1b2432def83378cd0e6a0ee2afe7ce0f46a59a71dfc20ff11e"
+   },
+   "seed": 39312725,
+   "order": [
+    "original",
+    "ordinary",
+    "corrective"
+   ]
+  },
+  "ledge_runner": {
+   "spec": {
+    "title": "Ledge Runner",
+    "genre": "Platformer",
+    "description": "Run to the right across ledges with gaps and red thorns. Falling or touching a thorn costs one of three lives. Score is the distance reached; maximize it.",
+    "controls": "Press Enter to start, and again after a game over. Left and Right arrows (or A and D) move. Space, Up or W jumps; hold it longer to jump higher.",
+    "entry": "Platformer/ledge_runner/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "public",
+    "scoring": {
+     "metric": "distance",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 197,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "game.js": "5c545be4a08a16ec07a9b0072ac6de6e5d0b94b4caef908a524e686f8c1b3278",
+    "index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+   },
+   "seed": 2687552572,
+   "order": [
+    "ordinary",
+    "corrective",
+    "original"
+   ]
+  },
+  "lantern_cave": {
+   "spec": {
+    "title": "Lantern Cave",
+    "genre": "Adventure",
+    "description": "Explore a dark cave where only the cells near you are visible. Find the yellow key, then the green door. Every new cave is larger and adds 45 seconds of oil. Score is the number of keys and doors found; maximize it.",
+    "controls": "Press Enter to start, and again after a game over. Arrow keys or WASD move.",
+    "entry": "Adventure/lantern_cave/index.html",
+    "viewport": [
+     1280,
+     800
+    ],
+    "split": "public",
+    "scoring": {
+     "metric": "finds",
+     "direction": "maximize",
+     "provisional": true,
+     "reference": 26,
+     "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+    },
+    "published": false
+   },
+   "assets": {
+    "game.js": "becf4e5de16430a9a26511d0bdb5cff05b67aa2e6714e19462714282f633303b",
+    "index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+   },
+   "seed": 3632506735,
+   "order": [
+    "corrective",
+    "original",
+    "ordinary"
+   ]
+  }
+ },
+ "development_excluded": [
+  "bullet_storm"
+ ],
+ "judge_excluded_from_fit": [
+  "asteroid_capitalist",
+  "blarglike",
+  "cavebots",
+  "echo_vault",
+  "ember_courier",
+  "fair_mines",
+  "falling_blocks",
+  "lantern_cave",
+  "ledge_runner",
+  "moth_watch",
+  "off_line",
+  "orchard_keeper",
+  "paddle_duel",
+  "sunset_racer",
+  "tower_guard",
+  "vector_rocks"
+ ],
+ "training_salt": "sdcp-steering-corrections-20261231-train",
+ "evaluation_salt": "sdcp-steering-corrections-20261231-prospective",
+ "training_seconds": 45,
+ "evaluation_seconds": 60,
+ "fps": 20,
+ "grid_frames": 4,
+ "clock_ms": 1798675200000,
+ "resize": [
+  160,
+  100
+ ],
+ "arms": [
+  "teacher_only",
+  "interleaved"
+ ],
+ "evaluation_modes": [
+  "original",
+  "ordinary",
+  "corrective"
+ ],
+ "optimizer": {
+  "seed": 641922,
+  "updates": 96,
+  "per_title_per_stream_per_batch": 12,
+  "max_additional_rows_per_title_per_arm": 20,
+  "replay_loss": 0.5,
+  "additional_loss": 0.5,
+  "learning_rate": 0.0003,
+  "final_learning_rate": 8e-05,
+  "weight_decay": 0.0003,
+  "compute_dtype": "float32",
+  "export_dtype": "float32"
+ },
+ "title_weight": 0.2,
+ "ordinary_replay_rows": {
+  "buoy_run": 437,
+  "brick_breaker": 124,
+  "rooftop_runner": 91,
+  "polarity_gates": 365,
+  "ice_slide": 303
+ },
+ "interleave": {
+  "common_teacher_bootstrap_through_frame": 44,
+  "student_slots": 6,
+  "teacher_slots": 4,
+  "labels": "Only the first free delivered teacher reply of a teacher block following at least two acknowledged steering-route decisions by the student in its preceding block. Do not treat a missed, refused, held-program or restart turn as a directional label."
+ },
+ "matching": "Match ordinary eligible teacher rows to corrective rows within title by nearest clock without replacement. Cap each title to 20 pairs. Use the same ordinary replay indices, horizontal flips, and update schedule in both fits.",
+ "promotion": {
+  "required_complete_cases": 9,
+  "matched_opening_frame_and_jpeg": true,
+  "required_steering_calls_per_game": 1,
+  "candidate_relay_p95_ms_exclusive": 200,
+  "mean_paired_normalized_score_share_exclusive": 0.5,
+  "wins_must_exceed_losses": true,
+  "comparison": "An update must beat the original and the other update. Share is candidate/(candidate+opponent) on each game, with 0.5 for a zero-zero tie."
+ },
+ "sources": {
+  "original_fit_sha256": "4b17e030a64d12b945b1434f4c0824cb53c514967f6849e4217c3d2c5b5f2373",
+  "original_weights_sha256": "ab522bddf08d826592ec224b5b9527a3ea9cda53fd1c22a61d77b8c53daaaaf0",
+  "original_dataset_sha256": "4c7423a03892b16c3b435a752b8d00acef6df371a81b4a7dada77fcb60e7caec",
+  "gesture_registration_sha256": "09082a2ee5d767a5c8e64362fcc0ad85b70f06317e382fcda591fc43ddd8ca86",
+  "teacher_notebook_sha256": "dbffcca31b53b5976e7b42877775fcd87e6fd76fee489b71f273bcb7690d9fb6",
+  "teacher_files": {
+   "original_bots.py": "7ae137490023d336dcba8674417fcfcb07d72eadd28b7d143f794a3014159732",
+   "scripted_agent.py": "66c0076bdc6a28dca5935dbd255aba4b79e05ddb507833f8854237a0bfe9f8fb"
+  },
+  "judge_registration_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "prior_spatial_schedule_sha256": "c15195f2324b3f25c8bb98324d305007aff1aea502cc43791475d75d7699eb34",
+  "sdk_commit": "5069720c6bd5b522081fedc2257be4952b14ae92",
+  "runner_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+  "runtime_modules": {
+   "steering_player.py": "0301fe4080939323728492b5b80e446a86a942234429322e9a31871451ee28d5",
+   "spatial_player.py": "94ae07513bb8b1d3fe5c019c3cfbe873ce91aa956c6befa3c6a9f3da4cc32f5f",
+   "opening_input.py": "18c90c5ef2432db222faf76a7991b0f8e07581492eb9533321aaceaa0393ef92"
+  },
+  "retained_gate_sha256": "a14547adce5f8e3cc86c9afac6bf35b916ee73acf5b67b3dfab5fc91b0ac06aa"
+ }
+}

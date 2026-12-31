@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Additional steering demonstrations tied the original model on three fresh games
+
+Two 96-step fine-tunes of the compact visual steering model played three fresh seeds. On Sunset Racer the original and corrective models each scored **4**. The model trained only on additional teacher play scored **0**. All three scored zero on Ledge Runner and Lantern Cave. The nine one-minute Mac episodes produced 2,682 acknowledged follow-ups, zero missed decision slots and nine independently matched picture grades. [Scores and timings](benchmarks/ranked-vision/dec31/steering-corrections/comparison.json) · [Camera grades](benchmarks/ranked-vision/dec31/steering-corrections/pictured-grades.json)
+
+Each update used the same initial 19,499-parameter model, replay pool and 70 additional labels. The corrective labels came from pictures visited by the student. The registered comparison retained the original. [Training record](benchmarks/ranked-vision/dec31/steering-corrections/fit.json) · [Evaluation conditions](benchmarks/ranked-vision/dec31/steering-corrections/registration.json) · [Input audit](benchmarks/ranked-vision/dec31/steering-corrections/audit.json)
+
 ## Three historical players reached two public game ceilings by minute three
 
 The three historical SDCP notebooks each earned **3,181 additional raw points** on Off Line between minute one and minute ten. All three reached the organizer’s normalized maximum on Off Line and Blarglike by minute three. Across 29 closed Mac organizer attempts, the camera and input audit verified 80,650 successful input receipts and 43 matched player–minute comparisons. A truncated Blarglike recording supports three minutes and a wall-capped retry supports nine. [Measured trajectories and coverage](benchmarks/ranked-vision/dec31/historical-game-clocks/measurements.json) · [Snapshot and source fingerprints](benchmarks/ranked-vision/dec31/historical-game-clocks/snapshot.json)
