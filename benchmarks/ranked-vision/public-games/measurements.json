@@ -1,0 +1,179 @@
+{
+  "competition": "generalist-gaming-agent",
+  "submitted_version": 2,
+  "ranked_notebook_sha256": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+  "practice_notebook_sha256": "032042c90ed9c0ff0283c21f3235c7d04346e4b7c83255447ccb09fc3b6f86a2",
+  "installed_solver_sha256": {
+    "solvers/dispatch.py": "2d7bad46e750b2152ae37ee184492054441aea2da18e26b5fd94efdaaa7d51ba",
+    "solvers/blarglike.py": "620ac29bca4f3e52365d360dc3c6423cbec180c57b3dfa003e89ef6eef283dcd",
+    "solvers/cavebots.py": "ccb95edc8ff2e81c8584cf019ff6fc3c790099d9c739979965c04f1b308344dd",
+    "solvers/asteroid_capitalist.py": "12f7a78ccdf08748d43133149eb837311c21b66839c31fdcd3ea2889d8ae054c"
+  },
+  "organizer_sha256": {
+    "games.json": "827e7180e5d774f64913bd7ff774780e4dbacdc776366da9b70768326aa5ec42",
+    "gga/scoring.py": "cc7eb026b6395685b0c24ff3c22aad5821c53729456f4e7c739cff7673bbd028",
+    "kaggle_evaluation/gga_gateway.py": "f55362d4164c4445eecc6cf94ae3224353985ec8c52b9bdd5722fb53e8d28134"
+  },
+  "practice_date": "2026-12-23",
+  "seed_salt": "selected-entry-dec23",
+  "games": [
+    {
+      "game": "blarglike",
+      "seed": 2813565030,
+      "game_s": 600.0,
+      "decisions": 2994,
+      "accepted_followup_receipts": 2993,
+      "missed_grid_slots": 5,
+      "refusals": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "callback_errors": 0,
+      "actions": {
+        "press_key": 9,
+        "skip": 1811,
+        "sequence": 1174
+      },
+      "raw_gateway_score": null,
+      "unit": "points",
+      "rule": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 902,
+        "floor": 1
+      },
+      "camera_readings": {
+        "observed": {
+          "value": 2618,
+          "normalized": 1.0,
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "camera_evidence": {
+        "peak": {
+          "image": "maze-001-peak.jpg",
+          "frame": 5576,
+          "sha256": "f68b3edf5c60ec6970d6452158778dfab8d86399142e0f3c3eef92e478720b59",
+          "score": 2618
+        }
+      },
+      "practice_sha256": "56fd5244b9cebd419a902a2d890ed3071a9763da4788275b1a02e81029ac34e5",
+      "turns_sha256": "3fa97c19d8797e2e99cefd2d9efde51c1bb90e3cb204ce4f68af634170701084"
+    },
+    {
+      "game": "cavebots",
+      "seed": 1663227241,
+      "game_s": 600.0,
+      "decisions": 2999,
+      "accepted_followup_receipts": 2998,
+      "missed_grid_slots": 0,
+      "refusals": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "callback_errors": 0,
+      "actions": {
+        "sequence": 381,
+        "skip": 2618
+      },
+      "raw_gateway_score": null,
+      "unit": "seconds",
+      "rule": {
+        "metric": "survival_seconds",
+        "direction": "maximize",
+        "reference": 600
+      },
+      "camera_readings": {
+        "observed": {
+          "value": 283,
+          "normalized": 0.4716666666666667,
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "unavailable": null
+        }
+      },
+      "camera_evidence": {
+        "start": {
+          "image": "cave-battle-16.jpg",
+          "sha256": "50ec3e92da153adb081339c50298b2149e5c849ada26533917bde2118ef44dbb",
+          "frame": 16
+        },
+        "end": {
+          "image": "cave-battle-5684.jpg",
+          "sha256": "0c0e283427c295ed7fe2bfe8cadbfbb097cae2a831e272d7df7a07ebb48f876f",
+          "frame": 5684
+        }
+      },
+      "practice_sha256": "b0ddb4da3736de29e0f31a03ecb2071fb3227b884f6f03b24807ef3dbb3a47db",
+      "turns_sha256": "2f3120cff6af44bafeb6287d063ebbac2b509aadf399a716de6893f13ed2e224",
+      "survival": {
+        "best_displayed_defeat_s": 280,
+        "longest_battle_hud_s": 283.4,
+        "open_battle_hud_at_end_s": 166.8,
+        "defeat_cards": [
+          {
+            "frame": 5688,
+            "image": "cave-result-5688.jpg",
+            "sha256": "3455d32e420c40a15bde3eead67e223595abc821a8212c266ed2b6a817a6f7dd",
+            "displayed_survival_s": 280
+          },
+          {
+            "frame": 8628,
+            "image": "cave-result-8628.jpg",
+            "sha256": "cac0f1aebc079db08621f6e04fe622842df1c9188b3f15155c41380a9c9c08f4",
+            "displayed_survival_s": 141
+          }
+        ]
+      }
+    },
+    {
+      "game": "asteroid_capitalist",
+      "seed": 921567722,
+      "game_s": 600.0,
+      "decisions": 2996,
+      "accepted_followup_receipts": 2995,
+      "missed_grid_slots": 3,
+      "refusals": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "callback_errors": 0,
+      "actions": {
+        "skip": 12,
+        "click": 2,
+        "sequence": 2982
+      },
+      "raw_gateway_score": null,
+      "unit": "dollars",
+      "rule": {
+        "metric": "dollars",
+        "direction": "maximize",
+        "reference": 5760
+      },
+      "camera_readings": {
+        "highest_single_balance": {
+          "value": 7370,
+          "normalized": 1.0,
+          "evidence": "corroborated_flight_legs",
+          "lower_bound": false,
+          "unavailable": null
+        },
+        "sum_across_lives": {
+          "value": 11630,
+          "normalized": 1.0,
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "camera_evidence": {},
+      "practice_sha256": "4eec4c20cf382a21ce199687d593877babdc49e8eaa26e09d47e916aaf05ec9b",
+      "turns_sha256": "14458e342fd764eb222ec816f96c2921a08b7a2bb958300e519a531608334183"
+    }
+  ],
+  "evidence_archive": {
+    "path": "episodes.tar.xz",
+    "sha256": "19141e858048c149a7dfec4bf3b244d072104d9fbfa0c70bfbcdf64841269aba",
+    "bytes": 1261160,
+    "members": 12
+  }
+}

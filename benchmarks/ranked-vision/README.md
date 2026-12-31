@@ -13,6 +13,20 @@ Both episodes ran for 600 game seconds at 20 frames per second on seed 311676726
 
 The paired recording shows the first twelve game seconds at five delivered pictures per second. The labels show the action each controller returned on that picture. [Watch the paired opening](../../media/practice-demos/ranked-vision/off-line-opening.mp4)
 
+## The three upstream game controllers
+
+I matched the installed dispatcher and all three solver modules to private version 2, then ran one organizer session through Blarglike, Cavebots and Asteroid Capitalist. Each game had 600 seconds on the December 23 practice clock with seed salt `selected-entry-dec23`. The organizer supplied the human references. The game cameras supplied the readings. [Measured games and source hashes](public-games/measurements.json)
+
+| Game | Camera reading | Human reference | Missed decision slots |
+| --- | --- | ---: | ---: |
+| Blarglike | 2,618 points | 902 points | 5 |
+| Cavebots | 280 seconds on the longest defeat card | 600 seconds | 0 |
+| Asteroid Capitalist | $7,370 in one life, $11,630 across lives | $5,760 | 3 |
+
+Blarglike and both interpretations of the Asteroid balance reached the normalized ceiling of 1.0. In Cavebots, the first battle HUD stayed visible for 283.4 seconds and the result card printed 280 seconds. The second defeat card printed 141 seconds. The final battle was still on screen when local practice ended. The earlier SDCP notebook kept the battle HUD on screen for 599.0 seconds on the same seed. [Blarglike peak](public-games/blarglike-peak.jpg) · [Cavebots defeat card](public-games/cavebots-defeat.jpg) · [Earlier SDCP measurement](../public-calibration/ranked.json)
+
+All 8,986 actions with a following observation had a matching successful delivery receipt. The gateway recorded zero input timeouts, refusals and drops. Its local raw-score fields were empty. The archive contains the three episode receipts, turn logs and selected camera frames. [Download the evidence](public-games/episodes.tar.xz)
+
 ## Action parity
 
 The packaged controller and the ordinary revision 68 notebook answered the same 74 recorded organizer requests. They agreed on two key presses, 18 sequences and 54 skips. With the public ID, title and genre removed, the written brief routed all 74 observations to the same answers. Road state persisted between turns and restarted on the next episode, a reload and a relaunch. The unfamiliar brief reached the general fallback. [Verification](replay.json) · [Per-request actions and camera request hashes](replay-actions.jsonl)

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three public games reached their human reference in practice
+
+Ranked version 2’s upstream controllers reached **2,618 points** in Blarglike and **$7,370 in one life** in Asteroid Capitalist. Both passed their human references. Together with SDCP’s Off Line run, three of the four downloadable games reached the normalized ceiling. I checked all 8,986 follow-up input receipts from the three new ten-minute episodes. [Measurements and camera evidence](benchmarks/ranked-vision/README.md#the-three-upstream-game-controllers) · [Watch SDCP drive Off Line](media/practice-demos/ranked-vision/off-line-opening.mp4)
+
+Cavebots printed **280 seconds** on its longest defeat card. An earlier SDCP notebook kept the battle HUD on screen for **599 seconds** on the same seed. [Cavebots result card](benchmarks/ranked-vision/public-games/cavebots-defeat.jpg) · [Earlier SDCP measurements](benchmarks/public-calibration/ranked.json)
+
 ## SDCP drove Off Line to 3,534 points
 
 I gave SDCP and the shared generalist notebook’s road controller ten minutes on the same course. SDCP reached 3,534 points on its final racing HUD. The upstream controller’s best result card showed 1,067. Both reached the 781-point human reference with zero refused or dropped inputs. [Watch their opening side by side](media/practice-demos/ranked-vision/off-line-opening.mp4) · [Both score pictures and measurements](benchmarks/ranked-vision/README.md#off-line-in-public-practice)
