@@ -1,0 +1,195 @@
+{
+  "titles": [
+    "moth_watch",
+    "orchard_keeper",
+    "echo_vault"
+  ],
+  "salts": [
+    "sdcp-point-candidates-gpu-20261231-a",
+    "sdcp-point-candidates-gpu-20261231-b"
+  ],
+  "seconds": 60,
+  "clock_ms": 1798675200000,
+  "judge_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "rule": "Verify all six matched raw score pairs per contrast with no missing readings. The challenger must win more pairs than it loses against v5 and the shuffled-camera control, with at least one verified learned-tag input and no delivery regressions. Ties retain v5.",
+  "environment": "Pinned v5 offline Flash-Next and drafter mounts, same device/container and released organizer SDK.",
+  "organizer_sdk_lock": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+  "launcher_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+  "glyph_budget": 12,
+  "player_builds": {
+    "v5": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+    "learned": "1b75e35351f8e4ba6e2eed4c6d764b13c7f63b6067de027f4f33d2349a241ce5",
+    "size": "04308cb6e73f007bb9b79f404abd762e549dd79ae4ba90429627471928543a9e",
+    "delayed": "40180f9015024a3f5ebab3bc369887bce30cd5a21b87df06248156f69c86bee8"
+  },
+  "games": {
+    "moth_watch": {
+      "spec": {
+        "title": "Moth Watch",
+        "genre": "Shooter",
+        "description": "Red moths fly to the lamp in the middle. Click them before they reach it. Blue fireflies are friends, and hitting one hurts the lamp. The lamp has 5 health. Score is the number of moths hit; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click shoots at the pointer, at most four times a second.",
+        "entry": "Shooter/moth_watch/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "moths_hit",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 67,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Shooter/moth_watch/game.js": "03d4dbcfb95a87ae01aa5a1fa98d445bf78df7d0347240122d8b43a5843a2e2f",
+        "games/Shooter/moth_watch/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+      },
+      "seeds": {
+        "sdcp-point-candidates-gpu-20261231-a": 3465249759,
+        "sdcp-point-candidates-gpu-20261231-b": 3105181999
+      }
+    },
+    "orchard_keeper": {
+      "spec": {
+        "title": "Orchard Keeper",
+        "genre": "Clicker",
+        "description": "Buy seeds, plant them, and harvest when a plot turns orange. Fruit that waits too long rots. Dearer seeds and more plots earn more. Score is all the coins earned by selling, including coins already spent; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click a seed on the right to choose it, brown soil to plant it, an orange plot to harvest it and a dark one to clear it. Click New plot to buy land.",
+        "entry": "Clicker/orchard_keeper/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "coins_earned",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 26103,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Clicker/orchard_keeper/game.js": "5fa7fb3297572073e45282255b95c9d6a5ff525ffae533d7dab4b62a9dae1b6e",
+        "games/Clicker/orchard_keeper/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+      },
+      "seeds": {
+        "sdcp-point-candidates-gpu-20261231-a": 567429582,
+        "sdcp-point-candidates-gpu-20261231-b": 135986492
+      }
+    },
+    "echo_vault": {
+      "spec": {
+        "title": "Echo Vault",
+        "genre": "Puzzle",
+        "description": "Six tiles light up one after another. Then repeat them by clicking: in the same order when the bars are green, backwards when they are red. Each solved round is one tile longer. Three mistakes end the run. Score is the number of rounds solved; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click a tile.",
+        "entry": "Puzzle/echo_vault/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "rounds_solved",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 32,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Puzzle/echo_vault/game.js": "cc973777e43394323fd2b6908ca3eaeb35bee453f99643a0af75a7fd9178b651",
+        "games/Puzzle/echo_vault/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+      },
+      "seeds": {
+        "sdcp-point-candidates-gpu-20261231-a": 2061511122,
+        "sdcp-point-candidates-gpu-20261231-b": 226425634
+      }
+    }
+  },
+  "trials": [
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-a",
+      "game": "moth_watch",
+      "seed": 3465249759,
+      "order": [
+        "v5",
+        "learned",
+        "size",
+        "delayed"
+      ]
+    },
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-a",
+      "game": "orchard_keeper",
+      "seed": 567429582,
+      "order": [
+        "learned",
+        "size",
+        "delayed",
+        "v5"
+      ]
+    },
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-a",
+      "game": "echo_vault",
+      "seed": 2061511122,
+      "order": [
+        "size",
+        "delayed",
+        "v5",
+        "learned"
+      ]
+    },
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-b",
+      "game": "moth_watch",
+      "seed": 3105181999,
+      "order": [
+        "learned",
+        "size",
+        "delayed",
+        "v5"
+      ]
+    },
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-b",
+      "game": "orchard_keeper",
+      "seed": 135986492,
+      "order": [
+        "size",
+        "delayed",
+        "v5",
+        "learned"
+      ]
+    },
+    {
+      "salt": "sdcp-point-candidates-gpu-20261231-b",
+      "game": "echo_vault",
+      "seed": 226425634,
+      "order": [
+        "delayed",
+        "v5",
+        "learned",
+        "size"
+      ]
+    }
+  ],
+  "raw_comparison": "Use raw score wins and losses in complete matched games. Include the size-only arm to justify retaining learned weights. A tie or loss to size-only leaves the fitted head unselected.",
+  "delayed_control": "Choose target order from the latest available tagged request at least 1.2 and at most 8 game seconds old. Assign each priority to the closest unused current visible track. Use expanded size order on warmup. The Flash-Next camera remains current.",
+  "evidence_requirements": [
+    "Source and GPU runtime identities",
+    "Complete 60-second clocks and matching first camera",
+    "Raw highest readable game value in the referee",
+    "Organizer action and receipt ledgers",
+    "Candidate use with a delivered tagged command",
+    "Decision cadence and p95 callback latency"
+  ]
+}
