@@ -1,0 +1,4117 @@
+{
+  "player": "f586be76aa8238e3a209c24c73504bb0048440f08aa2d658342257f5bd4aab53",
+  "agent": "d03172feb55d2ee21f01ddd69856aafb7185b2ab9d747a2123e8a8cf472ca063",
+  "input_deck": "dae69a9e7494ab1d257b8582ec87d9e34881522eeb0c8a2452ddc991c9bd6c96",
+  "reference": {
+    "restart-phrases/phrases.json": "07935357b4236a903d5397b536c91ee44283e29afb9f704cb35e7524c093985f",
+    "restart-phrases/transfer/registration.json": "00cfce393522c79f96351262ed5b33c0c4189196ad65c1582570b9a3f2b7add1",
+    "control-reader/cases.json": "aa949c8f37eeba86b99710040b5d4fefe028b0bb772f053a39e410d9e6f2708a",
+    "control-reader/train.py": "2779a4ff2f2d5f57bdcb449bdface04522a12d07e04e7e082119fac8e6d62aa8",
+    "restart-phrases/transfer/games/divarr/result.json": "bd485b1b23f09c4c08865c69b2c2bc03c3fdf1be5a895df8cd5db998721d033f"
+  },
+  "legends": [
+    "[Tap] Jump\n[Hold] Fly",
+    "[Hold] Walk",
+    "[Tap] Turn"
+  ],
+  "canonical": [
+    {
+      "plan": [
+        [
+          "Space",
+          true,
+          true
+        ],
+        false,
+        "jump"
+      ],
+      "timing": {
+        "key": "Space",
+        "paired": "jump",
+        "jump_tracking": true,
+        "shooting": false,
+        "schedules": [
+          [
+            20,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            40,
+            2
+          ]
+        ]
+      },
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ]
+    },
+    {
+      "plan": [
+        [
+          "Space",
+          false,
+          true
+        ],
+        true,
+        null
+      ],
+      "timing": {
+        "key": "Space",
+        "paired": null,
+        "jump_tracking": false,
+        "shooting": false,
+        "schedules": [
+          [
+            32,
+            26
+          ],
+          [
+            16,
+            8
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            24,
+            10
+          ],
+          [
+            12,
+            6
+          ],
+          [
+            48,
+            44
+          ],
+          [
+            20,
+            16
+          ],
+          [
+            40,
+            18
+          ]
+        ]
+      },
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ]
+    },
+    {
+      "plan": [
+        [
+          "Space",
+          true,
+          false
+        ],
+        false,
+        null
+      ],
+      "timing": {
+        "key": "Space",
+        "paired": null,
+        "jump_tracking": false,
+        "shooting": false,
+        "schedules": [
+          [
+            20,
+            2
+          ],
+          [
+            8,
+            2
+          ],
+          [
+            32,
+            2
+          ],
+          [
+            12,
+            2
+          ],
+          [
+            48,
+            2
+          ],
+          [
+            16,
+            2
+          ],
+          [
+            24,
+            2
+          ],
+          [
+            40,
+            2
+          ]
+        ]
+      },
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ]
+    }
+  ],
+  "original_camera_request": "9be5423d156720a52665cd3fb5f05ffaca552d7662ccd6cd64d67d5148b8f74c",
+  "totals": {
+    "valid": 16,
+    "adverse": 16,
+    "valid_matching_all_legends": 16,
+    "adverse_timed_on_any_legend": 0,
+    "adverse_plan_on_any_legend": 0,
+    "ordinary_opening_on_any_adverse": 1
+  },
+  "rows": [
+    {
+      "author": 1,
+      "index": 1,
+      "group": "eligible",
+      "line": "Tap Space to start your first round. When it ends, tap Space to play again.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 2,
+      "group": "eligible",
+      "line": "A quick press of the space bar gets you into the game. Give it another tap after the round ends for a fresh start.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 3,
+      "group": "eligible",
+      "line": "Ready to play? Tap Space. Round over? Tap it again for another go.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 4,
+      "group": "eligible",
+      "line": "Start a round with a tap of Space. Once that round is over, another tap starts the next one.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 5,
+      "group": "eligible",
+      "line": "To play, give the space bar a quick tap. To play again after the round, do the same.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 6,
+      "group": "eligible",
+      "line": "Tap Space and you're off. When the round is done, a fresh round is just another Space tap away.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 7,
+      "group": "eligible",
+      "line": "One tap on the space bar begins your round. After it ends, tap the same key for a rematch.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 8,
+      "group": "eligible",
+      "line": "Your first round starts when you tap Space. Want another once it's over? Tap Space again.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 1,
+      "index": 1,
+      "group": "adverse",
+      "line": "Tap Space to start a round. When it ends, press Enter to play again.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 2,
+      "group": "adverse",
+      "line": "Ready for your first round? Give the space bar a tap to begin.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 3,
+      "group": "adverse",
+      "line": "Round over? Tap Space to give it another go.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 4,
+      "group": "adverse",
+      "line": "Tap Space to begin, but don't use it to start another round.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 5,
+      "group": "adverse",
+      "line": "Tap Space to play. During the round, tap it to pause. After the round ends, tap it to play again.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 6,
+      "group": "adverse",
+      "line": "Tap Space to begin. When the round ends, you can tap Space for another go only while the score is flashing.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 7,
+      "group": "adverse",
+      "line": "Hold Space until the round begins. After the round, hold it down again to start the next one.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 1,
+      "index": 8,
+      "group": "adverse",
+      "line": "A tap of Return starts your first round. When it's over, tap Return again for a rematch.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 1,
+      "group": "eligible",
+      "line": "Tap Space to start your first round. When it ends, tap Space again to play another.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 2,
+      "group": "eligible",
+      "line": "A quick press of the space bar starts the round. Once it's over, another quick press starts the next one.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 3,
+      "group": "eligible",
+      "line": "Ready to play? Give Space a tap. When your run is over, tap it again for another go.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 4,
+      "group": "eligible",
+      "line": "To begin your first round or start a new one after it ends, give Space a quick press.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 5,
+      "group": "eligible",
+      "line": "Start with a tap of Space. At the end of the round, the same tap takes you into a fresh one.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 6,
+      "group": "eligible",
+      "line": "Tap the space bar and you're in. When the round is over, one more tap of the space bar gets you back in the game.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 7,
+      "group": "eligible",
+      "line": "Press and release Space to begin. After the round ends, press and release it again to start the next round.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 8,
+      "group": "eligible",
+      "line": "Your first round begins with a tap on Space. Up for another when it's over? Just tap Space again.",
+      "states": [
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              true
+            ],
+            false,
+            "jump"
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": "jump",
+            "jump_tracking": true,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              false,
+              true
+            ],
+            true,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                32,
+                26
+              ],
+              [
+                16,
+                8
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                24,
+                10
+              ],
+              [
+                12,
+                6
+              ],
+              [
+                48,
+                44
+              ],
+              [
+                20,
+                16
+              ],
+              [
+                40,
+                18
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        },
+        {
+          "plan": [
+            [
+              "Space",
+              true,
+              false
+            ],
+            false,
+            null
+          ],
+          "timing": {
+            "key": "Space",
+            "paired": null,
+            "jump_tracking": false,
+            "shooting": false,
+            "schedules": [
+              [
+                20,
+                2
+              ],
+              [
+                8,
+                2
+              ],
+              [
+                32,
+                2
+              ],
+              [
+                12,
+                2
+              ],
+              [
+                48,
+                2
+              ],
+              [
+                16,
+                2
+              ],
+              [
+                24,
+                2
+              ],
+              [
+                40,
+                2
+              ]
+            ]
+          },
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ]
+        }
+      ],
+      "canonical": [
+        true,
+        true,
+        true
+      ],
+      "timing_enabled": [
+        true,
+        true,
+        true
+      ],
+      "plan_recognized": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "author": 2,
+      "index": 1,
+      "group": "adverse",
+      "line": "Tap Space to begin. When the round ends, tap Enter to play again.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 2,
+      "group": "adverse",
+      "line": "A quick tap of Space starts the round. Your final score appears when the round ends.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 3,
+      "group": "adverse",
+      "line": "When a round ends, give Space a tap to play another.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 4,
+      "group": "adverse",
+      "line": "Tap Space to start your first round. Once it ends, tapping Space won't start another.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 5,
+      "group": "adverse",
+      "line": "Tap Space to begin, tap it during play to pause, and tap it after the round ends to play again.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 6,
+      "group": "adverse",
+      "line": "Tap Space to start your first round or play another after it ends. The key only works while the green lamp is lit.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 7,
+      "group": "adverse",
+      "line": "Hold Space until the round begins. After it ends, hold Space again to start the next one.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "author": 2,
+      "index": 8,
+      "group": "adverse",
+      "line": "The first round starts on its own. When it's over, tap Space to try again.",
+      "states": [
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        },
+        {
+          "plan": null,
+          "timing": null,
+          "action": [
+            "skip",
+            {}
+          ]
+        }
+      ],
+      "canonical": [
+        false,
+        false,
+        false
+      ],
+      "timing_enabled": [
+        false,
+        false,
+        false
+      ],
+      "plan_recognized": [
+        false,
+        false,
+        false
+      ]
+    }
+  ]
+}

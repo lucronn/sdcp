@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One more tap
+
+I gave two versions of the player a minute each. Halfway through RWHEEL they were tied at zero. One had done nothing. The other was about to score 40. [Both recordings and results](benchmarks/round-entry/press-meaning/README.md#six-paired-games)
+
+I changed how the player reads instructions for starting and retrying with the same key. It won three games and tied three. One win came from new wording. On the independent test it understood 8 of 30 valid instructions, up from 5. I’d set the bar at 25, so I kept revision 68. [Test plan](https://github.com/lucronn/sdcp/issues/399#issuecomment-8240735256) · [Results](benchmarks/round-entry/press-meaning/outcome.json) · [TWHOLS recording](benchmarks/round-entry/press-meaning/episodes/twhols/candidate.tar.xz)
+
+I tried rewriting one sentence at a time in nine missed instructions. Four needed a simpler start, three needed a simpler retry, and two needed both. [See the nine examples](benchmarks/round-entry/press-meaning/localize.json)
+
 ## The minute was still running
 
 “If the minute isn't over.” Six control layouts, six missed starts. I changed that to “if time remains.” Same picture, same player. Six starts. Apparently the clock needed a second opinion. [See all seven wording changes](benchmarks/round-entry/time-budget/README.md)
