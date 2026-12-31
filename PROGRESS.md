@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle and the Mac reproduced all twelve camera-policy scores
+
+Two fitted camera policies and the SDCP optical control each played four withheld, one-minute games on the Mac and on Kaggle’s offline CPU. The organizer gave the two hosts the same opening picture and final score in all twelve pairs. Each fitted policy beat the optical control on three games and tied it on one. The controls matched on 3,290 of 3,581 shared decision frames. The Mac missed five slots and Kaggle missed three. The Kaggle players exercised their fitted policies on all 2,392 supported turns. The comparison covers these public practice games with a skip fallback for unresolved screens. [Per-game actions, scores and camera agreement](benchmarks/ranked-vision/dec31/camera-cpu-transfer/comparison.json) · [Registered schedule and exact players](benchmarks/ranked-vision/dec31/camera-cpu-transfer/registration.json) · [Kaggle CPU receipt](benchmarks/ranked-vision/dec31/camera-cpu-transfer/collection.json)
+
 ## A full opening-menu episode reproduced the organizer’s zero
 
 The local timing comparison regraded Lazer Car’s full 120-second opening menu. The released organizer recorded **0.0** with an empty raw counter, 597 decisions and 596 acknowledged follow-ups. The verifier reproduced all 16 earlier episode grades and rejected seven cases with lost readings, conflicting game states, recorded points, a wall-clock cutoff, an input timeout or an incomplete game clock. The fitted and baseline players use the same scoring rule across both registered seeds. [Verification](benchmarks/ranked-vision/dec31/menu-zero-grading/validation.json) · [Organizer result](benchmarks/ranked-vision/dec31/menu-zero-grading/gateway.json) · [Evaluator revision](benchmarks/ranked-vision/dec31/menu-zero-grading/revision.json)

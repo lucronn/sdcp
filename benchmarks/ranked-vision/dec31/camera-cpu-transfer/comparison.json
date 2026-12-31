@@ -1,0 +1,2779 @@
+{
+  "scope": "camera-only Mac players on the private Kaggle CPU organizer",
+  "kernel": "lucron/sdcp-camera-policy-cpu/1",
+  "kaggle_status": "COMPLETE",
+  "registration_sha256": "b886def5c99097ebc011b8234edd8ac42cc6229e83e022104860d157572bf6ad",
+  "archive_sha256": {
+    "mac": "abccb4398eeb3d3af3e3b0614808a3452098e0f80e67365d4e07c4bd39dde61a",
+    "linux": "65dd8e6a8d792df89c32e1c2610c9b04542da02cd73e90d76f861986d61bfdfe"
+  },
+  "host": {
+    "mac": {
+      "os": "macOS-27.3-arm64-arm-64bit",
+      "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+      "numpy": "2.5.5",
+      "pillow": "13.0.0",
+      "grpcio": "1.86.1",
+      "playwright": "1.60.0",
+      "ipython": "9.19.1"
+    },
+    "linux": {
+      "os": "Linux-6.18.67+-x86_64-with-glibc2.39",
+      "machine": "x86_64",
+      "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+      "libjpeg": "6.2",
+      "blas": {
+        "name": "scipy-openblas",
+        "version": "0.3.27"
+      },
+      "threads": {
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "VECLIB_MAXIMUM_THREADS": "1"
+      },
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "grpcio": "1.85.1",
+      "playwright": "1.60.0",
+      "ipython": "7.34.0"
+    }
+  },
+  "measured_pairs": 12,
+  "planned_pairs": 12,
+  "exact_scores": 12,
+  "exact_openings": 12,
+  "decision_actions": {
+    "shared": 3581,
+    "equal": 3290,
+    "non_neutral_shared": 774,
+    "non_neutral_equal": 483,
+    "mac_only": 2,
+    "linux_only": 4
+  },
+  "missed_slots": {
+    "mac": 5,
+    "linux": 3
+  },
+  "vs_optics": {
+    "mac": {
+      "fixed": {
+        "games": 4,
+        "wins": 3,
+        "losses": 0,
+        "ties": 1,
+        "mean_paired_score_share": 0.875
+      },
+      "adaptive": {
+        "games": 4,
+        "wins": 3,
+        "losses": 0,
+        "ties": 1,
+        "mean_paired_score_share": 0.875
+      }
+    },
+    "linux": {
+      "fixed": {
+        "games": 4,
+        "wins": 3,
+        "losses": 0,
+        "ties": 1,
+        "mean_paired_score_share": 0.875
+      },
+      "adaptive": {
+        "games": 4,
+        "wins": 3,
+        "losses": 0,
+        "ties": 1,
+        "mean_paired_score_share": 0.875
+      }
+    }
+  },
+  "fitted_coverage": {
+    "mac": {
+      "used": 2390,
+      "supported": 2390
+    },
+    "linux": {
+      "used": 2392,
+      "supported": 2392
+    }
+  },
+  "pairs": [
+    {
+      "ordinal": 1,
+      "game": "divarr",
+      "mode": "incumbent",
+      "date": "2026-12-29",
+      "seed": 1616035999,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692",
+      "status": "measured",
+      "mac": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+        ],
+        "camera_frames": 1196,
+        "decisions": 298,
+        "accepted_followups": 297,
+        "missed_slots": 1,
+        "actions": {
+          "skip": 298
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 297
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 296,
+        "reply_ms": {
+          "median": 4.923,
+          "p95": 40.229,
+          "max": 152.777
+        },
+        "render_stats": {
+          "load_s": 15.8,
+          "episode_wall_s": 66.5,
+          "game_s": 60.0,
+          "speed": 0.903,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 24.3
+        },
+        "turns_sha256": "e011cdc5404eb52023ef4bea52f16af970e64897fbe9f680026b3998c4b4d1f7",
+        "player_log_sha256": "8936737e114720ec8692742b6e8878cff85f40ac8ffc1f854a7baa78b7d65537",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "wall_s": 87.994,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "linux": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "skip": 299
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 298
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 5.656,
+          "p95": 6.723,
+          "max": 15.736
+        },
+        "render_stats": {
+          "load_s": 17.7,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.8,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "e455537b5bd4ddc25366bc8bcd0ccddff97acdec6aa503765f22e16b43de535f",
+        "player_log_sha256": "e49e8d7d719bb083382b444f7fd7e18d195b9fa82efbf3e652237f3e566e30ce",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:07:31.115684+00:00",
+        "finished_utc": "2026-12-31T21:08:59.211001+00:00",
+        "wall_s": 88.095,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 297,
+        "equal": 297,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 297,
+        "same_run_frame": 280,
+        "same_received_frame": 279
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "linux_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 2,
+      "game": "divarr",
+      "mode": "fixed",
+      "date": "2026-12-29",
+      "seed": 1616035999,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e",
+      "status": "measured",
+      "mac": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 7,
+        "counter": "score",
+        "confirmed_frames": [
+          292,
+          293
+        ],
+        "confirmed_jpegs": [
+          "8b3bba3ced4d8ab8187adf9087a2bcc7a9ad9e281151c194a07e58f7f26ae725",
+          "62cc010e455eee227a4ec3e60d0e121a3eedc27e5dbeddab401a246fed3fd823"
+        ],
+        "camera_frames": 1196,
+        "decisions": 298,
+        "accepted_followups": 297,
+        "missed_slots": 1,
+        "actions": {
+          "press_key": 11,
+          "skip": 287
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 11,
+          "skip": 286
+        },
+        "non_neutral_accepted": 11,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 296,
+        "reply_ms": {
+          "median": 4.5525,
+          "p95": 16.19,
+          "max": 238.24
+        },
+        "render_stats": {
+          "load_s": 15.7,
+          "episode_wall_s": 62.8,
+          "game_s": 60.0,
+          "speed": 0.955,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 20.4
+        },
+        "turns_sha256": "13838061ea3314fa9ef840a7fe52738a0c853b218e07c9bfbae532d229043a30",
+        "player_log_sha256": "0815f0e4faab41abd28c15d70bc389f2485c70a36bc71e365a3c8ced5f289677",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 298,
+        "supported_turns": 298,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 295,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "wall_s": 84.12,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "linux": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 7,
+        "counter": "score",
+        "confirmed_frames": [
+          288,
+          289
+        ],
+        "confirmed_jpegs": [
+          "8b3bba3ced4d8ab8187adf9087a2bcc7a9ad9e281151c194a07e58f7f26ae725",
+          "62cc010e455eee227a4ec3e60d0e121a3eedc27e5dbeddab401a246fed3fd823"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 11,
+          "skip": 288
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "tool": "press_key",
+            "meta": {},
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 11,
+          "skip": 287
+        },
+        "non_neutral_accepted": 11,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 9.268,
+          "p95": 12.171,
+          "max": 75.783
+        },
+        "render_stats": {
+          "load_s": 16.7,
+          "episode_wall_s": 60.5,
+          "game_s": 60.0,
+          "speed": 0.991,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.4,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "7b360090ff54021618dc4cb6a5a2cc75291e3d541696975b0b16dc4dd6ee3869",
+        "player_log_sha256": "15483a432d42ee5b4e7c35dfeabc8c1a710a35f88d12a3ee89d830971d33d1f1",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:08:59.212035+00:00",
+        "finished_utc": "2026-12-31T21:10:25.925630+00:00",
+        "wall_s": 86.714,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 298,
+        "equal": 278,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": 12,
+        "non_neutral_shared": 21,
+        "non_neutral_equal": 1,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 297,
+        "equal": 276,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": 12,
+        "non_neutral_shared": 21,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 1
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 276,
+        "same_run_frame": 272,
+        "same_received_frame": 271
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 351,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": 10,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "linux_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.7669416015625
+      }
+    },
+    {
+      "ordinal": 3,
+      "game": "divarr",
+      "mode": "adaptive",
+      "date": "2026-12-29",
+      "seed": 1616035999,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682",
+      "status": "measured",
+      "mac": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 101,
+        "counter": "score",
+        "confirmed_frames": [
+          565,
+          566
+        ],
+        "confirmed_jpegs": [
+          "21391bcf4ead6588b83e67d829787c83be45191a3a0221dd45fcce27a4f355f5",
+          "41c939b7fb667ebd9a692787ba2a51cc4c1dda74759452d9846f92aee1cb432e"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 2,
+          "skip": 297
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "tool": "press_key",
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            }
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 2,
+          "skip": 296
+        },
+        "non_neutral_accepted": 2,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 4.49,
+          "p95": 26.921,
+          "max": 132.626
+        },
+        "render_stats": {
+          "load_s": 15.8,
+          "episode_wall_s": 60.6,
+          "game_s": 60.0,
+          "speed": 0.991,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 16.9
+        },
+        "turns_sha256": "751dadc013376f172e61e41ff962ff21a3f45dc0b34fc1c797f1e6dac23f960c",
+        "player_log_sha256": "9993025410b949fdec73ecbc96e63f91a5ec74ae82292ba2e05f5c9ddc2c0e0e",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "wall_s": 82.633,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "linux": {
+        "game": "divarr",
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 101,
+        "counter": "score",
+        "confirmed_frames": [
+          565,
+          566
+        ],
+        "confirmed_jpegs": [
+          "21391bcf4ead6588b83e67d829787c83be45191a3a0221dd45fcce27a4f355f5",
+          "41c939b7fb667ebd9a692787ba2a51cc4c1dda74759452d9846f92aee1cb432e"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 2,
+          "skip": 297
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 2,
+          "skip": 296
+        },
+        "non_neutral_accepted": 2,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 8.99,
+          "p95": 10.61,
+          "max": 63.449
+        },
+        "render_stats": {
+          "load_s": 16.8,
+          "episode_wall_s": 60.3,
+          "game_s": 60.0,
+          "speed": 0.995,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.2,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "9350ad352976e08fbb6fd48b16eab9b3317ffd4f7dfebb8608759a4e3be52de2",
+        "player_log_sha256": "99d0055950181c6febdf1c9a565e7ef6435a27a28113beefaae74974d8991429",
+        "opening_frame": 1,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:10:25.926451+00:00",
+        "finished_utc": "2026-12-31T21:11:52.325177+00:00",
+        "wall_s": 86.399,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 2,
+        "non_neutral_equal": 2,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 2,
+        "non_neutral_equal": 2,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 290,
+        "same_received_frame": 290
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "linux_opening_sha256": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 4,
+      "game": "parking",
+      "mode": "fixed",
+      "date": "2026-12-29",
+      "seed": 1929358011,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e",
+      "status": "measured",
+      "mac": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "counter": "score",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "tool": "press_key",
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 144,
+          "skip": 154
+        },
+        "non_neutral_accepted": 144,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 4.837,
+          "p95": 25.857,
+          "max": 135.554
+        },
+        "render_stats": {
+          "load_s": 15.5,
+          "episode_wall_s": 60.4,
+          "game_s": 60.0,
+          "speed": 0.994,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 14.6
+        },
+        "turns_sha256": "1d413c539471a1e49d87fe5ba96d0ed57fa96ceba654897c855c28f8dedf43ac",
+        "player_log_sha256": "1c24655f9b4db3f25939e40ba17e284d59151b2877aa1bd6e8cc1bf4d09509bb",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "wall_s": 84.733,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "linux": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "counter": "score",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 144,
+          "skip": 154
+        },
+        "non_neutral_accepted": 144,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 8.879,
+          "p95": 10.448,
+          "max": 52.086
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.3,
+          "game_s": 60.0,
+          "speed": 0.995,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.7,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "9aaa9ebf4ae03ec561182258473caa4f5856ff5e74e22d1c66c3076a157aac71",
+        "player_log_sha256": "357f7c07ae8fac4e90008924259f5b91870c1aca990efa0b44fa5959404376c7",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:11:52.326176+00:00",
+        "finished_utc": "2026-12-31T21:13:20.633056+00:00",
+        "wall_s": 88.307,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 145,
+        "non_neutral_equal": 145,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 144,
+        "non_neutral_equal": 144,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 290,
+        "same_received_frame": 290
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "linux_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 5,
+      "game": "parking",
+      "mode": "adaptive",
+      "date": "2026-12-29",
+      "seed": 1929358011,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682",
+      "status": "measured",
+      "mac": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "counter": "score",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "meta": {},
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 144,
+          "skip": 154
+        },
+        "non_neutral_accepted": 144,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 4.168,
+          "p95": 24.276,
+          "max": 132.175
+        },
+        "render_stats": {
+          "load_s": 16.1,
+          "episode_wall_s": 60.5,
+          "game_s": 60.0,
+          "speed": 0.991,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 13.3
+        },
+        "turns_sha256": "e79205fd664813f8eb68dd2d023e921b86eda41b70dadf83ca53c95a1e0eccbc",
+        "player_log_sha256": "3e624469d6e7c1e77e979208be60dd8e833ec2ff6fc572e0b6c0434d69de4f4a",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "wall_s": 88.348,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "linux": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "counter": "score",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "tool": "press_key",
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "meta": {}
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 144,
+          "skip": 154
+        },
+        "non_neutral_accepted": 144,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 8.911,
+          "p95": 10.318,
+          "max": 53.727
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.3,
+          "game_s": 60.0,
+          "speed": 0.995,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 1.1,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "a5d758bca14fb95fc18815789e230235915d1451359ec6750918895e6322eefe",
+        "player_log_sha256": "77a8bf83b63f5e8a74d7d4da1aff573688bc9957bbb06f9daf8912ce124731cc",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:13:20.633875+00:00",
+        "finished_utc": "2026-12-31T21:14:48.711969+00:00",
+        "wall_s": 88.078,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 145,
+        "non_neutral_equal": 145,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 144,
+        "non_neutral_equal": 144,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 291,
+        "same_received_frame": 289
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "linux_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 6,
+      "game": "parking",
+      "mode": "incumbent",
+      "date": "2026-12-29",
+      "seed": 1929358011,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692",
+      "status": "measured",
+      "mac": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "skip": 299
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 298
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 2.152,
+          "p95": 8.042,
+          "max": 23.738
+        },
+        "render_stats": {
+          "load_s": 15.7,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 13.1
+        },
+        "turns_sha256": "4da5eaf026d5e092d3cdbaa69467666cb4653b4079c8b9c1fb4bc260aaf0afc7",
+        "player_log_sha256": "e49e8d7d719bb083382b444f7fd7e18d195b9fa82efbf3e652237f3e566e30ce",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "wall_s": 80.962,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "linux": {
+        "game": "parking",
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "skip": 299
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 298
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 5.605,
+          "p95": 6.503,
+          "max": 42.816
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 0.999,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 1.6,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "b7fbb7204fd836e8cf4c8787f35f75a5ad85b285744b7371928d5e3b2431beab",
+        "player_log_sha256": "e49e8d7d719bb083382b444f7fd7e18d195b9fa82efbf3e652237f3e566e30ce",
+        "opening_frame": 1,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:14:48.712798+00:00",
+        "finished_utc": "2026-12-31T21:16:12.498410+00:00",
+        "wall_s": 83.786,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 297,
+        "same_received_frame": 297
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "linux_opening_sha256": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 7,
+      "game": "nsclimb",
+      "mode": "adaptive",
+      "date": "2026-12-29",
+      "seed": 2417020799,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682",
+      "status": "measured",
+      "mac": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 476,
+        "counter": "score",
+        "confirmed_frames": [
+          871,
+          872
+        ],
+        "confirmed_jpegs": [
+          "51e68915394f96f7e26361bb08c728d3563888f066c76e3edb6c45f7c3510451",
+          "2705254806a441386ddd4ba39ba5d2ba512f0169bcae60d775837eee8e2c9168"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 25,
+          "skip": 274
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "tool": "press_key",
+            "meta": {},
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 25,
+          "skip": 273
+        },
+        "non_neutral_accepted": 25,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 3.506,
+          "p95": 9.506,
+          "max": 51.646
+        },
+        "render_stats": {
+          "load_s": 16.4,
+          "episode_wall_s": 60.2,
+          "game_s": 60.0,
+          "speed": 0.997,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 13.0
+        },
+        "turns_sha256": "da0b88433ded057a1f1e205baa96b3f0ec48bb9ce311a2a5a0fc9437976ee413",
+        "player_log_sha256": "b82f20b333d670d061d0fc49d6888d75ce6f494633f44c83e070c5da43e51fae",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "wall_s": 86.022,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "linux": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 476,
+        "counter": "score",
+        "confirmed_frames": [
+          871,
+          872
+        ],
+        "confirmed_jpegs": [
+          "51e68915394f96f7e26361bb08c728d3563888f066c76e3edb6c45f7c3510451",
+          "2705254806a441386ddd4ba39ba5d2ba512f0169bcae60d775837eee8e2c9168"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 25,
+          "skip": 274
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "tool": "press_key",
+            "meta": {}
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 25,
+          "skip": 273
+        },
+        "non_neutral_accepted": 25,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 8.921,
+          "p95": 10.384,
+          "max": 50.369
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.3,
+          "game_s": 60.0,
+          "speed": 0.996,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.9,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "5e97b23affaf8156388284d08adb01142a22348c85c4bb5b0b612ed2b453354b",
+        "player_log_sha256": "1d162da99cbf523601f79c9636869b25c3a8435be2dfabb0d5eb0c2c5466517f",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:16:12.499293+00:00",
+        "finished_utc": "2026-12-31T21:17:39.636770+00:00",
+        "wall_s": 87.138,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 25,
+        "non_neutral_equal": 25,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 25,
+        "non_neutral_equal": 25,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 296,
+        "same_received_frame": 296
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "linux_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 8,
+      "game": "nsclimb",
+      "mode": "incumbent",
+      "date": "2026-12-29",
+      "seed": 2417020799,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692",
+      "status": "measured",
+      "mac": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f"
+        ],
+        "camera_frames": 1196,
+        "decisions": 297,
+        "accepted_followups": 296,
+        "missed_slots": 2,
+        "actions": {
+          "skip": 297
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 296
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 294,
+        "reply_ms": {
+          "median": 2.808,
+          "p95": 13.765,
+          "max": 316.618
+        },
+        "render_stats": {
+          "load_s": 16.2,
+          "episode_wall_s": 60.2,
+          "game_s": 60.0,
+          "speed": 0.997,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 23.1
+        },
+        "turns_sha256": "3b8a0c316da049e3998739a9c79d1644395bce7e2e9aaa60b226905edfea0ac0",
+        "player_log_sha256": "f8e887b4865f79e0bf7f87f0cbecf2dc50918b08ffd8d02c64a066690ac34c18",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "wall_s": 79.348,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "linux": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f"
+        ],
+        "camera_frames": 1196,
+        "decisions": 298,
+        "accepted_followups": 297,
+        "missed_slots": 1,
+        "actions": {
+          "skip": 298
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 297
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 296,
+        "reply_ms": {
+          "median": 5.702500000000001,
+          "p95": 6.733,
+          "max": 334.446
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 1.0,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "aceae6b71f20734a50679f3602b0f036ac67d9b134ee171ed675bde56aa25100",
+        "player_log_sha256": "3bdce4c9b1cffd6b9a64e48f0debf0954a91386017acb50480d85a0dda58801e",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:17:39.637907+00:00",
+        "finished_utc": "2026-12-31T21:19:03.528227+00:00",
+        "wall_s": 83.89,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 297,
+        "equal": 297,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 296,
+        "equal": 296,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 296,
+        "same_run_frame": 292,
+        "same_received_frame": 292
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "linux_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 9,
+      "game": "nsclimb",
+      "mode": "fixed",
+      "date": "2026-12-29",
+      "seed": 2417020799,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e",
+      "status": "measured",
+      "mac": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 328,
+        "counter": "score",
+        "confirmed_frames": [
+          508,
+          509
+        ],
+        "confirmed_jpegs": [
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0",
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 1,
+          "skip": 298
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "meta": {},
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 1,
+          "skip": 297
+        },
+        "non_neutral_accepted": 1,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 2.668,
+          "p95": 5.481,
+          "max": 19.49
+        },
+        "render_stats": {
+          "load_s": 15.5,
+          "episode_wall_s": 60.2,
+          "game_s": 60.0,
+          "speed": 0.996,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 12.2
+        },
+        "turns_sha256": "5a52d4f788ce9ff85b86fbd0858b08003ae0521218e54d64ebc723bb475fa573",
+        "player_log_sha256": "82d1761806bfe890fae4bfacf1f5746d898104edf21aa8b42309a21316d8dd34",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "wall_s": 81.148,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "linux": {
+        "game": "nsclimb",
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 328,
+        "counter": "score",
+        "confirmed_frames": [
+          508,
+          509
+        ],
+        "confirmed_jpegs": [
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0",
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 1,
+          "skip": 298
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "tool": "press_key",
+            "meta": {}
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 1,
+          "skip": 297
+        },
+        "non_neutral_accepted": 1,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 10.295,
+          "p95": 14.777,
+          "max": 63.257
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.3,
+          "game_s": 60.0,
+          "speed": 0.995,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 1.7,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "6a0dcf60549ad738b92587fe851a27db76fa05c1077798f61e29f448bc3721ea",
+        "player_log_sha256": "969a5c26eeb7083003faf11918db18c74bf8d92dab30b46140ff7cc5853fadc2",
+        "opening_frame": 1,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:19:03.529102+00:00",
+        "finished_utc": "2026-12-31T21:20:29.928354+00:00",
+        "wall_s": 86.399,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 1,
+        "non_neutral_equal": 1,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 1,
+        "non_neutral_equal": 1,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 295,
+        "same_received_frame": 295
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "linux_opening_sha256": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 10,
+      "game": "twolane",
+      "mode": "adaptive",
+      "date": "2026-12-29",
+      "seed": 3062182960,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682",
+      "status": "measured",
+      "mac": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 298,
+        "accepted_followups": 297,
+        "missed_slots": 1,
+        "actions": {
+          "press_key": 149,
+          "skip": 149
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 149,
+          "skip": 148
+        },
+        "non_neutral_accepted": 149,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 296,
+        "reply_ms": {
+          "median": 2.5525,
+          "p95": 4.913,
+          "max": 151.736
+        },
+        "render_stats": {
+          "load_s": 15.4,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 11.6
+        },
+        "turns_sha256": "b86eca29759568f0afb08a95a122fb6c06194bd93c0dc8c061fea11d94989842",
+        "player_log_sha256": "e6bf85172dac9a82c838986f89f54c76b2a00076b433b3b76b2057838f072bff",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 298,
+        "supported_turns": 298,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 294,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "wall_s": 80.083,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "linux": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 150,
+          "skip": 149
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            },
+            "tool": "press_key",
+            "meta": {}
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 149,
+          "skip": 149
+        },
+        "non_neutral_accepted": 149,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 9.12,
+          "p95": 11.139,
+          "max": 58.478
+        },
+        "render_stats": {
+          "load_s": 16.8,
+          "episode_wall_s": 60.1,
+          "game_s": 60.0,
+          "speed": 0.999,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.7,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "e9f93b20949bc41bc693c97ca143a2cc6d4f5ddc813da985b8e102d204f19c58",
+        "player_log_sha256": "8cddfac35fb2ed55779e7d4118d48f7cc68b55e0f1c8af2527dbe69e0556b7cc",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "adaptive",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:20:29.929835+00:00",
+        "finished_utc": "2026-12-31T21:21:58.306215+00:00",
+        "wall_s": 88.376,
+        "notebook_sha256": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 298,
+        "equal": 27,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": 116,
+        "non_neutral_shared": 285,
+        "non_neutral_equal": 14,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 297,
+        "equal": 26,
+        "mac_only": 0,
+        "linux_only": 1,
+        "first_different_frame": 116,
+        "non_neutral_shared": 284,
+        "non_neutral_equal": 13,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 1
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 26,
+        "same_run_frame": 25,
+        "same_received_frame": 25
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 120,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": 113,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "linux_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 1.1164588758680556
+      }
+    },
+    {
+      "ordinal": 11,
+      "game": "twolane",
+      "mode": "fixed",
+      "date": "2026-12-29",
+      "seed": 3062182960,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e",
+      "status": "measured",
+      "mac": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 150,
+          "skip": 149
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "tool": "press_key"
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 149,
+          "skip": 149
+        },
+        "non_neutral_accepted": 149,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 2.52,
+          "p95": 3.561,
+          "max": 8.132
+        },
+        "render_stats": {
+          "load_s": 15.4,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 9.8
+        },
+        "turns_sha256": "cb476520c2fcc35adc426a06898dde5f2f15142e4d5dad442de56bdfe3030008",
+        "player_log_sha256": "22490027f578964620ddff61aca9c6c79446360d39289a15ecddfe0b78e32c80",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "wall_s": 79.415,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "linux": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "press_key": 150,
+          "skip": 149
+        },
+        "first_action": {
+          "frame": 4,
+          "reply": {
+            "meta": {},
+            "tool": "press_key",
+            "params": {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          }
+        },
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "press_key": 149,
+          "skip": 149
+        },
+        "non_neutral_accepted": 149,
+        "final_reply_without_followup": "press_key",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 8.953,
+          "p95": 10.833,
+          "max": 49.718
+        },
+        "render_stats": {
+          "load_s": 16.6,
+          "episode_wall_s": 60.1,
+          "game_s": 60.0,
+          "speed": 0.999,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.4,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "a3ae4ba79c04f24c52ebd4fc50825dc55f9445c99d1cd420ccff99c0dc4f17e6",
+        "player_log_sha256": "325e869dc5a9acd7d3111d9db78749afb99f265885861f0061d5336043bcf3f5",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 299,
+        "supported_turns": 299,
+        "all_supported_used_fitted": true,
+        "motion_comparisons": 297,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "fixed",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:21:58.307068+00:00",
+        "finished_utc": "2026-12-31T21:23:26.177944+00:00",
+        "wall_s": 87.871,
+        "notebook_sha256": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 299,
+        "equal": 299,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 150,
+        "non_neutral_equal": 150,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 298,
+        "equal": 298,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 149,
+        "non_neutral_equal": 149,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 298,
+        "same_run_frame": 297,
+        "same_received_frame": 297
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "linux_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    },
+    {
+      "ordinal": 12,
+      "game": "twolane",
+      "mode": "incumbent",
+      "date": "2026-12-29",
+      "seed": 3062182960,
+      "viewport": [
+        640,
+        400
+      ],
+      "seconds": 60,
+      "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692",
+      "status": "measured",
+      "mac": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 299,
+        "accepted_followups": 298,
+        "missed_slots": 0,
+        "actions": {
+          "skip": 299
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 298
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 298,
+        "reply_ms": {
+          "median": 1.756,
+          "p95": 4.303,
+          "max": 91.355
+        },
+        "render_stats": {
+          "load_s": 15.5,
+          "episode_wall_s": 60.0,
+          "game_s": 60.0,
+          "speed": 1.0,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Apple, ANGLE Metal Renderer: Apple M4, Version 27.3 (Build 26C5047e))",
+          "webgl": "enabled",
+          "cpus": 10,
+          "load_1m": 8.2
+        },
+        "turns_sha256": "63297881f31e6edc58c3eea0889873a00120dc45b02313ab1c1730062cebebff",
+        "player_log_sha256": "e49e8d7d719bb083382b444f7fd7e18d195b9fa82efbf3e652237f3e566e30ce",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "wall_s": 78.42,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "linux": {
+        "game": "twolane",
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "counter": "score",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "camera_frames": 1196,
+        "decisions": 297,
+        "accepted_followups": 296,
+        "missed_slots": 2,
+        "actions": {
+          "skip": 297
+        },
+        "first_action": null,
+        "model_http_completions_in_window": null,
+        "browser": "148.0.7778.96",
+        "receipts": {
+          "skip": 296
+        },
+        "non_neutral_accepted": 0,
+        "final_reply_without_followup": "skip",
+        "consecutive_receipts": 295,
+        "reply_ms": {
+          "median": 5.722,
+          "p95": 6.875,
+          "max": 340.021
+        },
+        "render_stats": {
+          "load_s": 16.8,
+          "episode_wall_s": 60.1,
+          "game_s": 60.0,
+          "speed": 0.999,
+          "wall_s": 300.0,
+          "wall_capped_s": null,
+          "input_timeouts": 0,
+          "state_s": {},
+          "observer_failures": null,
+          "reader_lost": null,
+          "hangs": 0,
+          "relaunch_reasons": [],
+          "best_by_minute": [],
+          "headless": true,
+          "browser": "148.0.7778.96",
+          "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "webgl": "enabled",
+          "cpus": 4,
+          "load_1m": 0.6,
+          "cpu_max": "400000 100000"
+        },
+        "turns_sha256": "fba696863546e471c0453c1a8bd85c11bc0b2f28dabb9bf9577b6c7a094523de",
+        "player_log_sha256": "3d44b59f2d57c1247938f578a55d6ca0085bd0611e861f4b95909682efef9646",
+        "opening_frame": 1,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "fitted_turns": 0,
+        "supported_turns": 0,
+        "all_supported_used_fitted": null,
+        "motion_comparisons": 0,
+        "native_helpers": [
+          "SDCP cave accelerators {'jpeg_rows_v1.so': True}",
+          "SDCP road accelerators {'change_grid_v1.so': True, 'mask_windows_v1.so': True, 'race_resize_v1.so': True}",
+          "SDCP puzzle accelerators {'clear_search_v1.so': True, 'merge_board_v1.so': True, 'fifteen_walk_v1.so': True}"
+        ],
+        "mode": "incumbent",
+        "status": "measured",
+        "started_utc": "2026-12-31T21:23:26.181796+00:00",
+        "finished_utc": "2026-12-31T21:24:50.736363+00:00",
+        "wall_s": 84.555,
+        "notebook_sha256": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692"
+      },
+      "score_delta_linux_minus_mac": 0,
+      "decision_actions": {
+        "shared": 297,
+        "equal": 297,
+        "mac_only": 2,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "acknowledged_actions": {
+        "shared": 296,
+        "equal": 296,
+        "mac_only": 2,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "non_neutral_shared": 0,
+        "non_neutral_equal": 0,
+        "non_neutral_mac_only": 0,
+        "non_neutral_linux_only": 0
+      },
+      "accepted_frame_agreement": {
+        "shared_equal_programs": 296,
+        "same_run_frame": 295,
+        "same_received_frame": 295
+      },
+      "camera": {
+        "shared": 1196,
+        "equal": 1196,
+        "mac_only": 0,
+        "linux_only": 0,
+        "first_different_frame": null,
+        "mac_opening_frame": 1,
+        "linux_opening_frame": 1,
+        "mac_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "linux_opening_sha256": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "exact_opening": true,
+        "opening_rgb_mae": 0.0,
+        "sampled_frames": 60,
+        "sampled_rgb_mae": 0.0
+      }
+    }
+  ]
+}
