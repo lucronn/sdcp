@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The one-minute Cavebots judge missed a gain that appeared by minute five
+
+Both Cavebots controllers showed **59 seconds** of uninterrupted battle at the one-minute cutoff on two seeds. The first difference appeared at minute five on the original seed and minute four on the second seed. At ten minutes, the upstream controller showed **283 and 391 seconds** and SDCP showed **599 seconds on both**. All 11,992 actions with a following observation were acknowledged.
+
+Weighting the pictured readings by the competition’s one sixteenth per game gives differences of **0.03292** and **0.02167** at ten minutes. Both differences were zero at one minute. The battle HUD supplies lower bounds on survival. The new comparison uses the same four original local playthroughs at all ten cutoffs. [Minute-by-minute readings and score weights](benchmarks/ranked-vision/dec31/cave-survival-horizons/comparison.json) · [Original archived playthroughs](benchmarks/ranked-vision/cavebots/episodes.tar.xz) · [Controller identities and referee measurements](benchmarks/ranked-vision/cavebots/measurements.json)
+
 ## The fitted SmolVLM action model scored 160 on TAPEJ and missed 118 decisions on HOPPINGP
 
 The Apple M4 fitted 12,196 parameters in the SmolVLM-256M vision player, including 1,536 pretrained normalization parameters. In four held-out one-minute games, the fitted player scored **160** on TAPEJ. The frozen encoder with a fitted head scored **151**, and the timing-only player scored **1**. On BAMBOO the same players scored **42**, **17**, and **60**. [Training and weight fingerprints](benchmarks/ranked-vision/dec31/smolvlm-actions/training.json) · [Model source](benchmarks/ranked-vision/dec31/smolvlm-actions/model-source.json)

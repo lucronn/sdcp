@@ -1,0 +1,412 @@
+{
+  "game": "cavebots",
+  "reference": {
+    "metric": "survival_seconds",
+    "direction": "maximize",
+    "reference": 600,
+    "provisional": false,
+    "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+  },
+  "plan_sha256": "17ff0ee5ed66ab85c1416bb2e0f4918dd06e8e8ed5d278f4ed2382ccadca2dba",
+  "archive_sha256": "769564608c375639348f70b6c440ae6f766bb6f1d3ec35f31558c8808ed15c31",
+  "measurements_sha256": "dbb7c996360768a521c1ab1f355f7b400b425db3b9a7abd082a15f8dddfe1e8b",
+  "ranked_builds_with_measured_controllers": {
+    "upstream": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+    "sdcp": "4a32b529702e167e4705ce57cf9e31beae6bc87639cb48026714698587a8b89f"
+  },
+  "pairs": [
+    {
+      "seed_name": "fixed",
+      "seed": 1663227241,
+      "practice_date": "2026-12-23",
+      "salt": "selected-entry-dec23",
+      "controllers": {
+        "upstream": {
+          "notebook_sha256": "032042c90ed9c0ff0283c21f3235c7d04346e4b7c83255447ccb09fc3b6f86a2",
+          "episode_sha256": "b0ddb4da3736de29e0f31a03ecb2071fb3227b884f6f03b24807ef3dbb3a47db",
+          "ledger_sha256": "2f3120cff6af44bafeb6287d063ebbac2b509aadf399a716de6893f13ed2e224",
+          "opening": "9b2541ecd709daba1a8c9772fa8f903943ac9135f403242d66455232460f069f",
+          "decisions": 2999,
+          "acknowledged_followups": 2998
+        },
+        "sdcp": {
+          "notebook_sha256": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+          "episode_sha256": "8acce9af87108d2439f6870873026e32d7e40f1d5a1a317c3b0557e92b79c184",
+          "ledger_sha256": "fa452b45923202066eb68e93b9634bd6c27288c502ed22547d951f997eddcb03",
+          "opening": "9b2541ecd709daba1a8c9772fa8f903943ac9135f403242d66455232460f069f",
+          "decisions": 2999,
+          "acknowledged_followups": 2998
+        }
+      },
+      "minutes": [
+        {
+          "minute": 1,
+          "upstream": {
+            "raw": 59.0,
+            "normalized": 0.09833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 59.0,
+            "normalized": 0.09833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 2,
+          "upstream": {
+            "raw": 119.0,
+            "normalized": 0.19833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 119.0,
+            "normalized": 0.19833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 3,
+          "upstream": {
+            "raw": 179.0,
+            "normalized": 0.29833333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 179.0,
+            "normalized": 0.29833333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 4,
+          "upstream": {
+            "raw": 239.0,
+            "normalized": 0.3983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 239.0,
+            "normalized": 0.3983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 5,
+          "upstream": {
+            "raw": 283.4,
+            "normalized": 0.47233333333333327,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 299.0,
+            "normalized": 0.49833333333333335,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.02600000000000008,
+          "recorded_competition_weight": 0.001625000000000005
+        },
+        {
+          "minute": 6,
+          "upstream": {
+            "raw": 283.4,
+            "normalized": 0.47233333333333327,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 359.0,
+            "normalized": 0.5983333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.1260000000000001,
+          "recorded_competition_weight": 0.007875000000000007
+        },
+        {
+          "minute": 7,
+          "upstream": {
+            "raw": 283.4,
+            "normalized": 0.47233333333333327,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 419.0,
+            "normalized": 0.6983333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.2260000000000001,
+          "recorded_competition_weight": 0.014125000000000006
+        },
+        {
+          "minute": 8,
+          "upstream": {
+            "raw": 283.4,
+            "normalized": 0.47233333333333327,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 479.0,
+            "normalized": 0.7983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.32600000000000007,
+          "recorded_competition_weight": 0.020375000000000004
+        },
+        {
+          "minute": 9,
+          "upstream": {
+            "raw": 283.4,
+            "normalized": 0.47233333333333327,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 539.0,
+            "normalized": 0.8983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.42600000000000005,
+          "recorded_competition_weight": 0.026625000000000003
+        },
+        {
+          "minute": 10,
+          "upstream": {
+            "raw": 283,
+            "normalized": 0.4716666666666667,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 599,
+            "normalized": 0.9983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.5266666666666666,
+          "recorded_competition_weight": 0.032916666666666664
+        }
+      ]
+    },
+    {
+      "seed_name": "held",
+      "seed": 1151917356,
+      "practice_date": "2026-12-31",
+      "salt": "ranked-vision-cave-holdout-dec31",
+      "controllers": {
+        "upstream": {
+          "notebook_sha256": "032042c90ed9c0ff0283c21f3235c7d04346e4b7c83255447ccb09fc3b6f86a2",
+          "episode_sha256": "9d8d0322c3c8f3ca57313bf4ef8a002a3da747fc4ef2bdb44af8bfd1a0a7ffd8",
+          "ledger_sha256": "c638f5e2b4ed4fc4e49fbcccc0277d197ee22e655d92327c76546f8608b1e6cb",
+          "opening": "9b2541ecd709daba1a8c9772fa8f903943ac9135f403242d66455232460f069f",
+          "decisions": 2999,
+          "acknowledged_followups": 2998
+        },
+        "sdcp": {
+          "notebook_sha256": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+          "episode_sha256": "2b26e44653b7bddf8d429a36ed62cd11a0b1b6857d54ee876836e193813bab3f",
+          "ledger_sha256": "0c4d7cda08a1c8485d3b11e2f9103c2e0fcdbe7540c33309057c426e509c8fae",
+          "opening": "9b2541ecd709daba1a8c9772fa8f903943ac9135f403242d66455232460f069f",
+          "decisions": 2999,
+          "acknowledged_followups": 2998
+        }
+      },
+      "minutes": [
+        {
+          "minute": 1,
+          "upstream": {
+            "raw": 59.0,
+            "normalized": 0.09833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 59.0,
+            "normalized": 0.09833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 2,
+          "upstream": {
+            "raw": 119.0,
+            "normalized": 0.19833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 119.0,
+            "normalized": 0.19833333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 3,
+          "upstream": {
+            "raw": 179.0,
+            "normalized": 0.29833333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 179.0,
+            "normalized": 0.29833333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.0,
+          "recorded_competition_weight": 0.0
+        },
+        {
+          "minute": 4,
+          "upstream": {
+            "raw": 192.2,
+            "normalized": 0.3203333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 239.0,
+            "normalized": 0.3983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.07800000000000001,
+          "recorded_competition_weight": 0.004875000000000001
+        },
+        {
+          "minute": 5,
+          "upstream": {
+            "raw": 192.2,
+            "normalized": 0.3203333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 299.0,
+            "normalized": 0.49833333333333335,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.17800000000000005,
+          "recorded_competition_weight": 0.011125000000000003
+        },
+        {
+          "minute": 6,
+          "upstream": {
+            "raw": 192.2,
+            "normalized": 0.3203333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 359.0,
+            "normalized": 0.5983333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.2780000000000001,
+          "recorded_competition_weight": 0.017375000000000005
+        },
+        {
+          "minute": 7,
+          "upstream": {
+            "raw": 225.0,
+            "normalized": 0.375,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 419.0,
+            "normalized": 0.6983333333333334,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.32333333333333336,
+          "recorded_competition_weight": 0.020208333333333335
+        },
+        {
+          "minute": 8,
+          "upstream": {
+            "raw": 285.0,
+            "normalized": 0.475,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 479.0,
+            "normalized": 0.7983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.32333333333333336,
+          "recorded_competition_weight": 0.020208333333333335
+        },
+        {
+          "minute": 9,
+          "upstream": {
+            "raw": 345.0,
+            "normalized": 0.575,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 539.0,
+            "normalized": 0.8983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.32333333333333336,
+          "recorded_competition_weight": 0.020208333333333335
+        },
+        {
+          "minute": 10,
+          "upstream": {
+            "raw": 391,
+            "normalized": 0.6516666666666666,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "sdcp": {
+            "raw": 599,
+            "normalized": 0.9983333333333333,
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true
+          },
+          "recorded_fraction_difference": 0.3466666666666667,
+          "recorded_competition_weight": 0.021666666666666667
+        }
+      ]
+    }
+  ],
+  "interpretation": "The differences compare camera readings on matched practice trajectories. Each game has one sixteenth weight. The displayed survival values are lower bounds, and the difference of two lower bounds does not bound the official score change."
+}
