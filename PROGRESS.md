@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle CPU verified the repaired judge’s input paths
+
+The first v5 GPU practice judge stopped before gameplay when it could not find the offline wheelhouse. Kaggle completed private CPU save **sdcp-judge-input-audit/1** with the same corrected input-checking code and source references staged for the v2, v4 and v5 judge panels. It found the wheelhouse under `datasets/dfranzen/pennyroyal-v253` and the 7,215,554,546-byte SGLang cache under `notebooks/ozertuu/gga-0-414-sglang-cache-builder`. The wheelhouse lock, cache size and 4 KiB prefix, both model configuration files, and the registration of all 62 organizer assets and 74 Game Gym files were verified on the hosted filesystem. Fresh model calls and scores have a separate GPU gameplay check. [Kaggle CPU output and numbered source verification](benchmarks/ranked-vision/dec31/hosted-judge-inputs/verification.json) · [Three staged GPU panels and source fingerprints](benchmarks/ranked-vision/dec31/hosted-judge-inputs/registration.json)
+
 ## Two compact students tied on three fresh games
 
 On three fresh one-button games, a student trained on the fine-tuned SmolVLM teacher tied a student trained only on recorded actions. Both scored **8** on CATAPULT, **0** on UPDOWNPRESS and **1** on INTOW. The original compact policy scored 0, 1 and 0. The local organizer played nine 24-second episodes. Across 32 predecoded camera states, the distilled student's median CPU inference was **0.136 ms**, and the SmolVLM teacher's was **33.40 ms**. [Paired scores and delivery receipts](benchmarks/ranked-vision/dec31/distillation-and-timing/students.json) · [Measured model times](benchmarks/ranked-vision/dec31/distillation-and-timing/timing.json) · [Fitted weights and supported actions](benchmarks/ranked-vision/dec31/distillation-and-timing/student-fits.json)
