@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One click opened five of eight game menus
+
+SDCP opened Roads, Radius Raid, Rainbow Dash and Far From Ground Control on the four menus used in development. On four unfamiliar menus it opened Blast 13KB and skipped the other three. Each 12-second local practice run paired the reader with an idle player on the same opening. [Eight paired camera measurements](benchmarks/ranked-vision/dec31/menu-openings/local-comparison.json) · [Development cameras](benchmarks/ranked-vision/dec31/menu-openings/development-cameras.jpg) · [Held-out cameras](benchmarks/ranked-vision/dec31/menu-openings/held-out-cameras.jpg)
+
+The replay shows Rainbow Dash entering play and Far From Ground Control starting its flight. Each side holds the organizer’s last saved picture between samples, roughly two game seconds apart. [Watch the two openings](media/practice-demos/ranked-vision/button-openings.mp4) · [Recording details](benchmarks/ranked-vision/dec31/menu-openings/film.json)
+
 ## The background actor caught 2,389 of 2,392 decision slots
 
 I ran the vision actor in the background while the organizer kept delivering game pictures. On eight matched one-minute Kaggle practice games, missed decisions fell from 821 to three. DIVARR rose from 57 to 172 points. PARKING fell from 938 to 335, jewel swaps fell from five trays to one, and the original player led across all eight games on the registered scoring rule. [All eight paired scores and timings](benchmarks/ranked-vision/background-actor/README.md) · [Watch the last twelve seconds of DIVARR](media/practice-demos/ranked-vision/background-actor-divarr.mp4)
