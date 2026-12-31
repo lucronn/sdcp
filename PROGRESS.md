@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two-view steering reached 700 points on Reverse Ground Battle
+
+On one held-out seed, averaging the steering model’s predictions across a camera view and its horizontal reflection scored **700** on Reverse Ground Battle. Disagreement routing scored **200**. The single view and the camera-free prior each scored **0**. All four scored **0** on Gauntlet. In a separate fresh-seed comparison, v5’s startup player scored **500** and a v5 overlay using the camera-free directional prior scored **200**. [Steering and input measurements](benchmarks/ranked-vision/dec31/controller-selection-and-steering/steering.json) · [Fresh-seed v5 comparison](benchmarks/ranked-vision/dec31/controller-selection-and-steering/v5-followup.json)
+
+A separate model learned when to press once or repeat a fixed cadence from nine matched whole-game returns. Against cadence it scored **43 to 15** on LIGHTDARK, **0 to 0** on MRIDER and **91 to 210** on GOLFME. Its registered rule required two wins to stage a ranked overlay. [Selector scores and delivered actions](benchmarks/ranked-vision/dec31/controller-selection-and-steering/selector.json)
+
 ## Six Open Jam games tested the fitted tile reader against Ranked Vision v5
 
 The parent reached **4** and the fitted tile player reached **1** on Glitched 15. Two fresh agents played the same six public game openings on a single offline Kaggle GPU. The change in the mean capped practice score was **-54656862745098037/300000000000000000**. [Scores, cameras and delivered controls](benchmarks/ranked-vision/dec31/tile-gpu-1393c021ecbd/comparison.json) · [Hosted practice receipt](benchmarks/ranked-vision/dec31/tile-gpu-1393c021ecbd/gpu-save.json)
