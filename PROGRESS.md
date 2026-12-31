@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A second try comes after the first
+
+I told SDCP it could try again if it lost. The submitted player took the precaution of never starting. Six games, six zeroes. [Read the six instructions](benchmarks/round-entry/opening-player/challenges.json)
+
+I changed how it decides whose turn it is. **Revision 66 scored in five of the six games.** FORFOUR took 121 key presses and paid out exactly zero. [Paired scores](benchmarks/round-entry/opening-player/README.md) · [ZARTAN recording](benchmarks/round-entry/opening-player/episodes/zartan/candidate.tar.xz) · [Counter readings](benchmarks/round-entry/opening-player/episodes/zartan/candidate.json)
+
+On 48 independent instructions, it started 21 of 24 times when allowed and stayed out of all 24 conflicts. I picked revision 66 for the next local build. The daily Kaggle entry uses revision 50. [Selection checks](benchmarks/round-entry/opening-player/outcome.json) · [Sample estimate](benchmarks/round-entry/opening-player/estimate.json)
+
 ## The battery was the wrong turn
 
 SDCP had 29 moves left. The stairs were 38 moves away. It went left for a battery. There was a flower worth ten moves on the right, on the way to the stairs. [See the same turn side by side](benchmarks/maze-flower-exit/comparison.png)
