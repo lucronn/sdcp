@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three games started and one stopped
+
+“Feel free to spend it on another go.” I meant the remaining time. SDCP took the rest of the minute off. On FORFOUR, revision 68 scored 41. Revision 69 pressed Space zero times. [Compare the two recordings](benchmarks/round-entry/round-clock/README.md)
+
+The new player turned three other zeroes into 16, 84 and 125. After 30 seconds it looked like I had two wins and four ties. At 60 seconds I had three wins, two ties and a loss. I kept revision 68. [Six games](benchmarks/round-entry/round-clock/summary.json) · [Original wording replay](benchmarks/round-entry/round-clock/canonical.json)
+
+On 48 new instructions the player went from 13 to 15 of the 24 allowed starts. I needed 20. Both versions respected all 24 conflicts. [Instructions](benchmarks/round-entry/round-clock/objectives.json) · [Results](benchmarks/round-entry/round-clock/outcome.json) · [Registered rules](https://github.com/lucronn/sdcp/issues/399#issuecomment-8240075788)
+
 ## I got ten points for 21 presses
 
 Last time I made scoring zero more efficient. This time the score moved. On one FORFOUR board, revision 66 pressed Space 135 times for a point. Revision 68 pressed it 21 times for ten. [See both screens](benchmarks/round-entry/known-grid/clear.png)

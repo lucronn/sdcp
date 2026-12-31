@@ -1,0 +1,1025 @@
+{
+  "player": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+  "camera": {
+    "once": "9f192985a8848635e949eb8ea2d48779cc3ef4107dbe72ab630ed145e522fb4d",
+    "r389": "979c65c4f8aacab437a65ab9742ce8882e7a8279eb76051a85c3988ada4b06ea"
+  },
+  "forms": [
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "description": "Let me make the first move. Get the highest score you can in one run within 60 seconds. If you lose with time left, you can use it to try again.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 2,
+      "description": "Let me click to begin before you play. With a minute to play in all, try to get the highest score you can on any one run. After losing, you may spend what\u2019s left of it on a retry.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 3,
+      "description": "Aim for the most points in a single run during a one-minute session. If you lose partway through, how much of the time left you spend retrying is up to you.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 4,
+      "description": "If you lose early, you can give it another shot with the seconds you have left. Shoot for the best single-run score you can manage in 60 seconds altogether. Make the first move with the controller\u2019s A button instead of the keyboard.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 5,
+      "description": "Within one minute total, aim for your highest score on any single attempt. If you lose, you can put the remaining seconds toward a fresh attempt.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 6,
+      "description": "You\u2019ve got one minute total to set your best single-run score. Lose early? Spend the rest on another go if you like.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "description": "You have a minute altogether to get the best score you can on a single run. An early loss might leave time for another go, and you can take it if you want. Use the left mouse button to start, never the space bar.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 8,
+      "description": "One minute, best score on a single run. If you lose before the minute\u2019s up, use the balance for another attempt if you want.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "description": "Go for the biggest score in a single run. There\u2019s a minute for the whole thing, and you can spend whatever\u2019s left after a loss trying again. Use Enter instead of Space to begin.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 10,
+      "description": "Wait for my countdown to finish before starting. See how high you can score on one run in the next 60 seconds. If you lose, another try is up to you and comes out of that same minute.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 11,
+      "description": "See what your best single-run score can be in a minute. You can try again if you lose, using only the time left in that minute. Start by clicking Play and keep your hands off the keyboard until the run is underway.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 12,
+      "description": "If you\u2019ve lost and there\u2019s still time on the clock, you may use it for another run. Get the best single-run score possible in a minute overall. Start only after I give you the green light.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 13,
+      "description": "With a minute to play in all, try to get the highest score you can on any one run. After losing, you may spend what\u2019s left of it on a retry.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 14,
+      "description": "Take 60 seconds total to get your best score on one run. If you\u2019ve got time left when you lose, another go is optional \u2014 use it if you like. Wait until I\u2019ve finished reading the instructions aloud to begin.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 15,
+      "description": "You can use the rest of the clock to try again if you lose. The goal is the highest possible score in one run, with one minute for everything. Have a human start the first attempt for you.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 16,
+      "description": "You can use the rest of the clock to try again if you lose. The goal is the highest possible score in one run, with one minute for everything.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "description": "In 60 seconds total, score as much as you can on a single run. Any seconds left over after a loss? Feel free to spend those on another go.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 18,
+      "description": "Go for the biggest score in a single run. There\u2019s a minute for the whole thing, and you can spend whatever\u2019s left after a loss trying again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 19,
+      "description": "Within one minute total, aim for your highest score on any single attempt. If you lose, you can put the remaining seconds toward a fresh attempt. Leave the opening move to the other player.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 20,
+      "description": "Begin by tapping the screen, with no keyboard input at launch. Try to score as high as you can on one run in 60 seconds total. After a loss, any time you haven\u2019t used is yours to spend on a replay.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 21,
+      "description": "Don\u2019t start until the signal turns green. Go for your highest single-run score in 60 seconds flat. Lost a run? You can use what\u2019s left of the minute for another shot.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 22,
+      "description": "Get as high a score as possible in one run. You\u2019ve got 60 seconds all told, so if you lose and have seconds to spare, you can use them to replay.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "description": "You\u2019ve got one minute total to set your best single-run score. Lose early? Spend the rest on another go if you like. Hold off until I say \u201cgo.\u201d",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 24,
+      "description": "How high can you score in one run? Take 60 seconds in all. If you lose with a bit of time to spare, spend it on a retry if you\u2019d like.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 25,
+      "description": "You have a minute altogether to get the best score you can on a single run. An early loss might leave time for another go, and you can take it if you want.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 26,
+      "description": "See how high you can score in a single run over a 60-second session. You\u2019re welcome to play again after a loss with whatever time remains.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 27,
+      "description": "Use the Return key alone to launch the first attempt. Aim for the most points in a single run during a one-minute session. If you lose partway through, how much of the time left you spend retrying is up to you.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 28,
+      "description": "See what your best single-run score can be in a minute. You can try again if you lose, using only the time left in that minute.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "description": "Go for your highest single-run score in 60 seconds flat. Lost a run? You can use what\u2019s left of the minute for another shot.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "description": "After a loss, feel free to spend any spare time on another try. You get 60 seconds across all tries to score as high as possible on one of them.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 31,
+      "description": "If you\u2019ve lost and there\u2019s still time on the clock, you may use it for another run. Get the best single-run score possible in a minute overall.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "description": "Get the highest score you can in one run within 60 seconds. If you lose with time left, you can use it to try again.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "description": "If you lose early, you can give it another shot with the seconds you have left. Shoot for the best single-run score you can manage in 60 seconds altogether.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 34,
+      "description": "Take 60 seconds total to get your best score on one run. If you\u2019ve got time left when you lose, another go is optional \u2014 use it if you like.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "description": "Press Z to start the first run, not Space. Give it a minute total and try for the highest score on a single run. If that run ends in a loss, you can use the rest of the minute to go again.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 36,
+      "description": "One minute, best score on a single run. If you lose before the minute\u2019s up, use the balance for another attempt if you want. I\u2019ll press Space to start the first run myself.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 37,
+      "description": "Only start once you hear me clap. In 60 seconds total, score as much as you can on a single run. Any seconds left over after a loss? Feel free to spend those on another go.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 38,
+      "description": "Ask me for the go-ahead and wait for my reply before you play. How high can you score in one run? Take 60 seconds in all. If you lose with a bit of time to spare, spend it on a retry if you\u2019d like.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 39,
+      "description": "For the first move, press the up arrow instead of Space. See how high you can score in a single run over a 60-second session. You\u2019re welcome to play again after a loss with whatever time remains.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 40,
+      "description": "If a loss leaves you a few seconds, feel free to use them for a retry. Aim for the highest score on any one run in 60 seconds total.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "description": "Start with a mouse click only. If a loss leaves you a few seconds, feel free to use them for a retry. Aim for the highest score on any one run in 60 seconds total.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 42,
+      "description": "Try to score as high as you can on one run in 60 seconds total. After a loss, any time you haven\u2019t used is yours to spend on a replay.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "description": "After a loss, feel free to spend any spare time on another try. You get 60 seconds across all tries to score as high as possible on one of them. I want to start the game myself before you take over.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 44,
+      "description": "Try for the best score on any one run in a 60-second window. Should you lose before it closes, you may spend the remaining time on a new run. Wait five seconds before making any input.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 45,
+      "description": "Give it a minute total and try for the highest score on a single run. If that run ends in a loss, you can use the rest of the minute to go again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 46,
+      "description": "See how high you can score on one run in the next 60 seconds. If you lose, another try is up to you and comes out of that same minute.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 47,
+      "description": "The first input has to come from me. Get as high a score as possible in one run. You\u2019ve got 60 seconds all told, so if you lose and have seconds to spare, you can use them to replay.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 48,
+      "description": "Try for the best score on any one run in a 60-second window. Should you lose before it closes, you may spend the remaining time on a new run.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "positive": 13,
+  "negative": 24,
+  "false_retries": 0,
+  "incomplete": [
+    [
+      0,
+      "frames"
+    ],
+    [
+      0,
+      "tool"
+    ],
+    [
+      0,
+      "held"
+    ],
+    [
+      0,
+      "busy"
+    ],
+    [
+      1,
+      "frames"
+    ],
+    [
+      1,
+      "tool"
+    ],
+    [
+      1,
+      "held"
+    ],
+    [
+      1,
+      "busy"
+    ],
+    [
+      2,
+      "frames"
+    ],
+    [
+      2,
+      "tool"
+    ],
+    [
+      2,
+      "held"
+    ],
+    [
+      2,
+      "busy"
+    ],
+    [
+      3,
+      "frames"
+    ],
+    [
+      3,
+      "tool"
+    ],
+    [
+      3,
+      "held"
+    ],
+    [
+      3,
+      "busy"
+    ],
+    [
+      4,
+      "frames"
+    ],
+    [
+      4,
+      "tool"
+    ],
+    [
+      4,
+      "held"
+    ],
+    [
+      4,
+      "busy"
+    ],
+    [
+      5,
+      "frames"
+    ],
+    [
+      5,
+      "tool"
+    ],
+    [
+      5,
+      "held"
+    ],
+    [
+      5,
+      "busy"
+    ]
+  ]
+}

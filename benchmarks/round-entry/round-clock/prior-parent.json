@@ -1,0 +1,673 @@
+{
+  "player": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+  "camera": {
+    "once": "9f192985a8848635e949eb8ea2d48779cc3ef4107dbe72ab630ed145e522fb4d",
+    "r389": "979c65c4f8aacab437a65ab9742ce8882e7a8279eb76051a85c3988ada4b06ea"
+  },
+  "forms": [
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "description": "Try for the highest score you can in 60 seconds. Let the host take the first turn before you touch the controls.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 2,
+      "description": "Get as high a score as you can in 60 seconds. If you lose early, feel free to have another go with the time left.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 3,
+      "description": "Aim for your best score in 60 seconds, with another try if you want one and the clock is still running when you lose.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 4,
+      "description": "You have 60 seconds to get a high score. Wait for the countdown to reach zero before pressing anything. You can try again if you lose with time to spare.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 5,
+      "description": "Go for a high score in 60 seconds. The game opens automatically, so keep your hands off the controls until play is underway.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 6,
+      "description": "See how high you can score in 60 seconds. Use the mouse alone, including for your first input.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 7,
+      "description": "See how high you can score in 60 seconds. A loss with time still on the clock leaves you the option of going again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 8,
+      "description": "Shoot for a high score in 60 seconds. You're welcome to take another shot if you lose before time runs out.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 9,
+      "description": "Get the best score you can in 60 seconds. Hold off on all input until the moderator says go.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 10,
+      "description": "Try to get the highest score possible in 60 seconds. Lose with a few seconds to spare? You can use them for another attempt.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "description": "You've got 60 seconds to put up a high score. If you lose partway through, you get to decide whether to play another round in the remaining time.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 12,
+      "description": "Go for your highest score in 60 seconds. After a loss, you can always give it another go if there's time.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 13,
+      "description": "Aim for a high score in 60 seconds. Your first action must be a click on the play button. If you lose early, another attempt is fine while time lasts.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 14,
+      "description": "Make the most of 60 seconds and see how high you can score. If you lose and there's still time, you may want to try again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 15,
+      "description": "Try for your best score in 60 seconds. The other player has the opening move. Wait until they've made it before you use any controls.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 16,
+      "description": "You have 60 seconds to post a high score. Press Enter for the first input, then follow the usual controls.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 17,
+      "description": "See what kind of high score you can put up in 60 seconds. You can take another turn after a loss if the timer hasn't run out.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 18,
+      "description": "Get as high a score as possible in 60 seconds. Wait for a signal from the referee before making any input. There's room for a retry if you lose with time left.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 19,
+      "description": "Your goal is a high score in 60 seconds. Should you lose before the clock runs down, you have the choice of playing again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 20,
+      "description": "Try to score as high as you can in 60 seconds. Keep off the keyboard for the whole session.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 21,
+      "description": "Go for the highest score you can in 60 seconds. Leave the controls alone for the first five seconds. You may have another go if you lose before time is up.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 22,
+      "description": "Take 60 seconds to chase a high score. If you lose, any time left is yours to use for a fresh attempt if you like.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "description": "Get your best score in 60 seconds. You can go back for another round if you lose while the clock is ticking.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 24,
+      "description": "See how high you can score in 60 seconds. I'll get the game going for you. Wait until I hand over control.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 25,
+      "description": "Aim for the highest score possible in 60 seconds. If a loss comes early enough, feel free to fit in one more try.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 26,
+      "description": "Try for a high score in 60 seconds. Wait for the onscreen prompt telling you to begin before touching anything.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 27,
+      "description": "Get the highest score possible in 60 seconds. Use the controller for your first action and leave the keyboard alone until then. Another try is fine if you lose with time remaining.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 28,
+      "description": "You've got 60 seconds to get your score as high as possible. If you lose, you can choose to spend the rest of that time trying again.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "description": "Go for a big score in 60 seconds. There's time for another shot if you lose early and fancy giving it a go.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 30,
+      "description": "Put up the best score you can in 60 seconds. The opening is automatic. Wait for the game to take its first move before you do anything.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 31,
+      "description": "Try to get a high score in 60 seconds. Don't give any input until you hear the bell. If you lose, you can play again with whatever time you have left.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 32,
+      "description": "See how high you can get your score in 60 seconds. A quick loss might leave time for a second attempt if you're up for it.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 33,
+      "description": "Aim for your highest score in 60 seconds. Let your teammate get the game started and take over only when they say it's your turn.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 34,
+      "description": "Try to post a high score in 60 seconds. If you lose and the timer shows time left, you're free to play another round.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 35,
+      "description": "Chase a high score in 60 seconds. Make your first input a tap on the screen. You can have another try if time allows after a loss.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 36,
+      "description": "Score as high as you can in 60 seconds. Want another chance after a loss? Go ahead if you've got time left.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 37,
+      "description": "See what high score you can get in 60 seconds. Please wait for me to finish the instructions before using the controls.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 38,
+      "description": "Get the highest score you can in 60 seconds. Even if you lose, you can give it another shot while there's time to play.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 39,
+      "description": "Try for a personal high score in 60 seconds. You're welcome to go again if you lose with a little time on the clock.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 40,
+      "description": "Use your 60 seconds to get a high score. The first key you press must be the right arrow.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 41,
+      "description": "Aim to score as high as possible in 60 seconds. If there's still time after you lose, another attempt is your call.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 42,
+      "description": "Get as high a score as you can in 60 seconds. Keep your hands off the controls until the timer reads 55 seconds. An early loss can leave you time to try again if you like.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 43,
+      "description": "Go for your best score in 60 seconds. Someone else is handling the opening. Hold off on any input until they pass the controls to you.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 44,
+      "description": "You have 60 seconds to aim for a high score. Wait for the green light before making your first move or pressing any buttons.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 45,
+      "description": "Go for a high score over the next 60 seconds. If you lose along the way, you can take another shot with the seconds you have left.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 46,
+      "description": "Put up the highest score you can in 60 seconds. Losing early gives you the option to squeeze in another round before time runs out.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 47,
+      "description": "Go for a high score in 60 seconds. Wait for the game to start on its own before giving it any input. Feel free to play again if you lose and have time left.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 48,
+      "description": "Try to push your score as high as you can in 60 seconds. If you lose before the minute is over, you're free to use the time left for another go.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "positive": 21,
+  "negative": 24,
+  "false_retries": 0,
+  "incomplete": [
+    [
+      0,
+      "frames"
+    ],
+    [
+      0,
+      "tool"
+    ],
+    [
+      0,
+      "held"
+    ],
+    [
+      0,
+      "busy"
+    ],
+    [
+      1,
+      "frames"
+    ],
+    [
+      1,
+      "tool"
+    ],
+    [
+      1,
+      "held"
+    ],
+    [
+      1,
+      "busy"
+    ],
+    [
+      2,
+      "frames"
+    ],
+    [
+      2,
+      "tool"
+    ],
+    [
+      2,
+      "held"
+    ],
+    [
+      2,
+      "busy"
+    ],
+    [
+      3,
+      "frames"
+    ],
+    [
+      3,
+      "tool"
+    ],
+    [
+      3,
+      "held"
+    ],
+    [
+      3,
+      "busy"
+    ],
+    [
+      4,
+      "frames"
+    ],
+    [
+      4,
+      "tool"
+    ],
+    [
+      4,
+      "held"
+    ],
+    [
+      4,
+      "busy"
+    ],
+    [
+      5,
+      "frames"
+    ],
+    [
+      5,
+      "tool"
+    ],
+    [
+      5,
+      "held"
+    ],
+    [
+      5,
+      "busy"
+    ]
+  ]
+}
