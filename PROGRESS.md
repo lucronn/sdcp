@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fitted camera policies scored on three held-out games
+
+SDCP fine-tuned separate tap and hold models on nine games apiece, then tested two ways to use them on four other games. On the Mac, selecting by the brief scored **7** on DIVARR and **328** on NSCLIMB. Adjusting the model weights from the motion following an accepted input scored **101** and **476**. Both methods scored **25** on PARKING and **0** on TWOLANE. The local optical control scored zero on all four. Each player had the same opening and 60 game seconds per title. Both learned players advanced to private GPU practice. [Scores, timings and receipts](benchmarks/ranked-vision/dec31/camera-policies/measurements.json) · [Training and portable model checks](benchmarks/ranked-vision/dec31/camera-policies/training.json)
+
+The local optical control skipped the offline vision-model fallback. On the matching seeds, the complete Kaggle v4 player had scored **53** on DIVARR and **336** on PARKING. The paired replay shows twelve seconds of the two fitted players on NSCLIMB by ABA Games. [Watch NSCLIMB](media/practice-demos/camera-policies/nsclimb.mp4) · [Camera frames and recording fingerprint](benchmarks/ranked-vision/dec31/camera-policies/film.json)
+
 ## The local judge reproduced all 18 pictured Kaggle practice scores
 
 The Mac replayed the inputs from 18 one-minute Kaggle GPU episodes across eight games. Independent readers found the same final or peak score in every pair. The local organizer matched 5,055 of 5,076 acknowledged input programs at the same effective frame, including 1,886 of 1,896 non-neutral inputs. The two v2 episodes matched every shared JPEG. On v4 the six lamp games rendered differently on the two hosts. [Per-game measurements and reproducer](benchmarks/local-competition-judge/README.md)

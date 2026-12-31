@@ -1,0 +1,504 @@
+{
+  "competition": "generalist-gaming-agent",
+  "study": "Local four-game camera policy comparison",
+  "registration": {
+    "plan_sha256": "eb3b2a6f45be394868e7d864d1e75d129d83fd31d11cc2910ef613e0985c5e29",
+    "selection_sha256": "5e79e0b9f5554e2cd9675ffcc52912c517ffcbc4c0ab2bd35bd57b376b5d23c6",
+    "training_sha256": "22e9613b34255acddc08945744c494c8de16d5f8541f22d0f0a7003ffb3ddf44",
+    "player_sha256": {
+      "incumbent": "838d249be2af4802b55d96915c509cfe0394d792e8ebbf6b1b7d5b011348f692",
+      "fixed": "9b91867a1e87f78cb7fb1fa9bfe18c21795192b858859733a016d4b76764b94e",
+      "adaptive": "4cc9385492c4ff1217966092e32930affa8f44844ee36d0d671b7c64a6065682"
+    },
+    "organizer_sha256": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c"
+  },
+  "platform": {
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+    "numpy": "2.5.5",
+    "pillow": "13.0.0",
+    "grpcio": "1.86.1",
+    "playwright": "1.60.0",
+    "ipython": "9.19.1"
+  },
+  "models": {
+    "tap": {
+      "parameter_count": 11846,
+      "weights_sha256": "6f37072dd63534c0dae16fb07d9888c9660ab96cc7e04a3de021220a7e5d67f5",
+      "weights_bytes": 24505,
+      "portability": {
+        "rows": 3848,
+        "exact_argmax_agreement": true,
+        "max_probability_error": 3.5762786865234375e-07,
+        "max_motion_error": 8.940696716308594e-08,
+        "atol": 3e-06,
+        "rtol": 1e-05,
+        "single_numpy": {
+          "calls": 192,
+          "warmup_calls": 16,
+          "p50_ms": 0.19391649402678013,
+          "p95_ms": 0.48152703675441433
+        },
+        "single_mlx": {
+          "calls": 192,
+          "warmup_calls": 16,
+          "p50_ms": 0.8334584999829531,
+          "p95_ms": 3.322918896446933
+        }
+      }
+    },
+    "hold": {
+      "parameter_count": 11846,
+      "weights_sha256": "827ca77d45256721a81c681809444bb70142f7b609d77250774ebb3cfc692da7",
+      "weights_bytes": 24550,
+      "portability": {
+        "rows": 3848,
+        "exact_argmax_agreement": true,
+        "max_probability_error": 2.980232238769531e-07,
+        "max_motion_error": 8.940696716308594e-08,
+        "atol": 3e-06,
+        "rtol": 1e-05,
+        "single_numpy": {
+          "calls": 192,
+          "warmup_calls": 16,
+          "p50_ms": 0.2972085203509778,
+          "p95_ms": 3.0983209318947
+        },
+        "single_mlx": {
+          "calls": 192,
+          "warmup_calls": 16,
+          "p50_ms": 1.2142499908804893,
+          "p95_ms": 3.6455213383305782
+        }
+      }
+    }
+  },
+  "fit_epochs": 22,
+  "latency_both_numpy": {
+    "calls": 192,
+    "warmup_calls": 16,
+    "p50_ms": 0.6831045029684901,
+    "p95_ms": 2.373168602935037
+  },
+  "games": {
+    "divarr": {
+      "incumbent": {
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 298,
+        "missed_slots": 1,
+        "accepted_followups": 297,
+        "actions": {
+          "skip": 298
+        },
+        "acknowledged_hold_ms": {},
+        "motion_comparisons": 0,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+          "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+        ],
+        "reply_ms": {
+          "median": 4.923,
+          "p95": 40.229,
+          "maximum": 152.777
+        },
+        "archive_sha256": "2650e591280ae86e144e0bb8a95176384b5d825af28163bf5a311059822074b6"
+      },
+      "fixed": {
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 7,
+        "decisions": 298,
+        "missed_slots": 1,
+        "accepted_followups": 297,
+        "actions": {
+          "press_key": 11,
+          "skip": 287
+        },
+        "acknowledged_hold_ms": {
+          "100": 11
+        },
+        "motion_comparisons": 295,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "confirmed_frames": [
+          292,
+          293
+        ],
+        "confirmed_jpegs": [
+          "8b3bba3ced4d8ab8187adf9087a2bcc7a9ad9e281151c194a07e58f7f26ae725",
+          "62cc010e455eee227a4ec3e60d0e121a3eedc27e5dbeddab401a246fed3fd823"
+        ],
+        "reply_ms": {
+          "median": 4.5525,
+          "p95": 16.19,
+          "maximum": 238.24
+        },
+        "archive_sha256": "e418ce5e0cbd3d5547e74b1c47888d55c3ccb22354272897c51a278282649329"
+      },
+      "adaptive": {
+        "seed": 1616035999,
+        "game_s": 60,
+        "points": 101,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 2,
+          "skip": 297
+        },
+        "acknowledged_hold_ms": {
+          "100": 2
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        "confirmed_frames": [
+          565,
+          566
+        ],
+        "confirmed_jpegs": [
+          "21391bcf4ead6588b83e67d829787c83be45191a3a0221dd45fcce27a4f355f5",
+          "41c939b7fb667ebd9a692787ba2a51cc4c1dda74759452d9846f92aee1cb432e"
+        ],
+        "reply_ms": {
+          "median": 4.49,
+          "p95": 26.921,
+          "maximum": 132.626
+        },
+        "archive_sha256": "66a2c917f85fc4ae372028157cf05fc8f7380a6c2557e7ae83280182e91d3f29"
+      }
+    },
+    "parking": {
+      "fixed": {
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "acknowledged_hold_ms": {
+          "100": 142,
+          "1000": 2
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "reply_ms": {
+          "median": 4.837,
+          "p95": 25.857,
+          "maximum": 135.554
+        },
+        "archive_sha256": "c1d69bf5d9c73902f18fbc1658a83616c59bbe477ab0ad178a392564ca700097"
+      },
+      "adaptive": {
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 25,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 145,
+          "skip": 154
+        },
+        "acknowledged_hold_ms": {
+          "100": 142,
+          "1000": 2
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "confirmed_frames": [
+          688,
+          689
+        ],
+        "confirmed_jpegs": [
+          "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+          "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+        ],
+        "reply_ms": {
+          "median": 4.168,
+          "p95": 24.276,
+          "maximum": 132.175
+        },
+        "archive_sha256": "b9365bb561d1d9acc3076a02674e62d172bca9c0ddbd918de46ebfec7e03ed48"
+      },
+      "incumbent": {
+        "seed": 1929358011,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "skip": 299
+        },
+        "acknowledged_hold_ms": {},
+        "motion_comparisons": 0,
+        "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+          "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+        ],
+        "reply_ms": {
+          "median": 2.152,
+          "p95": 8.042,
+          "maximum": 23.738
+        },
+        "archive_sha256": "f2fee3473e76a1f4a0a1e01ef46a15a846e3595c02027b0f8fade1fedaeee1f0"
+      }
+    },
+    "nsclimb": {
+      "adaptive": {
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 476,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 25,
+          "skip": 274
+        },
+        "acknowledged_hold_ms": {
+          "100": 25
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "confirmed_frames": [
+          871,
+          872
+        ],
+        "confirmed_jpegs": [
+          "51e68915394f96f7e26361bb08c728d3563888f066c76e3edb6c45f7c3510451",
+          "2705254806a441386ddd4ba39ba5d2ba512f0169bcae60d775837eee8e2c9168"
+        ],
+        "reply_ms": {
+          "median": 3.506,
+          "p95": 9.506,
+          "maximum": 51.646
+        },
+        "archive_sha256": "d3a6ed88ffe4bb1d3fe7072cd93b3bfb8cc6923aeb365441b67dd2e33d7dd633"
+      },
+      "incumbent": {
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 297,
+        "missed_slots": 2,
+        "accepted_followups": 296,
+        "actions": {
+          "skip": 297
+        },
+        "acknowledged_hold_ms": {},
+        "motion_comparisons": 0,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+          "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f"
+        ],
+        "reply_ms": {
+          "median": 2.808,
+          "p95": 13.765,
+          "maximum": 316.618
+        },
+        "archive_sha256": "e09354573dff2bb692a0d3ecff491059f8673bcc39d70670090ed11668ed7e11"
+      },
+      "fixed": {
+        "seed": 2417020799,
+        "game_s": 60,
+        "points": 328,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 1,
+          "skip": 298
+        },
+        "acknowledged_hold_ms": {
+          "100": 1
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+        "confirmed_frames": [
+          508,
+          509
+        ],
+        "confirmed_jpegs": [
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0",
+          "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0"
+        ],
+        "reply_ms": {
+          "median": 2.668,
+          "p95": 5.481,
+          "maximum": 19.49
+        },
+        "archive_sha256": "c4a973d966cc5d743cb5d0e6870e2d8059fddaa974ca3ed8c2cbcdd73eba9f21"
+      }
+    },
+    "twolane": {
+      "adaptive": {
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 298,
+        "missed_slots": 1,
+        "accepted_followups": 297,
+        "actions": {
+          "press_key": 149,
+          "skip": 149
+        },
+        "acknowledged_hold_ms": {
+          "100": 149
+        },
+        "motion_comparisons": 294,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "reply_ms": {
+          "median": 2.5525,
+          "p95": 4.913,
+          "maximum": 151.736
+        },
+        "archive_sha256": "ee56828342a49e307cfbe706ccc3226bc19e6779b40014886392d5c716158d23"
+      },
+      "fixed": {
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "press_key": 150,
+          "skip": 149
+        },
+        "acknowledged_hold_ms": {
+          "100": 149
+        },
+        "motion_comparisons": 297,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "reply_ms": {
+          "median": 2.52,
+          "p95": 3.561,
+          "maximum": 8.132
+        },
+        "archive_sha256": "acd16caca6fabb8ad5bd05eb023f8048462d88aaac1af3255e6b8e27cc135150"
+      },
+      "incumbent": {
+        "seed": 3062182960,
+        "game_s": 60,
+        "points": 0,
+        "decisions": 299,
+        "missed_slots": 0,
+        "accepted_followups": 298,
+        "actions": {
+          "skip": 299
+        },
+        "acknowledged_hold_ms": {},
+        "motion_comparisons": 0,
+        "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "confirmed_frames": [
+          1,
+          2
+        ],
+        "confirmed_jpegs": [
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+          "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+        ],
+        "reply_ms": {
+          "median": 1.756,
+          "p95": 4.303,
+          "maximum": 91.355
+        },
+        "archive_sha256": "ff6fd3e5e1b8644a2505e679f38a3c0e81c1b526ddd1ed34edb82629b85337f9"
+      }
+    }
+  },
+  "local_selection": {
+    "fixed": {
+      "deltas": {
+        "divarr": 7,
+        "parking": 25,
+        "nsclimb": 328,
+        "twolane": 0
+      },
+      "wins": 3,
+      "losses": 0,
+      "ties": 1,
+      "mean_paired_score_share": 0.875,
+      "advances": true
+    },
+    "adaptive": {
+      "deltas": {
+        "divarr": 101,
+        "parking": 25,
+        "nsclimb": 476,
+        "twolane": 0
+      },
+      "wins": 3,
+      "losses": 0,
+      "ties": 1,
+      "mean_paired_score_share": 0.875,
+      "advances": true
+    }
+  },
+  "matched_kaggle_v4": {
+    "rehearsal": "lucron/sdcp-ranked-optical-repeat/1",
+    "archive_sha256": "b4dcbe39e908bdf99950a4118689c8b3e413b0cacfe4ce6c940bd7f7e55a04dd",
+    "games": {
+      "divarr": {
+        "seed": 1616035999,
+        "points": 53,
+        "game_s": 60,
+        "missed_slots": 2,
+        "accepted_followups": 296
+      },
+      "parking": {
+        "seed": 1929358011,
+        "points": 336,
+        "game_s": 60,
+        "missed_slots": 1,
+        "accepted_followups": 297
+      }
+    }
+  },
+  "local_incumbent": "Compact v4 OpticalPlayer with its exact packaged optics and skip-only replacement for the GPU backend"
+}
