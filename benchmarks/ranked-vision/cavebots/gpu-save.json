@@ -1,0 +1,55 @@
+{
+ "kernel": "lucron/sdcp-ranked-vision",
+ "version": 3,
+ "private": true,
+ "internet": false,
+ "matched_cells": 44,
+ "uploaded_notebook_sha256": "4a32b529702e167e4705ce57cf9e31beae6bc87639cb48026714698587a8b89f",
+ "returned_notebook_sha256": "3aa6b305094e8af2d77a5650f528d69deb9c52ad3f85d852fe3a27a62bfff8e3",
+ "wheelhouse": "dfranzen/pennyroyal-v253/1",
+ "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+ "models": [
+  "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+  "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+ ],
+ "gpu_inference": {
+  "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+  "model": "flashnext",
+  "model_path": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+  "drafter_path": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+  "warmup": "ready",
+  "seconds_since_start": 406.212,
+  "vision": [
+   {
+    "image": "red",
+    "answer": "Red"
+   },
+   {
+    "image": "blue",
+    "answer": "Blue"
+   }
+  ],
+  "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+  "cache": {
+   "name": "sgl-intel-prebuilt.tar.gz",
+   "bytes": 7215554546,
+   "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+  }
+ },
+ "correctly_named_colors": 2,
+ "submission_output": {
+  "kind": "save_placeholder",
+  "rows": [
+   {
+    "game_id": "placeholder",
+    "score": 0.0
+   }
+  ]
+ },
+ "parquet_sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+ "cave_accelerator": {
+  "library": "jpeg_rows_v1.so",
+  "built": true,
+  "log_sha256": "69168a3c73afc154f1cbc69712659465bd80808605efa972d41e8a312d59bda3"
+ }
+}

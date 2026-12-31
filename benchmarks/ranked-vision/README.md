@@ -1,6 +1,6 @@
 # SDCP’s road controller in a general gaming agent
 
-The ranked candidate uses Ertuğrul Özer’s offline vision-language player for unfamiliar games. Its dispatcher sends the three other public sample games to their upstream controllers. On Off Line, it uses SDCP revision 68 to read the car, track, hazards and pickups from the supplied camera and return keyboard actions through the organizer’s SDK. [Upstream version 23](https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=384933581) · [Revision 68](../round-entry/known-grid/README.md) · [Pinned build inputs](build.json)
+Submitted version 2 uses Ertuğrul Özer’s offline vision-language player for unfamiliar games. Its dispatcher sends three public sample games to their upstream controllers. On Off Line, it uses SDCP revision 68 to read the car, track, hazards and pickups from the supplied camera and return keyboard actions through the organizer’s SDK. Private version 3 also uses the SDCP controller for Cavebots. [Upstream version 23](https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=384933581) · [Revision 68](../round-entry/known-grid/README.md) · [Version 2 build inputs](build.json) · [Version 3 GPU receipt](cavebots/gpu-save.json)
 
 ## Off Line in public practice
 
@@ -26,6 +26,19 @@ I matched the installed dispatcher and all three solver modules to private versi
 Blarglike and both interpretations of the Asteroid balance reached the normalized ceiling of 1.0. In Cavebots, the first battle HUD stayed visible for 283.4 seconds and the result card printed 280 seconds. The second defeat card printed 141 seconds. The final battle was still on screen when local practice ended. The earlier SDCP notebook kept the battle HUD on screen for 599.0 seconds on the same seed. [Blarglike peak](public-games/blarglike-peak.jpg) · [Cavebots defeat card](public-games/cavebots-defeat.jpg) · [Earlier SDCP measurement](../public-calibration/ranked.json)
 
 All 8,986 actions with a following observation had a matching successful delivery receipt. The gateway recorded zero input timeouts, refusals and drops. Its local raw-score fields were empty. The archive contains the three episode receipts, turn logs and selected camera frames. [Download the evidence](public-games/episodes.tar.xz)
+
+## Two ten-minute Cavebots battles
+
+SDCP revision 68 kept the battle HUD visible from game second 0.8 through 599.8 on both registered seeds. Each battle was still running at the last decision. The upstream controller in ranked version 2 saw two defeat cards on each seed. The table reports the longest uninterrupted span of battle pictures and the longest clock actually printed on a defeat card. [Measurements and controller selection](cavebots/measurements.json) · [Turn logs, original camera frames and seed registration](cavebots/episodes.tar.xz)
+
+| Practice seed | Upstream battle HUD | Upstream defeat card | SDCP battle HUD | SDCP at the last decision |
+| --- | ---: | ---: | ---: | --- |
+| 1663227241, published | 283.4 s | 280 s | 599.0 s | Battle active |
+| 1151917356, fresh | 391.2 s | 387 s | 599.0 s | Battle active |
+
+Each pair received the same opening picture. All four episodes reached 600 game seconds, and all 11,992 actions with a following observation matched a successful delivery receipt. There were zero missed decision slots. I selected SDCP for the next Cavebots entry. [Watch the opening on the published seed](../../media/practice-demos/ranked-vision/cavebots-opening.mp4)
+
+The packaged controller reproduced all 224 recorded actions twice, with the public ID and with only the brief. Kaggle returned all 44 matching cells for private version 3. Its JPEG accelerator compiled and its offline vision model correctly named both test images. [Package fingerprints](cavebots/packaging.json) · [Matched actions](cavebots/actions.jsonl) · [Episode resets](cavebots/replay.json) · [GPU verification](cavebots/gpu-save.json)
 
 ## Action parity
 

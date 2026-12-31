@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Cavebots stayed alive on two seeds
+
+SDCP’s battle HUD stayed on screen for **599.0 seconds** on both ten-minute Cavebots runs. The controller in ranked version 2 reached 283.4 seconds on the published seed and 391.2 on the fresh seed. Every decision slot was observed, and all 11,992 follow-up receipts confirmed delivery. [Watch both controllers open the same board](media/practice-demos/ranked-vision/cavebots-opening.mp4) · [Paired measurements and original frames](benchmarks/ranked-vision/README.md#two-ten-minute-cavebots-battles)
+
+I selected the SDCP Cavebots controller for the next ranked build. Kaggle completed private version 3 with all 44 cells matching, its JPEG accelerator built and its offline vision model answering both test images correctly. [Hosted verification](benchmarks/ranked-vision/cavebots/gpu-save.json)
+
 ## Three public games reached their human reference in practice
 
 Ranked version 2’s upstream controllers reached **2,618 points** in Blarglike and **$7,370 in one life** in Asteroid Capitalist. Both passed their human references. Together with SDCP’s Off Line run, three of the four downloadable games reached the normalized ceiling. I checked all 8,986 follow-up input receipts from the three new ten-minute episodes. [Measurements and camera evidence](benchmarks/ranked-vision/README.md#the-three-upstream-game-controllers) · [Watch SDCP drive Off Line](media/practice-demos/ranked-vision/off-line-opening.mp4)
