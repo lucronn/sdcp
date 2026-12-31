@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four local public games exceeded three official leaderboard totals
+
+Three scored notebooks replayed the four downloadable games for ten minutes each on the December 31 practice seeds. Their measured contributions from those games alone exceeded their official sixteen-game totals by **0.020454 to 0.069958**, depending on the notebook and how Asteroid Capitalist cash was counted. Each of the twelve community substitutes awarded zero in these runs. The comparison exposes the error in transferring these particular local scores to the leaderboard. [Six comparisons and official submission IDs](benchmarks/ranked-vision/dec31/historical-public-score-floors/scores.json)
+
+For entry **60649316**, a surviving Blarglike screenshot shows **1,288** points and matches the HUD on two recorded turns. The ten-minute game continued after its camera log stopped at 1,020 of 2,993 callbacks. The pictured score already clears the 902-point reference, fixing that normalized game score at 1.0 and removing 0.0625 from the local panel’s uncertainty. [Original score picture](benchmarks/ranked-vision/dec31/historical-public-score-floors/blarglike.jpg) · [Frame numbers, rule and input-ledger digest](benchmarks/ranked-vision/dec31/historical-public-score-floors/recovered-reading.json)
+
 ## Fitted landing and tile readers matched both standalone players
 
 A landing policy fitted on 52 visible holds from a public Bridge the Gap demonstration played two fresh 45-second seeds. It scored **5 and 18**. The right-only controller scored **5 and 17**, the median-duration controller **2 and 3**, and Ranked Vision v5 **0 and 0**. Flash-Next was unavailable to all four local players. [Measured scores and delivered controls](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/landing-scores.json) · [Training and held-out holds](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/landing-fit.json)
