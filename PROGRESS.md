@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle scored revision 50 at 0.165
+
+Kaggle finished scoring my third entry at **0.165**, up from the previous best of 0.164. At 05:45 UTC on December 31 the public board placed it 2,708th of 4,094 teams. The forecast made before submission was 0.1625. [Kaggle score and dated rank](benchmarks/public-calibration/leaderboard-r50.json) · [Original forecast](benchmarks/public-calibration/r50.json)
+
+All three entries produced the same readings on the four 30-second samples. Their public scores were 0.164, 0.161 and 0.165. Their mean gives revision 68 a low-confidence estimate of 0.1633. [Three-entry calculation](benchmarks/public-calibration/r68-after-r50.json) · [Reproduction commands](benchmarks/public-calibration/README.md#december-31-score-check)
+
 ## One more tap
 
 I gave two versions of the player a minute each. Halfway through RWHEEL they were tied at zero. One had done nothing. The other was about to score 40. [Both recordings and results](benchmarks/round-entry/press-meaning/README.md#six-paired-games)

@@ -4,7 +4,20 @@ My first notebook got **3/48** on six practice games. The second got **32/48**. 
 
 I built a scorer that uses the organizer's reference values and gives every game one sixteenth of its split. The four downloadable games appear on the public leaderboard alongside twelve undisclosed games. All sixteen private games are undisclosed. A local score is exact only for a complete set of supplied results.
 
-## What I can estimate today
+## December 31 score check
+
+Revision 50 scored **0.165** on Kaggle. My forecast was **0.1625**, low by 0.0025. At 05:45 UTC the public board showed 2,708th of 4,094. The leader had 0.598. [Submission receipt](../round-entry/visible-turns/submission-r50.json) · [Completed score and rank](leaderboard-r50.json) · [Original forecast](r50.json)
+
+The two forecasts made using only earlier scores missed by 0.003 and 0.0025. Across the three entries, the four 30-second counters stayed the same. That leaves the three-score average, **0.1633**, as my low-confidence estimate for revision 68. I have no measurements from the twelve other public games. [Recalculate with three results](through-r50.json) · [Revision 68 report](r68-after-r50.json)
+
+Run these from this directory with Python 3.12 or newer. The scorer excludes an entry's own result and every later result. The first command reproduces the forecast I made before the third submission.
+
+```bash
+python3 -I -B score.py estimate ../round-entry/monochrome/sample.json --history through-r50.json | cmp - r50.json
+python3 -I -B score.py estimate ../round-entry/known-grid/sample.json --history through-r50.json | cmp - r68-after-r50.json
+```
+
+## Before the third submission
 
 The two ranked builds and the latest challenger gave the same readings after 30 seconds. These are practice measurements from the screen. The local gateway supplied nulls and placeholder zeroes.
 
@@ -17,7 +30,7 @@ The two ranked builds and the latest challenger gave the same readings after 30 
 
 The four readings average 0.0937. Their observed contribution at public weight is 0.0234 after just 5% of the allotted time. The only available chronological check used the first result to predict the second. It predicted 0.164 and missed by 0.003. A single miss cannot give a reliable error range.
 
-My current public estimate is **0.1625**, the mean of both submissions. Confidence is low. The two matched openings offer no measured reason to move it. [Revision 50](r50.json) · [Revision 52](r52.json)
+My initial public estimate was **0.1625**, the mean of both submissions. Confidence is low. The two matched openings offer no measured reason to move it. [Revision 50](r50.json) · [Revision 52](r52.json)
 
 ## What happened after ten minutes
 
@@ -54,7 +67,7 @@ For each earlier build I subtract its normalized practice readings from the new 
 
 To calibrate how much of that scenario to use, I replay the submissions in time order. At each step I predict with the preceding scores alone. The weight minimizes squared prediction error between the historical mean and the adjusted scenario, using only previous forecast errors. It ranges from zero to one. With identical openings the data cannot identify a weight. The command reports `null` and uses the public mean. The report includes the standalone errors for both methods so a new score can show whether the adjustment helped.
 
-After Kaggle scores a new notebook, append its submission ID, public snapshot, release record and local comparison paths to [history.json](history.json). Paths are relative to the benchmarks folder. Use the release snapshot taken when this submission was the newest entry. Retain earlier snapshots. Rerun the command for the next candidate. [Submission results](../first-moves/leaderboard.json) · [Matched openings](../first-moves/stock-comparison.json)
+For new estimates, use `--history through-r50.json`. Published examples that omit this option use the [first two entries](history.json) to reproduce earlier forecasts. After Kaggle scores another notebook, extend the [three-entry history](through-r50.json) with its submission ID, public snapshot, release record and local comparison paths. Paths are relative to the benchmarks folder. Use the release snapshot taken when this submission was the newest entry. Retain earlier snapshots. Rerun the command for the next candidate. [Submission results](../first-moves/leaderboard.json) · [Matched openings](../first-moves/stock-comparison.json)
 
 ## Calculate a complete split
 
