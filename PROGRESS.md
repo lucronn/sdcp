@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The Mac reproduced all sixteen v5 Kaggle practice scores and all 4,749 acknowledged inputs
+
+Ranked Vision v5 ran eight one-minute games on each of two seeds on Kaggle’s offline GPU. The released Mac organizer replayed the acknowledged input programs. Both hosts scored DIVARR **80 and 120**, PARKING **377 and 91**, and all six diagnostic games **8** on each seed. Every one of the **4,749** acknowledged programs arrived on the same effective frame. [First seed](benchmarks/ranked-vision/dec31/v5-input-replay/points-practice.json) · [Second seed](benchmarks/ranked-vision/dec31/v5-input-replay/points-fresh.json)
+
+All **4,784** shared arcade JPEGs matched byte for byte. The other **14,352** shared frames came from the six diagnostic games, whose two hosts rendered different JPEGs. Independent score readers recovered the same scores from the original pictures. The replay checks the public game clock, input delivery and pictured scores. Kaggle supplies the twelve hidden titles and their references. [Registered sources](benchmarks/ranked-vision/dec31/v5-input-replay/registration.json) · [Verification and replay archives](benchmarks/ranked-vision/dec31/v5-input-replay/README.md)
+
 ## Additional steering demonstrations tied the original model on three fresh games
 
 Two 96-step fine-tunes of the compact visual steering model played three fresh seeds. On Sunset Racer the original and corrective models each scored **4**. The model trained only on additional teacher play scored **0**. All three scored zero on Ledge Runner and Lantern Cave. The nine one-minute Mac episodes produced 2,682 acknowledged follow-ups, zero missed decision slots and nine independently matched picture grades. [Scores and timings](benchmarks/ranked-vision/dec31/steering-corrections/comparison.json) · [Camera grades](benchmarks/ranked-vision/dec31/steering-corrections/pictured-grades.json)
