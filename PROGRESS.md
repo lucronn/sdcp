@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## V5 gained points on five of six matched Open Jam games
+
+The parent arms from two completed Kaggle GPU saves used the same six openings and seeds. V5 earned more raw points on 5 games and tied on Bridge the Gap. Its mean capped practice fraction was **0.8047**, compared with **0.6902** for v4. Roads improved from 646 to 1,818 even though v5 missed 175 decision slots and v4 missed 52. Each game ran for two minutes with a warmed Flash-Next model, against the community bot reference for that duration. [Regraded scores, source versions, input timing and opening-camera hashes](benchmarks/ranked-vision/dec31/v4-v5-open-jam/comparison.json)
+
 ## The fitted tap and hold models won the fresh startup comparison
 
 With Flash-Next unavailable for the full minute, the fitted tap and hold models scored **100, 0, 100 and 33** on fresh seeds of DIVARR, Bridge the Gap, PARKING and Cat Out. Ranked Vision v5 scored **386, 0, 5 and 22** on the same openings. The fitted ensemble won twice, tied once and lost once. Its mean paired score share was **0.5645**. Against a fallback using the game clock, it won three times and tied once. The original four seeds gave two wins and two losses against v5. The registered rule selected the fitted ensemble for hosted practice. [Fresh inputs and score measurements](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/fresh-seeds.json) · [Original seed comparisons](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/original-seeds.json)
