@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two compact students tied on three fresh games
+
+On three fresh one-button games, a student trained on the fine-tuned SmolVLM teacher tied a student trained only on recorded actions. Both scored **8** on CATAPULT, **0** on UPDOWNPRESS and **1** on INTOW. The original compact policy scored 0, 1 and 0. The local organizer played nine 24-second episodes. Across 32 predecoded camera states, the distilled student's median CPU inference was **0.136 ms**, and the SmolVLM teacher's was **33.40 ms**. [Paired scores and delivery receipts](benchmarks/ranked-vision/dec31/distillation-and-timing/students.json) · [Measured model times](benchmarks/ranked-vision/dec31/distillation-and-timing/timing.json) · [Fitted weights and supported actions](benchmarks/ranked-vision/dec31/distillation-and-timing/student-fits.json)
+
+A separate test compared the frozen tap/hold ensemble with two fitted timing models, one seeing the current picture and one seeing 600 ms of history. Across 24 new 20-second organizer episodes, the history model won two pairs, tied five and lost one against its parent. It tied the parent on the first seed and led on the second. The registered rule required a gain on both seeds and retained the parent. [Per-game timing comparison](benchmarks/ranked-vision/dec31/distillation-and-timing/anticipation.json) · [Independent regrade](benchmarks/ranked-vision/dec31/distillation-and-timing/regrade.json)
+
 ## Camera-free steering led the fitted visual model on two held-out games
 
 The fitted visual steering model scored **4** on Sunset Racer and **0** on Ledge Runner. The camera-free control scored **21** and **17** on the same openings. All three players scored zero on Lantern Cave. The Mac organizer gave each player one minute per title. [Scores and input receipts](benchmarks/ranked-vision/dec31/spatial-transfer/comparison.json) · [Registered games and comparison](benchmarks/ranked-vision/dec31/spatial-transfer/registration.json)
