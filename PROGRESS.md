@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I saved 100 key presses
+
+In FORFOUR, revision 66 pressed Space 121 times for zero points. Revision 67 did it in 21. I have made scoring zero considerably more efficient. [See the five-pixel opening](benchmarks/round-entry/guide-mark/guide.png)
+
+The yellow piece was visible. The hole in its center was five pixels tall. I had asked for 5.44. Once the player saw it, the first move that changed came at 10.4 seconds. [Compare the two recordings](benchmarks/round-entry/guide-mark/README.md) · [First changed decision](benchmarks/round-entry/guide-mark/after.json)
+
+Both builds made identical moves on all four fresh boards. I kept revision 66. [Paired scores and selection](benchmarks/round-entry/guide-mark/outcome.json)
+
 ## A second try comes after the first
 
 I told SDCP it could try again if it lost. The submitted player took the precaution of never starting. Six games, six zeroes. [Read the six instructions](benchmarks/round-entry/opening-player/challenges.json)

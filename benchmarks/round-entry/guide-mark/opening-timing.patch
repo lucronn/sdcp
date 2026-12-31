@@ -1,0 +1,224 @@
+--- a/agent.py
++++ b/agent.py
+@@ -10804,4 +10804,120 @@
+ 
+ 
++def round_time_phrases(text):
++    """Keep the scope of a negation or quantity on the clock, away from points."""
++    text = re.sub(r"\b(?:the )?(?:clock|timer|time|minute) (?:hasn't|has not) "
++                  r"(?:run out|expired|elapsed|finished|ended)\b", "time remains", text)
++    text = re.sub(r"\b(?:a )?few (seconds|minutes)\b", r"some \1", text)
++    return re.sub(r"\b(?:use|using|spend|spending) (?:up )?(?:any |all |whatever )?(?:of )?"
++                  r"(?:(?:the )?(?:rest|remainder|balance) of (?:the |your )?(?:time|seconds|minute)|"
++                  r"(?:the |your )?(?:remaining|leftover|spare|unused|extra) (?:time|seconds|minutes)|"
++                  r"(?:the |your )?(?:time|seconds|minutes) (?:you (?:have|get) )?(?:left|remaining))\b",
++                  "in the remaining time", text)
++
++
++def opening_restricted(text):
++    """Check who plays first before discarding clauses about points or retries."""
++    opening = (r"\b(?:(?:first|initial|opening|starting) (?:move|turn|input|action|press|play|go|step)|"
++               r"(?:move|turn|action|input) (?:one|1)|(?:goes|moves|acts|plays) first|"
++               r"(?:take|taking|takes|hand|handing|hands) over|sit out|stay out|"
++               r"(?:another|other|second|human) player|(?:i|we|they|he|she)(?:'ll| will| must| can| may)? "
++               r"(?:go|play|move|open|act|take|make|do) (?:first|the first|the opening)|"
++               r"(?:leave|reserve|save) (?:the )?(?:first|opening|initial)|"
++               r"(?:first|opening|initial) (?:run|round|attempt|game) (?:is for|belongs|is mine|is reserved)|"
++               r"(?:only|just) (?:i|we|the human|the host)|(?:my|our|their) (?:turn|move|go|say|signal)|"
++               r"(?:once|until|after|when|before|unless) (?:i|we|my|our|they|the referee))\b")
++    return bool(re.search(opening, text))
++
++
++@lru_cache(maxsize=64)
++def round_constraints(goal):
++    """Extract remaining restrictions for a separately declared single-button game."""
++    text = " ".join(goal.replace("’", "'").split())
++    if len(text) > 2048 or opening_restricted(text):
++        return None
++    text = round_time_phrases(text)
++    # A distinct later attempt may be optional even when its time window is
++    # conditional. Remove only its verb phrase, keeping any actual command.
++    ending = (r"\b(?:game[ -]over|los(?:e|ing|s)|die|death|defeat|failed|"
++              r"(?:round|attempt|game|run) (?:is over|ends?|finishes|is finished))\b")
++    permission = (r"\b(?:you (?:can|may)|allowed|permitted|free to|feel free|welcome to|"
++                  r"another|again|optional|available|(?:if|while) (?:there|you)|time (?:remains|left))\b")
++    attempt = (r"\b(?:(?:play|try|go|start|begin) (?:it )?(?:again|once more)|(?:start|begin) (?:all )?over|"
++               r"replay|restarts?|restarting|retry|retries|retrying|"
++               r"(?:(?:start|begin|play|take|make|have|give it|go for) )?(?:a |one )?"
++               r"(?:new|fresh|another|more|additional|(?<!-)(?<!\d )second) (?:games?|rounds?|runs?|attempts?|tries|try|go|"
++               r"shots?|turns?|chances?|crack at it|pass(?:es)?))\b")
++    refusal = r"\b(?:never|not|no|cannot|forbidden|prohibited|unless|instead|except|only once)\b|n't\b"
++    # Keep input language out of score clauses, including after a conjunction.
++    command = (r"\b(?:automat\w*|on its own|by itself|gated|signal\w*|prompt\w*|cue|"
++               r"countdown|green (?:light|flag)|whistle|opening bell|stand by|wait\w*|ready|permission|"
++               r"require\w*|forbid\w*|prohibited|disabled|unavailable|locked|"
++               r"start\w*|begins?|beginning (?:play|the game)|launch\w*|initiat\w*|input\w*|keyboard|"
++               r"press\w*|tap(?:s|ped|ping)?|push\w*|hold\w*|releas\w*|buttons?|controls?|"
++               r"space(?:bar)?|enter|return|escape|click\w*|mouse|swipe\w*|joystick|gamepad|controller|"
++               r"touchpad|touch ?screen|touch the screen|arrows?|wasd|alt|shift|ctrl|tab|esc|settings?|inventory|mapping|"
++               r"menu|pause\w*|cursor|pointer|drag\w*|type|use|using|key\w*|"
++               r"(?:one|single|only) (?:try|chance|attempt)|do nothing|refrain|any action|idle|hands[- ]off|unattended|"
++               r"(?:play|act|move|interact|go) (?:if|when|after|before|until|on|at|once)|"
++               r"(?:do not|don't|never|no|cannot|can't|mustn't|only) (?:play|move|act|interact)|"
++               r"(?:play|act|move) only|hit (?:[b-z0-9]|a(?:$|,| to)))\b")
++    content = (r"\b(?:scores?|scoring|points?|totals?|tally|bonus\w*|multipliers?|surviv\w*|"
++               r"stay alive|last as long|collect\w*|gather\w*|coins?|gems?|stars?|tokens?|flags?|"
++               r"avoid\w*|dodg\w*|clear\w*|defeat\w*|destroy\w*|reach\w*|"
++               r"catch\w*|items?|targets?|streaks?|enemies|enemy|hazards?|spikes?|obstacles?|"
++               r"as many as|as much as|walls?|barriers?|colli\w*|crash\w*|fall\w*|finish\w*)\b")
++    deadline = (r"\b(?:(?:\d+|sixty|a|one)[ -](?:seconds?|minutes?)|timer|clock|time limit|"
++                r"(?:time|seconds|minutes) (?:left|remaining|to spare))\b")
++    residual = []
++    for clause in re.split(r"\s*[.!?;]+\s*", text):
++        if not clause:
++            continue
++        replay = re.search(attempt, clause)
++        if replay:
++            if re.search(refusal, clause) or not (re.search(ending, clause) or re.search(permission, clause)):
++                return None
++            clause = re.sub(attempt, "another round", clause)
++        # An immediate invitation to play is compatible with the gesture legend.
++        clause = re.sub(r"^(?:start|begin) playing (?:(?:this|the) game )?(?:now )?and ", "", clause)
++        clause = re.sub(r"\bpush for (?=(?:a |the |your )?(?:high|best|max|top|most|record))", "aim for ", clause)
++        # A collectible key is an object, while a key to press is a control.
++        clause = re.sub(r"\b(collect|find|grab|pick up) (?:the |an? )?(?:[a-z]+ )?keys?\b",
++                        r"\1 item", clause)
++        # Timed score bounds can themselves use verbs such as "hold".
++        clause = re.sub(r"\b(?:in|on|during) (?:any |a |your )?(?:one|single) attempt\b", "in a run", clause)
++        clause = re.sub(r"\bhold (?:the |your )?(score|total)\b", r"keep \1", clause)
++        clause = re.sub(r"\buse (?:the |your )?(?:next )?(?=\d+ seconds?|(?:one|a) minute)", "", clause)
++        clause = re.sub(r"\bpush (?:the |your )?(score|total|points)\b", r"raise \1", clause)
++        if re.search(command, clause):
++            return None
++        if re.search(r"\b(?:retry|restart|play again|new attempt)\b", clause):
++            return None
++        if not (replay or re.search(content, clause) or re.search(deadline, clause)):
++            residual.append(clause)
++    return ". ".join(residual)
++
++
++def round_score_objective(goal):
++    """Decide whether a rising counter measures progress in this timed round."""
++    if not re.search(r"\b(?:seconds?|minutes?|time|clock|timer|deadline|60s)\b", goal):
++        return score_objective(goal)
++    text = " ".join(goal.replace("’", "'").replace("-", " ").split())
++    text = round_time_phrases(text)
++    # A high score might be a ceiling or an example. Explicit limits and
++    # competing objectives take precedence over the direction of improvement.
++    contrary = (r"\b(?:low\w*|minimi[sz]\w*|minimum|less|few\w*|below|small\w*|reduce|decrease|"
++                r"nearest|precise\w*|closest|close to|exact\w*|target (?:score|total|of)|match (?:the|your)|equal\w*|between|"
++                r"exceed\w*|cap|ceiling|zero|subtract|avoid|stay (?:at|within)|without|"
++                r"under (?!a minute|one minute|\d+ seconds)|limit (?:the|your) score|"
++                r"ignore|disregard|irrelevant|instead|regardless|never|no|not|cannot|penalt\w*)\b|n't\b")
++    if re.search(contrary, text) or re.search(r"\b\d+ (?:points?|pts)\b", text):
++        return False
++    if not re.search(r"\b(?:scores?|scoreboard|scoring|points?|point total|tally|personal best)\b", text):
++        return False
++    direction = (r"\b(?:high(?:er|est|ly)?|best|most|maximum|maximi[sz]\w*|top|greatest|biggest|big (?:haul|score)|record score|largest|"
++                 r"(?:how|as) (?:many|much)|(?:rack|pile|run|build) up|raise|increase|beat (?:the |your )?record)\b")
++    return bool(re.search(direction, text))
++
++
+ def opening_binding(obs, tools, controls, goal):
+     """A valid start and gesture legend do not imply permission to restart."""
+@@ -10817,7 +10933,5 @@
+             return None
+         key, heading, legend = declaration
+-        if (not launch_instruction(heading, key)
+-                or re.search(r"\b(?:automatic\w*|on its own|without input|free of input|"
+-                             r"gated|signal|prompt|before|until|avoid starting)\b", goal)):
++        if not launch_instruction(heading, key):
+             return None
+         if not re.match(r"\[(?:tap|press|hold)\]", legend):
+@@ -10842,4 +10956,8 @@
+ 
+ def key_bindings(controls, goal, *, scoped, rewritten, opening_only=False):
++    if scoped:
++        goal = round_constraints(goal)
++        if goal is None:
++            return None
+     text = controls + " " + goal
+     if scoped and re.search(r"\b(?:only (?:play|act|move|start|enter|retry|restart)|"
+@@ -11485,5 +11603,5 @@
+ 
+     @staticmethod
+-    def read(jpeg, previous_mark=None):
++    def read(jpeg, previous_mark=None, *, tracking=False):
+         with Image.open(BytesIO(jpeg)) as photo:
+             if photo.format != "JPEG" or not 200 <= min(photo.size) <= 800 or max(photo.size) > 1024:
+@@ -11518,6 +11636,14 @@
+         holes = bright.point(threshold(42))
+         rings = {}
++        partial = {}
+         for left, top, right, bottom in component_boxes(holes):
+-            if not all(0.68 * radius <= d <= 1.4 * radius for d in (right - left, bottom - top)):
++            size = right - left, bottom - top
++            along, across = size[axis], size[1 - axis]
++            if not (0.68 * radius <= along <= 1.4 * radius and across <= 1.4 * radius):
++                continue
++            # The guide can obscure a row of the incoming hole. Keep these
++            # candidates out of the settled grid and the pitch measurement.
++            narrow = across < 0.68 * radius
++            if narrow and (not tracking or across < 0.625 * radius):
+                 continue
+             x, y = (left + right) // 2, (top + bottom) // 2
+@@ -11527,6 +11653,9 @@
+             color = tuple(sum(channel) // 4 for channel in zip(*samples))
+             if all(same_ink(value, color) for value in samples):
+-                rings[x, y] = color
+-        if not 5 <= len(rings) <= 80:
++                if narrow:
++                    partial[x, y] = color
++                else:
++                    rings[x, y] = color
++        if not 4 <= len(rings) <= 80:
+             return None
+         distance = {point: min(hypot(x - point[0], y - point[1]) for x, y in rings if (x, y) != point)
+@@ -11536,4 +11665,12 @@
+             return None
+         isolated = [p for p, d in distance.items() if d > pitch * 1.35]
++        if not isolated and partial and len(rings) < 80:
++            markers = [p for p in partial if abs(p[1 - axis] - lane) <= pitch / 5
++                       and all(hypot(x - p[0], y - p[1]) > pitch * 1.35 for x, y in rings)]
++            if len(markers) == 1:
++                mark = markers[0]
++                return RingBoard(rings, pitch, axis, mark, partial[mark])
++        if len(rings) < 5:
++            return None
+         if not isolated and previous_mark is not None:
+             # A turn can put an outer piece right beside the stationary marker.
+@@ -12026,5 +12163,6 @@
+         counter = tap and not hold and re.search(r"\bstop (?:the )?(?:counter|counting|number)\b", controls)
+         self.counter = StopCounter() if counter else None
+-        self.scoring = not counter and score_objective(goal)
++        evaluate_score = round_score_objective if declared_round(controls) else score_objective
++        self.scoring = not counter and evaluate_score(goal)
+         self.paired = paired if self.scoring else None
+         self.aim = None
+@@ -12352,5 +12490,5 @@
+         quiet = frame - self.last_change
+         if self.turn:
+-            steps = self.turn.choose(RingBoard.read(obs.image))
++            steps = self.turn.choose(RingBoard.read(obs.image, tracking=True))
+             if steps:
+                 return 2
+@@ -12775,4 +12913,7 @@
+         elif (re.search(r'\b(?:drag|hold|click|hit|shoot|pop|select|tap|catch|place|move|pull)\b', instruction)
+                 and re.search(COLOR_NAME, instruction)
++                # A color in the goal need not be a clickable target. Do not
++                # guess pointer controls over a complete one-button plan.
++                and not (declared_round(controls) and single_key_plan(controls, goal))
+                 and (self.opening or possible_start or re.search(BUTTON_MENTION, controls))):
+             self.pointer_start = PointerOpening(pointer_gameplay(controls, goal, self.opening))
+@@ -12952,5 +13093,10 @@
+                 return self.first_round.decide(obs, tools)
+             original = scoped, original[1]
+-        parsed = entry_brief(*game_instructions(*original))
++        if scoped and round_constraints(original[1]) == "":
++            # A validated gesture legend already specifies entry. For example,
++            # "time runs out" alongside a jump does not describe a runner.
++            parsed = (*original, None)
++        else:
++            parsed = entry_brief(*game_instructions(*original))
+         if parsed is None:
+             return 'skip', {}
