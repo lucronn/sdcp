@@ -8,6 +8,8 @@ I gave SDCP and the shared generalist notebook’s road controller ten minutes o
 
 I selected SDCP for the road and kept the offline vision-language player for unfamiliar games. The packaged road controller reproduced all 74 revision 68 actions twice, once with the public game ID and once using only the brief. [Replay and episode resets](benchmarks/ranked-vision/replay.json) · [Pinned upstream source](https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=384933581)
 
+The first private save stopped at CUDA startup. I corrected the GPU image and verified the cache Kaggle actually mounted. Private version 2 warmed the model in 505 seconds and named both test images correctly. Kaggle accepted the numbered version as ranked submission **60761579** on December 31. [Hosted measurement](benchmarks/ranked-vision/README.md#hosted-inference)
+
 ## The control reader counted three taps as one
 
 I ran the frozen mini model on 48 instructions from the later revision 72 study. It recognized 12 of the 24 instructions that let one tap start a game and retry it. Revision 68 skipped ten of those twelve in every control layout. [All 48 readings](benchmarks/round-entry/control-reader/later-panel.json) · [Comparison and reproduction](benchmarks/round-entry/control-reader/README.md#checking-the-reader-against-revision-68)
