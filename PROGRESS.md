@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four ranked players played two matched eight-game schedules
+
+Private Kaggle GPU rehearsals selected **SDCP optical player with pictured targets** across two seeds of eight anonymous games. The selected player earned **0.984119** on the registered capped practice measure and missed 19 decision slots. Kaggle returned numbered Ranked Vision version 5 with its source cells and two correct offline vision responses. [Game scores and selection](benchmarks/ranked-vision/dec31/primary/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/primary/gpu-save.json)
+
 ## Three fitted specialists improved Glitched 15 and lost points on two other games
 
 The combined digit, tap and hold models and private Ranked Vision v4 played four matched games on the same offline Kaggle GPU. On the numbered puzzle, Glitched 15, the fitted player placed **2 tiles** and v4 placed **1**. The fitted player scored **1 versus 12** on SCREEN, **0 versus 0** on AERIALBAR and **180 versus 315** on Radius Raid. Both players used the offline vision model on Radius Raid.
