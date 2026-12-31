@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted tap and hold models won the fresh startup comparison
+
+With Flash-Next unavailable for the full minute, the fitted tap and hold models scored **100, 0, 100 and 33** on fresh seeds of DIVARR, Bridge the Gap, PARKING and Cat Out. Ranked Vision v5 scored **386, 0, 5 and 22** on the same openings. The fitted ensemble won twice, tied once and lost once. Its mean paired score share was **0.5645**. Against a fallback using the game clock, it won three times and tied once. The original four seeds gave two wins and two losses against v5. The registered rule selected the fitted ensemble for hosted practice. [Fresh inputs and score measurements](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/fresh-seeds.json) · [Original seed comparisons](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/original-seeds.json)
+
+On four one-minute Mac organizer episodes, the SmolVLM decoder adapter beat its fitted bias-only variant on three games and tied on Ember Courier. Against cold v5, it scored **5 versus 0** on Sunset Racer and **3 versus 33** on BWALLS. Both players scored **11** on MORTAR and **0** on Ember Courier. The adapter predicted one action throughout each title. V5 remained selected under the registered rule. [Decoder scores, choices and missed slots](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/decoder-gameplay.json) · [Frozen participants](benchmarks/ranked-vision/dec31/fitted-startup-and-decoder-gameplay/decoder-sources.json)
+
 ## DIVARR accounted for most of the v5 practice gain
 
 Independent readers regraded all 32 episodes from four private Kaggle GPU saves. On the two DIVARR seeds, v4 scored **57 and 53** and v5 scored **80 and 120**. On PARKING, v4 scored **345 and 336** and v5 scored **377 and 91**. Across all eight games, v5 gained **2.1445 percentage points** after capping each seed at its reference. Removing the cap put v5 **2.3181 points behind v4**. Six of the eight games were constructed practice tasks. [Each title’s contribution, original scores and camera evidence](benchmarks/ranked-vision/dec31/judge-influence-and-startup/measurements.json)
