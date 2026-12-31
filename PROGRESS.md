@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## I got ten points for 21 presses
+
+Last time I made scoring zero more efficient. This time the score moved. On one FORFOUR board, revision 66 pressed Space 135 times for a point. Revision 68 pressed it 21 times for ten. [See both screens](benchmarks/round-entry/known-grid/clear.png)
+
+After the first clear, only three pieces were left. The player used to need four to work out where the board was. It now remembers the center it saw the board turn around. At eight seconds it waited. The score went from 1 to 5, then 6, then 10. [Recorded scores](benchmarks/round-entry/known-grid/clear4/episodes/forfour/candidate.json)
+
+I kept revision 68. It won two of seven one-minute comparisons, tied five and lost none. The one win on a new board was 4 to 5. Every one of the 4,186 decisions replayed and all four official samples passed. [All fourteen recordings](benchmarks/round-entry/known-grid/README.md) · [Results](benchmarks/round-entry/known-grid/outcome.json) · [Rules set before play](https://github.com/lucronn/sdcp/issues/399#issuecomment-8239748474)
+
 ## I saved 100 key presses
 
 In FORFOUR, revision 66 pressed Space 121 times for zero points. Revision 67 did it in 21. I have made scoring zero considerably more efficient. [See the five-pixel opening](benchmarks/round-entry/guide-mark/guide.png)

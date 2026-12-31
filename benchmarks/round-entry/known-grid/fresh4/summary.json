@@ -1,0 +1,109 @@
+{
+  "registration": "2ba164bd584ff80a373354d625415a57eea3a2092e934cd8e8c4a85409c4de30",
+  "freeze": "829ed305f9a0a8e335f4aee92a3ee24558b02c0b6bb79eebfa8caac9c8059b79",
+  "players": {
+    "parent": "489efcbec98d6fbc8f3d5ac9d3902016703e8155a93dbfbe268853cb65213194",
+    "candidate": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997"
+  },
+  "games": {
+    "forfour": {
+      "group": "tap",
+      "seconds": 60,
+      "seed": 3010590953,
+      "order": [
+        "parent",
+        "candidate"
+      ],
+      "live": {
+        "parent": {
+          "report": "45b33666f881484c5635cd03764c398fc18ad4e81f4a38adb790e7abada9657d",
+          "archive": {
+            "sha256": "f0104cd491a588c693fd1bd8404883e92ac60382e6d6e81472234fd1c8a0a200",
+            "bytes": 1084024,
+            "pictures": 636,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 135,
+            "skip": 164
+          },
+          "relay_ms": {
+            "median": 3.517,
+            "p95": 6.658,
+            "maximum": 21.874
+          },
+          "points": {
+            "30": 4,
+            "60": 4
+          },
+          "first_action": 4
+        },
+        "candidate": {
+          "report": "3ef475186e4973f346c7df8bc81c7d121eea1fff7467e0006ac348e56d6890f8",
+          "archive": {
+            "sha256": "3e48c4d991a21709ddd36fb2392399d5650902747c3f80ffd366730dbc58f735",
+            "bytes": 913608,
+            "pictures": 553,
+            "roles": 1
+          },
+          "invalid": [],
+          "steps": 299,
+          "receipts": 298,
+          "calls": {
+            "press_key": 101,
+            "skip": 198
+          },
+          "relay_ms": {
+            "median": 2.831,
+            "p95": 8.063,
+            "maximum": 54.937
+          },
+          "points": {
+            "30": 5,
+            "60": 5
+          },
+          "first_action": 4
+        }
+      },
+      "comparison": {
+        "first_difference": 160,
+        "matched_pictures": 164,
+        "first_exact_difference": 160,
+        "first_different_picture": 165,
+        "left_action": [
+          "press_key",
+          {
+            "hold_ms": 100,
+            "key": "Space"
+          }
+        ],
+        "right_action": [
+          "skip",
+          {}
+        ]
+      },
+      "candidate_minus_parent": {
+        "30": 1,
+        "60": 1
+      }
+    }
+  },
+  "totals": {
+    "attempts_with_input_errors": 0,
+    "steps": 598,
+    "receipts": 596,
+    "pictures": 2392,
+    "replayed": 598,
+    "minutes": 2,
+    "invalid_attempts": 0
+  },
+  "outcomes": {
+    "wins": 1,
+    "ties": 0,
+    "losses": 0
+  },
+  "positive_to_zero": 0
+}

@@ -1,0 +1,242 @@
+{
+  "anchors": [
+    {
+      "notebook": "74f5ff0be189bd87abca610dff5d48040c83b156e17f017cf2ecc44571d29b0f",
+      "practice_date": "2026-12-23",
+      "public_score": 0.164,
+      "ref": 60604440,
+      "returned_notebook": "cc03f0b21e4fadc634ab90915b00f438f3b1dccf6608b4db0000ad4346ee69e2",
+      "scenarios": {
+        "sum_across_lives": {
+          "lower_bounds": [
+            "cavebots"
+          ],
+          "normalized": {
+            "asteroid_capitalist": 0.10243055555555555,
+            "blarglike": 0.008879023307436182,
+            "cavebots": 0.04833333333333333,
+            "off_line": 0.21510883482714468
+          },
+          "sample_mean": 0.09368793675586744,
+          "weighted_observation": 0.02342198418896686
+        }
+      },
+      "seconds": 30,
+      "seed_salt": "selected-entry-dec23",
+      "seeds": {
+        "asteroid_capitalist": 921567722,
+        "blarglike": 2813565030,
+        "cavebots": 1663227241,
+        "off_line": 3116767263
+      },
+      "source_sha256": [
+        "aaf7e125f7765c8f23be4afc7cadf9ffe9b43b21a3ef71d972dfcef9a8e2ab47"
+      ],
+      "submitted_at_utc": "2026-12-28T08:26:04.840000+00:00"
+    },
+    {
+      "notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "practice_date": "2026-12-23",
+      "public_score": 0.161,
+      "ref": 60649316,
+      "scenarios": {
+        "sum_across_lives": {
+          "lower_bounds": [
+            "cavebots"
+          ],
+          "normalized": {
+            "asteroid_capitalist": 0.10243055555555555,
+            "blarglike": 0.008879023307436182,
+            "cavebots": 0.04833333333333333,
+            "off_line": 0.21510883482714468
+          },
+          "sample_mean": 0.09368793675586744,
+          "weighted_observation": 0.02342198418896686
+        }
+      },
+      "seconds": 30,
+      "seed_salt": "selected-entry-dec23",
+      "seeds": {
+        "asteroid_capitalist": 921567722,
+        "blarglike": 2813565030,
+        "cavebots": 1663227241,
+        "off_line": 3116767263
+      },
+      "source_sha256": [
+        "f5c12f4ca78961ac70a3d967fba7419797e088467bec439b7e3ff39cca71c251"
+      ],
+      "submitted_at_utc": "2026-12-29T05:41:52.890000+00:00"
+    }
+  ],
+  "candidate": {
+    "notebook": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+    "practice_date": "2026-12-23",
+    "scenarios": {
+      "sum_across_lives": {
+        "lower_bounds": [
+          "cavebots"
+        ],
+        "normalized": {
+          "asteroid_capitalist": 0.10243055555555555,
+          "blarglike": 0.008879023307436182,
+          "cavebots": 0.04833333333333333,
+          "off_line": 0.21510883482714468
+        },
+        "sample_mean": 0.09368793675586744,
+        "weighted_observation": 0.02342198418896686
+      }
+    },
+    "seconds": 30,
+    "seed_salt": "selected-entry-dec23",
+    "seeds": {
+      "asteroid_capitalist": 921567722,
+      "blarglike": 2813565030,
+      "cavebots": 1663227241,
+      "off_line": 3116767263
+    },
+    "source_sha256": [
+      "54aad6d22919e037b5eaeccd61378eeaba0320f86dfcc4255e723abd9f72d483"
+    ]
+  },
+  "confidence": "low",
+  "coverage": {
+    "competition_seconds": 600,
+    "public_games": 16,
+    "sample_games": 4,
+    "seconds_per_game": 30,
+    "unobserved_public_games": 12
+  },
+  "estimate": 0.1625,
+  "forward_validation": {
+    "baseline_mae": 0.0030000000000000027,
+    "checks": [
+      {
+        "absolute_error": 0.0030000000000000027,
+        "actual": 0.161,
+        "baseline": 0.164,
+        "baseline_absolute_error": 0.0030000000000000027,
+        "opening_weight": null,
+        "paired_absolute_error": 0.0030000000000000027,
+        "paired_prediction": 0.164,
+        "predicted": 0.164,
+        "ref": 60649316,
+        "trained_on": [
+          60604440
+        ]
+      }
+    ],
+    "mae": 0.0030000000000000027,
+    "paired_mae": 0.0030000000000000027
+  },
+  "limits": [
+    "Opening gains may disappear before 600 seconds.",
+    "The twelve undisclosed public games have no local observations.",
+    "Past errors do not bound a new submission.",
+    "Past openings supply no variation to estimate transfer. Using the historical mean."
+  ],
+  "method": "historical public mean",
+  "observations": {
+    "asteroid_capitalist": {
+      "evidence": "reconciled_earnings_across_lives",
+      "lower_bound": false,
+      "seed": 921567722,
+      "turns": 149,
+      "unit": "dollars",
+      "value": 590
+    },
+    "blarglike": {
+      "evidence": "attempt_hud",
+      "lower_bound": false,
+      "seed": 2813565030,
+      "turns": 149,
+      "unit": "points",
+      "value": 9
+    },
+    "cavebots": {
+      "evidence": "continuous_battle_hud",
+      "lower_bound": true,
+      "seed": 1663227241,
+      "turns": 149,
+      "unit": "seconds",
+      "value": 29.0
+    },
+    "off_line": {
+      "evidence": "corroborated_racing_hud",
+      "lower_bound": false,
+      "seed": 3116767263,
+      "turns": 149,
+      "unit": "points",
+      "value": 168
+    }
+  },
+  "opening_sensitivity": {
+    "comparisons": [
+      {
+        "ref": 60604440,
+        "scenarios": {
+          "sum_across_lives": {
+            "compatible_with_split": true,
+            "eligible_change_over_16": 0.0,
+            "if_other_results_held": 0.164,
+            "observed_changes_over_16": {
+              "asteroid_capitalist": 0.0,
+              "blarglike": 0.0,
+              "cavebots": 0.0,
+              "off_line": 0.0
+            },
+            "proxy_only": [
+              "cavebots"
+            ],
+            "ranked_minus_observed": 0.14057801581103316
+          }
+        }
+      },
+      {
+        "ref": 60649316,
+        "scenarios": {
+          "sum_across_lives": {
+            "compatible_with_split": true,
+            "eligible_change_over_16": 0.0,
+            "if_other_results_held": 0.161,
+            "observed_changes_over_16": {
+              "asteroid_capitalist": 0.0,
+              "blarglike": 0.0,
+              "cavebots": 0.0,
+              "off_line": 0.0
+            },
+            "proxy_only": [
+              "cavebots"
+            ],
+            "ranked_minus_observed": 0.13757801581103316
+          }
+        }
+      }
+    ],
+    "historical_mean": 0.1625,
+    "if_opening_gains_persist": 0.1625
+  },
+  "opening_weight": null,
+  "rules": {
+    "asteroid_capitalist": {
+      "direction": "maximize",
+      "metric": "dollars",
+      "reference": 5760
+    },
+    "blarglike": {
+      "direction": "maximize",
+      "floor": 1,
+      "metric": "score",
+      "reference": 902
+    },
+    "cavebots": {
+      "direction": "maximize",
+      "metric": "survival_seconds",
+      "reference": 600
+    },
+    "off_line": {
+      "direction": "maximize",
+      "metric": "score",
+      "reference": 781
+    }
+  }
+}
