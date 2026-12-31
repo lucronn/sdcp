@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## SDCP's optical player and Ranked Vision v3 played sixteen matched episodes
+
+Across two seeds of eight games, Ranked Vision v3 averaged **0.765625** and the SDCP optical player averaged **0.962674** against the practice references. They missed 1,510 and 28 decision slots respectively. Kaggle verified the selected player, **SDCP optical player**, as private Ranked Vision version 4. [Matched game scores and model startup](benchmarks/ranked-vision/dec31/optical/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/optical/gpu-save.json)
+
 ## A fitted digit reader arranged the sliding tiles in order
 
 On two Glitched 15 layouts used during development, the earlier reader reached **1 and 5** and the revised reader reached **15 and 15**. On a third layout registered before either player saw the opening, the scores were **4 and 15**. Each pair played the same two-minute local organizer episode with the same digit weights and move planner. [Three camera comparisons and input receipts](benchmarks/ranked-vision/dec31/numbered-tiles/measurements.json) · [Fitted model measurements](benchmarks/ranked-vision/dec31/numbered-tiles/training.json)
