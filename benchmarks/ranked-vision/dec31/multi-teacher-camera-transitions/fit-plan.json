@@ -1,0 +1,32 @@
+{
+  "collection": "28b19f605a41640fab313eab871367b2b6844469a9f9ee58897275eb34924c8e",
+  "pretrained": {
+    "tap": "6f37072dd63534c0dae16fb07d9888c9660ab96cc7e04a3de021220a7e5d67f5",
+    "hold": "827ca77d45256721a81c681809444bb70142f7b609d77250774ebb3cfc692da7"
+  },
+  "code": {
+    "fit_transition_heads.py": "2a144c5a498c5d4bd596f9840c9362f32b42675416c7466ff6300b572f575686",
+    "transition_examples.py": "cb3b95300d494d26b66556ba7fef5862d57c4646305e82ce608d790a9537e8b0",
+    "camera_policies.py": "41307f370066105716014462e0d3e99080406816e7884dbc8259791800ef0ef8",
+    "train_camera_policies.py": "f53a78ef37854266f9a216d0377e9a61a15b11355dc650b34b5d71be3cf7e2c0"
+  },
+  "classes": [
+    "skip",
+    "pointer",
+    "keyboard",
+    "mixed"
+  ],
+  "initial_bins": [
+    0,
+    1,
+    1,
+    2
+  ],
+  "ridge": 0.08,
+  "title_weighting": "equal total mass per training title",
+  "frozen_baseline": "Use the nearest positive original duration bin for active commands and zero for skip.",
+  "pooled_initialization": "Mean of the original duration-bin coefficients indexed by the four class priors.",
+  "shuffle": "Permute action class within each individual held-out teacher episode before inference.",
+  "shuffle_seed": 20261231,
+  "registered_utc": "2026-12-31T23:26:33.984869+00:00"
+}

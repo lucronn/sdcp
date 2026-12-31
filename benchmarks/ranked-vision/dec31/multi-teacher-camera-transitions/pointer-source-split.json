@@ -1,0 +1,64 @@
+{
+  "splits": {
+    "fit": [
+      "junojs",
+      "rail_switch",
+      "weigh_house",
+      "bubble_merge"
+    ],
+    "dev": [
+      "pulse",
+      "comet_golf"
+    ],
+    "test": [
+      "falling_down",
+      "sciara_of_colors"
+    ]
+  },
+  "groups": "Group both public players and all gesture-bank seeds by title.",
+  "seed": 20261231,
+  "checkpoint": ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/pointing-visual.npz",
+  "clean_jam": "JunoJS supplies actual moves, opening-click timing only and non-probe skips. Ignore other clicks. Pulse holds out all legal free moves and skips as a diagnostic, with terminal and centre noise retained. Falling Down reserves moves and surface clicks. Sciara keeps the three clicks and non-conflicting skips from the group that scored 70; retain the other group's audit in its same test fold.",
+  "gesture_bank": "Use both retained seeds of three prior training titles for click supervision. Outstanding short taps supply coordinates only. Comet Golf is development. The frozen checkpoint saw the same fit-side gesture titles.",
+  "deduplication": "Drop exact same prior/current digest, action and coordinate within each title. Gesture-bank bytes stay at source. Remove skip rows on exact same current images as positive pointer rows within each source group.",
+  "fit": {
+    "epochs": 28,
+    "batch": 96,
+    "learning_rate": 0.002,
+    "weight_decay": 0.008,
+    "class_temperature": 0.5,
+    "point_sigma": 0.055,
+    "action_weight": 0.55,
+    "probability_min": 0.42
+  },
+  "baselines": [
+    "blind",
+    "frozen",
+    "fitted",
+    "fitted_with_camera_shuffle"
+  ],
+  "shuffle": "Rotate preceding/current image pairs among distinct issuing images within each title and action, leaving briefs and clocks aligned.",
+  "metrics": "Measure all held-out coordinate and action rows, keeping synthetic probe exclusions explicit. Report horizontal x error for horizontal steering, full viewport error otherwise. Pictured organizer scores decide gameplay.",
+  "source_pins": {
+    ".state/kaggle-camera-policies-20261231/open-jam-demonstrations/registration.json": "1489c49bd596ada824b3d19262ce42fb8714926b610e1bf2231b56a6ed8c07fe",
+    ".state/kaggle-camera-policies-20261231/open-jam-demonstrations/collection.json": "3ffe6b972e725950dc9233b916676d17de0c8dd0da19163b29b3372c79f9d058",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/registration.json": "09082a2ee5d767a5c8e64362fcc0ad85b70f06317e382fcda591fc43ddd8ca86",
+    ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/pointing-visual.npz": "32704334d4c9d86f672fbfe222074c7a89537bb80b100886f6901fdd0b6510b7",
+    ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/fit-plan.json": "8f7aa3106db9e4cbed8ca1f88e6ba81df6eb1216e78b9761407f0f3ca7441217",
+    ".state/kaggle-camera-policies-20261231/spatial-specialists/pointing/development-plan.json": "16699a9893658d6995a9e1203ffdd40573b39e54df8c6de76df733d517455771",
+    "experiments/kaggle_ranked_vision/spatial_specialists/pointing/pointing_player.py": "25269430b7eadf5c37a3987bacdec20291ee02468d82ffd753b11a9c04c74f2b",
+    "experiments/kaggle_ranked_vision/spatial_specialists/pointing/pointing_data.py": "5d2163f6bb1e8a5a065d600dacaf90a6bd56783ec3e74fe04665e59159d85637",
+    "experiments/kaggle_ranked_vision/spatial_specialists/pointing/plan.json": "36ce5d57aa064722de1ba082bf4a308dc70f798bb5af61021cbcba9837ad463a",
+    ".state/kaggle-camera-policies-20261231/open-jam-student/coverage.json": "16cc1692686f893885b13d10ff1dd7417c420549ffc2e0525c045bd316e026f7",
+    ".state/kaggle-camera-policies-20261231/open-jam-student/phase-receipts.json": "52641a492d94e1d980176af9e9cf4bdf0fb5f3a3a76131d81929c4148bfd1e69",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/bubble_merge/sdcp-gesture-demonstrations-a/measured/receipt.json": "99ccd0eddf0a7d840e0539eafcc79385d7fe86504cdffcab918b7605bcdbdcfd",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/bubble_merge/sdcp-gesture-demonstrations-b/measured/receipt.json": "7a39b29414551bc8effb47fc7d83ba94b4c1443661d865b51ecde1b79ca3200e",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/comet_golf/sdcp-gesture-demonstrations-a/measured/receipt.json": "2bcc0d11c2e0e670480a84325ec1051d9e9edbd97ae58e7059eb521b022cc321",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/comet_golf/sdcp-gesture-demonstrations-b/measured/receipt.json": "0ee65195c1f36e1d59ad05aecacf0045c13a394ccf0dc95b144af3aa0e1a94e2",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/rail_switch/sdcp-gesture-demonstrations-a/measured/receipt.json": "9654f9a8425d28c63b6110f5ef31dae3d0a9ce3af0d10f17188a65ea346343fd",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/rail_switch/sdcp-gesture-demonstrations-b/measured/receipt.json": "5cb682d092d3a67bccd254511d4495f90f5b30e607aa42252a3953776f02a757",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/weigh_house/sdcp-gesture-demonstrations-a/measured/receipt.json": "0542ef6edc92d9ace13e1a94f965bde733a9046d548cc1ae0c8f70b4ac0443c0",
+    ".state/kaggle-camera-policies-20261231/gesture-demonstrations/episodes/weigh_house/sdcp-gesture-demonstrations-b/measured/receipt.json": "59ec2337c1d9ec691747cb70200fbbd2ee98c048b30f8f37b94ec87b6f9823e3"
+  },
+  "registered_utc": "2026-12-31T23:18:17.875307+00:00"
+}

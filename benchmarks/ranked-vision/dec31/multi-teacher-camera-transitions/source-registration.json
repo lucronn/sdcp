@@ -1,0 +1,26 @@
+{
+  "dataset": "evgendvorkin/gga-agent-benchmark-and-solver-library/6",
+  "license": "Apache-2.0",
+  "release": "GGA_V40_DIVERSE5_S0_COMPLETE_RESULTS",
+  "players": [
+    "V31_CONTROL",
+    "V35_COMBINED",
+    "V36_F",
+    "V36_R",
+    "V36_UNIVERSAL"
+  ],
+  "titles": [
+    "boing_kat",
+    "captain_katamov",
+    "junojs",
+    "rainbow_dash",
+    "terraform"
+  ],
+  "source": "f1f70a1e9abab9a38d782b3466f5f39e96a59852af3eaba1663e01658b0833d1",
+  "active_limit_per_episode": 96,
+  "skip_limit_per_episode": 32,
+  "max_previous_and_delivery_lag_frames": 16,
+  "split": "Keep all five players for a title in the same partition. Evaluate transfer on whole titles.",
+  "returns": "Published whole-episode readings. Compare on common seed, opening and duration. A difference between complete strategies does not identify the return from a single action.",
+  "registered_utc": "2026-12-31T23:21:04.305311+00:00"
+}

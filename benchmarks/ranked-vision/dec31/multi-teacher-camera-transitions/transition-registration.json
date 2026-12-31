@@ -1,0 +1,37 @@
+{
+  "bank": "2bd5c0ab40d780c0d9228151f1c7d66f40c31b17d071f76482580fefed7cc70f",
+  "dataset": "evgendvorkin/gga-agent-benchmark-and-solver-library/6",
+  "release": "GGA_V40_DIVERSE5_S0_COMPLETE_RESULTS",
+  "players": [
+    "V31_CONTROL",
+    "V35_COMBINED",
+    "V36_F",
+    "V36_R",
+    "V36_UNIVERSAL"
+  ],
+  "titles": [
+    "boing_kat",
+    "captain_katamov",
+    "junojs",
+    "rainbow_dash",
+    "terraform"
+  ],
+  "groups": {
+    "skip": "skip",
+    "click": "pointer",
+    "move": "pointer",
+    "pointer_program": "pointer",
+    "key_program": "keyboard",
+    "press_key": "keyboard",
+    "combined_program": "mixed"
+  },
+  "max_per_episode_group": 16,
+  "grid_frames": 4,
+  "fps": 20,
+  "clock": "Four consecutive SDK grids. The issuing picture precedes a confirmed input. The next grid acknowledges it. That grid issues an accepted skip, preserving the input through the last picture.",
+  "target": "Sixteen square-root mean absolute luma changes from the receipt picture to the next picture. These are observed changes, which can include autonomous game motion.",
+  "fit": "Leave every teacher and seed of one title out together. Fit a regularized output layer on each of the two pretrained camera experts. Give each included title equal total weight. Average both experts.",
+  "controls": "Unchanged tap/hold effects, refitted picture-only heads, and action labels permuted within each held-out episode. Compare absolute error by held-out title.",
+  "selection": "Lower title-mean error than all three controls and lower error than the picture-only and permuted-action controls on a majority of held-out titles. This selects a motion hypothesis for future gameplay.",
+  "registered_utc": "2026-12-31T23:26:02.449195+00:00"
+}

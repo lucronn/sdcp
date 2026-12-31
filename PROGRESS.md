@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Five public demonstrators supplied action windows for two fitted camera heads
+
+Five public game agents played five Open Jam titles for two minutes each. The teaching bank retained **988** SDK-confirmed choices. **241** supplied four consecutive pictured decision frames and an acknowledged skip after the first input. Both pretrained camera experts were fine-tuned to predict the change in sixteen screen regions from each delivered program. Every recording of a test title was withheld from that fold. [Training examples](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/training-inputs.npz) · [Episode counts and source returns](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/episode-coverage.json) · [Public demonstration dataset](https://www.kaggle.com/datasets/evgendvorkin/gga-agent-benchmark-and-solver-library)
+
+The two fitted heads together had title-averaged motion error **0.04613**. The original tap and hold heads recorded **0.04416**, the fitted picture-only control **0.04453**, and shuffled commands **0.04644**. The action input improved on both fitted controls in 2 of 5 held-out titles. The registered rule kept the existing gameplay candidate. [Cross-validation and export checks](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/evaluation.json) · [Fitted tap weights](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/motion-tap.npz) · [Fitted hold weights](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/motion-hold.npz)
+
+A separately trained pointer player, its camera-free control and the local v5 player scored zero on Falling Down and Sciara of Colors in six matched 18-second organizer episodes. Flash-Next was unavailable in those local runs. [Game scores and delivered programs](benchmarks/ranked-vision/dec31/multi-teacher-camera-transitions/pointer-sdk-games.json)
+
 ## Local x86 Linux reproduced Kaggle's advantage for the two fitted tile readers
 
 An independent x86-64 Linux host ran the organizer, both frozen tile readers and the original two two-minute Glitched 15 shuffles. Kaggle CPU and local Linux each scored **0 and 11** with the single reader and **15 and 15** with the digit and whole-label ensemble. The Mac scored 15 in every game. Linux reproduced both gains across the four independently regraded episodes. [Per-reader scores](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/scores.json) · [Numbered Kaggle CPU request](benchmarks/ranked-vision/dec31/linux-fitted-tile-judge/numbered-save.json)

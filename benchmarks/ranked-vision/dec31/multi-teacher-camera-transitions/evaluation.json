@@ -1,0 +1,109 @@
+{
+  "fit_plan": "339c812eba17da192b8acb4e522a13a14cd570ec8a64e7f3c385a6e858f7b4d9",
+  "windows": 241,
+  "metric": "Mean absolute error on 16 motion cells, equally weighted across held-out titles",
+  "class_order": [
+    "skip",
+    "pointer",
+    "keyboard",
+    "mixed"
+  ],
+  "exports": {
+    "tap": {
+      "sha256": "88f662dba50c8b765150fa1464a876a1f7596cf9307e2cccb382d8fc23dac85f",
+      "max_portable_error": 2.3678986604824814e-08,
+      "changed_parameters": 1344
+    },
+    "hold": {
+      "sha256": "e632f4a3634d92c3210c7046a8d0cdeed040bb50d60b46c083ebfc795471f91d",
+      "max_portable_error": 4.28089320866909e-08,
+      "changed_parameters": 1439
+    }
+  },
+  "held_out": [
+    {
+      "held_out": "boing_kat",
+      "windows": 38,
+      "permuted_different": 4,
+      "action_counts": {
+        "keyboard": 9,
+        "skip": 29
+      },
+      "mean_absolute_error": {
+        "frozen_duration": 0.027532501580340252,
+        "pictures": 0.036371625020894,
+        "action": 0.04061548023262716,
+        "permuted_action": 0.040445395184041284
+      }
+    },
+    {
+      "held_out": "captain_katamov",
+      "windows": 17,
+      "permuted_different": 4,
+      "action_counts": {
+        "keyboard": 5,
+        "skip": 12
+      },
+      "mean_absolute_error": {
+        "frozen_duration": 0.06135428418525405,
+        "pictures": 0.06298166248269071,
+        "action": 0.05980126886358066,
+        "permuted_action": 0.05988855276992922
+      }
+    },
+    {
+      "held_out": "junojs",
+      "windows": 107,
+      "permuted_different": 38,
+      "action_counts": {
+        "pointer": 54,
+        "skip": 53
+      },
+      "mean_absolute_error": {
+        "frozen_duration": 0.03529723941114479,
+        "pictures": 0.022463106555906227,
+        "action": 0.02380665778269442,
+        "permuted_action": 0.024880865340881013
+      }
+    },
+    {
+      "held_out": "rainbow_dash",
+      "windows": 74,
+      "permuted_different": 36,
+      "action_counts": {
+        "keyboard": 2,
+        "pointer": 8,
+        "skip": 48,
+        "mixed": 16
+      },
+      "mean_absolute_error": {
+        "frozen_duration": 0.0615882093882152,
+        "pictures": 0.06283898372054128,
+        "action": 0.06242966741395743,
+        "permuted_action": 0.0629822899716377
+      }
+    },
+    {
+      "held_out": "terraform",
+      "windows": 5,
+      "permuted_different": 0,
+      "action_counts": {
+        "pointer": 5
+      },
+      "mean_absolute_error": {
+        "frozen_duration": 0.035039714836626865,
+        "pictures": 0.03800324998669184,
+        "action": 0.044005500749878725,
+        "permuted_action": 0.044005500749878725
+      }
+    }
+  ],
+  "mean_absolute_error": {
+    "frozen_duration": 0.04416238988031623,
+    "pictures": 0.044531725553344816,
+    "action": 0.04613171500854767,
+    "permuted_action": 0.046440520803273586
+  },
+  "wins_against_action_controls": 2,
+  "qualifies_for_gameplay": false
+}
