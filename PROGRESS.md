@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted SmolVLM action model scored 160 on TAPEJ and missed 118 decisions on HOPPINGP
+
+The Apple M4 fitted 12,196 parameters in the SmolVLM-256M vision player, including 1,536 pretrained normalization parameters. In four held-out one-minute games, the fitted player scored **160** on TAPEJ. The frozen encoder with a fitted head scored **151**, and the timing-only player scored **1**. On BAMBOO the same players scored **42**, **17**, and **60**. [Training and weight fingerprints](benchmarks/ranked-vision/dec31/smolvlm-actions/training.json) · [Model source](benchmarks/ranked-vision/dec31/smolvlm-actions/model-source.json)
+
+The fitted player beat the timing-only control once, lost twice, and tied once. On HOPPINGP its 95th-percentile callback took **484 ms** and it missed 118 decision slots. Independent regrading matched all twelve episodes. The registered score and timing criteria kept this model in development. [Game-by-game scores and timings](benchmarks/ranked-vision/dec31/smolvlm-actions/comparison.json) · [Archive audit](benchmarks/ranked-vision/dec31/smolvlm-actions/archive-audit.json) · [Registered comparison](benchmarks/ranked-vision/dec31/smolvlm-actions/registration.json)
+
 ## Kaggle and the Mac reproduced all twelve camera-policy scores
 
 Two fitted camera policies and the SDCP optical control each played four withheld, one-minute games on the Mac and on Kaggle’s offline CPU. The organizer gave the two hosts the same opening picture and final score in all twelve pairs. Each fitted policy beat the optical control on three games and tied it on one. The controls matched on 3,290 of 3,581 shared decision frames. The Mac missed five slots and Kaggle missed three. The Kaggle players exercised their fitted policies on all 2,392 supported turns. The comparison covers these public practice games with a skip fallback for unresolved screens. [Per-game actions, scores and camera agreement](benchmarks/ranked-vision/dec31/camera-cpu-transfer/comparison.json) · [Registered schedule and exact players](benchmarks/ranked-vision/dec31/camera-cpu-transfer/registration.json) · [Kaggle CPU receipt](benchmarks/ranked-vision/dec31/camera-cpu-transfer/collection.json)

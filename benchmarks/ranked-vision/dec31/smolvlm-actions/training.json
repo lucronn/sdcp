@@ -1,0 +1,333 @@
+{
+  "trained_utc": "2026-12-31T21:08:44.088092+00:00",
+  "device": "mps",
+  "torch": "2.13.0",
+  "transformers": "5.14.1",
+  "seed": 882217,
+  "epochs": 16,
+  "durations_ms": [
+    0,
+    100,
+    450,
+    1000
+  ],
+  "prepared_sha256": "8eb760d5933cafe7725357bfef6d68685c936579f258a7828951830f23cc866e",
+  "model_source_sha256": "2e5a86ffaafa796e8ac4dda672a73158e03761f5a860728e6f2756f8659b4df4",
+  "policy_sha256": "635e3084cd96554064005ff2200cfc36d6065f3d650d191d39c04b8e1e7be865",
+  "eligible_actions": {
+    "tap": {
+      "allowed": [
+        0,
+        1
+      ],
+      "counts": [
+        {
+          "action": 0,
+          "rows": 264,
+          "games": 9
+        },
+        {
+          "action": 1,
+          "rows": 308,
+          "games": 9
+        },
+        {
+          "action": 2,
+          "rows": 0,
+          "games": 0
+        },
+        {
+          "action": 3,
+          "rows": 0,
+          "games": 0
+        }
+      ]
+    },
+    "hold": {
+      "allowed": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "counts": [
+        {
+          "action": 0,
+          "rows": 132,
+          "games": 8
+        },
+        {
+          "action": 1,
+          "rows": 228,
+          "games": 9
+        },
+        {
+          "action": 2,
+          "rows": 49,
+          "games": 7
+        },
+        {
+          "action": 3,
+          "rows": 40,
+          "games": 7
+        }
+      ]
+    }
+  },
+  "models": {
+    "frequency": {
+      "weights_sha256": "44818bed28af5f8007531be164c9d67699cc5a012600ea5770a2d1d732d57e87",
+      "bytes": 1080,
+      "trainable_parameters": 196,
+      "epochs_loss": [
+        0.6996122205175686,
+        0.678031062052369,
+        0.6637992896249082,
+        0.6527513883256305,
+        0.6463056932350331,
+        0.6413816326862452,
+        0.6372214381771854,
+        0.6348884724496511,
+        0.6323613419939091,
+        0.6305811598999143,
+        0.6291723895843536,
+        0.6272245849848495,
+        0.6261636134342863,
+        0.6246104749479677,
+        0.6234857781510161,
+        0.622348408040524
+      ],
+      "pretrained_l2_change_and_elements": {},
+      "development": {
+        "teeter": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.429375,
+          "bce": 0.7597888708114624,
+          "argmax_action_counts": [
+            0,
+            160,
+            0,
+            0
+          ]
+        },
+        "pinclimb": {
+          "rows": 38,
+          "positive": 14,
+          "auc_observed_action": 0.7619047619047619,
+          "bce": 0.602303147315979,
+          "argmax_action_counts": [
+            38,
+            0,
+            0,
+            0
+          ]
+        },
+        "tilted": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.475703125,
+          "bce": 0.7359740734100342,
+          "argmax_action_counts": [
+            0,
+            160,
+            0,
+            0
+          ]
+        },
+        "floater": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.58984375,
+          "bce": 0.778628945350647,
+          "argmax_action_counts": [
+            160,
+            0,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "frozen": {
+      "weights_sha256": "0736e0bc60a6eb4ca863a5df97654ef71f0b584b48c346d2bbcf37a3e2b42947",
+      "bytes": 49296,
+      "trainable_parameters": 10660,
+      "epochs_loss": [
+        0.6684457926511999,
+        0.6209399964036484,
+        0.5910105317626714,
+        0.5566207781127571,
+        0.539524896604891,
+        0.4983340570672135,
+        0.46802552883585335,
+        0.437957554442642,
+        0.41304092332501835,
+        0.3835348489819264,
+        0.35903742357752816,
+        0.3345148607752816,
+        0.3304039845854248,
+        0.3128158763620225,
+        0.2923360407994613,
+        0.27283255850766713
+      ],
+      "pretrained_l2_change_and_elements": {
+        "scale": [
+          0.0,
+          0
+        ],
+        "bias": [
+          0.0,
+          0
+        ]
+      },
+      "development": {
+        "teeter": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.4925,
+          "bce": 0.8002632856369019,
+          "argmax_action_counts": [
+            63,
+            97,
+            0,
+            0
+          ]
+        },
+        "pinclimb": {
+          "rows": 38,
+          "positive": 14,
+          "auc_observed_action": 0.6101190476190477,
+          "bce": 0.748227596282959,
+          "argmax_action_counts": [
+            15,
+            20,
+            0,
+            3
+          ]
+        },
+        "tilted": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.5040625,
+          "bce": 1.268181562423706,
+          "argmax_action_counts": [
+            14,
+            146,
+            0,
+            0
+          ]
+        },
+        "floater": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.69140625,
+          "bce": 1.2692785263061523,
+          "argmax_action_counts": [
+            64,
+            52,
+            0,
+            44
+          ]
+        }
+      }
+    },
+    "fitted": {
+      "weights_sha256": "149fd9a394d59ec184ff3dd60457ac00e5a38a18c4ff8695d543e0dc9565cff1",
+      "bytes": 49296,
+      "trainable_parameters": 12196,
+      "epochs_loss": [
+        0.6682683662616308,
+        0.620900960206752,
+        0.5909489585883937,
+        0.5568456696483227,
+        0.539898400675655,
+        0.4989992266887549,
+        0.4685780135704885,
+        0.43836761384939704,
+        0.41323150126637487,
+        0.3830940029880326,
+        0.35842880562867285,
+        0.33640183944776875,
+        0.336673568441632,
+        0.31693625753703475,
+        0.2964654487213822,
+        0.27639615080382285
+      ],
+      "pretrained_l2_change_and_elements": {
+        "scale": [
+          0.6092625260353088,
+          768
+        ],
+        "bias": [
+          0.317253053188324,
+          768
+        ]
+      },
+      "development": {
+        "teeter": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.48859375,
+          "bce": 0.8021407127380371,
+          "argmax_action_counts": [
+            59,
+            101,
+            0,
+            0
+          ]
+        },
+        "pinclimb": {
+          "rows": 38,
+          "positive": 14,
+          "auc_observed_action": 0.6130952380952381,
+          "bce": 0.7405833005905151,
+          "argmax_action_counts": [
+            13,
+            20,
+            0,
+            5
+          ]
+        },
+        "tilted": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.50765625,
+          "bce": 1.249991774559021,
+          "argmax_action_counts": [
+            12,
+            148,
+            0,
+            0
+          ]
+        },
+        "floater": {
+          "rows": 160,
+          "positive": 80,
+          "auc_observed_action": 0.6896875,
+          "bce": 1.2656904458999634,
+          "argmax_action_counts": [
+            60,
+            56,
+            0,
+            44
+          ]
+        }
+      }
+    }
+  },
+  "resized_input_latency": {
+    "tower_and_head": {
+      "calls": 36,
+      "p50_ms": 22.329833533149213,
+      "p95_ms": 26.81507298257202,
+      "max_ms": 31.879082962404937
+    },
+    "cached_features_head": {
+      "calls": 36,
+      "p50_ms": 0.6885835027787834,
+      "p95_ms": 1.8684477545320988,
+      "max_ms": 2.6086250436492264
+    }
+  }
+}
