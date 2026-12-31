@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The tap and hold models reproduced four scores on the Mac and both Kaggle runtimes
+
+The fixed camera player scored **7 on DIVARR, 25 on PARKING, 328 on NSCLIMB and 0 on TWOLANE** on each host. All four one-minute games began with matching pictures and seeds. Across the three fresh playthroughs the inputs agreed at **1,175 of 1,195** shared decisions. All twenty disagreements occurred in DIVARR. [Three-host measurements](benchmarks/ranked-vision/dec31/tap-hold-three-hosts/comparison.json) · [CPU comparison and training sources](benchmarks/ranked-vision/dec31/camera-cpu-transfer/registration.json)
+
+The private GPU notebook loaded both fitted weight files and the offline Flash-Next model. Flash-Next answered both startup probes. The fitted controller made 1,196 decisions across these four supported games, without a Flash-Next completion during play. The organizer acknowledged all 1,192 actions with a following decision and recorded zero missed slots. Its per-game 95th-percentile reply times ranged from 2.69 ms to 3.33 ms. [Numbered GPU measurements and source verification](benchmarks/ranked-vision/dec31/tap-hold-three-hosts/gpu-measurements.json) · [Reproducer](benchmarks/ranked-vision/dec31/tap-hold-three-hosts/compare_gpu.py)
+
 ## Four ranked players played two matched eight-game schedules
 
 Private Kaggle GPU rehearsals selected **SDCP optical player with pictured targets** across two seeds of eight anonymous games. The selected player earned **0.984119** on the registered capped practice measure and missed 19 decision slots. Kaggle returned numbered Ranked Vision version 5 with its source cells and two correct offline vision responses. [Game scores and selection](benchmarks/ranked-vision/dec31/primary/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/primary/gpu-save.json)

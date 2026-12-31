@@ -1,0 +1,257 @@
+{
+  "mode": "fixed",
+  "rehearsal": "lucron/sdcp-camera-policy-practice-fixed/1",
+  "ranked_sha256": "c7851ca882c7138f46493719a9a9e99b78cad9f60347e08daf4de32e86ab4433",
+  "practice_sha256": "2cc31920f57c1678bcf35f9624559c4f2b3585ec3848b39a4f4f80a2dc17c327",
+  "archive_sha256": "d4d20a46183e58f05def1ad3015fa7b7bb4942a450bc91c7a135cda00438c2b5",
+  "gpu": {
+    "kernel": "lucron/sdcp-camera-policy-practice-fixed",
+    "version": 1,
+    "private": true,
+    "internet": false,
+    "matched_cells": 52,
+    "uploaded_notebook_sha256": "2cc31920f57c1678bcf35f9624559c4f2b3585ec3848b39a4f4f80a2dc17c327",
+    "returned_notebook_sha256": "d79ce6ddf00bfdbfbd11185b90f6adf51e1f1788ff99b8a8b4aaf2736e04680f",
+    "wheelhouse": "dfranzen/pennyroyal-v253/1",
+    "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+    "models": [
+      "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+      "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+    ],
+    "gpu_inference": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+      "model": "flashnext",
+      "model_path": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+      "drafter_path": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+      "warmup": "ready",
+      "seconds_since_start": 342.334,
+      "vision": [
+        {
+          "image": "red",
+          "answer": "Red"
+        },
+        {
+          "image": "blue",
+          "answer": "Blue"
+        }
+      ],
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      }
+    },
+    "correctly_named_colors": 2,
+    "submission_output": {
+      "kind": "save_placeholder",
+      "rows": [
+        {
+          "game_id": "placeholder",
+          "score": 0.0
+        }
+      ]
+    },
+    "parquet_sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+    "cave_accelerator": {
+      "library": "jpeg_rows_v1.so",
+      "built": true,
+      "log_sha256": "eabda2dd242d90888f7d6c8b4397779ffca6d70ef6b7ca823285392ce8458426"
+    },
+    "puzzle_accelerators": {
+      "libraries": {
+        "clear_search_v1.so": true,
+        "merge_board_v1.so": true,
+        "fifteen_walk_v1.so": true
+      },
+      "built": true,
+      "log_sha256": "eabda2dd242d90888f7d6c8b4397779ffca6d70ef6b7ca823285392ce8458426"
+    },
+    "optical_bundle": {
+      "files": 31,
+      "sha256": "9e51cce86057fb506a7ec8612568d70e7304b67f4960c07702f5e5bfc7749d35"
+    },
+    "camera_weights": {
+      "camera-policy-tap.npz": "6f37072dd63534c0dae16fb07d9888c9660ab96cc7e04a3de021220a7e5d67f5",
+      "camera-policy-hold.npz": "827ca77d45256721a81c681809444bb70142f7b609d77250774ebb3cfc692da7"
+    }
+  },
+  "startup": {
+    "ranked_window_s": 810.0,
+    "ranked_check_at_s": 340.116,
+    "ready_at_ranked_check": true,
+    "state_at_ranked_check": "ready",
+    "practice_ready": true,
+    "practice_check_at_s": 340.116
+  },
+  "games": {
+    "divarr": {
+      "game": "divarr",
+      "seed": 1616035999,
+      "game_s": 60,
+      "points": 7,
+      "counter": "score",
+      "confirmed_frames": [
+        288,
+        289
+      ],
+      "confirmed_jpegs": [
+        "8b3bba3ced4d8ab8187adf9087a2bcc7a9ad9e281151c194a07e58f7f26ae725",
+        "62cc010e455eee227a4ec3e60d0e121a3eedc27e5dbeddab401a246fed3fd823"
+      ],
+      "camera_frames": 1196,
+      "decisions": 299,
+      "accepted_followups": 298,
+      "missed_slots": 0,
+      "actions": {
+        "press_key": 11,
+        "skip": 288
+      },
+      "first_action": {
+        "frame": 4,
+        "reply": {
+          "params": {
+            "hold_ms": 100,
+            "key": "Space"
+          },
+          "tool": "press_key",
+          "meta": {}
+        }
+      },
+      "model_http_completions_in_window": {},
+      "browser": "148.0.7778.96",
+      "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+      "reply_ms": {
+        "median": 2.283,
+        "p95": 2.791,
+        "maximum": 12.654
+      }
+    },
+    "parking": {
+      "game": "parking",
+      "seed": 1929358011,
+      "game_s": 60,
+      "points": 25,
+      "counter": "score",
+      "confirmed_frames": [
+        688,
+        689
+      ],
+      "confirmed_jpegs": [
+        "f04a3946c5ebecccacbfb689d753bb1b46a93f440336e24945fd483e7daee74b",
+        "8b028360f30d3547f237ca124216e8f5ff02de2ad6ccbb3de831f390776c28cc"
+      ],
+      "camera_frames": 1196,
+      "decisions": 299,
+      "accepted_followups": 298,
+      "missed_slots": 0,
+      "actions": {
+        "press_key": 145,
+        "skip": 154
+      },
+      "first_action": {
+        "frame": 4,
+        "reply": {
+          "params": {
+            "hold_ms": 100,
+            "key": "Space"
+          },
+          "tool": "press_key",
+          "meta": {}
+        }
+      },
+      "model_http_completions_in_window": {},
+      "browser": "148.0.7778.96",
+      "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+      "reply_ms": {
+        "median": 2.962,
+        "p95": 3.325,
+        "maximum": 3.723
+      }
+    },
+    "nsclimb": {
+      "game": "nsclimb",
+      "seed": 2417020799,
+      "game_s": 60,
+      "points": 328,
+      "counter": "score",
+      "confirmed_frames": [
+        508,
+        509
+      ],
+      "confirmed_jpegs": [
+        "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0",
+        "3d305ca63b0d76fb7fd882f6e5a6237a62fd1b2d76b4371461959371dc62b7b0"
+      ],
+      "camera_frames": 1196,
+      "decisions": 299,
+      "accepted_followups": 298,
+      "missed_slots": 0,
+      "actions": {
+        "press_key": 1,
+        "skip": 298
+      },
+      "first_action": {
+        "frame": 4,
+        "reply": {
+          "params": {
+            "hold_ms": 100,
+            "key": "Space"
+          },
+          "tool": "press_key",
+          "meta": {}
+        }
+      },
+      "model_http_completions_in_window": {},
+      "browser": "148.0.7778.96",
+      "opening_jpeg": "5c8c5aafe385a4c3a2e7b20eb8a46b84ba82ae70cb4137cf2feacc24490baf2f",
+      "reply_ms": {
+        "median": 2.251,
+        "p95": 2.91,
+        "maximum": 3.325
+      }
+    },
+    "twolane": {
+      "game": "twolane",
+      "seed": 3062182960,
+      "game_s": 60,
+      "points": 0,
+      "counter": "score",
+      "confirmed_frames": [
+        1,
+        2
+      ],
+      "confirmed_jpegs": [
+        "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+        "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba"
+      ],
+      "camera_frames": 1196,
+      "decisions": 299,
+      "accepted_followups": 298,
+      "missed_slots": 0,
+      "actions": {
+        "press_key": 150,
+        "skip": 149
+      },
+      "first_action": {
+        "frame": 4,
+        "reply": {
+          "params": {
+            "hold_ms": 100,
+            "key": "Space"
+          },
+          "tool": "press_key",
+          "meta": {}
+        }
+      },
+      "model_http_completions_in_window": {},
+      "browser": "148.0.7778.96",
+      "opening_jpeg": "b2f8d64d5edb52c86283a35f1e91fc78edf56a01cb78db9f04350d8037544aba",
+      "reply_ms": {
+        "median": 2.278,
+        "p95": 2.691,
+        "maximum": 3.482
+      }
+    }
+  }
+}
