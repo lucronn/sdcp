@@ -30,6 +30,26 @@ The training loop took 3.98 seconds on a Colab Tesla T4. It made eight passes ov
 
 The offline reader on the Mac’s Apple M4 CPU agreed with Colab on all 256 decisions at the 0.90 cutoff. The largest probability difference was below 0.000001. Its first call after loading took 3.94 ms. Across 240 more calls the median was 0.69 ms and the 95th percentile was **0.83 ms**, including tokenization. The budget for this step was 25 ms.
 
+## Checking the reader against revision 68
+
+On December 31 I ran the frozen classifier on the 48 published instructions from the revision 72 study. Its single question is whether a tap of Space authorizes both the start and a retry. I replayed the selected revision 68 notebook on the same instructions in six control layouts and reproduced its original decisions. Each instruction went to the model once at the original 0.90 cutoff. [Instruction set and game recordings](../gesture-roles/README.md) · [Revision 68 decisions](../gesture-roles/held-parent.json)
+
+| What the instruction permits | Instructions | Model accepts as start and retry | Revision 68 correct in all six layouts |
+| --- | ---: | ---: | ---: |
+| Start and retry | 24 | 12 | 3 |
+| Start only | 6 | 0 | 3 |
+| Neither | 18 | 1 | 18 |
+
+Ten of the twelve valid instructions the model recognized got six skips each from revision 68. The model also accepted “Tap Space three times to get the engine running and start the race” with probability 0.962. Revision 68 skipped it in every layout. No normalized prompt matched a training or development line. This retrospective measures instruction reading. [All 48 model decisions](later-panel.json) · [Evaluator](later_panel.py)
+
+To repeat the comparison, use the base-model directory from the next section. Run from this directory with the offline reader’s dependencies.
+
+```bash
+set -o pipefail
+env VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 \
+    python3 -B later_panel.py "$BASE" .. | cmp - later-panel.json
+```
+
 ## Check the saved run
 
 Follow [the revision 33 build](../restart-phrases/README.md#rebuild-revision-33) first. Keep the absolute paths in `OUT` and `STUDY33`. Run these commands here with Python, the player dependencies, NumPy, SciPy, tokenizers and safetensors.

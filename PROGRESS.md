@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The control reader counted three taps as one
+
+I ran the frozen mini model on 48 instructions from the later revision 72 study. It recognized 12 of the 24 instructions that let one tap start a game and retry it. Revision 68 skipped ten of those twelve in every control layout. [All 48 readings](benchmarks/round-entry/control-reader/later-panel.json) · [Comparison and reproduction](benchmarks/round-entry/control-reader/README.md#checking-the-reader-against-revision-68)
+
+“Tap Space three times to get the engine running and start the race.” The model gave that instruction a 0.962 probability of permitting one tap to start and retry. The selected notebook skipped it in all six layouts. [Replayed notebook decisions](benchmarks/round-entry/gesture-roles/held-parent.json)
+
 ## Four games started scoring
 
 “Start the race with a single tap of Space.” In DIVARR, revision 68 skipped all 299 turns. Revision 72 pressed Space on the first one and scored 52 points in 11.3 seconds. [Watch the full run](media/practice-demos/gesture-roles/divarr.mp4) · [Check the score and first action](benchmarks/round-entry/gesture-roles/episodes/divarr/candidate.json)

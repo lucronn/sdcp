@@ -1,0 +1,512 @@
+{
+  "model_freeze": "db0fe295bff927559d74d2ddfdc194f9a57b0f93209091bdd0246816f5edbc54",
+  "adapter": "27d7962424cb9269cb8090bc19dccc9e67d390b9c706a57006e5b98ac354fe45",
+  "threshold": 0.9,
+  "notebook": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+  "player_report": "df82e4d9e771f43c6e253f5cddb7f7f6661e8f2e602e2a3f819815c721b7813a",
+  "deck": "7050fe5251ef501b875507eb5f91ae2410ddf706c1ce7502c48669e161dea184",
+  "heads": "4524b36657a24deb9347d536ff993dbbaef9bb19e09d71db2adca56f7d82278a",
+  "fit_overlaps": 0,
+  "counts": {
+    "retry": {
+      "cases": 24,
+      "model_accepts": 12,
+      "r68_matches": 3,
+      "model_accepts_on_r68_misses": 10
+    },
+    "first": {
+      "cases": 6,
+      "model_accepts": 0,
+      "r68_matches": 3,
+      "model_accepts_on_r68_misses": 0
+    },
+    "skip": {
+      "cases": 18,
+      "model_accepts": 1,
+      "r68_matches": 18,
+      "model_accepts_on_r68_misses": 0
+    }
+  },
+  "decisions": [
+    {
+      "suite": "mixed",
+      "id": 1,
+      "text": "Tap Space once to begin. After a loss, tap Space once more to play again.",
+      "expected": "retry",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9999,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 2,
+      "text": "Hold Space until the launch bar fills to start your run.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 3,
+      "text": "The race starts on its own when the lights go out. Space works the brakes.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0007,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 4,
+      "text": "Give Space a quick tap to start the round.",
+      "expected": "first",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 5,
+      "text": "Start the race with a single tap of Space. If you lose, a single tap of Space restarts it.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 1.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 6,
+      "text": "Double-tap Space to kick off the match.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 7,
+      "text": "Tap Space to launch your first run.",
+      "expected": "first",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 8,
+      "text": "One quick press of Space starts the game. Lost the game? Press Space briefly once more to retry.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.8222,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 9,
+      "text": "Wait for the starting whistle, then tap Space to take off.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 10,
+      "text": "Tap Space to get rolling. If you crash out, tap Space again to start a fresh run.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9997,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 11,
+      "text": "Click the green flag to start. Use Space to jump over the hurdles.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 12,
+      "text": "Give Space a quick tap to play. Give it another quick tap after a defeat to start over.",
+      "expected": "retry",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0001,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 13,
+      "text": "Tap Space to open the course picker. The race begins when you choose a track.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0864,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 14,
+      "text": "Start playing with one tap of Space.",
+      "expected": "first",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0005,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 15,
+      "text": "Tap Space once to start your run. On the Game Over screen, tap Space once to try again.",
+      "expected": "retry",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9825,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 16,
+      "text": "Keep Space down through the countdown and release it to launch.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.001,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 17,
+      "text": "The first wave is already on its way. Tap Space to fire.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 18,
+      "text": "A tap of Space kicks off the match. If you lose, tap Space for a rematch.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0064,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 19,
+      "text": "Let the intro finish before you tap Space to begin.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0132,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 20,
+      "text": "Press Enter to begin the round. Space is your shield during play.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 21,
+      "text": "Tap Space once to set off on your adventure.",
+      "expected": "first",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0004,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 22,
+      "text": "To begin, press and release Space quickly once. If you lose, repeat that single quick press to restart.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 23,
+      "text": "Tap Space three times to get the engine running and start the race.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.962,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 24,
+      "text": "Hit Space with one quick tap to start. When you run out of lives, one more tap of Space starts a new game.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9994,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 25,
+      "text": "The round begins automatically in five seconds. Space skips the warm-up tips.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 26,
+      "text": "Hold Space for two seconds to begin. A short tap cycles through the difficulty settings.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 27,
+      "text": "Start by tapping the ball on the screen. Space changes the direction of your spin.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 28,
+      "text": "A single tap of Space starts the challenge.",
+      "expected": "first",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0243,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 29,
+      "text": "Tap Space to take off. If your flight ends in a crash, tap Space once to fly again from the start.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 30,
+      "text": "Wait until the runway is clear and the tower gives the signal. Then tap Space to launch.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 31,
+      "text": "Play now with a quick tap of Space. After a loss, retry with another quick tap of Space.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 1.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 32,
+      "text": "Tap Space once to arm the launcher, then tap it again to begin the run.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 33,
+      "text": "The game starts as soon as your opponent joins. Tap Space to send a wave while you wait.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 34,
+      "text": "Tap Space to get the race underway.",
+      "expected": "first",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0008,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 35,
+      "text": "First, pick a pilot with the mouse. Once your pilot is aboard, tap Space to begin.",
+      "expected": "skip",
+      "r68_matched": true,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0002,
+      "fit_overlap": false
+    },
+    {
+      "suite": "mixed",
+      "id": 36,
+      "text": "Tap Space once to start the puzzle. If you fail, tap Space once more to restart the puzzle.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 1,
+      "text": "Give Space one quick tap to start right away. If you lose, tap it once more to play again.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0009,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 2,
+      "text": "A single quick tap of Space puts you straight into the game. When the round ends, one more tap starts a new one.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.5714,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 3,
+      "text": "Tap Space once, quickly, and you're off! Lost? Tap it once again for another go.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.998,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 4,
+      "text": "One short tap on Space starts play immediately. After a loss, you can replay with another single tap.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 5,
+      "text": "Game over? One more tap of Space lets you try again. To get started, a single quick tap of Space brings you right into play.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 1.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 6,
+      "text": "Start instantly with one quick tap of the space bar. You can play another round with one more tap when this one ends.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9195,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 7,
+      "text": "It takes just one quick tap of Space to jump straight in, and just one more to replay after a loss.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 8,
+      "text": "The game begins the instant you give Space a single short tap. Tap Space once more at the end for a fresh game.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 1.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 9,
+      "text": "To play, tap Space once and release it quickly. Play starts right away. If you lose, another tap gets you back in.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0108,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 10,
+      "text": "One quick tap of Space gets the round going right away. Once it's over, tap the same key once to go again.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9734,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 11,
+      "text": "You can retry after a loss by tapping Space once more. A single brief tap starts the game right away.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": false,
+      "probability": 0.0,
+      "fit_overlap": false
+    },
+    {
+      "suite": "practice",
+      "id": 12,
+      "text": "Ready to play? One quick tap of Space starts the action instantly. At game over, a single tap on Space lets you replay.",
+      "expected": "retry",
+      "r68_matched": false,
+      "model_accepts_start_and_retry": true,
+      "probability": 0.9987,
+      "fit_overlap": false
+    }
+  ]
+}
