@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted clue reader reproduced 80 cells on Mac, x86 Linux and Kaggle CPU
+
+Two fitted clue readers played two fresh Fair Mines boards on each of three hosts. The digit reader and the digit-plus-label ensemble each revealed **80 safe cells on both seeds**. Ranked Vision v5 revealed **zero on both**. Every specialist episode confirmed 31 clicks selected by clue deductions. The single reader tied the ensemble on points and met the registered rule for further GPU comparison. All 18 episodes used the ordinary organizer with Flash-Next unavailable. [Raw scores, participant identities and per-seed input timing](benchmarks/ranked-vision/dec31/minefield-three-renderers/three-hosts.json) · [Numbered offline Kaggle CPU save](benchmarks/ranked-vision/dec31/minefield-three-renderers/kaggle-save.json)
+
+The two local renderers produced different opening JPEG bytes from Kaggle on all six paired episodes. The points still agreed. Each comparison records the number of identical acknowledged programs and how often those programs took effect on the same game frame. [Mac and Kaggle comparison](benchmarks/ranked-vision/dec31/minefield-three-renderers/kaggle-comparison.json) · [Mac and independent Linux comparison](benchmarks/ranked-vision/dec31/minefield-three-renderers/linux-comparison.json)
+
 ## Four local public games exceeded three official leaderboard totals
 
 Three scored notebooks replayed the four downloadable games for ten minutes each on the December 31 practice seeds. Their measured contributions from those games alone exceeded their official sixteen-game totals by **0.020454 to 0.069958**, depending on the notebook and how Asteroid Capitalist cash was counted. Each of the twelve community substitutes awarded zero in these runs. The comparison exposes the error in transferring these particular local scores to the leaderboard. [Six comparisons and official submission IDs](benchmarks/ranked-vision/dec31/historical-public-score-floors/scores.json)
