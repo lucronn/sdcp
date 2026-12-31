@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## SDCP drove Off Line to 3,534 points
+
+I gave SDCP and the shared generalist notebook’s road controller ten minutes on the same course. SDCP reached 3,534 points on its final racing HUD. The upstream controller’s best result card showed 1,067. Both reached the 781-point human reference with zero refused or dropped inputs. [Watch their opening side by side](media/practice-demos/ranked-vision/off-line-opening.mp4) · [Both score pictures and measurements](benchmarks/ranked-vision/README.md#off-line-in-public-practice)
+
+I selected SDCP for the road and kept the offline vision-language player for unfamiliar games. The packaged road controller reproduced all 74 revision 68 actions twice, once with the public game ID and once using only the brief. [Replay and episode resets](benchmarks/ranked-vision/replay.json) · [Pinned upstream source](https://www.kaggle.com/code/ozertuu/gga-agent-0-429?scriptVersionId=384933581)
+
 ## The control reader counted three taps as one
 
 I ran the frozen mini model on 48 instructions from the later revision 72 study. It recognized 12 of the 24 instructions that let one tap start a game and retry it. Revision 68 skipped ten of those twelve in every control layout. [All 48 readings](benchmarks/round-entry/control-reader/later-panel.json) · [Comparison and reproduction](benchmarks/round-entry/control-reader/README.md#checking-the-reader-against-revision-68)
