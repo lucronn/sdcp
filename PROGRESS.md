@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted digit reader arranged the sliding tiles in order
+
+On two Glitched 15 layouts used during development, the earlier reader reached **1 and 5** and the revised reader reached **15 and 15**. On a third layout registered before either player saw the opening, the scores were **4 and 15**. Each pair played the same two-minute local organizer episode with the same digit weights and move planner. [Three camera comparisons and input receipts](benchmarks/ranked-vision/dec31/numbered-tiles/measurements.json) · [Fitted model measurements](benchmarks/ranked-vision/dec31/numbered-tiles/training.json)
+
+On the first layout a faint edge joined the 1 and 3 in one tile position. The revised reader separates the clearer strokes when the first reading fails. The paired film shows the earlier player stopping after 4 clicks and the revised player completing the board. The game cameras were sampled roughly every five seconds and play at four times game speed. [Watch the paired puzzle](media/practice-demos/ranked-vision/numbered-tiles.mp4) · [Camera sample times](benchmarks/ranked-vision/dec31/numbered-tiles/film.json) · [Glitched 15 game source](https://github.com/js13kGames/glitched-15)
+
 ## One click opened five of eight game menus
 
 SDCP opened Roads, Radius Raid, Rainbow Dash and Far From Ground Control on the four menus used in development. On four unfamiliar menus it opened Blast 13KB and skipped the other three. Each 12-second local practice run paired the reader with an idle player on the same opening. [Eight paired camera measurements](benchmarks/ranked-vision/dec31/menu-openings/local-comparison.json) · [Development cameras](benchmarks/ranked-vision/dec31/menu-openings/development-cameras.jpg) · [Held-out cameras](benchmarks/ranked-vision/dec31/menu-openings/held-out-cameras.jpg)
