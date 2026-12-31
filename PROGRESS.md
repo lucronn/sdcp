@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The Mac and Kaggle compared two fitted tile readers on fresh shuffles
+
+The existing digit reader and the combined digit and whole-label reader played two new Glitched 15 shuffles for 120 game seconds each. Scores give the single and combined reader in that order. On seed **2596603198**, the Mac scored **15 and 15** and Kaggle CPU scored **0 and 15**. On seed **655321584**, the Mac scored **15 and 15** and Kaggle CPU scored **11 and 15**. Across the four paired runs, **2,043 of 2,227** shared acknowledgement frames carried identical programs at identical effective frames. The paired CPU scores qualified the combined reader for a six-game GPU trial against v5. [Original scores, input alignment and renderer versions](benchmarks/ranked-vision/dec31/tile-reader-renderers/measurements.json) · [Private Kaggle save](benchmarks/ranked-vision/dec31/tile-reader-renderers/cpu-request.json)
+
+The whole-label model fine-tuned 6,357 parameters on 7,942 rendered examples. It classified 763 of 823 held-out font images correctly. On three previously inspected Kaggle camera pictures, the combined reader recovered 3 complete boards and the original reader recovered 1. The fresh game runs above have separate seeds. [Training and export](benchmarks/ranked-vision/dec31/tile-reader-renderers/training.json) · [Development cameras](benchmarks/ranked-vision/dec31/tile-reader-renderers/camera-check.json) · [Frozen comparison](benchmarks/ranked-vision/dec31/tile-reader-renderers/cpu-registration.json)
+
 ## V5 beat the scored v2 notebook on two matched GPU arcade games
 
 Lucron’s submission **60761579** earned **0.342** with Ranked Vision v2. On the same one-minute public arcade openings, the offline Kaggle GPU scored v2 and v5 at **72 and 80** on DIVARR, and **122 and 377** on PARKING. V2 missed 260 decision slots and v5 missed 2. Both model servers were warm. The comparisons used the same game program, brief, seed, opening picture and Chromium version for each title. [Paired scores and exact practice conditions](benchmarks/ranked-vision/dec31/scored-v2-and-v5-arcade-replays/measurements.json) · [Scored v2 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686)
