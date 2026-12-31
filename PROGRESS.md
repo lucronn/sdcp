@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Six Open Jam games tested the fitted tile reader against Ranked Vision v5
+
+The parent reached **4** and the fitted tile player reached **1** on Glitched 15. Two fresh agents played the same six public game openings on a single offline Kaggle GPU. The change in the mean capped practice score was **-54656862745098037/300000000000000000**. [Scores, cameras and delivered controls](benchmarks/ranked-vision/dec31/tile-gpu-1393c021ecbd/comparison.json) · [Hosted practice receipt](benchmarks/ranked-vision/dec31/tile-gpu-1393c021ecbd/gpu-save.json)
+
 ## The Mac reproduced all sixteen v5 Kaggle practice scores and all 4,749 acknowledged inputs
 
 Ranked Vision v5 ran eight one-minute games on each of two seeds on Kaggle’s offline GPU. The released Mac organizer replayed the acknowledged input programs. Both hosts scored DIVARR **80 and 120**, PARKING **377 and 91**, and all six diagnostic games **8** on each seed. Every one of the **4,749** acknowledged programs arrived on the same effective frame. [First seed](benchmarks/ranked-vision/dec31/v5-input-replay/points-practice.json) · [Second seed](benchmarks/ranked-vision/dec31/v5-input-replay/points-fresh.json)
