@@ -1,0 +1,74 @@
+{
+  "corpus": "1731272e0a75cc214d89f02dfdad8428911da591e1ba76e2f736ae3b52bf5f4c",
+  "title": "bridge_the_gap",
+  "source_raw": 74,
+  "total_holds": 59,
+  "optically_read": 52,
+  "missed_frames": [
+    460,
+    584,
+    772,
+    1992,
+    2068,
+    2224,
+    2260
+  ],
+  "earlier_holds": 39,
+  "later_holds": 13,
+  "split_last_training_frame": 1692,
+  "test_first_frame": 1744,
+  "usable_direction_labels": 52,
+  "earlier_weights": {
+    "side_weights": [
+      0.6387770465036171,
+      0.4662290299919408
+    ],
+    "duration_weights": [
+      0.050430230548594544,
+      -0.04050579854658572
+    ],
+    "median_hold": 11,
+    "largest_training_hold": 21
+  },
+  "later_camera_predictions": {
+    "fitted": {
+      "holds": 13,
+      "duration_mae": 0.0,
+      "within_one_frame": 13,
+      "exact_frames": 13,
+      "labelled_directions": 13,
+      "correct_directions": 13
+    },
+    "right_only": {
+      "holds": 13,
+      "duration_mae": 1.4615384615384615,
+      "within_one_frame": 10,
+      "exact_frames": 7,
+      "labelled_directions": 13,
+      "correct_directions": 7
+    },
+    "median": {
+      "holds": 13,
+      "duration_mae": 2.923076923076923,
+      "within_one_frame": 4,
+      "exact_frames": 1,
+      "labelled_directions": 0,
+      "correct_directions": 0
+    }
+  },
+  "deployment_weights": {
+    "side_weights": [
+      0.6428452446788477,
+      0.46179900283841613
+    ],
+    "duration_weights": [
+      0.05037989408415726,
+      -0.05451423060448484
+    ],
+    "median_hold": 11,
+    "largest_training_hold": 21
+  },
+  "source": "2781ae2d1358f180a869d254bb27fba1b05f46187bfbc6650daf6ef43922fd6c",
+  "model": "430dab9a99db79075bf5ae931242e1171ff802b638579f250d14f6288ce49873",
+  "span_reader": "f8c33153b445058e9620bba019d69154b1b8be1b95137ea8bf61637f5e180c8f"
+}

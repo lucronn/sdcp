@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted landing and tile readers matched both standalone players
+
+A landing policy fitted on 52 visible holds from a public Bridge the Gap demonstration played two fresh 45-second seeds. It scored **5 and 18**. The right-only controller scored **5 and 17**, the median-duration controller **2 and 3**, and Ranked Vision v5 **0 and 0**. Flash-Next was unavailable to all four local players. [Measured scores and delivered controls](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/landing-scores.json) · [Training and held-out holds](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/landing-fit.json)
+
+On two additional 45-second openings, the combined landing and tile readers scored **4 on Bridge the Gap** and **12 on Glitched 15**. Each standalone specialist reached the same score as the combination on its own game. V5 scored **0 and 3**. The combination advances to a six-game comparison with a warm model on Kaggle’s offline GPU. [Paired scores, action timing and model use](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/combined-scores.json)
+
+Two fitted pointer heads launched Sciara of Colors and earned **140** on one fresh seed. V5 and the launch-only player scored zero. The color-distance controller also scored 140. The fitted player delivered 32 target clicks and missed 10 decision slots, compared with 27 target clicks and 26 misses for color distance. On held-out Blast 13KB the learned opener clicked the sound control. Later fallback inputs preceded the child’s one point. [Six camera-verified scores](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/pointer-scores.json) · [Fitted weights](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/pointer.npz) · [Training inputs and export checks](benchmarks/ranked-vision/dec31/fitted-landing-tiles-and-pointer/pointer-fit.json)
+
 ## Mac and x86 Linux replayed the same sixteen-game Kaggle CPU judge
 
 The same R50 notebook played the organizer’s sixteen-game, twelve-second schedule in fresh Mac, x86 Linux and Kaggle CPU processes. Both local hosts matched **14 of 15** exact normalized readings. The fifteenth was Asteroid Capitalist at **160 on Kaggle, 180 on Mac and 200 on Linux**. Cavebots supplied a lower bound. Ten of the fourteen matches were opening menus with zero award and no raw score. Four of five comparable raw readings matched on each host. [Per-game scores and timing](benchmarks/ranked-vision/dec31/matched-mac-linux-kaggle-judge/three-hosts.json) · [Numbered Kaggle CPU receipt](benchmarks/ranked-vision/dec31/matched-mac-linux-kaggle-judge/kaggle.json)
