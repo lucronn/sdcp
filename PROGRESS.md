@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The local judge reproduced all 18 pictured Kaggle practice scores
+
+The Mac replayed the inputs from 18 one-minute Kaggle GPU episodes across eight games. Independent readers found the same final or peak score in every pair. The local organizer matched 5,055 of 5,076 acknowledged input programs at the same effective frame, including 1,886 of 1,896 non-neutral inputs. The two v2 episodes matched every shared JPEG. On v4 the six lamp games rendered differently on the two hosts. [Per-game measurements and reproducer](benchmarks/local-competition-judge/README.md)
+
+The practice schedule uses four downloadable Kaggle games and twelve public substitutes. A historical-mean forecast missed the first Ranked Vision score by 0.179. The prospective v4 forecast has one scored entry from the same family and no paired full-duration panel. [Schedule](benchmarks/local-competition-judge/judge-registration.json) · [Chronological backtest and prospective forecast](benchmarks/local-competition-judge/v4-prospective.json)
+
 ## SDCP's optical player and Ranked Vision v3 played sixteen matched episodes
 
 Across two seeds of eight games, Ranked Vision v3 averaged **0.765625** and the SDCP optical player averaged **0.962674** against the practice references. They missed 1,510 and 28 decision slots respectively. Kaggle verified the selected player, **SDCP optical player**, as private Ranked Vision version 4. [Matched game scores and model startup](benchmarks/ranked-vision/dec31/optical/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/optical/gpu-save.json)

@@ -1,0 +1,153 @@
+{
+  "created_utc": "2026-12-31T20:22:17.438185+00:00",
+  "competition": "generalist-gaming-agent",
+  "family": "lucron/sdcp-ranked-vision",
+  "version": 4,
+  "candidate_sha256": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+  "account_sha256": "8b116bd5333d0a703f69333660ca0e8b5bbd5f55aa584a981154a66f1f2375a4",
+  "registration_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "history": [
+    {
+      "ref": 60604440,
+      "notebook": "74f5ff0be189bd87abca610dff5d48040c83b156e17f017cf2ecc44571d29b0f",
+      "family": "SDCP contest",
+      "public_score": 0.164,
+      "submitted": "2026-12-28T08:26:04.840000+00:00",
+      "known": "2026-12-28T15:18:04.626431+00:00"
+    },
+    {
+      "ref": 60649316,
+      "notebook": "34ba5f74331404a30becdd0f58142ab0566c4cdf056124175f63f7c8af242baa",
+      "family": "SDCP contest",
+      "public_score": 0.161,
+      "submitted": "2026-12-29T05:41:52.890000+00:00",
+      "known": "2026-12-29T12:39:54.432634+00:00"
+    },
+    {
+      "ref": 60736555,
+      "notebook": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+      "family": "SDCP contest",
+      "public_score": 0.165,
+      "submitted": "2026-12-30T21:36:29.497000+00:00",
+      "known": "2026-12-31T05:45:16.332451+00:00"
+    },
+    {
+      "ref": 60761579,
+      "notebook": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+      "family": "lucron/sdcp-ranked-vision",
+      "public_score": 0.342,
+      "submitted": "2026-12-31T08:21:30.023000+00:00",
+      "known": "2026-12-31T15:39:18.337521+00:00"
+    }
+  ],
+  "panels": [],
+  "chronological_backtest": {
+    "checks": [
+      {
+        "ref": 60649316,
+        "actual": 0.161,
+        "forecast": {
+          "prior_refs": [
+            60604440
+          ],
+          "family_refs": [
+            60604440
+          ],
+          "historical_mean": 0.164,
+          "last_public_score": 0.164,
+          "family_baseline": 0.164,
+          "candidate_panel": null,
+          "paired_anchors": [],
+          "conditional_average_offset_bounds": null
+        },
+        "absolute_error": {
+          "historical_mean": 0.0030000000000000027,
+          "last_public_score": 0.0030000000000000027,
+          "family_baseline": 0.0030000000000000027
+        }
+      },
+      {
+        "ref": 60736555,
+        "actual": 0.165,
+        "forecast": {
+          "prior_refs": [
+            60604440,
+            60649316
+          ],
+          "family_refs": [
+            60604440,
+            60649316
+          ],
+          "historical_mean": 0.1625,
+          "last_public_score": 0.161,
+          "family_baseline": 0.161,
+          "candidate_panel": null,
+          "paired_anchors": [],
+          "conditional_average_offset_bounds": null
+        },
+        "absolute_error": {
+          "historical_mean": 0.0025000000000000022,
+          "last_public_score": 0.0040000000000000036,
+          "family_baseline": 0.0040000000000000036
+        }
+      },
+      {
+        "ref": 60761579,
+        "actual": 0.342,
+        "forecast": {
+          "prior_refs": [
+            60604440,
+            60649316,
+            60736555
+          ],
+          "family_refs": [],
+          "historical_mean": 0.16333333333333333,
+          "last_public_score": 0.165,
+          "family_baseline": null,
+          "candidate_panel": null,
+          "paired_anchors": [],
+          "conditional_average_offset_bounds": null
+        },
+        "absolute_error": {
+          "historical_mean": 0.1786666666666667,
+          "last_public_score": 0.17700000000000002,
+          "family_baseline": null
+        }
+      }
+    ],
+    "error": {
+      "historical_mean": {
+        "held_out": 3,
+        "mae": 0.0613888888888889,
+        "largest_absolute_error": 0.1786666666666667
+      },
+      "last_public_score": {
+        "held_out": 3,
+        "mae": 0.061333333333333344,
+        "largest_absolute_error": 0.17700000000000002
+      },
+      "family_baseline": {
+        "held_out": 2,
+        "mae": 0.003500000000000003,
+        "largest_absolute_error": 0.0040000000000000036
+      }
+    }
+  },
+  "prospective": {
+    "prior_refs": [
+      60604440,
+      60649316,
+      60736555,
+      60761579
+    ],
+    "family_refs": [
+      60761579
+    ],
+    "historical_mean": 0.20800000000000002,
+    "last_public_score": 0.342,
+    "family_baseline": 0.342,
+    "candidate_panel": null,
+    "paired_anchors": [],
+    "conditional_average_offset_bounds": null
+  }
+}
