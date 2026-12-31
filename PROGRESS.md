@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three historical players reached two public game ceilings by minute three
+
+The three historical SDCP notebooks each earned **3,181 additional raw points** on Off Line between minute one and minute ten. All three reached the organizer’s normalized maximum on Off Line and Blarglike by minute three. Across 29 closed Mac organizer attempts, the camera and input audit verified 80,650 successful input receipts and 43 matched player–minute comparisons. A truncated Blarglike recording supports three minutes and a wall-capped retry supports nine. [Measured trajectories and coverage](benchmarks/ranked-vision/dec31/historical-game-clocks/measurements.json) · [Snapshot and source fingerprints](benchmarks/ranked-vision/dec31/historical-game-clocks/snapshot.json)
+
+The raw-score comparisons cover six of the 48 possible player-pair and title combinations. Sixteen paired ten-minute zero awards are recorded separately. The prospective Ranked Vision v5 baseline was 0.342 from one official score in its model family. [Official results and frozen forecast](benchmarks/ranked-vision/dec31/historical-game-clocks/measurements.json)
+
 ## Kaggle CPU verified the repaired judge’s input paths
 
 The first v5 GPU practice judge stopped before gameplay when it could not find the offline wheelhouse. Kaggle completed private CPU save **sdcp-judge-input-audit/1** with the same corrected input-checking code and source references staged for the v2, v4 and v5 judge panels. It found the wheelhouse under `datasets/dfranzen/pennyroyal-v253` and the 7,215,554,546-byte SGLang cache under `notebooks/ozertuu/gga-0-414-sglang-cache-builder`. The wheelhouse lock, cache size and 4 KiB prefix, both model configuration files, and the registration of all 62 organizer assets and 74 Game Gym files were verified on the hosted filesystem. Fresh model calls and scores have a separate GPU gameplay check. [Kaggle CPU output and numbered source verification](benchmarks/ranked-vision/dec31/hosted-judge-inputs/verification.json) · [Three staged GPU panels and source fingerprints](benchmarks/ranked-vision/dec31/hosted-judge-inputs/registration.json)
