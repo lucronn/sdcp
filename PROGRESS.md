@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## DIVARR accounted for most of the v5 practice gain
+
+Independent readers regraded all 32 episodes from four private Kaggle GPU saves. On the two DIVARR seeds, v4 scored **57 and 53** and v5 scored **80 and 120**. On PARKING, v4 scored **345 and 336** and v5 scored **377 and 91**. Across all eight games, v5 gained **2.1445 percentage points** after capping each seed at its reference. Removing the cap put v5 **2.3181 points behind v4**. Six of the eight games were constructed practice tasks. [Each title’s contribution, original scores and camera evidence](benchmarks/ranked-vision/dec31/judge-influence-and-startup/measurements.json)
+
+Kaggle’s sixteen-game judge for v5 stopped during startup on private save 2. The Mac reproduced the missing import with the archived launcher. Adding the participant’s working directory to its import path let the real v5 picture-point module load, and the released organizer service answered both a readiness ping and a decision request. [Before and after](benchmarks/ranked-vision/dec31/judge-influence-and-startup/import-check.json) · [Exact notebook for official submission 60761579, scored at 0.342](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686)
+
 ## Two-view steering reached 700 points on Reverse Ground Battle
 
 On one held-out seed, averaging the steering model’s predictions across a camera view and its horizontal reflection scored **700** on Reverse Ground Battle. Disagreement routing scored **200**. The single view and the camera-free prior each scored **0**. All four scored **0** on Gauntlet. In a separate fresh-seed comparison, v5’s startup player scored **500** and a v5 overlay using the camera-free directional prior scored **200**. [Steering and input measurements](benchmarks/ranked-vision/dec31/controller-selection-and-steering/steering.json) · [Fresh-seed v5 comparison](benchmarks/ranked-vision/dec31/controller-selection-and-steering/v5-followup.json)

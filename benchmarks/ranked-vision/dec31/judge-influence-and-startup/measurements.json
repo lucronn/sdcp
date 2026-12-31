@@ -1,0 +1,1585 @@
+{
+  "analysis": {
+    "experiments/kaggle_ranked_vision/compare_panel.py": "40227c1c43e3c422944ed9b7354441db794ebaa3fa26712a965091f5bcccb4c1",
+    "experiments/kaggle_ranked_vision/verify_panel.py": "a40f32e952f2cdc4a2769ccb803a75f7a2817e661a04bcbeee394ef957b39df1",
+    "experiments/kaggle_scoring/game_influence/evidence.py": "892b9c6f0a8064b3aa33c0f10cce003dc01d70eb9b3ed77f403fab8645340b79",
+    "experiments/kaggle_scoring/game_influence/practice.py": "f40ec29feb72f311c58f76d3acea9fe47a6f0eafd9e314212eef1acd0f974734"
+  },
+  "corrected_v2_v5_registration": {
+    "corrected_at_utc": "2026-12-31T22:03:01.026082+00:00",
+    "panels": {
+      "baseline": {
+        "build_sha256": "239b52bf2254c209334f0f50fd2a09476cf3a51e949353688da706bdf85fb484",
+        "kernel": "lucron/sdcp-judge-mounted-v2",
+        "player": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+        "rehearsal": "4743d8715fce1190f4af66eaff3be8a778bb099e4a50facc01f908c0e57b216b"
+      },
+      "candidate": {
+        "build_sha256": "372f126aa9935a408f87a6ae799abc98ae4e1ab41f453b13ac785efac1fb8ef0",
+        "kernel": "lucron/sdcp-judge-selected-v5-1393c021ecbd",
+        "player": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "rehearsal": "1e1fbdd9c8fbe0ab8b1b62473bc21fc944918fb9d810c6ee21be9316fbf9556f"
+      }
+    },
+    "published": [
+      "asteroid_capitalist",
+      "blarglike",
+      "cavebots",
+      "off_line"
+    ],
+    "ranked_seconds": 600,
+    "seconds": 60,
+    "seeds": {
+      "asteroid_capitalist": 1921684990,
+      "blarglike": 457432931,
+      "cavebots": 4125543128,
+      "echo_vault": 3042839591,
+      "ember_courier": 4157626433,
+      "fair_mines": 929926709,
+      "falling_blocks": 3746401150,
+      "lantern_cave": 3904021224,
+      "ledge_runner": 2416036283,
+      "moth_watch": 20293162,
+      "off_line": 788662190,
+      "orchard_keeper": 3748755271,
+      "paddle_duel": 4192222311,
+      "sunset_racer": 845600978,
+      "tower_guard": 4120118929,
+      "vector_rocks": 1860685481
+    },
+    "substitutes": [
+      "vector_rocks",
+      "falling_blocks",
+      "fair_mines",
+      "tower_guard",
+      "sunset_racer",
+      "paddle_duel",
+      "ember_courier",
+      "echo_vault",
+      "orchard_keeper",
+      "lantern_cave",
+      "ledge_runner",
+      "moth_watch"
+    ]
+  },
+  "fps": 20,
+  "frames_per_decision": 4,
+  "frozen_inputs": {
+    ".state/kaggle-general-policy-20261231/ranked-v2/verification.json": "bbc487511239fe777d14fef8783f88faa4b9034fefb1042d4e40731c3f80220b",
+    ".state/kaggle-local-judge-20261231/mounted-inputs/selected-player/v5-1393c021ecbd/registration.json": "beccc0cded9474e110d33cd29213aa545b23705dc4f6d24a37f96be9464903fa",
+    ".state/kaggle-local-judge-20261231/mounted-inputs/v2-v4-paired-registration.json": "09585559684265b96527aae12d4522025214afa89944ed4d311b1a9f02b5e326",
+    ".state/kaggle-local-judge-20261231/v2-public-horizons-rechecked.json": "be6666f10083e9eb46784126793cdf286bf4e0d49e70237b0c0d66ea87d6e2d8",
+    ".state/kaggle-local-judge-20261231/v2-public-horizons.json": "056027872c3f88f775900313aea9590e2e0efb155bc4b6b5ce17cdcc8be0bc3f",
+    ".state/kaggle-local-judge-20261231/v5-prospective.json": "276b1eb7bf30b2c775c8689e6294577acfcf6bd85d28c205ac0a738267ca5a77",
+    ".state/kaggle-ranked-0600-20261231/comparison-plan.json": "47c899c9b0caa9b03cc14bac076e7f0887a277c769ae83489deca357493d1fd2",
+    ".state/kaggle-ranked-0600-20261231/fresh-registration.json": "a03c11ff0dd0b58297ffec728a1ddca1346bd2d661279928e19db1638102988c",
+    ".state/kaggle-ranked-0600-20261231/paired-comparison.json": "67c6ffa7bb08dd4a98bdc00d82479213001fb7fd26710ff87fcd29969a41659a",
+    ".state/kaggle-ranked-0600-20261231/paired-selection-plan.json": "672d031e13137d9f7e524284f3578b682f079eb31cf92a3e17d3c8b50dfdb171",
+    "experiments/kaggle_scoring/judge-registration.json": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20"
+  },
+  "full_clock_v2_public": {
+    "games": {
+      "asteroid_capitalist": {
+        "ledger": "14458e342fd764eb222ec816f96c2921a08b7a2bb958300e519a531608334183",
+        "receipt": "4eec4c20cf382a21ce199687d593877babdc49e8eaa26e09d47e916aaf05ec9b",
+        "scoring": {
+          "direction": "maximize",
+          "metric": "dollars",
+          "reference": 5760
+        },
+        "seconds_60": {
+          "highest_single_balance": {
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": true,
+            "normalized": 0.1701388888888889,
+            "raw": 980
+          },
+          "sum_across_lives": {
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": true,
+            "normalized": 0.1701388888888889,
+            "raw": 980
+          }
+        },
+        "seconds_600": {
+          "highest_single_balance": {
+            "evidence": "corroborated_flight_legs",
+            "lower_bound": true,
+            "normalized": 1.0,
+            "raw": 7370
+          },
+          "sum_across_lives": {
+            "evidence": "reconciled_earnings_across_lives",
+            "lower_bound": true,
+            "normalized": 1.0,
+            "raw": 11630
+          }
+        },
+        "seed": 921567722
+      },
+      "blarglike": {
+        "ledger": "3fa97c19d8797e2e99cefd2d9efde51c1bb90e3cb204ce4f68af634170701084",
+        "receipt": "56fd5244b9cebd419a902a2d890ed3071a9763da4788275b1a02e81029ac34e5",
+        "scoring": {
+          "direction": "maximize",
+          "floor": 1,
+          "metric": "score",
+          "reference": 902
+        },
+        "seconds_60": {
+          "observed": {
+            "evidence": "maze_hud_ledger",
+            "lower_bound": true,
+            "normalized": 0.1120976692563818,
+            "raw": 102
+          }
+        },
+        "seconds_600": {
+          "observed": {
+            "evidence": "attempt_hud",
+            "lower_bound": true,
+            "normalized": 1.0,
+            "raw": 2618
+          }
+        },
+        "seed": 2813565030
+      },
+      "cavebots": {
+        "ledger": "2f3120cff6af44bafeb6287d063ebbac2b509aadf399a716de6893f13ed2e224",
+        "receipt": "b0ddb4da3736de29e0f31a03ecb2071fb3227b884f6f03b24807ef3dbb3a47db",
+        "scoring": {
+          "direction": "maximize",
+          "metric": "survival_seconds",
+          "provisional": false,
+          "reference": 600,
+          "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+        },
+        "seconds_60": {
+          "observed": {
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true,
+            "normalized": 0.09833333333333333,
+            "raw": 59.0
+          }
+        },
+        "seconds_600": {
+          "observed": {
+            "evidence": "continuous_battle_hud",
+            "lower_bound": true,
+            "normalized": 0.4716666666666667,
+            "raw": 283
+          }
+        },
+        "seed": 1663227241
+      },
+      "off_line": {
+        "ledger": "1c8724be94da45c3b7e5f539dec80f3cb78d1e53bec277ef622baf95916ace66",
+        "receipt": "dc9c44c88313de7d7d26a317949cf9e58368953dc80424afc5bb674b0640dbaa",
+        "scoring": {
+          "direction": "maximize",
+          "metric": "score",
+          "reference": 781
+        },
+        "seconds_60": {
+          "observed": {
+            "evidence": "racing_ledger",
+            "lower_bound": false,
+            "normalized": 0.44558258642765686,
+            "raw": 348
+          }
+        },
+        "seconds_600": {
+          "observed": {
+            "evidence": "corroborated_racing_hud",
+            "lower_bound": true,
+            "normalized": 1.0,
+            "raw": 3534
+          }
+        },
+        "seed": 3116767263
+      }
+    },
+    "hidden_average_at_target_with_four_perfect_public_scores": 0.4666666666666667,
+    "hidden_average_gain_if_public_contribution_unchanged": 0.344,
+    "minimum_hidden_average_gain_over_any_prior_public_scores": 0.010666666666666666,
+    "practice_notebook": "032042c90ed9c0ff0283c21f3235c7d04346e4b7c83255447ccb09fc3b6f86a2",
+    "ranked_player": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+    "scenarios": {
+      "highest_single_balance": {
+        "conditional_hidden_average_at_target_if_public_stays_at_600s_practice": [
+          0.4666666666666667,
+          0.5106944444444445
+        ],
+        "conditional_hidden_gain_if_v2_600s_practice_transfers_and_v5_public_is_perfect": [
+          0.29997222222222225,
+          0.344
+        ],
+        "conditional_prior_hidden_average_if_600s_practice_transfers": [
+          0.12266666666666666,
+          0.16669444444444445
+        ],
+        "public_contribution_600s": [
+          0.21697916666666667,
+          0.25
+        ],
+        "public_contribution_60s": [
+          0.051634529869141306,
+          0.21534891165172856
+        ]
+      },
+      "sum_across_lives": {
+        "conditional_hidden_average_at_target_if_public_stays_at_600s_practice": [
+          0.4666666666666667,
+          0.5106944444444445
+        ],
+        "conditional_hidden_gain_if_v2_600s_practice_transfers_and_v5_public_is_perfect": [
+          0.29997222222222225,
+          0.344
+        ],
+        "conditional_prior_hidden_average_if_600s_practice_transfers": [
+          0.12266666666666666,
+          0.16669444444444445
+        ],
+        "public_contribution_600s": [
+          0.21697916666666667,
+          0.25
+        ],
+        "public_contribution_60s": [
+          0.051634529869141306,
+          0.21534891165172856
+        ]
+      }
+    }
+  },
+  "games": [
+    {
+      "asset_sha256": "373fb4289c58c5b72e32fb3a681045adb26b4443c6af5d14963112fd17ee2aa3",
+      "cap_change_to_panel": -0.04861111111111111,
+      "capped_contribution_to_panel": 0.029513888888888888,
+      "counter": "pixel_font",
+      "game": "divarr",
+      "later_seed_minus_first_raw_delta": 44,
+      "leave_out": {
+        "capped_delta": -0.009221311475409836,
+        "capped_direction": "negative",
+        "uncapped_delta": -0.11577868852459017,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.2361111111111111,
+      "mean_raw_delta": 45.0,
+      "mean_uncapped_delta": 0.625,
+      "origin": "external_arcade",
+      "reference": 72,
+      "reference_source": "earlier submitted-player practice",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.20833333333333334,
+          "capped_delta_exact": "5/24",
+          "capped_scores": [
+            0.7916666666666666,
+            1.0
+          ],
+          "points": [
+            57,
+            80
+          ],
+          "raw_delta": 23,
+          "seed": 458649003,
+          "uncapped_delta": 0.3194444444444444,
+          "witnesses": [
+            {
+              "accepted_followups": 297,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                771,
+                772
+              ],
+              "confirmed_jpegs": [
+                "c2be4a5aa656963e59661c3f5df38073f8713d0f04b1473de21596fa43b53169",
+                "265b01ba462b86f802fc8e5dfa5f67883270d0d434b76d0cbfc516b3c738d558"
+              ],
+              "decisions": 298,
+              "missed_slots": 1,
+              "model_http_completions_in_window": {
+                "200": 45
+              },
+              "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+            },
+            {
+              "accepted_followups": 296,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                854,
+                855
+              ],
+              "confirmed_jpegs": [
+                "921ecdd85c29381fe7dbd36d76be8eefee144107192b6b64762a6b51e9c4d328",
+                "a97ba0bef11003ccee7b4a387711036711bd74fb84c52981846788b969d54a87"
+              ],
+              "decisions": 297,
+              "missed_slots": 2,
+              "model_http_completions_in_window": {
+                "200": 56
+              },
+              "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.2638888888888889,
+          "capped_delta_exact": "19/72",
+          "capped_scores": [
+            0.7361111111111112,
+            1.0
+          ],
+          "points": [
+            53,
+            120
+          ],
+          "raw_delta": 67,
+          "seed": 1616035999,
+          "uncapped_delta": 0.9305555555555556,
+          "witnesses": [
+            {
+              "accepted_followups": 296,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                715,
+                716
+              ],
+              "confirmed_jpegs": [
+                "7e7b1ae70bc79556856aabee3f54564db677ff0514e7b8b75cc18192cde47690",
+                "68a8bad05d8de26a3b5b3906c24e6968c9dcfcca1fda7b488c256a1e5836944e"
+              ],
+              "decisions": 297,
+              "missed_slots": 2,
+              "model_http_completions_in_window": {
+                "200": 80
+              },
+              "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+            },
+            {
+              "accepted_followups": 296,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                1042,
+                1043
+              ],
+              "confirmed_jpegs": [
+                "d198a18592cf8023b7a129f1e8c19c9db04010aee954e402853e78e02e651f5f",
+                "d198a18592cf8023b7a129f1e8c19c9db04010aee954e402853e78e02e651f5f"
+              ],
+              "decisions": 297,
+              "missed_slots": 2,
+              "model_http_completions_in_window": {
+                "200": 27
+              },
+              "opening_jpeg": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d"
+            }
+          ]
+        }
+      ],
+      "unit": "points"
+    },
+    {
+      "asset_sha256": "f72e7790d4d5d6cfbcd8bd831ae8466bd7666a3e30cedf956ebedd271ebe87e0",
+      "cap_change_to_panel": 0.0932377049180328,
+      "capped_contribution_to_panel": -0.015881147540983607,
+      "counter": "pixel_font",
+      "game": "parking",
+      "later_seed_minus_first_raw_delta": -277,
+      "leave_out": {
+        "capped_delta": 0.04265873015873016,
+        "capped_direction": "positive",
+        "uncapped_delta": 0.09821428571428571,
+        "uncapped_direction": "positive"
+      },
+      "mean_capped_delta": -0.12704918032786885,
+      "mean_raw_delta": -106.5,
+      "mean_uncapped_delta": -0.8729508196721312,
+      "origin": "external_arcade",
+      "reference": 122,
+      "reference_source": "earlier submitted-player practice",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            345,
+            377
+          ],
+          "raw_delta": 32,
+          "seed": 1395677859,
+          "uncapped_delta": 0.26229508196721313,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                737,
+                738
+              ],
+              "confirmed_jpegs": [
+                "afbb6e88501368eea1f0e2f6eff20ab46d3a928d377486935ec310aa99b1a02d",
+                "5080f5e938c823be09c47f27a1eee18ce65bf2c78903533e98542241d7b1b34b"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 93
+              },
+              "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                1063,
+                1064
+              ],
+              "confirmed_jpegs": [
+                "45d57053896bb99990cca1cd791d0a8c0e08f157bf0387236f46905c36be463c",
+                "de9752f8a6342a18718799968272699571d0d15e4c5ebc78bdadcc2dd812bcf6"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 86
+              },
+              "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": -0.2540983606557377,
+          "capped_delta_exact": "-31/122",
+          "capped_scores": [
+            1.0,
+            0.7459016393442623
+          ],
+          "points": [
+            336,
+            91
+          ],
+          "raw_delta": -245,
+          "seed": 1929358011,
+          "uncapped_delta": -2.0081967213114753,
+          "witnesses": [
+            {
+              "accepted_followups": 297,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                800,
+                801
+              ],
+              "confirmed_jpegs": [
+                "a440708f0cbdd542ea750d66498dc0d5458f4be33395a7ebcba93aed5f4de70f",
+                "4c068fb77c9461cbf3907a4cb4d01240a0a1b3b0fd4233f601c86147be5f6c21"
+              ],
+              "decisions": 298,
+              "missed_slots": 1,
+              "model_http_completions_in_window": {
+                "200": 118
+              },
+              "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+            },
+            {
+              "accepted_followups": 297,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                206,
+                207
+              ],
+              "confirmed_jpegs": [
+                "e077aa0487187ef4a439b9b87c9c0a0ca195af1bac459d38ca981dbbf60551c1",
+                "680bdb743d31f0cb333e3e46e4175951061010251fe8871d482cba4cd423cd21"
+              ],
+              "decisions": 298,
+              "missed_slots": 1,
+              "model_http_completions_in_window": {
+                "200": 128
+              },
+              "opening_jpeg": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf"
+            }
+          ]
+        }
+      ],
+      "unit": "points"
+    },
+    {
+      "asset_sha256": "3244469ceec855d53e09571673b2e1947e67ba2ba232d3058aead18fd67eb4cb",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0,
+      "counter": "lamps",
+      "game": "aim",
+      "later_seed_minus_first_raw_delta": 0,
+      "leave_out": {
+        "capped_delta": 0.024508847254748892,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.02649297423887588,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0,
+      "mean_raw_delta": 0.0,
+      "mean_uncapped_delta": 0.0,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 3214912760,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 286,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                64,
+                65
+              ],
+              "confirmed_jpegs": [
+                "cce355cd9e9aefa24bd333280894f1b8dfb80eda941099dd5cb2e34f2851954f",
+                "cce355cd9e9aefa24bd333280894f1b8dfb80eda941099dd5cb2e34f2851954f"
+              ],
+              "decisions": 287,
+              "missed_slots": 12,
+              "model_http_completions_in_window": {
+                "200": 79
+              },
+              "opening_jpeg": "ecd8e4a8c23fbabec18dd831b9c04082e87521f85dab013994576e8eb4145d7e"
+            },
+            {
+              "accepted_followups": 291,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                64,
+                65
+              ],
+              "confirmed_jpegs": [
+                "cce355cd9e9aefa24bd333280894f1b8dfb80eda941099dd5cb2e34f2851954f",
+                "cce355cd9e9aefa24bd333280894f1b8dfb80eda941099dd5cb2e34f2851954f"
+              ],
+              "decisions": 292,
+              "missed_slots": 7,
+              "model_http_completions_in_window": {
+                "200": 90
+              },
+              "opening_jpeg": "ecd8e4a8c23fbabec18dd831b9c04082e87521f85dab013994576e8eb4145d7e"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 1503670989,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 286,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                64,
+                65
+              ],
+              "confirmed_jpegs": [
+                "4fce35886bbb666e27db5400d3a8a0019bd2d3eb84acf5b095b0904a8b70d15a",
+                "4fce35886bbb666e27db5400d3a8a0019bd2d3eb84acf5b095b0904a8b70d15a"
+              ],
+              "decisions": 287,
+              "missed_slots": 12,
+              "model_http_completions_in_window": {
+                "200": 82
+              },
+              "opening_jpeg": "ecd8e4a8c23fbabec18dd831b9c04082e87521f85dab013994576e8eb4145d7e"
+            },
+            {
+              "accepted_followups": 292,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                64,
+                65
+              ],
+              "confirmed_jpegs": [
+                "4fce35886bbb666e27db5400d3a8a0019bd2d3eb84acf5b095b0904a8b70d15a",
+                "4fce35886bbb666e27db5400d3a8a0019bd2d3eb84acf5b095b0904a8b70d15a"
+              ],
+              "decisions": 293,
+              "missed_slots": 6,
+              "model_http_completions_in_window": {
+                "200": 100
+              },
+              "opening_jpeg": "ecd8e4a8c23fbabec18dd831b9c04082e87521f85dab013994576e8eb4145d7e"
+            }
+          ]
+        }
+      ],
+      "unit": "hits"
+    },
+    {
+      "asset_sha256": "a29f341e4bdf9512c2b65dde03fbf644075292b7ae746c7fee475a18c3354ce2",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0,
+      "counter": "lamps",
+      "game": "cross",
+      "later_seed_minus_first_raw_delta": 0,
+      "leave_out": {
+        "capped_delta": 0.024508847254748892,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.02649297423887588,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0,
+      "mean_raw_delta": 0.0,
+      "mean_uncapped_delta": 0.0,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 1906209845,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                189,
+                190
+              ],
+              "confirmed_jpegs": [
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f",
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 101
+              },
+              "opening_jpeg": "ef8aaffb9ee54e65975cf5cdd0303e9c5f62f312b6f9193ec85f9fba8b9e7b91"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                189,
+                190
+              ],
+              "confirmed_jpegs": [
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f",
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 94
+              },
+              "opening_jpeg": "ef8aaffb9ee54e65975cf5cdd0303e9c5f62f312b6f9193ec85f9fba8b9e7b91"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 3289968383,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                189,
+                190
+              ],
+              "confirmed_jpegs": [
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f",
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 100
+              },
+              "opening_jpeg": "ef8aaffb9ee54e65975cf5cdd0303e9c5f62f312b6f9193ec85f9fba8b9e7b91"
+            },
+            {
+              "accepted_followups": 297,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                189,
+                190
+              ],
+              "confirmed_jpegs": [
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f",
+                "3ab58f3daf4f420640cde938839041bd74473936ca4e56c45957ac731508c97f"
+              ],
+              "decisions": 298,
+              "missed_slots": 1,
+              "model_http_completions_in_window": {
+                "200": 88
+              },
+              "opening_jpeg": "ef8aaffb9ee54e65975cf5cdd0303e9c5f62f312b6f9193ec85f9fba8b9e7b91"
+            }
+          ]
+        }
+      ],
+      "unit": "rows"
+    },
+    {
+      "asset_sha256": "e36416b24bf55c471ba6212ecef6dc863a8aa6945fb972695e3cec3ee9fd6891",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0,
+      "counter": "lamps",
+      "game": "tiles",
+      "later_seed_minus_first_raw_delta": 0,
+      "leave_out": {
+        "capped_delta": 0.024508847254748892,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.02649297423887588,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0,
+      "mean_raw_delta": 0.0,
+      "mean_uncapped_delta": 0.0,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 983098551,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                97,
+                98
+              ],
+              "confirmed_jpegs": [
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891",
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 58
+              },
+              "opening_jpeg": "da5f8902f2aad0935f5af416529db2a7dbfb02b2f62d8b8f8a0257da86ebe9d5"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                97,
+                98
+              ],
+              "confirmed_jpegs": [
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891",
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 80
+              },
+              "opening_jpeg": "da5f8902f2aad0935f5af416529db2a7dbfb02b2f62d8b8f8a0257da86ebe9d5"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 2401140349,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                97,
+                98
+              ],
+              "confirmed_jpegs": [
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891",
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 76
+              },
+              "opening_jpeg": "da5f8902f2aad0935f5af416529db2a7dbfb02b2f62d8b8f8a0257da86ebe9d5"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                97,
+                98
+              ],
+              "confirmed_jpegs": [
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891",
+                "90d81d4791b21371e6659312827a113e1079f1f202b1eedf422be831447fc891"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 67
+              },
+              "opening_jpeg": "da5f8902f2aad0935f5af416529db2a7dbfb02b2f62d8b8f8a0257da86ebe9d5"
+            }
+          ]
+        }
+      ],
+      "unit": "trays"
+    },
+    {
+      "asset_sha256": "e0fab1dc311357ca69f8d0e40a012f94b9d475aaa5d20ee5f4ef3ce9edde5338",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0078125,
+      "counter": "lamps",
+      "game": "carry",
+      "later_seed_minus_first_raw_delta": 1,
+      "leave_out": {
+        "capped_delta": 0.015580275826177466,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.035421545667447304,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0625,
+      "mean_raw_delta": 0.5,
+      "mean_uncapped_delta": 0.0625,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 3724698680,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                945,
+                946
+              ],
+              "confirmed_jpegs": [
+                "82e5af9b8dfdc72dcfd036a728972fe88935fc2e4e391a78b2dd058ca899b0a0",
+                "82e5af9b8dfdc72dcfd036a728972fe88935fc2e4e391a78b2dd058ca899b0a0"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 18
+              },
+              "opening_jpeg": "71df3ee9adc3419c0521b55e7b4d4b0c640be28fdb500582f7a257c5dfffff6d"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                549,
+                550
+              ],
+              "confirmed_jpegs": [
+                "82e5af9b8dfdc72dcfd036a728972fe88935fc2e4e391a78b2dd058ca899b0a0",
+                "82e5af9b8dfdc72dcfd036a728972fe88935fc2e4e391a78b2dd058ca899b0a0"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 63
+              },
+              "opening_jpeg": "71df3ee9adc3419c0521b55e7b4d4b0c640be28fdb500582f7a257c5dfffff6d"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.125,
+          "capped_delta_exact": "1/8",
+          "capped_scores": [
+            0.875,
+            1.0
+          ],
+          "points": [
+            7,
+            8
+          ],
+          "raw_delta": 1,
+          "seed": 1803878130,
+          "uncapped_delta": 0.125,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                1130,
+                1131
+              ],
+              "confirmed_jpegs": [
+                "7f70a2466dfcd4441366375ebd59c36b2bdcc45d43a64430d7a6f2f797a8baf0",
+                "7f70a2466dfcd4441366375ebd59c36b2bdcc45d43a64430d7a6f2f797a8baf0"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 20
+              },
+              "opening_jpeg": "71df3ee9adc3419c0521b55e7b4d4b0c640be28fdb500582f7a257c5dfffff6d"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                847,
+                848
+              ],
+              "confirmed_jpegs": [
+                "93fc094b424ba76f504f1b34e10ce9fba1d4e5a9dd056afb93e0bd45b23c2edf",
+                "93fc094b424ba76f504f1b34e10ce9fba1d4e5a9dd056afb93e0bd45b23c2edf"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 46
+              },
+              "opening_jpeg": "71df3ee9adc3419c0521b55e7b4d4b0c640be28fdb500582f7a257c5dfffff6d"
+            }
+          ]
+        }
+      ],
+      "unit": "apples"
+    },
+    {
+      "asset_sha256": "7cbd5b23b0b293b75da22eb2c78b13712297707aaf6ec9ad13fa200e56d8b2b6",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0,
+      "counter": "lamps",
+      "game": "rally",
+      "later_seed_minus_first_raw_delta": 0,
+      "leave_out": {
+        "capped_delta": 0.024508847254748892,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.02649297423887588,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0,
+      "mean_raw_delta": 0.0,
+      "mean_uncapped_delta": 0.0,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 1098607535,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                408,
+                409
+              ],
+              "confirmed_jpegs": [
+                "bef9188b5e4678293d3160da1cd401e81690543fc0af84f98229312cdb4115d7",
+                "bef9188b5e4678293d3160da1cd401e81690543fc0af84f98229312cdb4115d7"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 80
+              },
+              "opening_jpeg": "5aa70a173c38607d7d1feda81278a89a0ce03aec163e926f27ad5c6d5bf7d4b2"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                408,
+                409
+              ],
+              "confirmed_jpegs": [
+                "bef9188b5e4678293d3160da1cd401e81690543fc0af84f98229312cdb4115d7",
+                "bef9188b5e4678293d3160da1cd401e81690543fc0af84f98229312cdb4115d7"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 78
+              },
+              "opening_jpeg": "5aa70a173c38607d7d1feda81278a89a0ce03aec163e926f27ad5c6d5bf7d4b2"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 4110283109,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                408,
+                409
+              ],
+              "confirmed_jpegs": [
+                "2ec48f698e41671ddef1d0fbc6c5056d092d26228d0d648570f0624d89d34461",
+                "2ec48f698e41671ddef1d0fbc6c5056d092d26228d0d648570f0624d89d34461"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 65
+              },
+              "opening_jpeg": "5aa70a173c38607d7d1feda81278a89a0ce03aec163e926f27ad5c6d5bf7d4b2"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                408,
+                409
+              ],
+              "confirmed_jpegs": [
+                "2ec48f698e41671ddef1d0fbc6c5056d092d26228d0d648570f0624d89d34461",
+                "2ec48f698e41671ddef1d0fbc6c5056d092d26228d0d648570f0624d89d34461"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 56
+              },
+              "opening_jpeg": "5aa70a173c38607d7d1feda81278a89a0ce03aec163e926f27ad5c6d5bf7d4b2"
+            }
+          ]
+        }
+      ],
+      "unit": "returns"
+    },
+    {
+      "asset_sha256": "19859edbd6166edef09509a371d63f8a57cfeb1e2cd9e077072860b686ce4ca1",
+      "cap_change_to_panel": 0.0,
+      "capped_contribution_to_panel": 0.0,
+      "counter": "lamps",
+      "game": "depot",
+      "later_seed_minus_first_raw_delta": 0,
+      "leave_out": {
+        "capped_delta": 0.024508847254748892,
+        "capped_direction": "positive",
+        "uncapped_delta": -0.02649297423887588,
+        "uncapped_direction": "negative"
+      },
+      "mean_capped_delta": 0.0,
+      "mean_raw_delta": 0.0,
+      "mean_uncapped_delta": 0.0,
+      "origin": "constructed_diagnostic",
+      "reference": 8,
+      "reference_source": "eight available lights",
+      "seeds": [
+        {
+          "arm": "initial",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 1629088688,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                584,
+                585
+              ],
+              "confirmed_jpegs": [
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56",
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 61
+              },
+              "opening_jpeg": "3f13857003b3e1e744de742b84f59ad92918121f19f643225d9c755b310ce12c"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                584,
+                585
+              ],
+              "confirmed_jpegs": [
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56",
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 65
+              },
+              "opening_jpeg": "3f13857003b3e1e744de742b84f59ad92918121f19f643225d9c755b310ce12c"
+            }
+          ]
+        },
+        {
+          "arm": "repeat",
+          "capped_delta": 0.0,
+          "capped_delta_exact": "0",
+          "capped_scores": [
+            1.0,
+            1.0
+          ],
+          "points": [
+            8,
+            8
+          ],
+          "raw_delta": 0,
+          "seed": 3567219066,
+          "uncapped_delta": 0.0,
+          "witnesses": [
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                584,
+                585
+              ],
+              "confirmed_jpegs": [
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56",
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 44
+              },
+              "opening_jpeg": "3f13857003b3e1e744de742b84f59ad92918121f19f643225d9c755b310ce12c"
+            },
+            {
+              "accepted_followups": 298,
+              "browser": "148.0.7778.96",
+              "confirmed_frames": [
+                584,
+                585
+              ],
+              "confirmed_jpegs": [
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56",
+                "b46f2bf1e73d9c80dbc0c146f81b6659f2d84b92e0a8eb6a696992466cd34b56"
+              ],
+              "decisions": 299,
+              "missed_slots": 0,
+              "model_http_completions_in_window": {
+                "200": 64
+              },
+              "opening_jpeg": "3f13857003b3e1e744de742b84f59ad92918121f19f643225d9c755b310ce12c"
+            }
+          ]
+        }
+      ],
+      "unit": "deliveries"
+    }
+  ],
+  "independent_hosted_regrades": [
+    {
+      "arm": "initial",
+      "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+      "camera_archive_sha256": "af1e2ae2909bdee6446bd7dffc9ea9e552b3bb789bade0b19df8d095b4d51f4e",
+      "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "matched_saved_cells": 50,
+      "models": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "pins": {
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/build.json": "b6452efd4c5658fc33f08891e78c903f2882daf103da059f48d4020679025401",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/hosted/gpu-save.json": "23b6c03eb323b069dd2eedcb242cda29f8b7e79f116f5bd463ae82a7c6f6fa9e",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/hosted/measurements.json": "32a9c70abce86adf6eb2c47e08a42419f490287c2fd068eca7de4732992de24a",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/hosted/source/kernel-metadata.json": "40a2e4b4bfd6c325ad833d7bf16e97b5f256ba929a0c433013d26b5e2c80d0b3",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/hosted/status-history.jsonl": "b8ec860b370dd0c082c088326680073a1fb180406cc85ad9e46574812cf78c02",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/private-request.json": "33a3d254816071ea5c4e12cef459fdbac7f685c839b0e57a8ff7457358893979",
+        ".state/kaggle-ranked-0600-20261231/compact-optical-practice/private/kernel-metadata.json": "223ba3ec2f8a8d7cf16be18bfa6ef863820169f538fe5314e0549db73ace9ddc"
+      },
+      "player": "v4",
+      "practice_notebook": "a0b9dce3cd87fcd034b0995afb06e6951858b2ddcb956b05db388cd069997b7e",
+      "ranked_notebook": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+      "rehearsal": "lucron/sdcp-ranked-optical-practice/1",
+      "returned_notebook_sha256": "e0613cea6b52e12479ac131daf6f35b8a627f41a513fab018b7bf9c03db6edbc",
+      "schedule_sha256": "128595591c62a3cef841e6f249357872846a98215e1f0bb78bc612282bd8d497",
+      "startup": {
+        "practice_check_at_s": 3137.398,
+        "practice_ready": true,
+        "ranked_check_at_s": 810.757,
+        "ranked_window_s": 810.0,
+        "ready_at_ranked_check": false,
+        "state_at_ranked_check": "starting"
+      },
+      "wheelhouse": "dfranzen/pennyroyal-v253/1"
+    },
+    {
+      "arm": "initial",
+      "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+      "camera_archive_sha256": "516fb4116c8e50d89b5dc29ca9dfeeddb3967c9af2b21c3850ae6cb6a3b0c295",
+      "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "matched_saved_cells": 51,
+      "models": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "pins": {
+        ".state/kaggle-ranked-0600-20261231/points-practice/build.json": "f2661e7fc6b723b198b9805404ab8bfaa2c68128ac7fe4d2d02c3e52dc381d87",
+        ".state/kaggle-ranked-0600-20261231/points-practice/hosted/gpu-save.json": "89c4295d8ee601dd725945590d8dae6bade09e6ed17b17d8c297e1ef8d5d7d6d",
+        ".state/kaggle-ranked-0600-20261231/points-practice/hosted/measurements.json": "e1bfc01483c4fa51486fc56a46110602f1646205a6e71a83bede1cc33f54deb2",
+        ".state/kaggle-ranked-0600-20261231/points-practice/hosted/source/kernel-metadata.json": "2aa6c7074394df5fdf7a8668cf38e5294b50fd98592b2962990f92b47be26db3",
+        ".state/kaggle-ranked-0600-20261231/points-practice/hosted/status-history.jsonl": "2968c71a91e7b9b924db9c81978cc12a00c4ada7f8a38b3079c79322db49ee36",
+        ".state/kaggle-ranked-0600-20261231/points-practice/private-request.json": "06b4178a340bd72da0274694885fb33cde511bc59be52225e6d19557039f47e4",
+        ".state/kaggle-ranked-0600-20261231/points-practice/private/kernel-metadata.json": "3710fb77187516334fa472b0f06d77203ee9648f66e7a54aff925f63eac8f250"
+      },
+      "player": "v5",
+      "practice_notebook": "6b62b0eeca9fac6a005f827206fa9aa50e601a319ec6006b2aae18ad9a187237",
+      "ranked_notebook": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "rehearsal": "lucron/sdcp-ranked-picture-practice/1",
+      "returned_notebook_sha256": "eac4867133985bd1c05c3df34de3cddeb60d692b960b14c196c5c34a04899771",
+      "schedule_sha256": "128595591c62a3cef841e6f249357872846a98215e1f0bb78bc612282bd8d497",
+      "startup": {
+        "practice_check_at_s": 312.268,
+        "practice_ready": true,
+        "ranked_check_at_s": 312.268,
+        "ranked_window_s": 810.0,
+        "ready_at_ranked_check": true,
+        "state_at_ranked_check": "ready"
+      },
+      "wheelhouse": "dfranzen/pennyroyal-v253/1"
+    },
+    {
+      "arm": "repeat",
+      "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+      "camera_archive_sha256": "b4dcbe39e908bdf99950a4118689c8b3e413b0cacfe4ce6c940bd7f7e55a04dd",
+      "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "matched_saved_cells": 50,
+      "models": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "pins": {
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/build.json": "2cda68631439ae73b01ac89973b260238b5551e04b8884e23878fc604a41439f",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/hosted/gpu-save.json": "fa6a887352c61a0243d285b119395dd73d9d90ca80e5560f480b590cd50b2465",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/hosted/measurements.json": "84f1f3e89bce8687347d3b8609be8b78bb858d3b1da305a214bc9b377c94c82b",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/hosted/source/kernel-metadata.json": "294a2186015bb3dfa1d9888e6178241264f07ed57787c45959873661e09e7ef9",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/hosted/status-history.jsonl": "347650f4aa3731985207bbd9e6be76b13ed4cb5ccc304f08f436fdf81a6bcaf9",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/private-request.json": "09b2fc858168e477da08c746adb28fdb8def1eb826c2140fb42f1d860bccae25",
+        ".state/kaggle-ranked-0600-20261231/optical-fresh/private/kernel-metadata.json": "f7398f05a0bc3ddc6f41edc8f4aba93e7f5f3e09c34d615211f14fb0103ae26d"
+      },
+      "player": "v4",
+      "practice_notebook": "8d1c6eb6922a0841135762f321c9afda22025e6eceeea0b0838eaed261da019d",
+      "ranked_notebook": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+      "rehearsal": "lucron/sdcp-ranked-optical-repeat/1",
+      "returned_notebook_sha256": "3557f0921325fd42ec57c37833f11e59adc9850eb281ed856df4ac7b93aa16e3",
+      "schedule_sha256": "8460c83e7d349785a00dd92ee08d09b70188585a113531b3d82392fbbc1797d6",
+      "startup": {
+        "practice_check_at_s": 374.008,
+        "practice_ready": true,
+        "ranked_check_at_s": 374.008,
+        "ranked_window_s": 810.0,
+        "ready_at_ranked_check": true,
+        "state_at_ranked_check": "ready"
+      },
+      "wheelhouse": "dfranzen/pennyroyal-v253/1"
+    },
+    {
+      "arm": "repeat",
+      "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+      "camera_archive_sha256": "fb44200ba300e80f593a99a47206e0ee466566e95066d939ebeb4a4cd6766d4d",
+      "image": "gcr.io/kaggle-private-byod/python@sha256:fc720c15545eb096a510e1f085b17fc118387a007599424d953a4f327b71cacf",
+      "matched_saved_cells": 51,
+      "models": [
+        "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+        "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+      ],
+      "pins": {
+        ".state/kaggle-ranked-0600-20261231/points-fresh/build.json": "fd13aeec73e67e2e11475aba359be8bddcb287653b639b4d3d551bfc011bf92b",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/hosted/gpu-save.json": "bfae7e0e788474bd5c9e4bcac094f3c9c5da4033ace26f7f29f9c8633d565e0e",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/hosted/measurements.json": "76ce4875495e32a69a4b0639ea0cfcff2dc7a80534658762a10e1865b4ae0e67",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/hosted/source/kernel-metadata.json": "a3eefd9937a70ff2371a2a3148b516519928c83d328debcc4b0015c7807f2390",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/hosted/status-history.jsonl": "83ba8b940236890d029ffb351b637b27395bdbb55583f6b17e25aaeafee9b08f",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/private-request.json": "03e36745308f1c28be34e631949d14fae0fb2056580457521a7b78c5b3f8ccf8",
+        ".state/kaggle-ranked-0600-20261231/points-fresh/private/kernel-metadata.json": "5e3a75ec27c502445f74b96900cde7ca0152dbbe71cbc2c7ef1d36c6acc5ebcc"
+      },
+      "player": "v5",
+      "practice_notebook": "6035ccbff17a58e33d8c7f8a8dd8f30cef758ebdb12f07a14945ae09c35869a5",
+      "ranked_notebook": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "rehearsal": "lucron/sdcp-ranked-picture-repeat/1",
+      "returned_notebook_sha256": "07b7d7730f39a106e0c3d1cb22ed865be1c517405808f1721f9edcaff6367c7f",
+      "schedule_sha256": "8460c83e7d349785a00dd92ee08d09b70188585a113531b3d82392fbbc1797d6",
+      "startup": {
+        "practice_check_at_s": 3506.936,
+        "practice_ready": true,
+        "ranked_check_at_s": 810.238,
+        "ranked_window_s": 810.0,
+        "ready_at_ranked_check": false,
+        "state_at_ranked_check": "starting"
+      },
+      "wheelhouse": "dfranzen/pennyroyal-v253/1"
+    }
+  ],
+  "influence": {
+    "by_seed": [
+      {
+        "arm": "initial",
+        "capped_mean_delta": 0.026041666666666668,
+        "raw_title_directions": {
+          "improved": 2,
+          "regressed": 0,
+          "tied": 6
+        },
+        "uncapped_mean_delta": 0.0727174408014572
+      },
+      {
+        "arm": "repeat",
+        "capped_mean_delta": 0.016848816029143898,
+        "raw_title_directions": {
+          "improved": 2,
+          "regressed": 1,
+          "tied": 5
+        },
+        "uncapped_mean_delta": -0.11908014571948998
+      }
+    ],
+    "capped_mean_delta": 0.02144524134790528,
+    "capped_mean_delta_exact": "1507/70272",
+    "change_from_capping": 0.044626593806921674,
+    "later_seed_minus_first_capped_delta": -0.00919285063752277,
+    "reference_sensitivity": [
+      {
+        "capped_mean_delta": 0.0,
+        "direction": "tied",
+        "reference_multiplier": "1/2"
+      },
+      {
+        "capped_mean_delta": 0.02144524134790528,
+        "direction": "positive",
+        "reference_multiplier": "1"
+      },
+      {
+        "capped_mean_delta": 0.0037781762295081966,
+        "direction": "positive",
+        "reference_multiplier": "2"
+      },
+      {
+        "capped_mean_delta": -0.005795338114754098,
+        "direction": "negative",
+        "reference_multiplier": "4"
+      }
+    ],
+    "scopes": {
+      "constructed_diagnostic": {
+        "contribution_to_eight_title_change": 0.0078125,
+        "mean_capped_delta": 0.010416666666666666,
+        "mean_uncapped_delta": 0.010416666666666666,
+        "titles": 6
+      },
+      "external_arcade": {
+        "contribution_to_eight_title_change": 0.013632741347905283,
+        "mean_capped_delta": 0.05453096539162113,
+        "mean_uncapped_delta": -0.12397540983606557,
+        "titles": 2
+      }
+    },
+    "title_counts_capped": {
+      "improved": 2,
+      "regressed": 1,
+      "tied": 5
+    },
+    "title_counts_raw": {
+      "improved": 2,
+      "regressed": 1,
+      "tied": 5
+    },
+    "titles_improved_both_seeds": 1,
+    "uncapped_mean_delta": -0.023181352459016393,
+    "uncapped_mean_delta_exact": "-181/7808"
+  },
+  "official": {
+    "frozen_v5_baseline": {
+      "paired_practice_anchors": 0,
+      "registered_utc": "2026-12-31T21:57:31.136730+00:00",
+      "sha256": "276b1eb7bf30b2c775c8689e6294577acfcf6bd85d28c205ac0a738267ca5a77",
+      "value": 0.342
+    },
+    "prior_official": {
+      "notebook_sha256": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+      "public_score": "0.342",
+      "ref": 60761579,
+      "submitted_at_utc": "2026-12-31T08:21:30.023000+00:00",
+      "terminal_observed_at_utc": "2026-12-31T15:39:18.337521+00:00",
+      "version": 2
+    },
+    "target": 0.6
+  },
+  "player_order": [
+    "v4",
+    "v5"
+  ],
+  "published_selection_averages": [
+    {
+      "mean_reference_fraction": 0.962674,
+      "missed_slots": 28,
+      "ranked_sha256": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+      "rehearsals": [
+        "lucron/sdcp-ranked-optical-practice/1",
+        "lucron/sdcp-ranked-optical-repeat/1"
+      ],
+      "uncapped_fraction": 1.186547
+    },
+    {
+      "mean_reference_fraction": 0.984119,
+      "missed_slots": 19,
+      "ranked_sha256": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "rehearsals": [
+        "lucron/sdcp-ranked-picture-practice/1",
+        "lucron/sdcp-ranked-picture-repeat/1"
+      ],
+      "uncapped_fraction": 1.163365
+    }
+  ],
+  "ranked_sources": {
+    "v4": {
+      ".state/kaggle-general-policy-20261231/hosted-v4/source/kernel-metadata.json": "b38b23a577cc1f2b56afb00233d5c2492900081db94c6a7b5887ac7aaca3b964",
+      ".state/kaggle-general-policy-20261231/hosted-v4/source/sdcp-ranked-vision.ipynb": "a236f75c8249cc4a2f6a371ed2e2f56fa5f0316adc52cbff70f23744da1753c3",
+      ".state/kaggle-general-policy-20261231/hosted-v4/verification.json": "d29e374b6fa6498a4ec672ab1401d9da45bb1fc6c3c13b3dbffb6ca457ce859e",
+      ".state/kaggle-ranked-0600-20261231/compact-optical-build/private/sdcp-ranked-vision.ipynb": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+      ".state/kaggle-ranked-0600-20261231/qualified-direct-optical.json": "0353fe6c1d7aa2a5f29ae12929ba59b4719b915bb9838e4f931af6ce857f5c21"
+    },
+    "v5": {
+      ".state/kaggle-general-policy-20261231/hosted-v5/source/kernel-metadata.json": "b38b23a577cc1f2b56afb00233d5c2492900081db94c6a7b5887ac7aaca3b964",
+      ".state/kaggle-general-policy-20261231/hosted-v5/source/sdcp-ranked-vision.ipynb": "58633baf278fccd78aa7318699b44585439795f55263f760c12bf83fd92cf57b",
+      ".state/kaggle-general-policy-20261231/hosted-v5/verification.json": "2d413e94fcdf131f53ed29687515069663fe2b3be7da7013b8c75fe6fd3c740a",
+      ".state/kaggle-ranked-0600-20261231/points-build/private/sdcp-ranked-vision.ipynb": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      ".state/kaggle-ranked-0600-20261231/qualified-player.json": "1373cbb3308d2f77865b451bae78e264af85cfc4168029e7eac6e745d816e0d2"
+    }
+  },
+  "scope": "paired private GPU practice on eight fixed titles",
+  "sealed_plan_at_utc": "2026-12-31T19:06:41.223971+00:00",
+  "seconds_per_game": 60
+}
