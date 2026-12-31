@@ -8,6 +8,8 @@ The Mac replayed the inputs from 18 one-minute Kaggle GPU episodes across eight 
 
 The practice schedule uses four downloadable Kaggle games and twelve public substitutes. A historical-mean forecast missed the first Ranked Vision score by 0.179. The prospective v4 forecast has one scored entry from the same family and no paired full-duration panel. [Schedule](benchmarks/local-competition-judge/judge-registration.json) · [Chronological backtest and prospective forecast](benchmarks/local-competition-judge/v4-prospective.json)
 
+In fresh play on the Mac and Kaggle CPU, the same R50 notebook produced matching normalized readings on 15 of 16 twelve-second games. Asteroid Capitalist reached 180 on the Mac and 160 on Kaggle. Of 943 decisions made at shared frames, 906 matched. [Fresh decisions and per-game scores](benchmarks/local-competition-judge/r50/host-comparison.json) · [Hosted run](benchmarks/local-competition-judge/r50/hosted-verification.json)
+
 ## SDCP's optical player and Ranked Vision v3 played sixteen matched episodes
 
 Across two seeds of eight games, Ranked Vision v3 averaged **0.765625** and the SDCP optical player averaged **0.962674** against the practice references. They missed 1,510 and 28 decision slots respectively. Kaggle verified the selected player, **SDCP optical player**, as private Ranked Vision version 4. [Matched game scores and model startup](benchmarks/ranked-vision/dec31/optical/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/optical/gpu-save.json)
