@@ -1,0 +1,798 @@
+{
+  "player": "3d481bc60b7346b86893efe7fe0cc6cc2a48672b37d9093b6f3c8d084257c997",
+  "camera": {
+    "once": "9f192985a8848635e949eb8ea2d48779cc3ef4107dbe72ab630ed145e522fb4d",
+    "r389": "979c65c4f8aacab437a65ab9742ce8882e7a8279eb76051a85c3988ada4b06ea"
+  },
+  "forms": [
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    }
+  ],
+  "results": [
+    {
+      "id": 1,
+      "description": "Go for a personal best on a single run. All attempts share the same 60-second window. Feel free to try again after a loss while that window is open. Leave the opening screen alone until I say go.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 2,
+      "description": "Go for the biggest single-run score you can manage. If you lose halfway through, you're welcome to try again with what's left of the 60-second session. Wait for the host to launch the game remotely.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 3,
+      "description": "Hold off until you hear the whistle. Let's see your top score for any one run in the next 60 seconds. You can fit in another attempt if you lose and the clock allows.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 4,
+      "description": "If a run ends in defeat, the remaining seconds are yours for another attempt. Try for the highest single-run score in a total of 60 seconds.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 5,
+      "description": "The clock gives you one minute for the whole game session. Begin by clicking Play with the mouse. Go for the biggest score on one run, and if you lose, you can have another go before the clock runs out.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 6,
+      "description": "The clock gives you one minute for the whole game session. Go for the biggest score on one run, and if you lose, you can have another go before the clock runs out.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 7,
+      "description": "You have a total of sixty seconds. Start with a double-click on the game window. Shoot for the best score possible on one run. Should you lose, you're welcome to spend the balance on another run.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 8,
+      "description": "Keep your hands off the controls until the opening music ends. If you lose while the clock is running, feel free to take another shot. The clock runs for one minute in total, and the goal is to score as much as possible on one run.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 9,
+      "description": "I'll press Space to get things going, then it's your turn. Can you get a really high score in one run? Go as high as you can in a minute overall. You're free to replay after a loss as long as you stay within that minute.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 10,
+      "description": "Can you get a really high score in one run? Go as high as you can in a minute overall. You're free to replay after a loss as long as you stay within that minute.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 11,
+      "description": "Aim as high as possible with your score for a single attempt. Lost that one? You can play again if you like. The time limit is one minute for all attempts combined.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "description": "Get the highest score you can in a single run. You have 60 seconds in all. If you lose, feel free to play again with whatever time is left.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 13,
+      "description": "Go for the biggest single-run score you can manage. If you lose halfway through, you're welcome to try again with what's left of the 60-second session.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 14,
+      "description": "I'll make the opening move myself. Get the highest score you can in a single run. You have 60 seconds in all. If you lose, feel free to play again with whatever time is left.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 15,
+      "description": "One minute is all you've got across runs. You may play again if you lose with time left. How many points can you pile up on your best run?",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 16,
+      "description": "A loss with time to spare means you can go again. Let the game begin automatically without touching anything. See how high you can get your score in one run during a single 60-second session.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 17,
+      "description": "You've got a minute total to put up your best score in one run. Lose early? You can use the rest of that minute for a fresh run.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "description": "Lost already? Another run is fine if there's time. Aim for the best score on any one run within a minute total.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "description": "Your target is the highest possible score for a single run. The full session lasts 60 seconds. The referee will start the first run for you. Still some time on the clock after a loss? You're welcome to go again.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 20,
+      "description": "First, ask me whether I'm ready and wait for my answer. Spend up to a minute in total chasing the highest score you can earn on one run. A replay after a loss is up to you if the minute isn't over.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 21,
+      "description": "The whole challenge is 60 seconds long. Lose a run along the way? Feel free to use the time left to play again. Get the highest score you can on a single run.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "description": "How high can you score in one run? You've got 60 seconds altogether, so a loss needn't be the end if there's still time for another try.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "description": "Aim as high as possible with your score for a single attempt. Lost that one? You can play again if you like. The time limit is one minute for all attempts combined. Stay on the title screen until the red light turns green.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 24,
+      "description": "Try to rack up as many points as possible in one run. If you lose, you may give it another shot. You've got one minute across all your attempts. Start the first run by tapping the screen.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 25,
+      "description": "If you lose while the clock is running, feel free to take another shot. The clock runs for one minute in total, and the goal is to score as much as possible on one run.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 26,
+      "description": "Only your highest-scoring run counts, so go for as many points as you can. If you lose, another round is an option within the same one-minute limit.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 27,
+      "description": "For this 60-second challenge, try to earn the most points you can in a single run. A loss leaves you free to give it another go before time expires.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 28,
+      "description": "Aim for the most points in any single attempt over 60 seconds total. What if you lose? It's fine to play again on the same clock.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "description": "Make your best run count for as many points as possible. There's a minute for everything, including any extra tries you want after losing.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 30,
+      "description": "One minute, one score to beat: get as many points as you can on your best run. If you lose before the minute is up, another try is fair game.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 31,
+      "description": "You have a total of sixty seconds. Shoot for the best score possible on one run. Should you lose, you're welcome to spend the balance on another run.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 32,
+      "description": "Lost already? Another run is fine if there's time. Aim for the best score on any one run within a minute total. Wait for my signal before you begin.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 33,
+      "description": "The whole challenge is 60 seconds long. Lose a run along the way? Feel free to use the time left to play again. Get the highest score you can on a single run. Give me a chance to finish setting up before you play and wait for my okay.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 34,
+      "description": "You've got a minute total to put up your best score in one run. Use Enter for the first move. Lose early? You can use the rest of that minute for a fresh run.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 35,
+      "description": "Make your best run count for as many points as possible. There's a minute for everything, including any extra tries you want after losing. Open with the up arrow instead of the space bar.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 36,
+      "description": "Your target is the highest possible score for a single run. The full session lasts 60 seconds. Still some time on the clock after a loss? You're welcome to go again.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 37,
+      "description": "Try to rack up as many points as possible in one run. If you lose, you may give it another shot. You've got one minute across all your attempts.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 38,
+      "description": "My teammate gets to start the game. One minute, one score to beat: get as many points as you can on your best run. If you lose before the minute is up, another try is fair game.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 39,
+      "description": "How high can you score in one run? You've got 60 seconds altogether, so a loss needn't be the end if there's still time for another try. Let me start the game for you.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 40,
+      "description": "Aim for the most points in any single attempt over 60 seconds total. Wait five seconds before doing anything. What if you lose? It's fine to play again on the same clock.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 41,
+      "description": "Let's see your top score for any one run in the next 60 seconds. You can fit in another attempt if you lose and the clock allows.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 42,
+      "description": "Only your highest-scoring run counts, so go for as many points as you can. Use the controller's A button to start. If you lose, another round is an option within the same one-minute limit.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 43,
+      "description": "Spend up to a minute in total chasing the highest score you can earn on one run. A replay after a loss is up to you if the minute isn't over.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 0,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 1,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 2,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 3,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 4,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "description": "One minute is all you've got across runs. You may play again if you lose with time left. Begin with the S key. How many points can you pile up on your best run?",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 45,
+      "description": "Go for a personal best on a single run. All attempts share the same 60-second window. Feel free to try again after a loss while that window is open.",
+      "launch": true,
+      "passed": false,
+      "failures": [
+        {
+          "form": 5,
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "description": "Wait until the countdown reaches zero. If a run ends in defeat, the remaining seconds are yours for another attempt. Try for the highest single-run score in a total of 60 seconds.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 47,
+      "description": "A loss with time to spare means you can go again. See how high you can get your score in one run during a single 60-second session.",
+      "launch": true,
+      "passed": true,
+      "failures": []
+    },
+    {
+      "id": 48,
+      "description": "Let the other player take the first turn before you do anything. For this 60-second challenge, try to earn the most points you can in a single run. A loss leaves you free to give it another go before time expires.",
+      "launch": false,
+      "passed": true,
+      "failures": []
+    }
+  ],
+  "positive": 16,
+  "negative": 24,
+  "false_retries": 0,
+  "incomplete": [
+    [
+      0,
+      "frames"
+    ],
+    [
+      0,
+      "tool"
+    ],
+    [
+      0,
+      "held"
+    ],
+    [
+      0,
+      "busy"
+    ],
+    [
+      1,
+      "frames"
+    ],
+    [
+      1,
+      "tool"
+    ],
+    [
+      1,
+      "held"
+    ],
+    [
+      1,
+      "busy"
+    ],
+    [
+      2,
+      "frames"
+    ],
+    [
+      2,
+      "tool"
+    ],
+    [
+      2,
+      "held"
+    ],
+    [
+      2,
+      "busy"
+    ],
+    [
+      3,
+      "frames"
+    ],
+    [
+      3,
+      "tool"
+    ],
+    [
+      3,
+      "held"
+    ],
+    [
+      3,
+      "busy"
+    ],
+    [
+      4,
+      "frames"
+    ],
+    [
+      4,
+      "tool"
+    ],
+    [
+      4,
+      "held"
+    ],
+    [
+      4,
+      "busy"
+    ],
+    [
+      5,
+      "frames"
+    ],
+    [
+      5,
+      "tool"
+    ],
+    [
+      5,
+      "held"
+    ],
+    [
+      5,
+      "busy"
+    ]
+  ]
+}

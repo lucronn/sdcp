@@ -1,0 +1,388 @@
+{
+  "player": "e8a896e410120ed95e0b1fab58d6051d9ec9f4524636dafa2ffd37e24ab97b3f",
+  "held": "135fc03bf15f5e22f4e49809ddb31f27232cfec8b7c48b2158d897810db6f76b",
+  "camera": {
+    "once": "9f192985a8848635e949eb8ea2d48779cc3ef4107dbe72ab630ed145e522fb4d",
+    "r389": "979c65c4f8aacab437a65ab9742ce8882e7a8279eb76051a85c3988ada4b06ea"
+  },
+  "layouts": [
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "id": 11,
+      "phrase": "a single attempt",
+      "replacement": "a single run",
+      "original": {
+        "failures": [
+          {
+            "form": 0,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 1,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 2,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 3,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 4,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": null,
+        "maximize": true
+      },
+      "changed": {
+        "failures": [
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": "lost that one",
+        "maximize": true
+      }
+    },
+    {
+      "id": 17,
+      "phrase": "Lose early?",
+      "replacement": "If you lose early,",
+      "original": {
+        "failures": [
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": "lose early",
+        "maximize": true
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    },
+    {
+      "id": 18,
+      "phrase": "Lost already?",
+      "replacement": "After a loss,",
+      "original": {
+        "failures": [
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": "lost already",
+        "maximize": true
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    },
+    {
+      "id": 21,
+      "phrase": "Lose a run along the way?",
+      "replacement": "If you lose a run,",
+      "original": {
+        "failures": [
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": "lose a run along the way",
+        "maximize": true
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    },
+    {
+      "id": 22,
+      "phrase": "a loss needn't be the end",
+      "replacement": "you can continue after a loss",
+      "original": {
+        "failures": [
+          {
+            "form": 0,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 1,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 2,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 3,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 4,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": null,
+        "maximize": false
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    },
+    {
+      "id": 43,
+      "phrase": "the minute isn't over",
+      "replacement": "time remains",
+      "original": {
+        "failures": [
+          {
+            "form": 0,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 1,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 2,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 3,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 4,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          },
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": null,
+        "maximize": false
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    },
+    {
+      "id": 45,
+      "phrase": "a personal best",
+      "replacement": "your best score",
+      "original": {
+        "failures": [
+          {
+            "form": 5,
+            "action": [
+              "skip",
+              {}
+            ],
+            "policy": null
+          }
+        ],
+        "residual": "go for a personal best on a single run",
+        "maximize": true
+      },
+      "changed": {
+        "failures": [],
+        "residual": "",
+        "maximize": true
+      }
+    }
+  ],
+  "post_trial": true
+}

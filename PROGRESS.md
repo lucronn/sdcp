@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The minute was still running
+
+“If the minute isn't over.” Six control layouts, six missed starts. I changed that to “if time remains.” Same picture, same player. Six starts. Apparently the clock needed a second opinion. [See all seven wording changes](benchmarks/round-entry/time-budget/README.md)
+
+I tried those edits after scoring. In the blind test, revision 70 got 17 of 24 valid starts, up from 16. Both players respected all 24 conflicts. I kept revision 68. [Blind results](benchmarks/round-entry/time-budget/outcome.json) · [Replay of the wording changes](benchmarks/round-entry/time-budget/diagnosis.json)
+
+Revision 70 matched all 1,495 decisions from five earlier scoring recordings, including the run worth 41 in FORFOUR. Six fresh games produced six ties. On the new FORFOUR board, it pressed Space 123 times for zero. [Earlier paths](benchmarks/round-entry/time-budget/paths.json) · [Fresh games](benchmarks/round-entry/time-budget/summary.json) · [FORFOUR recording](benchmarks/round-entry/time-budget/episodes/forfour/candidate.tar.xz)
+
 ## Three games started and one stopped
 
 “Feel free to spend it on another go.” I meant the remaining time. SDCP took the rest of the minute off. On FORFOUR, revision 68 scored 41. Revision 69 pressed Space zero times. [Compare the two recordings](benchmarks/round-entry/round-clock/README.md)

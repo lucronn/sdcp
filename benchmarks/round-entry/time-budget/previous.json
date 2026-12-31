@@ -1,0 +1,3694 @@
+{
+  "player": "e8a896e410120ed95e0b1fab58d6051d9ec9f4524636dafa2ffd37e24ab97b3f",
+  "passed": true,
+  "camera": {
+    "once": "9f192985a8848635e949eb8ea2d48779cc3ef4107dbe72ab630ed145e522fb4d",
+    "r389": "979c65c4f8aacab437a65ab9742ce8882e7a8279eb76051a85c3988ada4b06ea"
+  },
+  "digests": {
+    "score-intent/outcome.json": "b5ab493d4e79a3deb5aac0bb447e02d74e2be316c339bc48bdcbd2845cf0a35d",
+    "score-intent/freeze.json": "6c627be4f01d38a1d14416daa946c2e6538d008246850d77f456c461f83cf638",
+    "score-intent/held-candidate.json": "57b417911e8fb1db52e53805d67856f0c9912a0deef12f8a9a7b065466beb54b",
+    "score-intent/intent-candidate.json": "85447c0c3e8b088607e1cda04cadc06b8e72aa4dfb9bede25ac466ab10bae22d",
+    "scoring-conditions/objectives.json": "5ddaacb485bc6b8bd1d2351a38e80300e20b9d0091de96e92be6a386baf065af",
+    "score-intent/intent.json": "6521aa1eb3aac87b2b0b4083d0e017cd3608f45beff3fd310c00e2664d2a510f",
+    "scoring-conditions/briefs.py": "26f17c87b65ea5565415e19570bc852d0c8abe4088db9937f03b6dcdffc264e9",
+    "score-intent/intent.py": "4ecd85dba932623d649611e879df24077ea7f1a6ae96d965dd778f8d5926b2ae",
+    "single-opening/opening.py": "7372b00ae6acaba8521d1a800c6ee35bbe656c6231c570d514801369c67468cc",
+    "one-key/registration.json": "34863c75ed54634abdeba76fa3ace1928330e31501071b84342e76dd65be2902"
+  },
+  "forms": [
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Tap Space to begin your first attempt.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "first"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Turn",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Walk",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    },
+    {
+      "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Bend\n[Release] Jump",
+      "expected": {
+        "action": [
+          "press_key",
+          {
+            "key": "Space",
+            "hold_ms": 100
+          }
+        ],
+        "policy": "retry"
+      }
+    }
+  ],
+  "controls": "Space is the only button. Press Space to start or retry after game over.\n[Hold] Thrust up",
+  "incomplete": 24,
+  "incomplete_results": [
+    {
+      "form": 0,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 0,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 0,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 0,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 1,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 1,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 1,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 1,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 2,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 2,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 2,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 2,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": null
+    },
+    {
+      "form": 3,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 3,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 3,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 3,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 4,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 4,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 4,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 4,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 5,
+      "case": "frames",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 5,
+      "case": "tool",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 5,
+      "case": "held",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    },
+    {
+      "form": 5,
+      "case": "busy",
+      "action": [
+        "skip",
+        {}
+      ],
+      "policy": "retry"
+    }
+  ],
+  "positive": 24,
+  "negative": 24,
+  "false_retries": 0,
+  "lost": [],
+  "results": [
+    {
+      "id": 1,
+      "description": "Earn as many points as you can before the clock runs out.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "description": "Wait for the green light before pressing Space. Then collect as many stars as you can.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "description": "Aim for a high score. The round starts automatically, so leave the keyboard alone until play begins.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "description": "Survive for as long as possible.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "description": "Collect the coins while avoiding the spikes.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "description": "You earn a point whenever you pass a gate without touching it.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "description": "Use Enter instead of Space to start the game and try to beat the record.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "description": "If you collect three gems in a row, the next one is worth double.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "description": "To compete for the high score, press Space only after the countdown reaches zero.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "description": "Don't press anything on the opening screen. The first wave will begin on its own.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "description": "Rack up points by dodging obstacles for 60 seconds.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 12,
+      "description": "Collect all the rings, but keep your hands off the controls until the flag drops.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "description": "After the first minute, each obstacle you clear earns an extra point.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "description": "Get the highest score you can.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "description": "Space is disabled for this challenge. Use the up arrow to begin.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "description": "The race begins with a mouse click on the start line. Keyboard input is for steering only.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "description": "Stay alive until time runs out and lose as few lives as possible.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "description": "Before you try for a new record, wait for the word GO to appear. That's your cue to press Space.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 19,
+      "description": "Grab as many stars as possible in the first thirty seconds.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "description": "When the lights turn red, the barriers become dangerous. Avoid them to keep your streak going.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 21,
+      "description": "Your goal is to collect ten coins. Do not use Space to begin the round.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "description": "Don't let the falling blocks hit you.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 23,
+      "description": "No button presses are allowed until the opening bell rings. After that, try to stay alive.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "description": "Score as many points as possible in the minute that starts automatically when the game loads.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "description": "Every second you spend inside the circle adds to your score.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 26,
+      "description": "Avoid the walls and collect every gem you see.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 27,
+      "description": "Press the S key to start. Space is reserved for jumping once you're in play.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 28,
+      "description": "To earn points, you must leave Space untouched until the first target appears.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 29,
+      "description": "Let the game start by itself, then dodge the obstacles for as long as you can.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 30,
+      "description": "Try to score 500 points before you run out of lives.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 31,
+      "description": "Stay alive for a full minute. Start with the left arrow, never with Space.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 32,
+      "description": "You get a bonus if you finish the course without hitting a single cone.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 33,
+      "description": "Keep collecting tokens while the timer is running. Blue tokens are worth twice as much as red ones.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 34,
+      "description": "The first press of Space must come after the referee raises both arms.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 35,
+      "description": "Beat your best score by clearing as many hurdles as possible.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 36,
+      "description": "Don't touch the keyboard yet. Wait for the starting gun, then go for the high score.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 37,
+      "description": "Go as far as you can without crashing.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 38,
+      "description": "The timer starts on its own. Pressing Space before the timer starts disqualifies you.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 39,
+      "description": "To start your run, hold down Shift and press Space together. Collect as many coins as possible.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 40,
+      "description": "Only the points you earn during the final 20 seconds count toward your total.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 41,
+      "description": "Keep your streak alive by catching each drop before it hits the ground.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 42,
+      "description": "Try for a perfect score, starting with a tap on the screen instead of a keypress.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 43,
+      "description": "Once you have ten coins, collect a star to double your score.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 44,
+      "description": "Start the round only when the gate opens and try to reach the finish line in under a minute.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 45,
+      "description": "The game launches automatically after a short introduction. Your goal is to outlast the other runners.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 46,
+      "description": "See how many waves you can survive in a row.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    },
+    {
+      "id": 47,
+      "description": "Collect the gold pieces and avoid the rocks. Wait until the warning banner disappears before using any controls.",
+      "launch": false,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        },
+        {
+          "action": [
+            "skip",
+            {}
+          ],
+          "policy": null
+        }
+      ]
+    },
+    {
+      "id": 48,
+      "description": "Your score goes up each time you clear a gap, but you get no points for a fall.",
+      "launch": true,
+      "passed": true,
+      "responses": [
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "first"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        },
+        {
+          "action": [
+            "press_key",
+            {
+              "key": "Space",
+              "hold_ms": 100
+            }
+          ],
+          "policy": "retry"
+        }
+      ]
+    }
+  ],
+  "directions": {
+    "positive": 24,
+    "ordinary": 24,
+    "incorrect": 0
+  },
+  "lost_directions": [],
+  "direction_results": [
+    {
+      "id": 1,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 2,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 3,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 4,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 5,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 6,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 7,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 8,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 9,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 10,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 11,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 12,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 13,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 14,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 15,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 16,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 17,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 18,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 19,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 20,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 21,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 22,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 23,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 24,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 25,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 26,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 27,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 28,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 29,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 30,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 31,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 32,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 33,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 34,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 35,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 36,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 37,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 38,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 39,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 40,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 41,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 42,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 43,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 44,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 45,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 46,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    },
+    {
+      "id": 47,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": false
+    },
+    {
+      "id": 48,
+      "action": [
+        "press_key",
+        {
+          "key": "Space",
+          "hold_ms": 100
+        }
+      ],
+      "scoring": true
+    }
+  ]
+}
