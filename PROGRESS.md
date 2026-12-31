@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A full opening-menu episode reproduced the organizer’s zero
+
+The local timing comparison regraded Lazer Car’s full 120-second opening menu. The released organizer recorded **0.0** with an empty raw counter, 597 decisions and 596 acknowledged follow-ups. The verifier reproduced all 16 earlier episode grades and rejected seven cases with lost readings, conflicting game states, recorded points, a wall-clock cutoff, an input timeout or an incomplete game clock. The fitted and baseline players use the same scoring rule across both registered seeds. [Verification](benchmarks/ranked-vision/dec31/menu-zero-grading/validation.json) · [Organizer result](benchmarks/ranked-vision/dec31/menu-zero-grading/gateway.json) · [Evaluator revision](benchmarks/ranked-vision/dec31/menu-zero-grading/revision.json)
+
 ## Six Open Jam games tested the fitted tile reader against the SDCP optical player
 
 The parent reached **3** and the fitted tile player reached **2** on Glitched 15. Two fresh agents played the same six public game openings on a single offline Kaggle GPU. The change in the mean capped practice score was **8876192530802053/300000000000000000**. [Scores, cameras and delivered controls](benchmarks/ranked-vision/dec31/tile-gpu-19b53f2db834/comparison.json) · [Hosted practice receipt](benchmarks/ranked-vision/dec31/tile-gpu-19b53f2db834/gpu-save.json)
