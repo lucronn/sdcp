@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Thirty-five taps scored on two held-out one-button games
+
+A class-balanced visual head recovered **2 of 597** accepted taps on two games held out of its fit. The sparse parent recovered **26 of 597**. On two new CATAPULT seeds and two INTOW seeds, the fitted head, the sparse parent and the frequency-matched clock control each scored zero. [Fitted decisions, original camera identities and delivered inputs](benchmarks/ranked-vision/dec31/tap-rate-and-unseen-games/measurements.json)
+
+A separate 24-second test sent **35** additional taps on the second seed of each game. CATAPULT scored **10** and INTOW scored **3**. The sparse parent scored zero on both, with two and zero post-opening taps respectively. Both high-rate runs matched the opening pictures and missed zero slots. [CATAPULT score](benchmarks/ranked-vision/dec31/tap-rate-and-unseen-games/catapult-2.jpg) · [INTOW score](benchmarks/ranked-vision/dec31/tap-rate-and-unseen-games/intow-2.jpg) · [Activity intervention and independent seeds](benchmarks/ranked-vision/dec31/tap-rate-and-unseen-games/rate-registration.json)
+
 ## The fitted stock reader added one card on each of two shuffles
 
 A fitted model for the stock and waste piles added one foundation card on each of two fresh 48-second Klondike shuffles. The scores rose from **8 to 9** and **6 to 7**. On the second board the player recycled the stock twice. Both players reached **360** on the 2048 control with identical action traces and final photographs. All six Mac organizer episodes used controlled model replies. [Stock after the two recycle actions](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/recycles.jpg) · [Scores, matched inputs and timings](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/comparison.json)

@@ -1,0 +1,89 @@
+{
+  "registered_utc": "2027-01-01T02:25:15.988976+00:00",
+  "sources": {
+    "/Users/dull/Projects/sdcp/experiments/kaggle_ranked_vision/tap_recall/tap_rate_probe.py": "a221eb19514df1dd1d1cb54ab21253a58a9f9f481e5fdab1bbdc56a275f160c9",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/tap-recall/live-plan.json": "33d191946185974a3c2f60c1d0acc766c90d2bd5612c6a5489669f68a9c16c9f",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/tap-recall/fit.json": "53e36574677ce9959f0fffcf32992d687e103bfffad300045589fc9506b4bf2b",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/tap-recall/live/episodes/catapult-1/visual/complete.json": "a6dada3b042ab5bd202c5f44e32b999e810bc18d60d1d1edcb8f63be6719f8a4"
+  },
+  "cases": {
+    "catapult-2": {
+      "game": "catapult",
+      "date": "2026-12-29",
+      "salt": "sdcp-tap-recall-20270101-catapult-2",
+      "seed": 360719274,
+      "seconds": 24,
+      "source": "b1bc7390b54eb0ced2aa32e4b785dcc7dafac1874550f4488cae0125d8c8de69",
+      "group": "tap",
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "catapult",
+        "genre": "Action",
+        "entry": "catapult/index.html",
+        "published": false,
+        "description": "Get the highest score you can. You can play again after game over.",
+        "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Throw"
+      },
+      "view_size": [
+        200,
+        100
+      ],
+      "order": [
+        "sparse",
+        "visual",
+        "cadence"
+      ],
+      "historical_seed": 3939158800,
+      "historical_points": {
+        "compact": 0,
+        "action-only": 8,
+        "distilled": 8
+      }
+    },
+    "intow-2": {
+      "game": "intow",
+      "date": "2026-12-29",
+      "salt": "sdcp-tap-recall-20270101-intow-2",
+      "seed": 1408607729,
+      "seconds": 24,
+      "source": "7916ebaeb652b59fe39752c5e41c7743cdfff0352bacee91c9e365cdab9c119b",
+      "group": "tap",
+      "viewport": [
+        640,
+        400
+      ],
+      "registry": {
+        "title": "intow",
+        "genre": "Action",
+        "entry": "intow/index.html",
+        "published": false,
+        "description": "Get the highest score you can. You can play again after game over.",
+        "controls": "Space is the only button. Press Space to start or retry after game over.\n[Tap] Multiple jumps"
+      },
+      "view_size": [
+        200,
+        100
+      ],
+      "order": [
+        "visual",
+        "sparse",
+        "cadence"
+      ],
+      "historical_seed": 1472198116,
+      "historical_points": {
+        "distilled": 1,
+        "compact": 0,
+        "action-only": 1
+      }
+    }
+  },
+  "quotas": {
+    "catapult-2": 35,
+    "intow-2": 35
+  },
+  "oof_free_rate": 0.420431654676259,
+  "rule": "Run the unchanged camera-free mode on both originally registered second seeds. Use the chosen head's out-of-fold tap prevalence among eligible decisions to set the quota. For E eligible decision slots and rate r, select round(E*r/(1+r)) since each tap occupies one following slot. Compare to the exact sparse player already registered on those seeds. Retain opening or count mismatches. This diagnostic does not change the primary selection."
+}
