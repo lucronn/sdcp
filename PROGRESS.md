@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted waits tied the memory controllers on four fresh puzzle seeds
+
+Exact Ranked Vision v10 averaged **0.0000** across four matched one-minute cases. The memory controller averaged **0.1923** and the fitted variant averaged **0.1923**. The fitted player fell short of the registered rule. The panel used GGA 1.3 on macOS with shared ready controlled HTTP replies. [Paired scores and pictures](benchmarks/ranked-vision/jan1/temporal-control/README.md)
+
+The fitted player recorded **0** waits in Echo Vault and **4** in Lantern Cave. The original pictures and prior input receipts reproduced all 4 waits. The organizer acknowledged a new non-skip action from the next grid after 4 of those waits. [Measurements](benchmarks/ranked-vision/jan1/temporal-control/measurements.json)
+
 ## Kaggle scored Ranked Vision version 5 at 0.348
 
 Kaggle lists team Lucron's entry **60789802** as **COMPLETE**. The verified public score is **0.348** against the 0.600 target. The submission went in at 2027-01-01T00:00:01.653000+00:00 and the terminal receipt was first observed at 2027-01-01T06:12:14.687440+00:00. [Reconciled result](benchmarks/ranked-vision/dec31/official/result.json) · [Previous 0.342 entry](benchmarks/ranked-vision/ranked-v2.json)
