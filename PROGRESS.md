@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three fitted puzzle readers matched their standalone scores in one player
+
+One notebook combined fitted sliding-tile, minefield and memory-sequence readers. On four matched Mac organizer openings it revealed **80 safe cells** on Fair Mines, solved **5 rounds** on Echo Vault and placed **15 tiles** on Glitched 15. Cold v5 scored 0, 0 and 5. Both reached wave 1 on Tower Guard. The raw sliding-tile scores both capped at the community reference. The combined player matched each standalone. The first standalone Tower Guard opening differed at frame four. Its full three-title session was repeated once under the recorded rule, and the second opening matched. [Per-game scores and inputs](benchmarks/ranked-vision/dec31/three-puzzle-readers/compared-games.json) · [Original openings and repeat rule](benchmarks/ranked-vision/dec31/three-puzzle-readers/opening-repeat.json) · [Source and transport identities](benchmarks/ranked-vision/dec31/three-puzzle-readers/sources.json)
+
 ## Two local judges forecast a three-player moving-target trial on Kaggle CPU
 
 A moving-target pointer learned from 22 confirmed clicks in Sciara of Colors. The held-out game was Moth Watch. The Mac and x86 Linux judges committed their scores before a numbered Kaggle CPU save played the same three notebooks. Across two 48-second seeds, Kaggle recorded fitted **28 and 23**, constant **28 and 23**, v5 **0 and 0**. The Mac predicted **6/6** pairwise results including ties. Linux predicted **6/6**. Flash-Next was cold for all participants. [Three-host scores, delivered clicks and model ordering](benchmarks/ranked-vision/dec31/moving-target-forecast/three-host-results.json) · [Forecasts](benchmarks/ranked-vision/dec31/moving-target-forecast/pre-run-forecasts.json) · [Training examples and weights](benchmarks/ranked-vision/dec31/moving-target-forecast/training.json) · [Numbered Kaggle run](benchmarks/ranked-vision/dec31/moving-target-forecast/kaggle.json)
