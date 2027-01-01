@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ubuntu predicted the Kaggle CPU game clock on sixteen held-out games
+
+A twelve-second Ubuntu run on each of sixteen games estimated how much of a ten-minute game Kaggle CPU would finish. The rendering slowdown factor came from six separate practice titles. On these sixteen held-out games, calibration reduced the mean absolute error from **68.9 to 19.7 game seconds**. It classified **15/16** games correctly as reaching ten minutes or stopping early. The target was the completed `lucron/sdcp-judge-ten-minute-cpu/1` practice run with matching seeds. [Per-game predictions and actual clocks](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/comparison.json) · [Six-title calibration](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/pack.json)
+
+All eleven games that reached ten minutes were predicted to finish. Among the five games that Kaggle stopped early, the mean absolute error was **63.1 seconds**. Sunset Racer was the one missed early stop. Ubuntu projected 600 seconds and Kaggle reached 478.4. [Ubuntu projections](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/ubuntu-sixteen-projected.json) · [Original short run](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/judge.json)
+
+The Ubuntu organizer audit checked 928 acknowledged inputs and 944 opening frames. An independent Linux run reproduced the projection fingerprint and passed all four clock regression tests. This retrospective CPU comparison measures elapsed game time. The ranked leaderboard score comes from Kaggle's separate evaluation. [Organizer audit](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/audit.json) · [Organizer output](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/submission.parquet)
+
 ## Two Mac practice games completed after storage recovery
 
 On a separate two-game Mac run with the original R50 notebook, organizer, seeds and **600-second** clocks, PuttLab scored **0** and Canvas Cruiser stayed at its menu with a normalized **0** and no raw counter. The organizer and decision journals verified **5,994** acknowledged follow-ups. [Two-title registration](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/registration.json) · [Verified scores and inputs](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/verification.json)
