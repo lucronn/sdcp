@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted Linux relay delay was tested against fresh Kaggle CPU gameplay
+
+Two new Falling Blocks seeds compared plain x86 Linux with Linux using a relay delay fitted from an earlier Kaggle CPU run. Each host played both v5 and the fitted placement model. Across four fresh scores, mean absolute error relative to Kaggle CPU was **52.5 points on plain Linux** and **50.0 with the fitted delay**. Plain Linux agreed on 450/1,264 input programs at their effective grid frames. The calibrated run agreed on 793/1,257. The study used 64-second games, the released organizer and cold models. [Prospective results by seed and player](benchmarks/ranked-vision/dec31/fitted-linux-relay/comparison.json) · [Pre-run timing profile](benchmarks/ranked-vision/dec31/fitted-linux-relay/profile.json) · [Frozen comparison](benchmarks/ranked-vision/dec31/fitted-linux-relay/registration.json)
+
 ## A fitted menu reader reached play on a held-out game
 
 A five-weight camera model learned from paired clicks on three training titles. On I’ve Lost My Parents it selected the visible start button and entered play at **0.55 seconds**. Text matching reached play at the same time. The earlier fitted reader abstained. On Rainbow Dash the new model abstained and the text reader clicked the title. All six 16-second Mac episodes scored **zero**. The text arm’s Rainbow Dash opening differed slightly from the other two original JPEGs. Each reader reproduced its own decision on all three pictures. The frozen selection rule retained v5. Flash-Next used a controlled local response in these games. [Training pairs and coefficients](benchmarks/ranked-vision/dec31/paired-opening-preferences/training.json) · [Scored games, actions and selection](benchmarks/ranked-vision/dec31/paired-opening-preferences/episodes.json) · [Opening camera comparisons](benchmarks/ranked-vision/dec31/paired-opening-preferences/opening-cameras.json)

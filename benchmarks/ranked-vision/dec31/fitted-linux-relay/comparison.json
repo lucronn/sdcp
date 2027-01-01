@@ -1,0 +1,163 @@
+{
+  "registration": "1a9225a4889a7b31be1b60f4f04cb8b2d81c4e39b28d7a20a625e141d8228730",
+  "kernel": "lucron/sdcp-block-relay-holdout/1",
+  "archives": {
+    "plain": "c491ec9ae65ec7d81a8dcee138d73c9aaba4f0b98b12937fe3bdbffac6d9fde3",
+    "calibrated": "38c73feb8ed8ea41abb3ace9362ba2523cfdce147987877a52b21278de483717",
+    "kaggle": "ee4820427526d8c8b8196fdb82d47486d37cd2c20491f32760833a966d5c3d88"
+  },
+  "results": {
+    "plain": {
+      "episodes": [
+        {
+          "condition": "first",
+          "arm": "v5",
+          "local": 470,
+          "kaggle": 570,
+          "absolute_error": 100,
+          "local_misses": 3,
+          "kaggle_misses": 7,
+          "same_effective_inputs": 115,
+          "union_frames": 315,
+          "first_received_at": 12,
+          "kaggle_first_received_at": 25,
+          "median_receipt_offset": 1,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "first",
+          "arm": "fitted",
+          "local": 480,
+          "kaggle": 570,
+          "absolute_error": 90,
+          "local_misses": 3,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 114,
+          "union_frames": 316,
+          "first_received_at": 13,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 1,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "second",
+          "arm": "v5",
+          "local": 560,
+          "kaggle": 570,
+          "absolute_error": 10,
+          "local_misses": 1,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 89,
+          "union_frames": 317,
+          "first_received_at": 11,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 1,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "second",
+          "arm": "fitted",
+          "local": 560,
+          "kaggle": 570,
+          "absolute_error": 10,
+          "local_misses": 2,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 132,
+          "union_frames": 316,
+          "first_received_at": 12,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 1.0,
+          "kaggle_median_offset": 2
+        }
+      ],
+      "mean_absolute_error": 52.5,
+      "same_effective_inputs": 450,
+      "union_frames": 1264,
+      "raw_gains": [
+        10,
+        0
+      ],
+      "kaggle_gains": [
+        0,
+        0
+      ],
+      "matching_orders": 1
+    },
+    "calibrated": {
+      "episodes": [
+        {
+          "condition": "first",
+          "arm": "v5",
+          "local": 470,
+          "kaggle": 570,
+          "absolute_error": 100,
+          "local_misses": 6,
+          "kaggle_misses": 7,
+          "same_effective_inputs": 93,
+          "union_frames": 315,
+          "first_received_at": 19,
+          "kaggle_first_received_at": 25,
+          "median_receipt_offset": 2.0,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "first",
+          "arm": "fitted",
+          "local": 480,
+          "kaggle": 570,
+          "absolute_error": 90,
+          "local_misses": 6,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 99,
+          "union_frames": 314,
+          "first_received_at": 19,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 2.0,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "second",
+          "arm": "v5",
+          "local": 570,
+          "kaggle": 570,
+          "absolute_error": 0,
+          "local_misses": 6,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 310,
+          "union_frames": 314,
+          "first_received_at": 19,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 2.0,
+          "kaggle_median_offset": 2
+        },
+        {
+          "condition": "second",
+          "arm": "fitted",
+          "local": 560,
+          "kaggle": 570,
+          "absolute_error": 10,
+          "local_misses": 7,
+          "kaggle_misses": 5,
+          "same_effective_inputs": 291,
+          "union_frames": 314,
+          "first_received_at": 19,
+          "kaggle_first_received_at": 19,
+          "median_receipt_offset": 2,
+          "kaggle_median_offset": 2
+        }
+      ],
+      "mean_absolute_error": 50,
+      "same_effective_inputs": 793,
+      "union_frames": 1257,
+      "raw_gains": [
+        10,
+        -10
+      ],
+      "kaggle_gains": [
+        0,
+        0
+      ],
+      "matching_orders": 0
+    }
+  }
+}
