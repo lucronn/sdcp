@@ -1,0 +1,1129 @@
+{
+  "scope": "Four published games and twelve community substitutes, 30 game seconds per episode. The references were established on longer runs. Official scoring uses the hidden ranked rerun.",
+  "arms": {
+    "pointer_head": {
+      "participant_version": 4,
+      "participant_sha256": "16f0454af29c270efe88b0aa6f1bca0ad70dddc271ca02cc80bfdd050ac624fe",
+      "kernel": "lucron/sdcp-owned-gameplay-check-16f0454af2/1",
+      "archived_evidence": "30b89b3a1599e38aaa2c05b609d9ff2029c8ae9f7b7db5b85fb2bb977a6d27ab",
+      "authenticated_report": "03b83cb07f8cd1c01a9dcb11e68f7a9ef62bff1f6635741275d5b61b577b77b2",
+      "matched_audit": "d3dbff0b3261ce74f7095a5bc90a8369034fab43e7bf360b3dbf8d4f531d1654",
+      "conditions": {
+        "registration_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+        "requested_game_seconds": 30,
+        "default_game_seconds": 600,
+        "practice_date": "2026-12-31",
+        "seed_salt": "sdcp-local-judge-20261231",
+        "judge_sha256": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+        "practice_runner_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+        "camera_source_sha256": "9b378059c9505e3a262e2e4448307b74a633f4289efc7159d44f336282133b0a",
+        "organizer_commit": "5069720c6bd5b522081fedc2257be4952b14ae92",
+        "dataset": "abishek9324/gga-game-gym/3",
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+      },
+      "cpu_environment": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "playwright": "1.60.0",
+        "pillow": "13.0.0",
+        "grpcio": "1.85.1",
+        "polars": "1.35.2"
+      },
+      "clocks": {
+        "completed_games": 16
+      },
+      "scenarios": {
+        "highest_single_balance": {
+          "components": {
+            "published": {
+              "members": 4,
+              "measured": 2,
+              "missing": [
+                "cavebots",
+                "asteroid_capitalist"
+              ],
+              "lower_bounds": [],
+              "weighted_observation": null,
+              "practice_bounds": [
+                0.0010403329065300896,
+                0.12604033290653008
+              ]
+            },
+            "substitute": {
+              "members": 12,
+              "measured": 12,
+              "missing": [],
+              "lower_bounds": [],
+              "weighted_observation": 0.017653717273889282,
+              "practice_bounds": [
+                0.017653717273889282,
+                0.017653717273889282
+              ]
+            }
+          },
+          "practice_observation": null,
+          "practice_bounds": [
+            0.01869405018041937,
+            0.14369405018041936
+          ]
+        },
+        "sum_across_lives": {
+          "components": {
+            "published": {
+              "members": 4,
+              "measured": 2,
+              "missing": [
+                "cavebots",
+                "asteroid_capitalist"
+              ],
+              "lower_bounds": [],
+              "weighted_observation": null,
+              "practice_bounds": [
+                0.0010403329065300896,
+                0.12604033290653008
+              ]
+            },
+            "substitute": {
+              "members": 12,
+              "measured": 12,
+              "missing": [],
+              "lower_bounds": [],
+              "weighted_observation": 0.017653717273889282,
+              "practice_bounds": [
+                0.017653717273889282,
+                0.017653717273889282
+              ]
+            }
+          },
+          "practice_observation": null,
+          "practice_bounds": [
+            0.01869405018041937,
+            0.14369405018041936
+          ]
+        }
+      },
+      "totals": {
+        "steps": 2384,
+        "confirmed_input_receipts": 2368,
+        "missed_slots": 0,
+        "refused": 0,
+        "dropped": 0,
+        "agent_errors": 0
+      },
+      "games": {
+        "ledge_runner": {
+          "group": "substitute",
+          "seed": 2416036283,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "distance",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 197,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "off_line": {
+          "group": "published",
+          "seed": 788662190,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 781
+          },
+          "readings": {
+            "observed": {
+              "value": 13,
+              "normalized": 0.016645326504481434,
+              "evidence": "corroborated_racing_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "echo_vault": {
+          "group": "substitute",
+          "seed": 3042839591,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "rounds_solved",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 32,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "fair_mines": {
+          "group": "substitute",
+          "seed": 929926709,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "cells_revealed",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 80,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "lantern_cave": {
+          "group": "substitute",
+          "seed": 3904021224,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "finds",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "vector_rocks": {
+          "group": "substitute",
+          "seed": 1860685481,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 4940,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": null,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "menu"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "blarglike": {
+          "group": "published",
+          "seed": 457432931,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 902,
+            "floor": 1
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.0,
+              "evidence": "attempt_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "paddle_duel": {
+          "group": "substitute",
+          "seed": 4192222311,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "points",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 6,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "orchard_keeper": {
+          "group": "substitute",
+          "seed": 3748755271,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "coins_earned",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26103,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 15,
+              "normalized": 0.0005746465923457074,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "falling_blocks": {
+          "group": "substitute",
+          "seed": 3746401150,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10790,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 30,
+              "normalized": 0.0027803521779425394,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "sunset_racer": {
+          "group": "substitute",
+          "seed": 845600978,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 12566,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "ember_courier": {
+          "group": "substitute",
+          "seed": 4157626433,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "lamps_lit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 39,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "cavebots": {
+          "group": "published",
+          "seed": 4125543128,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "survival_seconds",
+            "direction": "maximize",
+            "reference": 600,
+            "provisional": false,
+            "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+          },
+          "readings": {
+            "observed": {
+              "value": null,
+              "normalized": null,
+              "evidence": null,
+              "lower_bound": false,
+              "unavailable": "missing_observation"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "asteroid_capitalist": {
+          "group": "published",
+          "seed": 1921684990,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "dollars",
+            "direction": "maximize",
+            "reference": 5760
+          },
+          "readings": {
+            "highest_single_balance": {
+              "value": null,
+              "normalized": null,
+              "evidence": null,
+              "lower_bound": false,
+              "unavailable": "missing_observation"
+            },
+            "sum_across_lives": {
+              "value": null,
+              "normalized": null,
+              "evidence": null,
+              "lower_bound": false,
+              "unavailable": "missing_observation"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "tower_guard": {
+          "group": "substitute",
+          "seed": 4120118929,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "wave",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.1,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "moth_watch": {
+          "group": "substitute",
+          "seed": 20293162,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "moths_hit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 67,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 12,
+              "normalized": 0.1791044776119403,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        }
+      }
+    },
+    "follow_up": {
+      "participant_version": 5,
+      "participant_sha256": "69fb0afe03150a5aba95177d367e99fc5fe0b6d867d95ed99eb86765f02fb982",
+      "kernel": "lucron/sdcp-owned-gameplay-check-69fb0afe03/1",
+      "archived_evidence": "5effbaa0ed3d7fb29305263ee91df97a44a3b80386ae17c0bc9614900c5efa1c",
+      "authenticated_report": "4a87c8e8a31210bd52138a09051a23a2730b3174f2cd78a8abd8274decc48d4a",
+      "matched_audit": "87f06b6def61138cf19f4a2dcec592283d864244eadd0b0c10e910140a56f193",
+      "conditions": {
+        "registration_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+        "requested_game_seconds": 30,
+        "default_game_seconds": 600,
+        "practice_date": "2026-12-31",
+        "seed_salt": "sdcp-local-judge-20261231",
+        "judge_sha256": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+        "practice_runner_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+        "camera_source_sha256": "9b378059c9505e3a262e2e4448307b74a633f4289efc7159d44f336282133b0a",
+        "organizer_commit": "5069720c6bd5b522081fedc2257be4952b14ae92",
+        "dataset": "abishek9324/gga-game-gym/3",
+        "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66"
+      },
+      "cpu_environment": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "playwright": "1.60.0",
+        "pillow": "13.0.0",
+        "grpcio": "1.85.1",
+        "polars": "1.35.2"
+      },
+      "clocks": {
+        "completed_games": 16
+      },
+      "scenarios": {
+        "highest_single_balance": {
+          "components": {
+            "published": {
+              "members": 4,
+              "measured": 3,
+              "missing": [
+                "asteroid_capitalist"
+              ],
+              "lower_bounds": [
+                "cavebots"
+              ],
+              "weighted_observation": null,
+              "practice_bounds": [
+                0.016465135510029875,
+                0.13844430217669654
+              ]
+            },
+            "substitute": {
+              "members": 12,
+              "measured": 12,
+              "missing": [],
+              "lower_bounds": [],
+              "weighted_observation": 0.017653717273889282,
+              "practice_bounds": [
+                0.017653717273889282,
+                0.017653717273889282
+              ]
+            }
+          },
+          "practice_observation": null,
+          "practice_bounds": [
+            0.03411885278391916,
+            0.15609801945058582
+          ]
+        },
+        "sum_across_lives": {
+          "components": {
+            "published": {
+              "members": 4,
+              "measured": 3,
+              "missing": [
+                "asteroid_capitalist"
+              ],
+              "lower_bounds": [
+                "cavebots"
+              ],
+              "weighted_observation": null,
+              "practice_bounds": [
+                0.016465135510029875,
+                0.13844430217669654
+              ]
+            },
+            "substitute": {
+              "members": 12,
+              "measured": 12,
+              "missing": [],
+              "lower_bounds": [],
+              "weighted_observation": 0.017653717273889282,
+              "practice_bounds": [
+                0.017653717273889282,
+                0.017653717273889282
+              ]
+            }
+          },
+          "practice_observation": null,
+          "practice_bounds": [
+            0.03411885278391916,
+            0.15609801945058582
+          ]
+        }
+      },
+      "totals": {
+        "steps": 2384,
+        "confirmed_input_receipts": 2368,
+        "missed_slots": 0,
+        "refused": 0,
+        "dropped": 0,
+        "agent_errors": 0
+      },
+      "games": {
+        "ledge_runner": {
+          "group": "substitute",
+          "seed": 2416036283,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "distance",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 197,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "off_line": {
+          "group": "published",
+          "seed": 788662190,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 781
+          },
+          "readings": {
+            "observed": {
+              "value": 168,
+              "normalized": 0.21510883482714468,
+              "evidence": "corroborated_racing_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "echo_vault": {
+          "group": "substitute",
+          "seed": 3042839591,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "rounds_solved",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 32,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "fair_mines": {
+          "group": "substitute",
+          "seed": 929926709,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "cells_revealed",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 80,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "lantern_cave": {
+          "group": "substitute",
+          "seed": 3904021224,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "finds",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "vector_rocks": {
+          "group": "substitute",
+          "seed": 1860685481,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 4940,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": null,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "menu"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "blarglike": {
+          "group": "published",
+          "seed": 457432931,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 902,
+            "floor": 1
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.0,
+              "evidence": "attempt_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "paddle_duel": {
+          "group": "substitute",
+          "seed": 4192222311,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "points",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 6,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "orchard_keeper": {
+          "group": "substitute",
+          "seed": 3748755271,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "coins_earned",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26103,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 15,
+              "normalized": 0.0005746465923457074,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "falling_blocks": {
+          "group": "substitute",
+          "seed": 3746401150,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10790,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 30,
+              "normalized": 0.0027803521779425394,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "sunset_racer": {
+          "group": "substitute",
+          "seed": 845600978,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 12566,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "ember_courier": {
+          "group": "substitute",
+          "seed": 4157626433,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "lamps_lit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 39,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "cavebots": {
+          "group": "published",
+          "seed": 4125543128,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "survival_seconds",
+            "direction": "maximize",
+            "reference": 600,
+            "provisional": false,
+            "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+          },
+          "readings": {
+            "observed": {
+              "value": 29,
+              "normalized": 0.04833333333333333,
+              "evidence": "continuous_battle_hud",
+              "lower_bound": true,
+              "unavailable": null
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "asteroid_capitalist": {
+          "group": "published",
+          "seed": 1921684990,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "dollars",
+            "direction": "maximize",
+            "reference": 5760
+          },
+          "readings": {
+            "highest_single_balance": {
+              "value": null,
+              "normalized": null,
+              "evidence": null,
+              "lower_bound": false,
+              "unavailable": "missing_observation"
+            },
+            "sum_across_lives": {
+              "value": null,
+              "normalized": null,
+              "evidence": null,
+              "lower_bound": false,
+              "unavailable": "missing_observation"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "tower_guard": {
+          "group": "substitute",
+          "seed": 4120118929,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "wave",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.1,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        },
+        "moth_watch": {
+          "group": "substitute",
+          "seed": 20293162,
+          "game_seconds": 30.0,
+          "status": "ok",
+          "scoring": {
+            "metric": "moths_hit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 67,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 12,
+              "normalized": 0.1791044776119403,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          },
+          "steps": 149,
+          "confirmed_input_receipts": 148,
+          "missed_slots": 0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0
+        }
+      }
+    }
+  }
+}

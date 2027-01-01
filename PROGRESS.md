@@ -2,6 +2,17 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Versions 4 and 5 ran the same 16-game Kaggle CPU rehearsal
+
+The Kaggle CPU rehearsals used the same four published games, twelve Game Gym substitutes and registered seeds. The score references came from longer games. The local regrade reproduced every hosted audit.
+
+| Participant version | Full 30-second clocks | Unavailable readings | Missed decisions | Normalized practice bounds |
+| --- | --- | --- | --- | --- |
+| 4 | 16/16 | 2/16 | 0 | 0.01869405–0.14369405 |
+| 5 | 16/16 | 1/16 | 0 | 0.03411885–0.15609802 |
+
+The bounds use the highest witnessed balance for Asteroid Capitalist and allow each unavailable reading its full normalized range. The comparison includes each game's reference, clock, readings and missed decisions, plus the sum-across-lives scenario. [Comparison](benchmarks/ranked-vision/january1/independent-vision-kaggle-practice-follow-up/comparison.json)
+
 ## Three versions of the independent player ran the 16-game Kaggle CPU rehearsal
 
 The Kaggle CPU rehearsals used the same four published games, twelve Game Gym substitutes and registered seeds. The score references came from longer games. The local regrade reproduced every hosted audit.
