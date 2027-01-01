@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fresh schedules compared the vision player's opening
+
+Private Kaggle GPU rehearsals selected **the opening change** across two seeds of eight anonymous games. The selected player earned **0.994365** on the registered capped practice measure and missed 8 decision slots. Kaggle returned numbered Ranked Vision version 10 with its source cells and two correct offline vision responses. [Game scores and selection](benchmarks/ranked-vision/dec31/opening/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/opening/gpu-save.json)
+
 ## The combined notebook matched four specialists on all four Mac games
 
 Across DIVARR, PARKING, Echo Vault and Fair Mines, the raw scores in opening / four specialist / combined order were **DIVARR 0/0/0, PARKING 20/20/20, Echo Vault 0/8/8, Fair Mines 0/75/75**. The equal-weight capped practice means were **0.0410, 0.3379, 0.3379** in the same order. Every title used one fresh seed and three 60-second plays with the released organizer on macOS. The three arms shared the same ready controlled HTTP backend within each title. [Matched scores and source fingerprints](benchmarks/ranked-vision/dec31/combined-opening-and-four-specialists/README.md)
