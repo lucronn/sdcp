@@ -2,6 +2,25 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The corrected card and mine ensemble won five fresh pairs
+
+The numbered card-and-mine player had skipped after its first Akhtar A reveal. On the original Kaggle camera the lowercase **g** in “Flags left” registered **0.4699** against a **0.45** glyph cutoff. The corrected SDK replay delivered the same opening and held input, then selected the pictured hint at frame 12. [Numbered result](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273310808) · [Measured glyph](benchmarks/ranked-vision/jan01/selective-mine-handoff/flag-label-fit.json) · [Original photo and replay fingerprints](benchmarks/ranked-vision/jan01/selective-mine-handoff/sdk-replay.json)
+
+Twelve complete Mac organizer games compared the corrected notebook with exact Ranked Vision v9 using a shared controlled HTTP model. Independent score readers checked both card shuffles and each mine board from original photographs. [Frozen conditions](benchmarks/ranked-vision/jan01/selective-mine-handoff/registration.json) · [Complete comparison](benchmarks/ranked-vision/jan01/selective-mine-handoff/comparison.json)
+
+| Fresh game | Seed | Ranked Vision v9 | Corrected ensemble |
+| --- | ---: | ---: | ---: |
+| Klondike A | 105964467 | 0 | 10 |
+| Klondike B | 3982973104 | 0 | 4 |
+| Akhtar A | 645437556 | 7 | 80 |
+| Akhtar B | 536192177 | 7 | 76 |
+| Joey van Ommen Canvas | 2690458214 | 0 | 515 |
+| Fair Mines | 1968095525 | 80 | 80 |
+
+The two mine readers agreed on the fresh Mac footers. The organizer acknowledged **4** hint clicks and the original pictures show their new pennants and decremented balances. The corrected notebook matched eleven archived callbacks, all 117 Fair Mines decisions and all 48 Tower Guard decisions, including the actor and coach release boundaries. [Pictured hint receipts](benchmarks/ranked-vision/jan01/selective-mine-handoff/fresh-footer-replay.json) · [Hint photograph](benchmarks/ranked-vision/jan01/selective-mine-handoff/akhtar-a-after-hint.jpg) · [Protected callback checks](benchmarks/ranked-vision/jan01/selective-mine-handoff/checks.json)
+
+The registered comparison selected the corrected player for a private warmed GPU rehearsal. Its wrapper serializes to **965,930 bytes** and reconstructs both notebooks byte for byte. [Exact participant and wrapper fingerprints](benchmarks/ranked-vision/jan01/selective-mine-handoff/gpu-package.json) · [Klondike A foundation pictures](benchmarks/ranked-vision/jan01/selective-mine-handoff/card-a-score-pictures.png) · [Klondike B foundation pictures](benchmarks/ranked-vision/jan01/selective-mine-handoff/card-b-score-pictures.png)
+
 ## Fourteen public practice games selected a numbered ranked player
 
 The eight matched camera games and six independent Open Jam games selected **Ranked Vision version 10**. It averaged 0.906444 against those practice references. I gave each distinct game equal weight and averaged the two seeds within each camera game. [Fourteen-game comparison](benchmarks/ranked-vision/dec31/broad/selection.json) · [Qualified numbered notebook receipt](benchmarks/ranked-vision/dec31/broad/gpu-save.json)
