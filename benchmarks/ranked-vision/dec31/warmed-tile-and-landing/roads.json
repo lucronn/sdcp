@@ -1,0 +1,80 @@
+{
+  "archive": "3161bf7e882fe5104811eadf010c54d5a9b7f6a255fdaa6acd6ba1dff5623bd8",
+  "rules": {
+    "roads": {
+      "landing": false,
+      "tiles": false
+    },
+    "glitched_15": {
+      "landing": false,
+      "tiles": true
+    },
+    "bridge_the_gap": {
+      "landing": true,
+      "tiles": false
+    }
+  },
+  "traces": {
+    "parent": {
+      "decisions": 408,
+      "opening": "732e109749925952fc5d0e1c42acf5c78b70384bb334756a278a06e2fa400ffc",
+      "first_action": {
+        "issue": 28,
+        "effective": 29,
+        "tool": "sequence",
+        "params": {
+          "steps": [
+            {
+              "x": 800,
+              "duration_ms": 50,
+              "buttons": [],
+              "keys": [],
+              "y": 200
+            },
+            {
+              "x": 800,
+              "duration_ms": 100,
+              "buttons": [
+                "left"
+              ],
+              "keys": [],
+              "y": 200
+            },
+            {
+              "x": 800,
+              "duration_ms": 0,
+              "buttons": [],
+              "keys": [],
+              "y": 200
+            }
+          ]
+        }
+      },
+      "delivered_by_tool": {
+        "sequence": 128,
+        "click": 29,
+        "drag": 2
+      },
+      "metadata": {}
+    },
+    "candidate": {
+      "decisions": 542,
+      "opening": "732e109749925952fc5d0e1c42acf5c78b70384bb334756a278a06e2fa400ffc",
+      "first_action": {
+        "issue": 36,
+        "effective": 39,
+        "tool": "click",
+        "params": {
+          "y": 780,
+          "x": 299
+        }
+      },
+      "delivered_by_tool": {
+        "click": 14,
+        "sequence": 163,
+        "drag": 67
+      },
+      "metadata": {}
+    }
+  }
+}

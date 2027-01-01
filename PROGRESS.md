@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted tile and landing player gained 0.006244 across six Kaggle GPU games
+
+On Kaggle's offline GPU the combined fitted tile and landing player gained **0.006244** in mean reference-capped score over Ranked Vision v5 across six matched two-minute games. Bridge the Gap rose from **2 to 15** points. Glitched 15 rose from **5 to 15** correctly placed tiles. Both tile scores reached the practice reference. The registered rule selected the combined player for numbered private qualification. [Six game scores and timing](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/scores.json) · [GPU and model receipt](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/numbered-save.json) · [Fitted model identities and selection rule](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/selection.json)
+
+On Roads the candidate scored **584** and v5 scored **2092**. The written controls delegated to the general player in both cases. From the identical opening, v5 first issued a sequence on frame 28 and the candidate first clicked on frame 36. V5 recorded 179 model completions and 191 missed slots. The candidate recorded 92 completions and 57 missed slots. [Roads input receipts and tested routing predicates](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/roads.json)
+
 ## A fitted purchase policy doubled earning power on its training game
 
 On Quick Click a pictured 10-click purchase doubled earning power. Across identical subsequent earning inputs, buying produced **103** gross clicks in 24 seconds, repeated earning produced **59**, and saving produced **58**. The unaffordable 300-click upgrade produced **58**. [Matched purchase and fit](benchmarks/ranked-vision/dec31/purchase-transfer/training.json) · [Original intervention cameras](benchmarks/ranked-vision/dec31/purchase-transfer/purchase-review.jpg)

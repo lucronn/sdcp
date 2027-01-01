@@ -1,0 +1,69 @@
+{
+  "kernel": "lucron/sdcp-tile-and-placement-pair",
+  "version": 1,
+  "private": true,
+  "internet": false,
+  "matched_cells": 59,
+  "uploaded_notebook_sha256": "32f7f81b87deb57bff0f3677eede5bed7fa1356df20dde0b205cf7623346bccd",
+  "returned_notebook_sha256": "8660577d86358c7f4a2988e555e99f7c6e50eca7d98af4adc4aef19099e47ebb",
+  "wheelhouse": "dfranzen/pennyroyal-v253/1",
+  "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+  "models": [
+    "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+    "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+  ],
+  "gpu_inference": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+    "model": "flashnext",
+    "model_path": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+    "drafter_path": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+    "warmup": "ready",
+    "seconds_since_start": 1652.76,
+    "vision": [
+      {
+        "image": "red",
+        "answer": "Red"
+      },
+      {
+        "image": "blue",
+        "answer": "Blue"
+      }
+    ],
+    "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+    "cache": {
+      "name": "sgl-intel-prebuilt.tar.gz",
+      "bytes": 7215554546,
+      "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+    }
+  },
+  "correctly_named_colors": 2,
+  "submission_output": {
+    "kind": "save_placeholder",
+    "rows": [
+      {
+        "game_id": "placeholder",
+        "score": 0.0
+      }
+    ]
+  },
+  "parquet_sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+  "cave_accelerator": {
+    "library": "jpeg_rows_v1.so",
+    "built": true,
+    "log_sha256": "2065a8b05a230456ceb64333f579f851e7e637a7c4b1f002660754dd780995c4"
+  },
+  "puzzle_accelerators": {
+    "libraries": {
+      "clear_search_v1.so": true,
+      "merge_board_v1.so": true,
+      "fifteen_walk_v1.so": true
+    },
+    "built": true,
+    "log_sha256": "2065a8b05a230456ceb64333f579f851e7e637a7c4b1f002660754dd780995c4"
+  },
+  "optical_bundle": {
+    "files": 31,
+    "sha256": "9e51cce86057fb506a7ec8612568d70e7304b67f4960c07702f5e5bfc7749d35"
+  },
+  "tile_weights": "2f4b9c6754611359775518d8b14f5a0c7deca9790ff6a3625d79651e6a4ef965"
+}
