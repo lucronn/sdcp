@@ -1,0 +1,114 @@
+{
+  "puzzle_reader_comparison": {
+    "incumbent_version": 5,
+    "candidate_version": 7,
+    "plan_sha256": "d22b51f9afa6b341773337a1361ba0940dca1f1a75db4b22daa3524c4368caef",
+    "comparison_sha256": "92282cb3326d7d6ca175ed0a90f87aed96097932d160bff3602bf8f7ab657380",
+    "common_scored_games": 4,
+    "live_mean_difference": "7/128",
+    "games": {
+      "lantern_cave": {
+        "seed": 3255519751,
+        "first": 0,
+        "second": 0,
+        "delta": "0",
+        "reference": 26.0
+      },
+      "moth_watch": {
+        "seed": 351122826,
+        "first": 19,
+        "second": 19,
+        "delta": "0",
+        "reference": 67.0
+      },
+      "echo_vault": {
+        "seed": 2693144455,
+        "first": 0,
+        "second": null,
+        "second_confirmed_lower_bound": 7,
+        "second_single_frame_peak": 8,
+        "capped_delta_bounds": [
+          "7/32",
+          "1"
+        ],
+        "delta": "7/32",
+        "reference": 32.0
+      },
+      "off_line": {
+        "seed": 2088259693,
+        "first": 348,
+        "second": 348,
+        "delta": "0",
+        "reference": 781.0
+      }
+    },
+    "known_public_routes": [
+      "off_line"
+    ],
+    "learned_policy_games": [
+      "lantern_cave",
+      "moth_watch"
+    ],
+    "specialist_games": {
+      "echo_vault": "flash"
+    }
+  },
+  "combined_policy_comparison": {
+    "incumbent_version": 7,
+    "candidate_version": 8,
+    "plan_sha256": "29b69a590904ce952966b6b39ef5f558545e8bd066ab76889158eafcfdd8b397",
+    "comparison_sha256": "d1e1c328ac448e2d2a5ed60eece68e036d2ea22c55c5eee44a3b33c55d56c385",
+    "common_scored_games": 4,
+    "live_mean_difference": "1/52",
+    "games": {
+      "lantern_cave": {
+        "seed": 3255519751,
+        "first": 0,
+        "second": 2,
+        "delta": "1/13",
+        "reference": 26.0
+      },
+      "moth_watch": {
+        "seed": 351122826,
+        "first": 19,
+        "second": 19,
+        "delta": "0",
+        "reference": 67.0
+      },
+      "echo_vault": {
+        "seed": 2693144455,
+        "first": null,
+        "second": null,
+        "first_confirmed_lower_bound": 7,
+        "first_single_frame_peak": 8,
+        "second_confirmed_lower_bound": 7,
+        "second_single_frame_peak": 8,
+        "identical_camera_and_commands_sha256": "7649185b57eff9b3ceb83859116db7aa3fdf42990f9d5b2b53cf7d9c9c1f41eb",
+        "delta": "0",
+        "reference": 32.0
+      },
+      "off_line": {
+        "seed": 2088259693,
+        "first": 348,
+        "second": 348,
+        "delta": "0",
+        "reference": 781.0
+      }
+    },
+    "known_public_routes": [
+      "off_line"
+    ],
+    "learned_policy_games": [
+      "moth_watch"
+    ],
+    "specialist_games": {
+      "echo_vault": "flash",
+      "lantern_cave": "keyboard"
+    },
+    "public_comparison_sha256": "1313d7ce0a988a1e0c5d1e4ec5e720f15a0e208d211776b5c47fb7f1ea39ac5c",
+    "new_public_controllers": [
+      "asteroid_capitalist",
+      "blarglike"
+    ]
+  }
+}

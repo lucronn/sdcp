@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Lucron’s independent player cleared Fair Mines and gained on two published games
+
+On a fresh 60-second Ubuntu board, private save 7 cleared all 80 safe cells in Fair Mines. Save 5 cleared zero. On a separate Echo Vault board, save 7 repeatedly displayed seven completed rounds and displayed eight once. Save 5 displayed zero. [Fresh puzzle comparison](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/fresh-puzzles.json) · [Completed minefield](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/fair_mines.jpg) · [Seven rounds](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/echo_vault.jpg)
+
+On the matched Ubuntu qualification panel, save 8 reached two finds on Lantern Cave, up from zero for save 7. Both scored 19 on Moth Watch and 348 on Off Line. Both delivered identical Echo Vault commands and received identical photographed frames. The four-game capped mean rose by 1/52. [Matched selection](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/version-choice.json) · [Numbered Kaggle saves and fitted weights](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/participants.json)
+
+The same two notebooks also played fresh one-minute public games on the Mac organizer. On the same Blarglike board, save 7 scored 1 and save 8 scored 108. Asteroid Capitalist rose from $470 to $990. Across those four runs, the organizer confirmed 1,192 follow-up inputs and missed zero decision slots. [Public games and score references](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/fresh-public-games.json) · [Blarglike peak](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/blarglike.jpg)
+
 ## Ranked Vision v5 and v10 played the registered 16-game GPU panel
 
 Kaggle ran the two numbered players on the same four published games and twelve Game Gym substitutes. Highest single balance gave v5 **0.522745–0.522849** and v10 **0.479187–0.479292**. Sum across lives gave v5 **0.522745–0.522849** and v10 **0.479187–0.479292**. Both players reached the 600-second clock on 15 titles. Ubuntu independently reproduced each complete audit. [Score readings and elapsed clocks](benchmarks/ranked-vision/january1/full-clock-v5-v10/comparison.json) · [V5 Linux audit](benchmarks/ranked-vision/january1/full-clock-v5-v10/ubuntu-v5.json) · [V10 Linux audit](benchmarks/ranked-vision/january1/full-clock-v5-v10/ubuntu-v10.json)
