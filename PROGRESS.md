@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The v9 GPU archive showed slow Flash-Next checkpoint reads
+
+Kaggle marked private notebook `lucron/sdcp-selective-mine-handoff-warm/1` ERROR at 06:46 UTC and returned the archived startup logs. SGLang had loaded 8 of 38 model shards after 9 minutes and 52 seconds of checkpoint reads. The launcher still reported `starting` at 811 seconds. The organizer index recorded zero completed game pairs. [Numbered terminal receipt](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/incomplete.json) · [Archived startup timings](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/startup-failure.json) · [Organizer index](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/organizer-index.json)
+
 ## Flash-Next hit its startup deadline in the v9 puzzle rehearsal
 
 The live log for private Kaggle notebook `lucron/sdcp-selective-mine-handoff-warm/1` shows that Flash-Next missed its 810-second startup deadline. The traceback occurred before the first registered game. Kaggle still listed the numbered notebook as running with an empty output list at 06:41 UTC on January 1. [Numbered startup error](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup/live-startup-failure.json) · [Provider output check](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup/provider-output-check.json) · [Earlier controlled Mac scores](benchmarks/ranked-vision/jan01/selective-mine-handoff/comparison.json)
