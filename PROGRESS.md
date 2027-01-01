@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle accepted Ranked Vision v5 for official scoring
+
+Kaggle scored Lucron’s Ranked Vision v2 submission **60761579** at **0.342**. At 7:00:01 p.m. Eastern on December 31, Kaggle accepted Ranked Vision v5 as submission **60789802**. The account roster identifies v5 source `1393c021ecbd` and reported **PENDING** at this check. The one-entry daily allowance was then exhausted. The judge’s pre-submission family baseline was **0.342**, based on v2 alone. [Scored v2 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686) · [Submitted v5 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=391163463) · [Reconciled account receipts](benchmarks/ranked-vision/dec31/accepted-ranked-v5/accepted.json)
+
 ## The fitted clue reader reproduced 80 cells on Mac, x86 Linux and Kaggle CPU
 
 Two fitted clue readers played two fresh Fair Mines boards on each of three hosts. The digit reader and the digit-plus-label ensemble each revealed **80 safe cells on both seeds**. Ranked Vision v5 revealed **zero on both**. Every specialist episode confirmed 31 clicks selected by clue deductions. The single reader tied the ensemble on points and met the registered rule for further GPU comparison. All 18 episodes used the ordinary organizer with Flash-Next unavailable. [Raw scores, participant identities and per-seed input timing](benchmarks/ranked-vision/dec31/minefield-three-renderers/three-hosts.json) · [Numbered offline Kaggle CPU save](benchmarks/ranked-vision/dec31/minefield-three-renderers/kaggle-save.json)
