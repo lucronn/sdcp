@@ -1,0 +1,217 @@
+{
+  "registered_utc": "2027-01-01T01:54:21.076589+00:00",
+  "players": {
+    "base": {
+      "sha256": "f3243c6a5c067ea6956a5d832d503231a834565c5a3b3ec7747f7d726a4aa3cf",
+      "file": "base.ipynb"
+    },
+    "local": {
+      "sha256": "2c560f96b0e1ab707603fe71c5feb66bbab6416e564dae192a46d5ac6dae5779",
+      "file": "local.ipynb",
+      "wire": {
+        "bytes": 1017356,
+        "sha256": "7f49e0c0b631c79af0411bb1ce580e0c61bd2bbfcdfaecd8bc7c83cfd8fb8324"
+      },
+      "installed": {
+        "file_count": 1,
+        "sha256": "9372955d644eb10f380297fbc07a3f5541e98496cc15a8a07eb993b03df293ec",
+        "files": {
+          "sdcp_mine_frontier.py": "9db7e359679b1c7aec83f58daf635e04e6caa908388a495ddf61108f7d4b3bcb"
+        }
+      }
+    },
+    "global": {
+      "sha256": "3ccc3d5d65c8b5bc5405a7d8c023273523bd8d485457c475f548414ae770da0d",
+      "file": "global.ipynb",
+      "wire": {
+        "bytes": 1017355,
+        "sha256": "c5db57314513b3afdf09e095733b09783b046a2601fc3d8177d68689a62acd33"
+      },
+      "installed": {
+        "file_count": 1,
+        "sha256": "9372955d644eb10f380297fbc07a3f5541e98496cc15a8a07eb993b03df293ec",
+        "files": {
+          "sdcp_mine_frontier.py": "9db7e359679b1c7aec83f58daf635e04e6caa908388a495ddf61108f7d4b3bcb"
+        }
+      }
+    }
+  },
+  "conditions": [
+    {
+      "label": "mine-a",
+      "game": "fair_mines",
+      "route": "mine",
+      "seconds": 32,
+      "salt": "sdcp-visible-mine-frontier-r1-mine-a",
+      "seed": 1467448318,
+      "order": [
+        "base",
+        "global",
+        "local"
+      ]
+    },
+    {
+      "label": "mine-b",
+      "game": "fair_mines",
+      "route": "mine",
+      "seconds": 32,
+      "salt": "sdcp-visible-mine-frontier-r1-mine-b",
+      "seed": 552184078,
+      "order": [
+        "local",
+        "base",
+        "global"
+      ]
+    },
+    {
+      "label": "mine-c",
+      "game": "fair_mines",
+      "route": "mine",
+      "seconds": 32,
+      "salt": "sdcp-visible-mine-frontier-r1-mine-c",
+      "seed": 3142378849,
+      "order": [
+        "global",
+        "local",
+        "base"
+      ]
+    },
+    {
+      "label": "echo",
+      "game": "echo_vault",
+      "route": "flash",
+      "seconds": 12,
+      "salt": "sdcp-visible-mine-frontier-r1-echo",
+      "seed": 2529359644,
+      "order": [
+        "local",
+        "global",
+        "base"
+      ]
+    }
+  ],
+  "games": {
+    "fair_mines": {
+      "spec": {
+        "title": "Fair Mines",
+        "genre": "Puzzle",
+        "description": "Clear a minefield using the numbers. A guess is punished whenever a safe cell existed, so reason before you click. Score is the most cells revealed on one board (80 clears the default board).",
+        "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+        "entry": "Puzzle/fair_mines/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "cells_revealed",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 80,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Puzzle/fair_mines/LICENSE.upstream": "5d6b8a89f5e7ba4a64cae09aca9ad6b781e6f3a1279ac92cb5365e3682608b84",
+        "games/Puzzle/fair_mines/index.html": "382e4075c81dd4c808b82f605e773a93e7e7894f5f3d85175786aa2814c5ab13",
+        "games/Puzzle/fair_mines/index.js": "2030aff6f8d533ee18f85efea5b9009066e618b6a76da5c3a91dbf786368acbf",
+        "games/Puzzle/fair_mines/lib/bootstrap.min.css": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+        "games/Puzzle/fair_mines/lib/long-press-event.min.js": "65d22bf48c5ace9f1d2c3d188204463aac96e71898f1904e56c9b3a283aceda0",
+        "games/Puzzle/fair_mines/lib/minisat.js": "aef3eccc3325da57068889d8acc344f0b7844eb1c9b0b15cf807cebceaf8e99d",
+        "games/Puzzle/fair_mines/sat.js": "aef8266f370b46fb5ecde5407ea96eae261221b8e1d38e2ddb4d35947c5199d1",
+        "games/Puzzle/fair_mines/sprites.svg": "75c1f031f504008a61e4560d33b34b68794d4932dfcd1682fdbf83ec6990e581",
+        "games/Puzzle/fair_mines/style.css": "2f5719e311842409e14c41c73e8874d34096592f6f759b1bda33d29bea40c776"
+      }
+    },
+    "echo_vault": {
+      "spec": {
+        "title": "Echo Vault",
+        "genre": "Puzzle",
+        "description": "Six tiles light up one after another. Then repeat them by clicking: in the same order when the bars are green, backwards when they are red. Each solved round is one tile longer. Three mistakes end the run. Score is the number of rounds solved; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click a tile.",
+        "entry": "Puzzle/echo_vault/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "rounds_solved",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 32,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Puzzle/echo_vault/game.js": "cc973777e43394323fd2b6908ca3eaeb35bee453f99643a0af75a7fd9178b651",
+        "games/Puzzle/echo_vault/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+      }
+    }
+  },
+  "clock_ms": 1798675200000,
+  "gates": {
+    "chain": [
+      "1 82.565 025e80b65ea1 22 0",
+      "2 371.705 10ba72587e4c 53 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "3 562.625 507383afabb2 20 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "4 263.975 093db6ddc953 14 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "5 1909.5 1dd32f63b325 58 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "6 757.82 89933560edf0 18 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac"
+    ],
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reproduced": {
+      "acceptance": "a14547adce5f8e3cc86c9afac6bf35b916ee73acf5b67b3dfab5fc91b0ac06aa",
+      "retries": "7bf0d8791bfa2b31bfe300116a423dd9096a7d2174d1d08fd21e505006bcd65b"
+    }
+  },
+  "judge_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "organizer_sdk_lock": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+  "sources": {
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/mine-restart/game-registration.json": "66f08c7e0527cc01d8f1ae2ab438b4aaefb1481df1513a7ef6e512857aea001f",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/mine-restart/warmed/registration.json": "362a76124704ec0f525796cab48cd5bc68ca2d5c11c92a24beb722546bc0834c",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/puzzle-and-tile-readers/warmed/registration.json": "5cec0fdbece83c5077d64d3e701f771b07c95308d33f5f4281d583aaad8154cc",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/mine-restart/aligned-audit.json": "05e88df5f7b796bde0fb4596f930fd9e9af491c7f647c31f42edf012e7a8b14e",
+    "/Users/dull/Projects/sdcp/.state/kaggle-camera-policies-20261231/puzzle-and-tile-readers/warmed/hosted-audit.json": "14e2185edc5f2bd52dcecb8608b9df5448025bc75ee98bd3037a8a58cc6aa768",
+    "/Users/dull/Projects/sdcp/.state/kaggle-local-judge-20261231/three-reader-forecast/settlement.json": "0a136b9c0c76eec7a73e89631b53da776b2d311ff76be29a7a37da8a23778e2c",
+    "/Users/dull/Projects/sdcp/experiments/kaggle_ranked_vision/mine_frontier/frontier.py": "9db7e359679b1c7aec83f58daf635e04e6caa908388a495ddf61108f7d4b3bcb",
+    "/Users/dull/Projects/sdcp/experiments/kaggle_ranked_vision/mine_frontier/study.py": "20e2de36d39fe69a0d33c80c024aeca3ee133daacd9a45f3a5899ebbf3ff9702"
+  },
+  "files": {
+    "base.ipynb": "f3243c6a5c067ea6956a5d832d503231a834565c5a3b3ec7747f7d726a4aa3cf",
+    "camera-calibration.json": "9ae0ece0ab3ddd38f628e59df2bb8f7e1508ae42363dc71a6f8dd32569764b2e",
+    "capture.py": "12171faa80567a718a158e46398fffa09857e03207e595bdc4c01f104e554d6d",
+    "global.ipynb": "3ccc3d5d65c8b5bc5405a7d8c023273523bd8d485457c475f548414ae770da0d",
+    "gpu_common.py": "0daafc976ecdc8eb6651af8438f6d02254c753cfe72c40f109473f97295fd1e1",
+    "gpu_panel.py": "8c82e8ab1210243188a1fbf9838d025d6143b5d8bf5900d29b040941a33639f3",
+    "gpu_player.py": "d4475f2c2a89d2de8936fb0af97a241bd31901aa7103a1109a6f2430e8301d1f",
+    "judge-registration.json": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+    "judge_schedule.py": "1b76f87c7741a42423ed9ea5d70a36136f610c864923cca0f4ac536582f04d4a",
+    "local.ipynb": "2c560f96b0e1ab707603fe71c5feb66bbab6416e564dae192a46d5ac6dae5779",
+    "local_judge.py": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+    "organizer-lock.json": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+    "participant.py": "8550011d120449013875c3a77c58041324bfd1fe7419ccb246b4358ed9170a24",
+    "play.py": "01df127535d3827e5c06f7f6ed794eaccbd61d78d94032bb3201262a3648bf52",
+    "referee.py": "7df4733beb5d3d782bb9e4fb2e4bbe9236d52f3ef3ad6dd2b01abc5e1d9b51e4",
+    "restart_evidence.py": "599d8e63b007f22675bcb0157fa236ed5e7b8817202f8578d97291e802f34ad5"
+  },
+  "exposure": "Known Mine and Echo mechanics, new seeds. No holdout camera played before sealing.",
+  "model": "All episodes run with the same controlled HTTP fallback in the ordinary SDK. The original fitted clue and loss/restart weights are used by every arm.",
+  "comparison": "Base is exact fitted restart. Local uses exact frontier components. Global additionally reads the printed total using the existing fitted digit model and conditions on that value.",
+  "retry": "If original first decision JPEGs differ, keep and replay the complete group once.",
+  "selection": "Require complete matched groups, unchanged delivered Echo Vault action programs and raw score, zero wrong routing, early or unresolved restarts, and no protected interruption. Require the frontier intervention to run and the printed budget to be read by the global arm. Require no raw loss on any mine seed and at least one raw gain or fewer pictured terminal boards in total. Prefer total raw gain, fewer losses and then the simpler local variant. Otherwise select base."
+}

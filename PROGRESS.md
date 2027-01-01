@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three fresh minefields reached 80 cells with all three fitted players
+
+Two fitted minefield players counted the possible mine placements around the printed clues. One also read the total number of mines from the screen. On three fresh 32-second Fair Mines boards the existing fitted restart player and both variants each revealed **80 safe cells** on every seed. All nine runs recorded zero terminal losses. On the 12-second Echo Vault control each player completed two rounds and delivered the same programs. The local and total-aware solvers contributed to **15 and 18 decisions**, respectively. The registered score and loss criteria retained the existing fitted restart player. These x86 Ubuntu organizer trials used controlled general-model replies. [Twelve scores, clocks and applied programs](benchmarks/ranked-vision/dec31/mine-frontier-three-fresh-boards/comparison.json) · [Frozen player sources, seeds and selection](benchmarks/ranked-vision/dec31/mine-frontier-three-fresh-boards/registration.json)
+
+In a separate recording from an earlier 27-cell loss, the player guessed at (331, 242). The pictured clues allowed **2 of 1,024** tested placements. Cell (151, 242) was clear in both, and both candidate solvers selected it from that original JPEG. [Original issuing camera](benchmarks/ranked-vision/dec31/mine-frontier-three-fresh-boards/earlier-loss.jpg) · [Clue equations and enumeration](benchmarks/ranked-vision/dec31/mine-frontier-three-fresh-boards/proof.json)
+
 ## The first differing 2048 move followed the current camera in eight SDK replays
 
 On the six-title R50 practice panel, x86 Kali delivered **17 of 38** Kaggle non-skip programs on their exact applied grid. Another **6** identical programs occurred one decision slot early or late. All 6 came from 2048. The checker pairs full programs in order and uses each delivery once. On the sixteen-title panel Linux matched **146 of 175** on the exact grid. The other 29 came from Asteroid Capitalist and none matched on an adjacent grid. [Six-title programs and shifted frames](benchmarks/ranked-vision/dec31/first-2048-camera-and-program-alignment/six-titles.json) · [Counts for all sixteen titles](benchmarks/ranked-vision/dec31/first-2048-camera-and-program-alignment/sixteen-titles.json)
