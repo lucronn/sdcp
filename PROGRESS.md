@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fitted readers placed 15 tiles on a fresh Kaggle GPU board
+
+On a fresh Glitched 15 shuffle, Ranked Vision v5 placed **2** tiles and v5 with fitted digit and whole-label readers placed **15**. The reference-capped game score rose from **0.25 to 1.00**. The private rehearsal ran both players on the same six two-minute openings on Kaggle's offline GPU with Flash-Next ready. The reader gained **0.126634** in mean capped score across six games. Across the other five, the mean gain was **0.001961**. [All twelve game results and delivery timings](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/scores.json) · [Numbered GPU save](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/numbered-save.json) · [Frozen selection rule](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/registration.json)
+
+The whole-label head fitted 6,357 parameters on 7,942 rendered labels. It read 763 of 823 held-out font images correctly. The organizer log recorded 6 fitted-board confirmations. [Training and portable export](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/training.json)
+
 ## Reading the play-area edges changed the fitted landing score
 
 On a board where the original landing controller scored 0, locating the play area inside the camera frame allowed the fitted controller to score **3**. Across two fresh 30-second boards it scored **19 and 13**. The previous landing and timing combination scored **12 and 5**, median-duration holds scored **2 and 4**, and Ranked Vision v5 scored **3 and 0**. Flash-Next was cold for every arm. The fitted player qualified for a warmed GPU comparison. [Paired organizer scores and input receipts](benchmarks/ranked-vision/dec31/inset-landing/scores.json) · [First score photograph](benchmarks/ranked-vision/dec31/inset-landing/first-score.jpg) · [Second score photograph](benchmarks/ranked-vision/dec31/inset-landing/second-score.jpg) · [52 training holds and fitted weights](benchmarks/ranked-vision/dec31/inset-landing/training.json)
