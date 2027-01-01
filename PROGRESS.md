@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ubuntu reproduced the 16-game Ranked Vision v5 GPU audit
+
+Ubuntu independently graded the saved inputs, score pictures and organizer outputs from Kaggle rehearsal **lucron/sdcp-judge-full-v5-1393c021ecbd/1**. Its audit matched Kaggle’s audit byte for byte across **16 games, 47,564 acknowledged inputs and 952 opening pictures**. The same archived evidence also passed the Mac audit. [Ubuntu audit](benchmarks/local-competition-judge/full-clock-v5-ubuntu/ubuntu-audit.json) · [Numbered Kaggle audit](benchmarks/local-competition-judge/full-clock-v5-ubuntu/kaggle-audit.json)
+
+At organizer closure, Ranked Vision v5 scored **0.522745–0.522849** against the practice references. Fifteen games reached 600 game seconds. Tower Guard reached 536.25 seconds under its 840-second wall allowance. The panel uses four published games and twelve Game Gym substitutes. The v10 comparison uses the same seeds, referee and clocks, with each early ending recorded. [Registered conditions](benchmarks/local-competition-judge/full-clock-v5-ubuntu/conditions.json) · [Original per-game scores](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/judge.json)
+
 ## Ubuntu replayed the matched opening and specialist circuit
 
 The exact opening parent, four-specialist parent and combined notebook each played four 60-second games on Ubuntu with the same seeds and controlled HTTP backend as the Mac panel. The pictured scores in opening / four specialist / combined order were **DIVARR 0/0/15, PARKING 1/11/11, Echo Vault 0/8/8, Fair Mines 0/75/75**. [Scores and original pictures](benchmarks/ranked-vision/dec31/combined-opening-and-specialists-on-ubuntu/README.md)
