@@ -1,0 +1,139 @@
+{
+  "release": "4ab02172a9ec900a2ceca1cdffe0f7f36f92e960bc99dd398e09fbf810063792",
+  "episodes": [
+    {
+      "game": "ledge_runner",
+      "seed": 1839647012,
+      "mode": "v5",
+      "source": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "pictured": 7,
+      "decisions": 23,
+      "received_motion": 0,
+      "missed_slots": 96,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 1017.4261670326814,
+      "relay_p95_ms": 1028.184579493245
+    },
+    {
+      "game": "ledge_runner",
+      "seed": 1839647012,
+      "mode": "frozen",
+      "source": "d6a8b54c29bb36069bc51e2cc360eba34b06679353a03c6333887872eb513ee9",
+      "pictured": 0,
+      "decisions": 97,
+      "received_motion": 3,
+      "missed_slots": 22,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 7.322165998630226,
+      "relay_p95_ms": 48.25073380488832
+    },
+    {
+      "game": "ledge_runner",
+      "seed": 1839647012,
+      "mode": "adapted",
+      "source": "4cdc1473d8f110f81344652cee72fbd6b6eab27d670f96d79c216d0ae9598a16",
+      "pictured": 1,
+      "decisions": 110,
+      "received_motion": 6,
+      "missed_slots": 9,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 11.19797900901176,
+      "relay_p95_ms": 134.81057105236687
+    },
+    {
+      "game": "ember_courier",
+      "seed": 2543677844,
+      "mode": "adapted",
+      "source": "4cdc1473d8f110f81344652cee72fbd6b6eab27d670f96d79c216d0ae9598a16",
+      "pictured": 0,
+      "decisions": 104,
+      "received_motion": 28,
+      "missed_slots": 15,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 6.230166502064094,
+      "relay_p95_ms": 69.79044993931893
+    },
+    {
+      "game": "ember_courier",
+      "seed": 2543677844,
+      "mode": "frozen",
+      "source": "d6a8b54c29bb36069bc51e2cc360eba34b06679353a03c6333887872eb513ee9",
+      "pictured": 0,
+      "decisions": 116,
+      "received_motion": 35,
+      "missed_slots": 3,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 4.940999991958961,
+      "relay_p95_ms": 83.15496922296006
+    },
+    {
+      "game": "ember_courier",
+      "seed": 2543677844,
+      "mode": "v5",
+      "source": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "pictured": 0,
+      "decisions": 23,
+      "received_motion": 0,
+      "missed_slots": 96,
+      "refused": 0,
+      "dropped": 0,
+      "input_timeouts": 0,
+      "relay_median_ms": 1010.3775000316091,
+      "relay_p95_ms": 1016.0274672147352
+    }
+  ],
+  "comparisons": [
+    {
+      "game": "ledge_runner",
+      "control": "v5",
+      "matched": true,
+      "adapted": 1,
+      "baseline": 7,
+      "delta": -6,
+      "delivered_motion": 6,
+      "changed_missed_slots": -87
+    },
+    {
+      "game": "ledge_runner",
+      "control": "frozen",
+      "matched": true,
+      "adapted": 1,
+      "baseline": 0,
+      "delta": 1,
+      "delivered_motion": 6,
+      "changed_missed_slots": -13
+    },
+    {
+      "game": "ember_courier",
+      "control": "v5",
+      "matched": true,
+      "adapted": 0,
+      "baseline": 0,
+      "delta": 0,
+      "delivered_motion": 28,
+      "changed_missed_slots": -81
+    },
+    {
+      "game": "ember_courier",
+      "control": "frozen",
+      "matched": true,
+      "adapted": 0,
+      "baseline": 0,
+      "delta": 0,
+      "delivered_motion": 28,
+      "changed_missed_slots": 12
+    }
+  ],
+  "qualified": false,
+  "distill": false
+}
