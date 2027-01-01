@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ubuntu replayed the matched opening and specialist circuit
+
+The exact opening parent, four-specialist parent and combined notebook each played four 60-second games on Ubuntu with the same seeds and controlled HTTP backend as the Mac panel. The pictured scores in opening / four specialist / combined order were **DIVARR 0/0/15, PARKING 1/11/11, Echo Vault 0/8/8, Fair Mines 0/75/75**. [Scores and original pictures](benchmarks/ranked-vision/dec31/combined-opening-and-specialists-on-ubuntu/README.md)
+
+The native Ubuntu regrade reproduced all twelve score and delivery records. Across the twelve host pairs, **6** opening JPEGs and **8** raw scores matched. Ubuntu missed 15, 19, 16 decision slots in the same player order. [Host comparison](benchmarks/ranked-vision/dec31/combined-opening-and-specialists-on-ubuntu/cross-host.json)
+
 ## Kaggle CPU reproduced the Mac scores at zero actor padding
 
 The exact combined and fitted players each completed 60 seconds on DIVARR and PARKING in offline Kaggle CPU practice `lucron/sdcp-combined-cold-camera-cpu/1`. Both used zero actor padding, with the model unavailable throughout play. Each lane delivered 299 replies with zero missed slots. [Scores and pictured witnesses](benchmarks/ranked-vision/dec31/combined-camera-policy-cpu-transfer/README.md)
