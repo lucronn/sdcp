@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The combined notebook matched four specialists on all four Mac games
+
+Across DIVARR, PARKING, Echo Vault and Fair Mines, the raw scores in opening / four specialist / combined order were **DIVARR 0/0/0, PARKING 20/20/20, Echo Vault 0/8/8, Fair Mines 0/75/75**. The equal-weight capped practice means were **0.0410, 0.3379, 0.3379** in the same order. Every title used one fresh seed and three 60-second plays with the released organizer on macOS. The three arms shared the same ready controlled HTTP backend within each title. [Matched scores and source fingerprints](benchmarks/ranked-vision/dec31/combined-opening-and-four-specialists/README.md)
+
+Each title matched the first SDK frame and original picture across all three players. The independent camera and receipt audit verified **1190, 1191, 1191** follow-up deliveries and recorded **2, 1, 1** missed decision slots per player. On DIVARR the opening parent and the combination delivered Space at frame 8. Four specialists delivered Space at frame 12. [Input and clock receipts](benchmarks/ranked-vision/dec31/combined-opening-and-four-specialists/comparison.json) · [Original picture index](benchmarks/ranked-vision/dec31/combined-opening-and-four-specialists/pictures.json)
+
 ## Four-specialist player loaded all 38 model shards on its Kaggle retry
 
 Kaggle’s private Ranked Vision v9 completed on an offline RTX PRO 6000. Flash-Next loaded all 38 shards in 515 seconds and identified both warmup images. The submitted source matched all 57 returned notebook cells. On the preceding run, v8 reached shard 13 at its 810-second startup deadline. The two versions contain the same player source, `df3b2aa809ed`. [Numbered GPU verification](benchmarks/ranked-vision/dec31/four-specialist-model-started-on-its-numbered-retry/numbered-gpu.json) · [V8 deadline measurement](benchmarks/ranked-vision/dec31/ranked-vision-v8-checkpoint-readiness/known-v8.json)
