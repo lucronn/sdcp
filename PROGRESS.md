@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Short Linux runs forecast the game time available on Kaggle
+
+Across six public practice games, the local Ubuntu rendering rate predicted Kaggle CPU's playable time with a mean absolute error of **99.4 seconds**. Scaling the slowdown using the five other titles reduced that to **22.6 seconds**. The calibrated Ubuntu estimate identified early stops or full runs on **5/6**. Assuming every game reached ten minutes gave an error of **138.3 seconds**. [Per-title held-out predictions](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/pack.json) · [Original Ubuntu short run](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/ubuntu-short.json)
+
+On a separate set of sixteen CPU games, the calibrated Kali estimate identified early stops or full runs on **14/16**, with **76.5 seconds** mean absolute error. Twelve seconds of prior Kaggle CPU rendering on the same titles gave **3.37 seconds** and identified all sixteen. Ubuntu reproduced the six and sixteen operational projections byte for byte. [Independent-title CPU comparison](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/sixteen.json) · [Linux checks](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/linux-check.log)
+
+The separate warmed GPU forecast for Ranked Vision v5 predicted **563.2 seconds** on Tower Guard and 600 seconds on the other fifteen games. Kaggle still reported the numbered full-duration practice run as RUNNING after these values were frozen. [Dated forecast](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/v5-gpu-forecast.json) · [Kaggle status](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/v5-gpu-status-after-freeze.json)
+
 ## The Linux judge replayed both players on the six numbered puzzle seeds
 
 Both players ran on x86 Ubuntu using the same six seeds and clocks as the warmed Kaggle rehearsal. The Linux batch finished after Kaggle had returned the scores. This second comparison is retrospective. Mean absolute error on the capped practice scale was **0.0633** using Linux alone and **0.0406** using the preregistered half correction. The full correction, registered as a sensitivity check, scored **0.0180**. Each title carries equal weight. [Forecasts and errors for each seed and player](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/matched-errors.json) · [Forecast timing and method](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/registration.json) · [Numbered GPU result](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/numbered-receipt.json)
