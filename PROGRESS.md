@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Owned vision v3 played four held-out titles on Ubuntu
+
+The fast-only and paired modes of the same standalone notebook each completed four 60-second episodes. The fast-only and paired camera scores were Lantern Cave 0 and 0, Moth Watch 0 and 19, Echo Vault 0 and 0, Off Line 0 and 13. The independent audit reconciled 2,384 follow-up inputs and recorded 0 missed slots. The reviewer completed 663 calls and applied 47 corrections. It started 542 reviews across 542 neutral-tail grids with room to start one. The trained pointer reviewer supplied 25 accepted clicks. The organizer confirmed 25 of them at the following decision. [Camera scores, timing and reviewer activity](benchmarks/ranked-vision/january1/owned-vision-v3-linux/comparison.json) · [Frozen match conditions](benchmarks/ranked-vision/january1/owned-vision-v3-linux/conditions.json) · [Normalized changes from v2](benchmarks/ranked-vision/january1/owned-vision-v3-linux/version-deltas.json) · [Installed pointer model and confirmed clicks](benchmarks/ranked-vision/january1/owned-vision-v3-linux/pointer-audit.json) · [Moth Watch source frame](benchmarks/ranked-vision/january1/owned-vision-v3-linux/moth_watch-pointer-source.jpg) · [Moth Watch accepted frame](benchmarks/ranked-vision/january1/owned-vision-v3-linux/moth_watch-pointer-accepted.jpg)
+
 ## The full-frame reviewer scored hits outside the fast actor's crop
 
 The fast actor, earlier pair and focused full-frame pair played the same 24-second Moth Watch opening. Their scores were 1, 1 and **11**. All three received the same pictured Enter opener. On the separate Signal Lanterns practice game they scored 0, 0 and **19**. On a second Moth Watch seed with the participant handling its own opening, the fast actor scored 0 and the focused pair scored 9. Across the six matched runs the game cameras showed 29 score increases after reviewer clicks. For 9 of these the frozen fast actor skipped and the target lay outside its crop.

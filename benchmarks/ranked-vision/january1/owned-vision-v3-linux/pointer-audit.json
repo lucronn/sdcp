@@ -1,0 +1,1634 @@
+{
+  "notebook_sha256": "16f0454af29c270efe88b0aa6f1bca0ad70dddc271ca02cc80bfdd050ac624fe",
+  "build_sha256": "080c2bf87e732f118d92ef99eaa40b2ec8a655099bb05c7210959ebdb3bf44e9",
+  "pointer_head": {
+    "fit_sha256": "9fdc08081b28700262eaf785f3b8c3095f95e2c731760734f726b73a4958d2ca",
+    "weights_sha256": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc",
+    "predictor_sha256": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+    "registration_sha256": "a112570cc0ae77a4e7f574714d8daa69a39f138b1a46f596ec7e0a2660d8e9bb",
+    "calibration_sha256": "f37a50fce29cda04206b742298523f324a6f0c413eba537ecd4a5cced365fd57"
+  },
+  "pointer_training_split": {
+    "train": [
+      [
+        "moving_discs",
+        2027012101,
+        160
+      ],
+      [
+        "drifting_capsules",
+        2027012102,
+        160
+      ],
+      [
+        "static_markers",
+        2027012103,
+        160
+      ],
+      [
+        "static_tiles",
+        2027012104,
+        160
+      ]
+    ],
+    "development": [
+      [
+        "orbit_wedges",
+        2027012201,
+        90
+      ],
+      [
+        "fixed_kites",
+        2027012202,
+        90
+      ]
+    ],
+    "blind": [
+      [
+        "gliding_crosses",
+        2027012301,
+        100
+      ],
+      [
+        "fixed_petals",
+        2027012302,
+        100
+      ]
+    ]
+  },
+  "held_out_titles": [
+    "echo_vault",
+    "lantern_cave",
+    "moth_watch",
+    "off_line"
+  ],
+  "registration_sha256": "a424c16c16983abbf18d8dff79fe9b0872ef08f7cee5da507d8fc5f30dcbb6d3",
+  "original_comparison_sha256": "3d8262fcda35047b138afe9d5fdac9e9ab51f4c664bdc5d18133840054c5e1d1",
+  "audit_sha256": "4805bcbc3ac93d013a680a5930856ad47eb7324a1ec86f2252b64355bef16ccb",
+  "cases": {
+    "lantern_cave": {
+      "fast": {
+        "receipt_sha256": "4dfb114082c8937c751a8984805f918b4ce6785c2e0d246b5f7e0705727a3b43",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "878d51bb5576596c058a1a5de73eacbe26cc1434b96861b65a3ea8f97d1d4ad2",
+        "log_sha256": "ce765edd0eb909763a47737770c16e3dd1d702aab2b3d32e8ba1994220f6a390",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      },
+      "paired": {
+        "receipt_sha256": "86ee4e8f8824c75f6e982a6be2609291ed20b06bd927ee7fa0132b2c6b4f2083",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "082c578dd222caa3da4e569cd6915acbdca32d62acc171b36816026d15302cb6",
+        "log_sha256": "898300600e3ad23a65882347801a375a900c31218de77c54e3a7ac0116667f2c",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      }
+    },
+    "moth_watch": {
+      "fast": {
+        "receipt_sha256": "784a46bde849a71ebedc7e95a27389a3ff01529442ccce50c4984604eb16647b",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "cfcb255599414904451cfb84232bc80370e142bed4829764c4442af6f4e42515",
+        "log_sha256": "c3427079ff6b584973cb7cdbb321f5438f88c931c191a885e23b3589b95f0148",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      },
+      "paired": {
+        "receipt_sha256": "009ecbfb8beda3a37da29c4d2b4611e36d7f78632cb318208718e70223af290e",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "2168859e7c54cc3b8af2c0af4ccea24db5ea28fefb8d4014b8d661a2c2d12d35",
+        "log_sha256": "74d9d6356f7a09b372a6f8247431a36b799f058bd88f31aa6061046fc7d58a34",
+        "accepted_pointer_corrections": [
+          {
+            "source_camera": {
+              "frame": 24,
+              "jpeg_sha256": "c9bca48c749d433f6ace614b0be3766215e6270a9a5b18f151cae6ce3bde5a4e"
+            },
+            "accepted_camera": {
+              "frame": 28,
+              "jpeg_sha256": "d3af9b332a1a6b3dc6e3890042de255bed949524aa9789e8e8050993767daaff"
+            },
+            "following_camera": {
+              "frame": 32,
+              "jpeg_sha256": "f7cdda0047f7e4f7d4fdc0cf874a04b57eedb2bc3aa81c8574b0647cf5c4f08b"
+            },
+            "tool": "click",
+            "params": {
+              "x": 340,
+              "y": 62
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99321,
+              "confidence": 0.99321,
+              "motion_requested": true,
+              "source_frame": 24,
+              "candidates": 2,
+              "pictured_center": [
+                0.24631128934624696,
+                0.07439467312348667
+              ],
+              "tracked": true,
+              "point": [
+                340,
+                62
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 29,
+              "run_frame": 29,
+              "wall_latency_s": 0.016,
+              "frame": 32,
+              "wall_at_s": 1.743
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 29,
+              "run_frame": 29,
+              "wall_latency_s": 0.016,
+              "frame": 32
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 100,
+              "jpeg_sha256": "a90abcc272a3021d537b871790f346a3d10328496548a00ef5f63e2315f25186"
+            },
+            "accepted_camera": {
+              "frame": 104,
+              "jpeg_sha256": "57561e5aabbc3cd09814a93a499f065daf4d42159c98929196c7e080ab25d754"
+            },
+            "following_camera": {
+              "frame": 108,
+              "jpeg_sha256": "118e7052b0901719691fc6d9eace44d2bfa3d360950e1b3aac719c403c062382"
+            },
+            "tool": "click",
+            "params": {
+              "x": 779,
+              "y": 125
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.9932,
+              "confidence": 0.9932,
+              "motion_requested": true,
+              "source_frame": 100,
+              "candidates": 3,
+              "pictured_center": [
+                0.6088703416149068,
+                0.13121118012422361
+              ],
+              "tracked": true,
+              "point": [
+                779,
+                125
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 105,
+              "run_frame": 105,
+              "wall_latency_s": 0.016,
+              "frame": 108,
+              "wall_at_s": 5.544
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 105,
+              "run_frame": 105,
+              "wall_latency_s": 0.016,
+              "frame": 108
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 188,
+              "jpeg_sha256": "ebaa7a480a75f743bbaca20b897fa12cedaf51d2b67bd543d5ca8fc97cbd10d8"
+            },
+            "accepted_camera": {
+              "frame": 192,
+              "jpeg_sha256": "bd4529b7336be1d8a37aaac8755bbf9ecb18c96b6d411192d727c6267a9af5db"
+            },
+            "following_camera": {
+              "frame": 196,
+              "jpeg_sha256": "2167753cc2bef9fe00f0b4fe8eadc5dc86c38ba0def67fbe30ffdd7cc30cd228"
+            },
+            "tool": "click",
+            "params": {
+              "x": 421,
+              "y": 71
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99419,
+              "confidence": 0.99419,
+              "motion_requested": true,
+              "source_frame": 188,
+              "candidates": 5,
+              "pictured_center": [
+                0.30818833943833945,
+                0.08058608058608058
+              ],
+              "tracked": true,
+              "point": [
+                421,
+                71
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 193,
+              "run_frame": 193,
+              "wall_latency_s": 0.021,
+              "frame": 196,
+              "wall_at_s": 9.943
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 193,
+              "run_frame": 193,
+              "wall_latency_s": 0.021,
+              "frame": 196
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 304,
+              "jpeg_sha256": "bd1a4f647dbc48e5ea4453d6fa32fdbb0d13d9d27e7ff8690e5805d1763e7277"
+            },
+            "accepted_camera": {
+              "frame": 308,
+              "jpeg_sha256": "8a8858d57d3adc67cceb8f0ed4a9c839633ebb5438cf2fd2ef4bcfe180ecaa2e"
+            },
+            "following_camera": {
+              "frame": 312,
+              "jpeg_sha256": "79f585d76b89410853d27163c08a093849ca83aca2bc555443fd77075c1733f6"
+            },
+            "tool": "click",
+            "params": {
+              "x": 834,
+              "y": 570
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00173,
+              "confidence": 0.99405,
+              "motion_requested": true,
+              "source_frame": 304,
+              "candidates": 7,
+              "pictured_center": [
+                0.6608113354037267,
+                0.7331987577639753
+              ],
+              "tracked": true,
+              "point": [
+                834,
+                570
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 309,
+              "run_frame": 309,
+              "wall_latency_s": 0.018,
+              "frame": 312,
+              "wall_at_s": 15.747
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 309,
+              "run_frame": 309,
+              "wall_latency_s": 0.018,
+              "frame": 312
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 320,
+              "jpeg_sha256": "974a64704b709ca4606873f51939d9ad648479d6aef45fa2008455496edc1567"
+            },
+            "accepted_camera": {
+              "frame": 324,
+              "jpeg_sha256": "46b8b7a389a7ff25a8b951ec6833c5b13efb8f9b8902441caf7e3fa6115738ab"
+            },
+            "following_camera": {
+              "frame": 328,
+              "jpeg_sha256": "4664aa4e62ae345d7ee20813ad5d196fe1b6cc21bb80c411dfca20ecd43bd240"
+            },
+            "tool": "click",
+            "params": {
+              "x": 652,
+              "y": 139
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00286,
+              "confidence": 0.99328,
+              "motion_requested": true,
+              "source_frame": 320,
+              "candidates": 7,
+              "pictured_center": [
+                0.5016025641025641,
+                0.1492979242979243
+              ],
+              "tracked": true,
+              "point": [
+                652,
+                139
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 325,
+              "run_frame": 325,
+              "wall_latency_s": 0.02,
+              "frame": 328,
+              "wall_at_s": 16.545
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 325,
+              "run_frame": 325,
+              "wall_latency_s": 0.02,
+              "frame": 328
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 344,
+              "jpeg_sha256": "191923ae9fdb78810c31046ce3063aba6cc3cfb4956685bd157321bd6bcb449d"
+            },
+            "accepted_camera": {
+              "frame": 348,
+              "jpeg_sha256": "8d178caa860f4d64cee7004301651886ea282efbc0b92441ebdc73536507d9ad"
+            },
+            "following_camera": {
+              "frame": 352,
+              "jpeg_sha256": "f38f71d63895308c66af8b4382bb6e29cd542f198fd4d5f11f87f04613d30cdf"
+            },
+            "tool": "click",
+            "params": {
+              "x": 88,
+              "y": 712
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00331,
+              "confidence": 0.99409,
+              "motion_requested": true,
+              "source_frame": 344,
+              "candidates": 5,
+              "pictured_center": [
+                0.05252213064713064,
+                0.8813186813186813
+              ],
+              "tracked": true,
+              "point": [
+                88,
+                712
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 350,
+              "run_frame": 350,
+              "wall_latency_s": 0.021,
+              "frame": 352,
+              "wall_at_s": 17.748
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 350,
+              "run_frame": 350,
+              "wall_latency_s": 0.021,
+              "frame": 352
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 356,
+              "jpeg_sha256": "9c98db7f27a69aea69c97381d7b4655244d9831db96ba7983284b6cddf7263f1"
+            },
+            "accepted_camera": {
+              "frame": 360,
+              "jpeg_sha256": "b6644a3e83f70a8fa5980f45e30d31e72da45b38d723c795fbed32864856f3dd"
+            },
+            "following_camera": {
+              "frame": 364,
+              "jpeg_sha256": "8871c136f77a2430db75b9e62b510922ed07956bab51ea5c7c5f23f9a3c15d7d"
+            },
+            "tool": "click",
+            "params": {
+              "x": 893,
+              "y": 373
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.98967,
+              "confidence": 0.98967,
+              "motion_requested": true,
+              "source_frame": 356,
+              "candidates": 4,
+              "pictured_center": [
+                0.7084668803418804,
+                0.4645604395604395
+              ],
+              "tracked": true,
+              "point": [
+                893,
+                373
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 361,
+              "run_frame": 361,
+              "wall_latency_s": 0.016,
+              "frame": 364,
+              "wall_at_s": 18.35
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 361,
+              "run_frame": 361,
+              "wall_latency_s": 0.016,
+              "frame": 364
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 428,
+              "jpeg_sha256": "24edec79909434238cdf9fb6f9687712cfcb0bdfa6d621a7637edc644d23cd6d"
+            },
+            "accepted_camera": {
+              "frame": 432,
+              "jpeg_sha256": "2969f0b653cb8cb6a91e1b396eeb8fe31daccd190e7a1a6d0fd06f423ad83f06"
+            },
+            "following_camera": {
+              "frame": 436,
+              "jpeg_sha256": "c29547f27702587ae1a3bf8515eaa8cf7169bc7314343a3ae9d3bbcb47b2e226"
+            },
+            "tool": "click",
+            "params": {
+              "x": 993,
+              "y": 731
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.9937,
+              "confidence": 0.9937,
+              "motion_requested": true,
+              "source_frame": 428,
+              "candidates": 5,
+              "pictured_center": [
+                0.774495843596059,
+                0.9423645320197045
+              ],
+              "tracked": true,
+              "point": [
+                993,
+                731
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 433,
+              "run_frame": 433,
+              "wall_latency_s": 0.017,
+              "frame": 436,
+              "wall_at_s": 21.961
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 433,
+              "run_frame": 433,
+              "wall_latency_s": 0.017,
+              "frame": 436
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 460,
+              "jpeg_sha256": "a651cfc025e68bdb43ec6d3dd071e9beb0f6a27ad0b3a70916d95c41fb78f0f5"
+            },
+            "accepted_camera": {
+              "frame": 464,
+              "jpeg_sha256": "0dc91a045db7ce7a4456103a01a678069cbd7a9b216242fe7f708899415eab79"
+            },
+            "following_camera": {
+              "frame": 468,
+              "jpeg_sha256": "c5f3889298b81e01193b4bcfdebf5b5cb1e15c902345612aed2afec36f9b3772"
+            },
+            "tool": "click",
+            "params": {
+              "x": 74,
+              "y": 652
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99286,
+              "confidence": 0.99286,
+              "motion_requested": true,
+              "source_frame": 460,
+              "candidates": 5,
+              "pictured_center": [
+                0.04371782496782496,
+                0.8210746460746461
+              ],
+              "tracked": true,
+              "point": [
+                74,
+                652
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 465,
+              "run_frame": 465,
+              "wall_latency_s": 0.014,
+              "frame": 468,
+              "wall_at_s": 23.563
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 465,
+              "run_frame": 465,
+              "wall_latency_s": 0.014,
+              "frame": 468
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 472,
+              "jpeg_sha256": "15772257972bc8713937bff35020cf28501472c1207eba41440106abb32c08a0"
+            },
+            "accepted_camera": {
+              "frame": 476,
+              "jpeg_sha256": "e8a82cab80f6f0ba21af4216fdd442fad4f22c41031479c0a158037e0cbe9b04"
+            },
+            "following_camera": {
+              "frame": 480,
+              "jpeg_sha256": "ff98b5c0815bd2d51778fa9fe70490f0d582e1b586b5fc566ee8ac086004a5af"
+            },
+            "tool": "click",
+            "params": {
+              "x": 142,
+              "y": 653
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99314,
+              "confidence": 0.99314,
+              "motion_requested": true,
+              "source_frame": 472,
+              "candidates": 5,
+              "pictured_center": [
+                0.09799890350877193,
+                0.8253132832080201
+              ],
+              "tracked": true,
+              "point": [
+                142,
+                653
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 477,
+              "run_frame": 477,
+              "wall_latency_s": 0.018,
+              "frame": 480,
+              "wall_at_s": 24.16
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 477,
+              "run_frame": 477,
+              "wall_latency_s": 0.018,
+              "frame": 480
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 488,
+              "jpeg_sha256": "3c7e0330377d81b30db23deb1d16bcf60118e9afabf5eeda7edba6bc6e58215d"
+            },
+            "accepted_camera": {
+              "frame": 492,
+              "jpeg_sha256": "c8ad44dd3b75fdc078bfab95e67373f82d82750c19f644e98bff9dfddfb2d5fe"
+            },
+            "following_camera": {
+              "frame": 496,
+              "jpeg_sha256": "fd957b9d92fd504fe680ad2304fc9d021cfb37eab1d6cf2e02eb2287b28d11b7"
+            },
+            "tool": "click",
+            "params": {
+              "x": 224,
+              "y": 613
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99408,
+              "confidence": 0.99408,
+              "motion_requested": true,
+              "source_frame": 488,
+              "candidates": 6,
+              "pictured_center": [
+                0.15293141592920353,
+                0.7596396965865992
+              ],
+              "tracked": true,
+              "point": [
+                224,
+                613
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 494,
+              "run_frame": 494,
+              "wall_latency_s": 0.023,
+              "frame": 496,
+              "wall_at_s": 24.961
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 494,
+              "run_frame": 494,
+              "wall_latency_s": 0.023,
+              "frame": 496
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 512,
+              "jpeg_sha256": "9e0a5c7811d00803d219daa648726fc57535a251362421f089a4176178ee9f82"
+            },
+            "accepted_camera": {
+              "frame": 516,
+              "jpeg_sha256": "ec57e98352d8f943f7f6f6b98ee880d91499380d05e97ed7c452a32451d137ac"
+            },
+            "following_camera": {
+              "frame": 520,
+              "jpeg_sha256": "dcdd995e48ac385bf20449addcc731435a23129751619f90856b5e45c98f3854"
+            },
+            "tool": "click",
+            "params": {
+              "x": 1211,
+              "y": 392
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.98955,
+              "confidence": 0.98955,
+              "motion_requested": true,
+              "source_frame": 512,
+              "candidates": 5,
+              "pictured_center": [
+                0.9618560366624526,
+                0.5073008849557522
+              ],
+              "tracked": true,
+              "point": [
+                1211,
+                392
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 517,
+              "run_frame": 517,
+              "wall_latency_s": 0.017,
+              "frame": 520,
+              "wall_at_s": 26.163
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 517,
+              "run_frame": 517,
+              "wall_latency_s": 0.017,
+              "frame": 520
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 540,
+              "jpeg_sha256": "887597f8c07ba814bc97af6ae96880876bff80d8a3f850f7918b35af93fb769d"
+            },
+            "accepted_camera": {
+              "frame": 544,
+              "jpeg_sha256": "86f230760f5327131b787292afe2e038be4500377ff7e58f1aa134d3bae82ab7"
+            },
+            "following_camera": {
+              "frame": 548,
+              "jpeg_sha256": "6dd43ac63381fc13c3e408383b06d392bb7aa1e5505f2f6224ecd23da373d652"
+            },
+            "tool": "click",
+            "params": {
+              "x": 1207,
+              "y": 352
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99128,
+              "confidence": 0.99128,
+              "motion_requested": true,
+              "source_frame": 540,
+              "candidates": 5,
+              "pictured_center": [
+                0.9595712746305418,
+                0.4130849753694581
+              ],
+              "tracked": true,
+              "point": [
+                1207,
+                352
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 545,
+              "run_frame": 545,
+              "wall_latency_s": 0.018,
+              "frame": 548,
+              "wall_at_s": 27.56
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 545,
+              "run_frame": 545,
+              "wall_latency_s": 0.018,
+              "frame": 548
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 564,
+              "jpeg_sha256": "8d72740f81a48bc302fccbdec60ac0b8471f4a5243b726c331ecf9ee53bbc935"
+            },
+            "accepted_camera": {
+              "frame": 568,
+              "jpeg_sha256": "cf9ac604287cc78cc8d91db28ce07b2298535d5e098c542038159d97f3864425"
+            },
+            "following_camera": {
+              "frame": 572,
+              "jpeg_sha256": "089a942658f41bbfedbb5a982f5a75a42881adad24f4979c365045d6ec504ded"
+            },
+            "tool": "click",
+            "params": {
+              "x": 1227,
+              "y": 646
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99295,
+              "confidence": 0.99295,
+              "motion_requested": true,
+              "source_frame": 564,
+              "candidates": 5,
+              "pictured_center": [
+                0.9693080357142857,
+                0.8209359605911329
+              ],
+              "tracked": true,
+              "point": [
+                1227,
+                646
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 569,
+              "run_frame": 569,
+              "wall_latency_s": 0.015,
+              "frame": 572,
+              "wall_at_s": 28.761
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 569,
+              "run_frame": 569,
+              "wall_latency_s": 0.015,
+              "frame": 572
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 580,
+              "jpeg_sha256": "f7222d358888d083fb93c76e85c3c87f4347ef0a0e42b621bcfaaa96ce2fdf66"
+            },
+            "accepted_camera": {
+              "frame": 584,
+              "jpeg_sha256": "817627cd3639a40bdf8487fa06c71e64c895031300e42664ea1def192356ea43"
+            },
+            "following_camera": {
+              "frame": 588,
+              "jpeg_sha256": "bfb469524910726c2d286854d3905ec181709d1dbaee15531877db4688e8e7bc"
+            },
+            "tool": "click",
+            "params": {
+              "x": 1131,
+              "y": 623
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99256,
+              "confidence": 0.99256,
+              "motion_requested": true,
+              "source_frame": 580,
+              "candidates": 5,
+              "pictured_center": [
+                0.9055250305250305,
+                0.7659340659340659
+              ],
+              "tracked": true,
+              "point": [
+                1131,
+                623
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 585,
+              "run_frame": 585,
+              "wall_latency_s": 0.016,
+              "frame": 588,
+              "wall_at_s": 29.562
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 585,
+              "run_frame": 585,
+              "wall_latency_s": 0.016,
+              "frame": 588
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 592,
+              "jpeg_sha256": "5945a0af9ec1ec24a279ccede01e10a7f3387afc9d3f7e1fb682301b0c3f0fff"
+            },
+            "accepted_camera": {
+              "frame": 596,
+              "jpeg_sha256": "aad976292eee6c6391cc9e4bcc57c6d0db100d08364496b834d457139afb8600"
+            },
+            "following_camera": {
+              "frame": 600,
+              "jpeg_sha256": "a39ce0d66db2335ace4cb4da7d0dfe97c5df31dff124e28004bef4695ea81156"
+            },
+            "tool": "click",
+            "params": {
+              "x": 70,
+              "y": 268
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.9935,
+              "confidence": 0.9935,
+              "motion_requested": true,
+              "source_frame": 592,
+              "candidates": 5,
+              "pictured_center": [
+                0.03880795739348371,
+                0.33518170426065164
+              ],
+              "tracked": true,
+              "point": [
+                70,
+                268
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 597,
+              "run_frame": 597,
+              "wall_latency_s": 0.016,
+              "frame": 600,
+              "wall_at_s": 30.161
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 597,
+              "run_frame": 597,
+              "wall_latency_s": 0.016,
+              "frame": 600
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 608,
+              "jpeg_sha256": "04cc7e7ad9177624bacb416613c38a1546b2eff415139a0767d84e4c8d7110e0"
+            },
+            "accepted_camera": {
+              "frame": 612,
+              "jpeg_sha256": "338ec79d9f3275b9ce0018139c64e8131494148b2296d6b10d0cca1ccd2b1bf5"
+            },
+            "following_camera": {
+              "frame": 616,
+              "jpeg_sha256": "25b0df687e2e3176cb9096cde8b7b2b8f656ed7d9204940e3a40384400b6dca1"
+            },
+            "tool": "click",
+            "params": {
+              "x": 167,
+              "y": 308
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99338,
+              "confidence": 0.99338,
+              "motion_requested": true,
+              "source_frame": 608,
+              "candidates": 5,
+              "pictured_center": [
+                0.11348684210526316,
+                0.3538220551378446
+              ],
+              "tracked": true,
+              "point": [
+                167,
+                308
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 613,
+              "run_frame": 613,
+              "wall_latency_s": 0.018,
+              "frame": 616,
+              "wall_at_s": 30.961
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 613,
+              "run_frame": 613,
+              "wall_latency_s": 0.018,
+              "frame": 616
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 696,
+              "jpeg_sha256": "2114609daca1c5293b0fe3be597495c00d7a5653ccd1ada8472d43079b0e186f"
+            },
+            "accepted_camera": {
+              "frame": 700,
+              "jpeg_sha256": "8a8371d9fcb6e5570fca9cc5a9aa53c198d49a58110c205ecda259e8e763cac9"
+            },
+            "following_camera": {
+              "frame": 704,
+              "jpeg_sha256": "bff3e9d1be2184147d1354338a5ddfc0833958a7c464ac4c35548a06d961125c"
+            },
+            "tool": "click",
+            "params": {
+              "x": 1053,
+              "y": 558
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 4e-05,
+              "confidence": 0.99348,
+              "motion_requested": true,
+              "source_frame": 696,
+              "candidates": 6,
+              "pictured_center": [
+                0.8303956280788177,
+                0.7297413793103448
+              ],
+              "tracked": true,
+              "point": [
+                1053,
+                558
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 701,
+              "run_frame": 701,
+              "wall_latency_s": 0.022,
+              "frame": 704,
+              "wall_at_s": 35.359
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 701,
+              "run_frame": 701,
+              "wall_latency_s": 0.022,
+              "frame": 704
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 712,
+              "jpeg_sha256": "dd66371798199ef52b110fa83972cfc08a4ecd3f5d1348bb55710bcb9fe65787"
+            },
+            "accepted_camera": {
+              "frame": 716,
+              "jpeg_sha256": "97f2c856971dc6251b0c3d3f7d3e75d8a16ba91592f23af52fb139336353bd81"
+            },
+            "following_camera": {
+              "frame": 720,
+              "jpeg_sha256": "958263918b166dd428697e4879e705e6eec890148417b07f1acd7231a8b5decc"
+            },
+            "tool": "click",
+            "params": {
+              "x": 602,
+              "y": 461
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00116,
+              "confidence": 0.99447,
+              "motion_requested": true,
+              "source_frame": 712,
+              "candidates": 6,
+              "pictured_center": [
+                0.4496527777777778,
+                0.5657509157509157
+              ],
+              "tracked": true,
+              "point": [
+                602,
+                461
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 717,
+              "run_frame": 717,
+              "wall_latency_s": 0.016,
+              "frame": 720,
+              "wall_at_s": 36.159
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 717,
+              "run_frame": 717,
+              "wall_latency_s": 0.016,
+              "frame": 720
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 724,
+              "jpeg_sha256": "f7e27bf65009f37a8703e9e6b1658bfbb97452f2e22b9e234008fab885eb2d2c"
+            },
+            "accepted_camera": {
+              "frame": 728,
+              "jpeg_sha256": "38fc8ddd35ef5df75407ca22548b3e47e9d2cc37cb7e2436f4f984b5450246d8"
+            },
+            "following_camera": {
+              "frame": 732,
+              "jpeg_sha256": "209691dcf3b80f17553da2ec9d3556b3aaecf0e0212bad18e7941ef7b93000cb"
+            },
+            "tool": "click",
+            "params": {
+              "x": 682,
+              "y": 374
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00373,
+              "confidence": 0.99661,
+              "motion_requested": true,
+              "source_frame": 724,
+              "candidates": 5,
+              "pictured_center": [
+                0.5555009079903147,
+                0.465405569007264
+              ],
+              "tracked": true,
+              "point": [
+                682,
+                374
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 729,
+              "run_frame": 729,
+              "wall_latency_s": 0.02,
+              "frame": 732,
+              "wall_at_s": 36.76
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 729,
+              "run_frame": 729,
+              "wall_latency_s": 0.02,
+              "frame": 732
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 752,
+              "jpeg_sha256": "aa24d528e689281b0e0157be9b6e7aa96951e33802e8e15039edc677a63bc93b"
+            },
+            "accepted_camera": {
+              "frame": 756,
+              "jpeg_sha256": "d09c5a4c07ed095d310294ed4b87d823e5f3e29422e59b8481f4097126f56b2a"
+            },
+            "following_camera": {
+              "frame": 760,
+              "jpeg_sha256": "720afc49605abc7225f04374ca50e67a3978ead03d483df30988801c1424a8cc"
+            },
+            "tool": "click",
+            "params": {
+              "x": 180,
+              "y": 429
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.9894,
+              "confidence": 0.9894,
+              "motion_requested": true,
+              "source_frame": 752,
+              "candidates": 4,
+              "pictured_center": [
+                0.12051613408521303,
+                0.5540726817042607
+              ],
+              "tracked": true,
+              "point": [
+                180,
+                429
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 757,
+              "run_frame": 757,
+              "wall_latency_s": 0.016,
+              "frame": 760,
+              "wall_at_s": 38.16
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 757,
+              "run_frame": 757,
+              "wall_latency_s": 0.016,
+              "frame": 760
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 780,
+              "jpeg_sha256": "758b84bbaad3ae49e88a0799d76ea37122235ef91666c49b6463ace92c5b1780"
+            },
+            "accepted_camera": {
+              "frame": 784,
+              "jpeg_sha256": "ebeb1f6cf515bd5e00e50edd97988fb51543cdfb76f95da399aa98061296310d"
+            },
+            "following_camera": {
+              "frame": 788,
+              "jpeg_sha256": "389dff352b42325542c52327821233a0f1294ff42d5adf109a7af698ed9b206b"
+            },
+            "tool": "click",
+            "params": {
+              "x": 827,
+              "y": 478
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.99345,
+              "confidence": 0.99345,
+              "motion_requested": true,
+              "source_frame": 780,
+              "candidates": 4,
+              "pictured_center": [
+                0.655861801242236,
+                0.6245962732919255
+              ],
+              "tracked": true,
+              "point": [
+                827,
+                478
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 786,
+              "run_frame": 786,
+              "wall_latency_s": 0.027,
+              "frame": 788,
+              "wall_at_s": 39.559
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 786,
+              "run_frame": 786,
+              "wall_latency_s": 0.027,
+              "frame": 788
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 808,
+              "jpeg_sha256": "c83e390df78eff4f2286a4145d99dc543bdd615bfd31f61a39a851893e86efb3"
+            },
+            "accepted_camera": {
+              "frame": 812,
+              "jpeg_sha256": "a68ad06ae0f69a15cdad368d11a2cb063f7525852efd3938ea494c94d99fb71b"
+            },
+            "following_camera": {
+              "frame": 816,
+              "jpeg_sha256": "b9ab09c456129a8b0aa83c06337041c17e9945821b1d81ad775a8a4ce0ddafe4"
+            },
+            "tool": "click",
+            "params": {
+              "x": 122,
+              "y": 647
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.9937,
+              "confidence": 0.9937,
+              "motion_requested": true,
+              "source_frame": 808,
+              "candidates": 4,
+              "pictured_center": [
+                0.07011217948717949,
+                0.8086080586080586
+              ],
+              "tracked": true,
+              "point": [
+                122,
+                647
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 813,
+              "run_frame": 813,
+              "wall_latency_s": 0.015,
+              "frame": 816,
+              "wall_at_s": 40.958
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 813,
+              "run_frame": 813,
+              "wall_latency_s": 0.015,
+              "frame": 816
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 836,
+              "jpeg_sha256": "26e3fcdd108e9837c9734e3a4f52ccf4d73ca61ff19603784c6b47fcef614470"
+            },
+            "accepted_camera": {
+              "frame": 840,
+              "jpeg_sha256": "3f690da095b85952b7b18ab2f66448f7bdf0196dd9bde6a5e5083a8357c226d2"
+            },
+            "following_camera": {
+              "frame": 844,
+              "jpeg_sha256": "10d56b0320411d3a30062b25bb0abe4b77dd31f181d376a670f4af055f9cf892"
+            },
+            "tool": "click",
+            "params": {
+              "x": 291,
+              "y": 596
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.00163,
+              "confidence": 0.9942,
+              "motion_requested": true,
+              "source_frame": 836,
+              "candidates": 5,
+              "pictured_center": [
+                0.20484639830508475,
+                0.7319007263922518
+              ],
+              "tracked": true,
+              "point": [
+                291,
+                596
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 841,
+              "run_frame": 841,
+              "wall_latency_s": 0.017,
+              "frame": 844,
+              "wall_at_s": 42.36
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 841,
+              "run_frame": 841,
+              "wall_latency_s": 0.017,
+              "frame": 844
+            }
+          },
+          {
+            "source_camera": {
+              "frame": 852,
+              "jpeg_sha256": "af49dac3e828a82b39e8f30410a791ef031c2e65380e2674df289f536ec00a28"
+            },
+            "accepted_camera": {
+              "frame": 856,
+              "jpeg_sha256": "b70597ac2e4a3853501f9c3e353d7ba58d2fb6bbcb68ffa2fffab09b68378fc2"
+            },
+            "following_camera": {
+              "frame": 860,
+              "jpeg_sha256": "89d775e81b5c8251ab79e3544f15b2380c0afdeeea41cd5abc06125d76fc1d31"
+            },
+            "tool": "click",
+            "params": {
+              "x": 883,
+              "y": 140
+            },
+            "review": {
+              "pointer_observed": true,
+              "margin": 0.0024,
+              "confidence": 0.99151,
+              "motion_requested": true,
+              "source_frame": 852,
+              "candidates": 5,
+              "pictured_center": [
+                0.7141532990314771,
+                0.16592009685230025
+              ],
+              "tracked": true,
+              "point": [
+                883,
+                140
+              ],
+              "region_color": "red",
+              "model": 1,
+              "target_color": "red"
+            },
+            "direct_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 857,
+              "run_frame": 857,
+              "wall_latency_s": 0.021,
+              "frame": 860,
+              "wall_at_s": 43.16
+            },
+            "following_receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 857,
+              "run_frame": 857,
+              "wall_latency_s": 0.021,
+              "frame": 860
+            }
+          }
+        ],
+        "confirmed_followups": 25
+      }
+    },
+    "echo_vault": {
+      "fast": {
+        "receipt_sha256": "125fc461719ba0be428039b8a3168d2e4a99a15377e72af967f758a2abe256c0",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "6af25d534d0cb41970777129cd6fe36f239e0e4118117f2d0f68b553926f7c24",
+        "log_sha256": "231d75f025a954f40b4a59ef0cc3c04c12ee2911c5c672f82c935ede2819fba3",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      },
+      "paired": {
+        "receipt_sha256": "cf02760b2c74a78d42d38a7993ecc55231f1662ba8019b1db68d699037ac0ad3",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "44c15ce33305632cb07108a960efcb497733c821f2e6ff24eccf9d8fbf3acaf7",
+        "log_sha256": "c17893614e4d0115389fce85fe01dcd1f87beb4657fe1a12bd0fd8e573fc6bfc",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      }
+    },
+    "off_line": {
+      "fast": {
+        "receipt_sha256": "1a923464ee40fe535716ebecd9d38b3286f1e058fd664f27ead40716cf4937af",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "50a7a89dc60998fb554eacee9754c6fbd93ec39d8aa4964733d6dc2941cd4869",
+        "log_sha256": "a3b0be3a30b9488c486cec07c5bc770baf8d05a67a4ae1bfbfbceb900b653e68",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      },
+      "paired": {
+        "receipt_sha256": "e41fffd81d33ce655652e262459c9a3e5a82ca97f1195f5f1c5e785cee219f85",
+        "installed": {
+          "agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+          "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+          "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+          "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc"
+        },
+        "archive_sha256": "8a751e09c6213cd137157041b3294f042977fac0fcaa33657dae90deab67e8f6",
+        "log_sha256": "c458465ed61920db8e97f6fdf420c3b6ee5a7bc0cade7112c91e8f668b46bf74",
+        "accepted_pointer_corrections": [],
+        "confirmed_followups": 0
+      }
+    }
+  },
+  "published_comparison_sha256": "7c0988d930221f1edb8763c7418ec93470edf2a0ba5c75f479a28d99595a740b"
+}
