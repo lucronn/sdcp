@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The v10 graft and parent tied on a fresh Klondike shuffle
+
+Exact v10 and the card-and-mine graft each reached **0** foundation cards on a fresh 48-second Klondike shuffle at seed **1914485308**. The Mac organizer used one controlled HTTP model and the same first picture for both players. Both recorded zero missed decision slots. [Frozen conditions](benchmarks/ranked-vision/jan01/v10-card-neutral-waits/registration.json) · [Original end pictures](benchmarks/ranked-vision/jan01/v10-card-neutral-waits/card-score-pictures.png)
+
+Each player replaced **three** inherited waits. The original programs show a stationary pointer and empty key and button steps, and each release receipt was empty. Both passed the prospective delivery check. The tie did not meet its positive-gain requirement, so Ranked Vision v10 stayed selected. [Fresh card score and delivery audit](benchmarks/ranked-vision/jan01/v10-card-neutral-waits/comparison.json) · [Separate five-pair selection](https://github.com/lucronn/sdcp/issues/399#issuecomment-8274237230)
+
 ## Ranked Vision v10 stayed selected after five card and mine pairs
 
 The repaired card and portable mine routes were attached to the exact fourteen-game Ranked Vision v10 winner. The graft kept every original notebook cell and restored all 52 original modules byte for byte. Eight inherited opening callbacks and 165 full Fair Mines and Tower Guard callbacks matched their v10 replies and model events. [Numbered v10 comparison](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273937234) · [Source fingerprints](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/candidate.json) · [Callback checks](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/checks.json)
