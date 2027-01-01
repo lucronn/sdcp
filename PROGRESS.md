@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two local judges forecast a three-player moving-target trial on Kaggle CPU
+
+A moving-target pointer learned from 22 confirmed clicks in Sciara of Colors. The held-out game was Moth Watch. The Mac and x86 Linux judges committed their scores before a numbered Kaggle CPU save played the same three notebooks. Across two 48-second seeds, Kaggle recorded fitted **28 and 23**, constant **28 and 23**, v5 **0 and 0**. The Mac predicted **6/6** pairwise results including ties. Linux predicted **6/6**. Flash-Next was cold for all participants. [Three-host scores, delivered clicks and model ordering](benchmarks/ranked-vision/dec31/moving-target-forecast/three-host-results.json) · [Forecasts](benchmarks/ranked-vision/dec31/moving-target-forecast/pre-run-forecasts.json) · [Training examples and weights](benchmarks/ranked-vision/dec31/moving-target-forecast/training.json) · [Numbered Kaggle run](benchmarks/ranked-vision/dec31/moving-target-forecast/kaggle.json)
+
 ## The complete Kaggle GPU handoff trial compared fitted tap and hold models with v5
 
 The four matched games on Kaggle GPU scored divarr **138–30**, bridge the gap **0–2**, parking **72–52**, cat out **30–22**, with the fitted tap/hold player listed first. Both players used startup controls for 30 seconds and could use Flash-Next after that. The fitted player won 3 of four with a mean paired raw-score share of **0.4947**. The registered criterion required a share above 0.5. On the separately warmed PARKING seed the fitted notebook scored **40** and v5 scored **83**. Reading each labeled HUD field separately recovered two peaks in the original photographs. [Registered selection and scores](benchmarks/ranked-vision/dec31/tap-hold-warm-handoff/registered-outcome.json) · [Original Bridge the Gap frame](benchmarks/ranked-vision/dec31/tap-hold-warm-handoff/bridge_the_gap.jpg) · [Original Cat Out frame](benchmarks/ranked-vision/dec31/tap-hold-warm-handoff/cat_out.jpg) · [Inputs and offline model activity](benchmarks/ranked-vision/dec31/tap-hold-warm-handoff/measured-inputs.json)
