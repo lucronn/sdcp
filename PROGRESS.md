@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A Mac ablation separated the fitted controls from their one-second pacing change
+
+Two additional 60-second Mac runs per title completed the padding ablation on the original DIVARR and PARKING seeds. Exact combined and fitted policies each ran with zero and one second of actor padding. Each new notebook changed one padding literal. All four arms for each title received the same first SDK JPEG. The model stayed unavailable during gameplay. [Scores and pictured witnesses](benchmarks/ranked-vision/dec31/combined-camera-policy-pacing-ablation/README.md)
+
+DIVARR scored **40 / 100 / 100 / 100**, with 248 / 0 / 248 / 0 missed slots. PARKING scored **20 / 100 / 0 / 30**, with 249 / 0 / 249 / 0 missed slots. The values are in combined 1 s, combined 0 s, fitted 1 s, fitted 0 s order. [Relay measurements](benchmarks/ranked-vision/dec31/combined-camera-policy-pacing-ablation/ablation.json) · [Compared effective inputs](benchmarks/ranked-vision/dec31/combined-camera-policy-pacing-ablation/effective-programs.json)
+
+The original six-lane study included Echo Vault. Both notebooks scored eight and matched all 298 acknowledged programs at their effective frames. The saved ready-model tie audit matched 297/297 DIVARR programs and 297/298 PARKING programs. [Original six-lane measurements](benchmarks/ranked-vision/dec31/combined-camera-policy-pacing-ablation/original.json)
+
 ## Ubuntu scored repeated frame crops with one third of the OCR calls
 
 The Ubuntu score reader processed **66 original Echo Vault frame crops in 3.26 seconds**, down from 8.95 seconds at the median of three paired runs. Each of the three organizer episodes now runs Tesseract once per distinct crop. Across the episodes this reduced Tesseract starts from **66 to 22**. Every filename, text line and empty reading matched the previous reader byte for byte. The pictured peaks were 0 for the opening player, 8 for the specialists and 8 for the combined player. [Ubuntu measurements](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/measurements.json) · [Registered cameras and score crops](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/registration.json) · [Reproduction](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/README.md)

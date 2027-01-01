@@ -1,0 +1,100 @@
+{
+  "tie_evidence": [
+    {
+      "game": "divarr",
+      "source_ledgers": {
+        "opening": "cb6dc5374503db4c3956169331b785ec19a19408ab23af1d14fc2a8e7f7dfb5c",
+        "combined": "8184aed28839e72e4babe3b9a1f5554fb264b52ceba1320e151b0f487fea855d"
+      },
+      "model": "ready controlled HTTP",
+      "raw": {
+        "opening": 0,
+        "combined": 0
+      },
+      "programs": {
+        "shared": 297,
+        "identical": 297,
+        "changed": 0,
+        "first_different_frame": null,
+        "left_only": 0,
+        "right_only": 1
+      },
+      "acknowledged_tools": {
+        "opening": {
+          "press_key Space": 1,
+          "press_key Enter": 296
+        },
+        "combined": {
+          "press_key Space": 1,
+          "press_key Enter": 297
+        }
+      },
+      "puzzle_routes": {
+        "opening": {
+          "untagged": 297
+        },
+        "combined": {
+          "parent": 298
+        }
+      }
+    },
+    {
+      "game": "parking",
+      "source_ledgers": {
+        "opening": "8bdc2612fe5011d32b9f96bcf2100990fc36e44663561405e5d9290918d7219a",
+        "combined": "1241c7d855bc670744d44ae48ddebb04fa0f50f4a14a8f299800def8e4b0edfb"
+      },
+      "model": "ready controlled HTTP",
+      "raw": {
+        "opening": 20,
+        "combined": 20
+      },
+      "programs": {
+        "shared": 298,
+        "identical": 297,
+        "changed": 1,
+        "first_different_frame": 988,
+        "left_only": 0,
+        "right_only": 0
+      },
+      "acknowledged_tools": {
+        "opening": {
+          "press_key Enter": 297,
+          "skip": 1
+        },
+        "combined": {
+          "press_key Enter": 298
+        }
+      },
+      "puzzle_routes": {
+        "opening": {
+          "untagged": 298
+        },
+        "combined": {
+          "parent": 298
+        }
+      }
+    }
+  ],
+  "earlier_cold_v5": {
+    "divarr": {
+      "parent": 50,
+      "fitted": 44
+    },
+    "bridge_the_gap": {
+      "parent": 1,
+      "fitted": 2
+    },
+    "parking": {
+      "parent": 57,
+      "fitted": 19
+    },
+    "cat_out": {
+      "parent": 22,
+      "fitted": 31
+    }
+  },
+  "earlier_cold_source": "c8ef4ce6b03940b4f65c5a51a23927c02f04371c2c324033fc0584e568a9ce9d",
+  "earlier_live_source": "5e79e0b9f5554e2cd9675ffcc52912c517ffcbc4c0ab2bd35bd57b376b5d23c6",
+  "earlier_fresh_v5_source": "67d2f5949c906fe1e9f5d831448dc5950aa7c6574407042db82e6c4aabb2a480"
+}
