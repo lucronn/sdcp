@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Recognizing the flag after a minefield hint raised one board from 1 to 78
+
+On three new 18-second boards from Faisal Akhtar’s Minesweeper, the previous player revealed **63, 79 and 1** safe cells. Checking a newly displayed flag against the reference at the foot of the board raised the last score to **78/80**. A fitted flag classifier reached the same three scores. The registered comparison selected the direct visual reference. [Last board at 78](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/scored-board.jpg) · [Photograph after the hint](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/flagged-cell.jpg) · [Scored games and confirmed inputs](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/comparison.json)
+
+Both variants confirmed four pictured hints. The original player confirmed zero. The nine x86 Kali episodes logged **801** delivered programs, **792** acknowledged follow-ups and **0** missed decision slots. The judge reconciled the production confirmations against the original frames after finding that its optional observer had attached after SDK callback registration. [Selection rule, sources and seeds](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/registration.json) · [Fitted model](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/fit.json) · [Reconciliation code](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/reconcile.py)
+
 ## Fitted card readers placed seven and five foundation cards on Ubuntu
 
 On two fresh 48-second Ubuntu Klondike shuffles, the privately qualified mine-and-memory player placed **0 and 0** cards on the foundations. Adding fitted rank and suit heads raised these scores to **7 and 5**. Both players scored **172** on the protected 16-second 2048 board. The independent readings of all six final photographs agreed with the released pack referee. [First shuffle](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/first-shuffle.png) · [Second shuffle](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/second-shuffle.png) · [2048 score](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/protected.png)
