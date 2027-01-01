@@ -1,0 +1,70 @@
+{
+  "mode": "hosted_gpu",
+  "numbered": "lucron/sdcp-four-specialist-gpu/1",
+  "registration": "790d653972842a3923d522d01f4be9c4bae3f90cda1468d05c7c662524bfebb3",
+  "sources": {
+    "v6": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2"
+  },
+  "archive_sha256": "547ff985f7afded2877967e037a57d1f5f2aff1306b25f20cf8e0314b8aaab00",
+  "model": {
+    "transport": "flashnext_gpu",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "model_cold_starts": 1,
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "runtime": {
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      },
+      "model_mounts": {
+        "model": "models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+        "drafter": "models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
+      },
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04"
+    },
+    "startup": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+      "model": "flashnext",
+      "model_path": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+      "drafter_path": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+      "warmup": "ready",
+      "seconds_since_start": 328.351,
+      "vision": [
+        {
+          "image": "red",
+          "answer": "Red"
+        },
+        {
+          "image": "blue",
+          "answer": "Blue"
+        }
+      ],
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      }
+    },
+    "seconds_to_ready": 328.3718603739999,
+    "served_completions": 670
+  },
+  "route_proof": {
+    "fair_mines-1": true,
+    "echo_vault-1": true,
+    "fair_mines-2": true,
+    "echo_vault-2": true,
+    "tower_guard-1": true,
+    "glitched_15-1": true
+  },
+  "acknowledged_routes_and_programs": true,
+  "raw_losses": {},
+  "strict_raw_win_by_reader": {
+    "mine": true,
+    "flash": true
+  },
+  "selected": "four_specialists"
+}

@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two minefields and two memory boards tested four fitted specialists on Kaggle
+
+Kaggle’s offline GPU ran Ranked Vision v6 and the four-specialist player on six matched 60-second boards with Flash-Next warm. On Fair Mines the two boards went 46 to 80 and 35 to 80 safe cells. Echo Vault went 0 to 8 and 0 to 8 rounds. Tower Guard went 1 to 1 waves and Glitched 15 went 15 to 15 correctly placed tiles. The registered rule selected **the four-specialist player**. The capped mean gain on the four mine and memory boards was **119/320**. [Original frames, delivered inputs and scores](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/games.json) · [Frozen selection rule and seeds](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/registration.json) · [Numbered GPU completion](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/collection.json)
+
 ## Ubuntu llvmpipe reproduced Kaggle's first two 2048 pictures and frame-12 decision
 
 The same R50 notebook played six registered 12-second games on x86 Ubuntu and numbered Kaggle CPU. Ubuntu and Kaggle delivered byte-identical 2048 JPEGs at frames **4 and 8**. Both issued **skip at frame 12** and the organizer acknowledged that program at effect grid 16. The two frame-12 JPEGs differed by 0.916008 per RGB channel on the 0–255 scale. Ubuntu scored **132** and Kaggle scored **176**. [Original 2048 opening hashes and input receipts](benchmarks/ranked-vision/dec31/ubuntu-r50-renderer-control/g2048-original-witness.json) · [2048 pixel errors and scores](benchmarks/ranked-vision/dec31/ubuntu-r50-renderer-control/g2048-frame12.json)

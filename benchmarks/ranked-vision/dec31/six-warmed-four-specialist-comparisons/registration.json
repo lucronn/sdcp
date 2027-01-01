@@ -1,0 +1,402 @@
+{
+  "registered_utc": "2027-01-01T01:28:27.597311+00:00",
+  "player_builds": {
+    "v6": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2"
+  },
+  "host": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 2975388678
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 862672404
+    },
+    {
+      "pair": "fair_mines-2",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 3334866678
+    },
+    {
+      "pair": "echo_vault-2",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 1156941028
+    },
+    {
+      "pair": "tower_guard-1",
+      "game": "tower_guard",
+      "route": "parent",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 1254249181
+    },
+    {
+      "pair": "glitched_15-1",
+      "game": "glitched_15",
+      "route": "tile",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 3784086921
+    }
+  ],
+  "smoke": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 1,
+      "seconds": 8,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-smoke-1",
+      "seed": 478646141
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 1,
+      "seconds": 8,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-smoke-1",
+      "seed": 2662600047
+    },
+    {
+      "pair": "tower_guard-1",
+      "game": "tower_guard",
+      "route": "parent",
+      "seed_block": 1,
+      "seconds": 8,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-smoke-1",
+      "seed": 2377655602
+    },
+    {
+      "pair": "glitched_15-1",
+      "game": "glitched_15",
+      "route": "tile",
+      "seed_block": 1,
+      "seconds": 12,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-smoke-1",
+      "seed": 653714022
+    }
+  ],
+  "games": {
+    "fair_mines": {
+      "spec": {
+        "title": "Fair Mines",
+        "genre": "Puzzle",
+        "description": "Clear a minefield using the numbers. A guess is punished whenever a safe cell existed, so reason before you click. Score is the most cells revealed on one board (80 clears the default board).",
+        "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+        "entry": "Puzzle/fair_mines/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "cells_revealed",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 80,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Puzzle/fair_mines/LICENSE.upstream": "5d6b8a89f5e7ba4a64cae09aca9ad6b781e6f3a1279ac92cb5365e3682608b84",
+        "games/Puzzle/fair_mines/index.html": "382e4075c81dd4c808b82f605e773a93e7e7894f5f3d85175786aa2814c5ab13",
+        "games/Puzzle/fair_mines/index.js": "2030aff6f8d533ee18f85efea5b9009066e618b6a76da5c3a91dbf786368acbf",
+        "games/Puzzle/fair_mines/lib/bootstrap.min.css": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+        "games/Puzzle/fair_mines/lib/long-press-event.min.js": "65d22bf48c5ace9f1d2c3d188204463aac96e71898f1904e56c9b3a283aceda0",
+        "games/Puzzle/fair_mines/lib/minisat.js": "aef3eccc3325da57068889d8acc344f0b7844eb1c9b0b15cf807cebceaf8e99d",
+        "games/Puzzle/fair_mines/sat.js": "aef8266f370b46fb5ecde5407ea96eae261221b8e1d38e2ddb4d35947c5199d1",
+        "games/Puzzle/fair_mines/sprites.svg": "75c1f031f504008a61e4560d33b34b68794d4932dfcd1682fdbf83ec6990e581",
+        "games/Puzzle/fair_mines/style.css": "2f5719e311842409e14c41c73e8874d34096592f6f759b1bda33d29bea40c776"
+      }
+    },
+    "echo_vault": {
+      "spec": {
+        "title": "Echo Vault",
+        "genre": "Puzzle",
+        "description": "Six tiles light up one after another. Then repeat them by clicking: in the same order when the bars are green, backwards when they are red. Each solved round is one tile longer. Three mistakes end the run. Score is the number of rounds solved; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click a tile.",
+        "entry": "Puzzle/echo_vault/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "rounds_solved",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 32,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Puzzle/echo_vault/game.js": "cc973777e43394323fd2b6908ca3eaeb35bee453f99643a0af75a7fd9178b651",
+        "games/Puzzle/echo_vault/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916"
+      }
+    },
+    "tower_guard": {
+      "spec": {
+        "title": "Tower Guard",
+        "genre": "Strategy",
+        "description": "Place towers to stop waves of enemies from reaching the exit. Each kill earns cash for more towers. Score is the highest wave reached.",
+        "controls": "Press Space or click Start to begin. Pick a tower with 1 to 7 or the store buttons, then click an empty tile. Click a tower to select it, U upgrades it, S sells it, Escape deselects. R restarts.",
+        "entry": "Strategy/tower_guard/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "wave",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 10,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "games/Strategy/tower_guard/LICENSE.upstream": "5bd073fd7b09727d0fd7b880dc21860b86deb63254edea1ba036cfe167086747",
+        "games/Strategy/tower_guard/fonts/SourceCodePro-Regular.ttf": "2967dd73df838d2a2d390a638c6d7cfe9cd60c5ee2e162d8a1c10a70ea742b5c",
+        "games/Strategy/tower_guard/index.html": "31c513747034214999f676e1563c16f35cde57946f23df98bfb73ccbdd2497ba",
+        "games/Strategy/tower_guard/scripts/effect.js": "5299113254fc5fac345c516b330891ac20fb3b8de050a22dd60da844c05531d4",
+        "games/Strategy/tower_guard/scripts/effects.js": "c692c6c5cb4fe82197ed28d7004386319de1d2e0a39ff586b8de46b2c732cad8",
+        "games/Strategy/tower_guard/scripts/enemies.js": "04f23c18a955aae7d0d83cfc71571f5cd912a5c7233d533d6c3b9d0e4711d684",
+        "games/Strategy/tower_guard/scripts/enemy.js": "f577c28d06b19d5ea0a5541fafe250213085f2ae635c2bdfb3bda9377545845e",
+        "games/Strategy/tower_guard/scripts/lib/lz-string.min.js": "9d1a0ef07a2ea5faa8cd4afb60a0518075e6771e341e5ff4e0e481cefedeecbf",
+        "games/Strategy/tower_guard/scripts/lib/p5.min.js": "6d73d4f87bed477b4fd486076551051f3119f69e73918f062cf9ce9c95d6ebb9",
+        "games/Strategy/tower_guard/scripts/maps.js": "120d3f350b2c1b85f555caf47a470fa34215b778d2689d62511ab6cb576939ec",
+        "games/Strategy/tower_guard/scripts/missile.js": "0986c90f523d1d07054b089e85a4b895e02b5d59568eef9c77b7c272e4d5dadb",
+        "games/Strategy/tower_guard/scripts/particle.js": "5e08f8e84c1c2c35462eeb205fb3a8e382a639f34b10963360b3cf0ad640f9e7",
+        "games/Strategy/tower_guard/scripts/particle_system.js": "702d70b8b4ca48266d7b6f2e2672bccf42c9d585243862f86f8f7c2b7c73a4ea",
+        "games/Strategy/tower_guard/scripts/sketch.js": "f4f1c64f939598e8364832b8c48483c667d590de87839417702474180d3a8a6c",
+        "games/Strategy/tower_guard/scripts/tiles.js": "ef5843e5d6d3af25bd97a0c4f095ac36eaad862d704ff9346fe9f9ab2c126515",
+        "games/Strategy/tower_guard/scripts/tower.js": "3fd4aaeadbd79d7c9130ab35a117b9156cbf2335909cb6543e6c46884aa16747",
+        "games/Strategy/tower_guard/scripts/towers.js": "1f32ccd3a646fef024daab52d5e07f293864858d79cc31d477e1faad2bbdc9f7",
+        "games/Strategy/tower_guard/scripts/utils.js": "567b1fa39e1213e6191785c4123ddaa6a52c558f73ca558d36902965d18bc6de",
+        "games/Strategy/tower_guard/style.css": "20f237bca9c24706b37e376c8c7b8b885d0614659ff52d30c639d4fa204ebc17"
+      }
+    },
+    "glitched_15": {
+      "spec": {
+        "title": "Glitched 15",
+        "genre": "Puzzle",
+        "description": "A sliding tile puzzle with a few deliberate bugs: put the tiles 1 to 15 in order with the hole in the bottom right corner against a running clock.",
+        "controls": "Click a tile next to the hole to slide it, or use the arrow keys (one tile) or W, A, S, D (a whole row or column). Escape toggles help and Space resets.",
+        "split": "extra",
+        "published": false,
+        "entry": "Puzzle/glitched_15/index.html",
+        "scoring": {
+          "metric": "reader_value",
+          "direction": "maximize",
+          "reference": 5.0,
+          "idle": 1.0,
+          "provenance": "idle = idle agent; reference = best of random + fixed policies (fixed_hold_Space); 2 min, 2026-11-24"
+        },
+        "license": "MIT",
+        "source": "https://github.com/js13kGames/glitched-15",
+        "calibration": {
+          "idle": 1.0,
+          "best_other": 5.0,
+          "best_by": "fixed_hold_Space",
+          "measured": "2026-11-24",
+          "minutes": 2
+        },
+        "trivial": false,
+        "trivial_why": "fixed_hold_Space reads 2.0 in 10 s vs reference 5",
+        "viewport": [
+          1600,
+          1000
+        ]
+      },
+      "files": {
+        "tools/extra_games.py": "d572e1dbb0b5605fd312cecfb4180635c8fdc9f3782b4b6b82114d5aef2d36a1",
+        "data/extra_games/games_extra.json": "a55cb7835c967495d3cda169749455651034f631c9785e1c1feaef50f4c9d7d4",
+        "data/extra_games/Puzzle/glitched_15/LICENSE": "846b9e372bb3fc2a33688447e995f736197fc65b34f86088ea86c31f54cc3b95",
+        "data/extra_games/Puzzle/glitched_15/LICENSE.repo": "846b9e372bb3fc2a33688447e995f736197fc65b34f86088ea86c31f54cc3b95",
+        "data/extra_games/Puzzle/glitched_15/README.md": "e53d84743ae4d6a7380424629b1c315f750c45ab0d860f59bb1a5fb802ec3243",
+        "data/extra_games/Puzzle/glitched_15/dist/game.min.js": "e8035bdd10171622187f1128ab1236b2b76d4daf98b14ef4376516fb2dbba03f",
+        "data/extra_games/Puzzle/glitched_15/dist/game.min.js.map": "a1ed9ff90adb08d15cd8fec5d99cdfe99165f4081616562a4a8adf0fad6efb0a",
+        "data/extra_games/Puzzle/glitched_15/gulpfile.js": "83b78c1a6ede32a748c7dc1892d983fd7123127053fef3be163d5c72c339d11e",
+        "data/extra_games/Puzzle/glitched_15/index.html": "27d045df5598478314ce2cfbebd561ddc0387f3e7991c70a616e0ea386c3f87d",
+        "data/extra_games/Puzzle/glitched_15/package.json": "e9547dff3bbd09ad98aaca99e7fe3f2d64141467ec243bb219715c754a0990eb",
+        "data/extra_games/Puzzle/glitched_15/src/atile.js": "9c9a6a864e025952238b79213bd96aa060eaecbe9a253fb05c47fcde98f5f0f9",
+        "data/extra_games/Puzzle/glitched_15/src/game.js": "38622fc51f1c3d7170fb426437ddf9b98873afe6c4983f391767bc503d3f984c",
+        "data/extra_games/Puzzle/glitched_15/src/glitch.js": "797cec214f52a307e1324938aca823be0cbb360af7f477d507a9e3ba116f82fe",
+        "data/extra_games/Puzzle/glitched_15/src/index.js": "71be54bffd6e1df39971095182b74821b3cb0355920348912d59cc15f54aa5ce",
+        "data/extra_games/Puzzle/glitched_15/src/props.js": "98eeca0e1feabb02a6f754ffa72638075201fab7ffb89818743ed05abaccbf44",
+        "data/extra_games/Puzzle/glitched_15/src/timer.js": "a09e53038bbffc6eb5c2ed5ee4eac9d707743fc019287ca30e48600e14d2c682"
+      }
+    }
+  },
+  "clock_ms": 1798675200000,
+  "fps": 20,
+  "grid_frames": 4,
+  "organizer_sdk_lock": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+  "judge_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+  "gym_dataset": "abishek9324/gga-game-gym/3",
+  "jam_dataset": "alexchilton/gga-open-jam-games-test-set/3",
+  "cold": {
+    "registration": "c3b0f911c88eb214f9bcbf8eef02475002281d32b505ca1480b8901a36f3dbcb",
+    "comparison": "5b3ac1db45755b548f107ba8830368df23609f2a238a00dc640c7cf53fe1a972",
+    "callbacks": "2081269eb46696f830c97150f86b6e317078457d2fc8e088054f9640c6eb32cf",
+    "gym_sessions": {
+      "landing_and_tiles": "e14c9b39275cb94100a4666c5cba4879884f73c1213c9bb6029f36c512d99fac",
+      "three_puzzles": "577d6072d9ebd241cb3154f95db0fc7dd7e2931e3a5eb8de2e2fb630d6513683",
+      "four_specialists": "2b9087882012136caa69c002c8600a5edf6eb875a1ecbfe97fe8cf36ec11e351"
+    },
+    "regraded": 15,
+    "raw": {
+      "fair_mines": {
+        "landing_and_tiles": 0,
+        "three_puzzles": 37,
+        "four_specialists": 37
+      },
+      "echo_vault": {
+        "landing_and_tiles": 0,
+        "three_puzzles": 5,
+        "four_specialists": 5
+      },
+      "tower_guard": {
+        "landing_and_tiles": 1,
+        "three_puzzles": 1,
+        "four_specialists": 1
+      },
+      "bridge_the_gap": {
+        "landing_and_tiles": 3,
+        "three_puzzles": 0,
+        "four_specialists": 3
+      },
+      "glitched_15": {
+        "four_specialists": 15,
+        "three_puzzles": 15,
+        "landing_and_tiles": 15
+      }
+    }
+  },
+  "v6_qualification": {
+    "version": 6,
+    "notebook": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+    "receipt": "df750fb44849d716aea6ac081891870dde19b77afee90c5941112a258bfaea04",
+    "save_request": "158dcff646016629ab0f0d2029a7e8ae808a449f14b2b6df8795a5de913774d2",
+    "winning_comparison": "71edfe945dc1a1c42a3b43987b76690d46f5056706bde27d6e9d556cc7b8bef2",
+    "returned": "c0857b77108a38ef2591d5ab0a6bd6c8cd69163fc8d2198755535269201587f3"
+  },
+  "gates": {
+    "ordered_exits": [
+      [
+        "1",
+        "82.565",
+        "025e80b65ea1",
+        "22",
+        "0"
+      ],
+      [
+        "2",
+        "371.705",
+        "10ba72587e4c",
+        "53",
+        "0"
+      ],
+      [
+        "3",
+        "562.625",
+        "507383afabb2",
+        "20",
+        "0"
+      ],
+      [
+        "4",
+        "263.975",
+        "093db6ddc953",
+        "14",
+        "0"
+      ],
+      [
+        "5",
+        "1909.5",
+        "1dd32f63b325",
+        "58",
+        "0"
+      ],
+      [
+        "6",
+        "757.82",
+        "89933560edf0",
+        "18",
+        "0"
+      ]
+    ],
+    "reproduced": {
+      "verified-acceptance.json": "a14547adce5f8e3cc86c9afac6bf35b916ee73acf5b67b3dfab5fc91b0ac06aa",
+      "verified-retries.json": "7bf0d8791bfa2b31bfe300116a423dd9096a7d2174d1d08fd21e505006bcd65b"
+    }
+  },
+  "max_opening_attempts": 3,
+  "opening_rule": "Use the first complete pair with a byte-identical first SDK JPEG. On mismatch retry both arms up to twice at the unchanged order, clock and seed. Keep the mismatch evidence.",
+  "selection": "Require every paired clock and first SDK JPEG to match. Require an acknowledged mine move after the opener on both Fair Mines seeds, and an acknowledged sequence response and completed documented hold on both Echo Vault seeds. Require the inherited Tower Guard route to deliver non-skip inputs in both arms, zero false routes or protected program interruptions, and acknowledged fitted tile moves in both Glitched 15 arms. Advance only with no raw loss on any of the six seeds, a strict raw win on at least one seed of each added title, and a strictly positive mean reference-capped gain across the four added-reader pairs. Report every raw and capped difference, including controls, and retain v6 on a tie or failed guard. Missing evidence leaves selection incomplete."
+}
