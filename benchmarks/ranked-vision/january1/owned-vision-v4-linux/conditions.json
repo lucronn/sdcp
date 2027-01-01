@@ -1,0 +1,136 @@
+{
+  "clock_date": "2027-01-01",
+  "seed_salt": "sdcp-owned-policy-linux-held-out-20270101-a",
+  "game_seconds": 60,
+  "games": {
+    "lantern_cave": {
+      "role": "keyboard navigation",
+      "seed": 3255519751,
+      "spec": {
+        "title": "Lantern Cave",
+        "genre": "Adventure",
+        "description": "Explore a dark cave where only the cells near you are visible. Find the yellow key, then the green door. Every new cave is larger and adds 45 seconds of oil. Score is the number of keys and doors found; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Arrow keys or WASD move.",
+        "entry": "Adventure/lantern_cave/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "finds",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 26,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "moth_watch": {
+      "role": "moving-target pointer",
+      "seed": 351122826,
+      "spec": {
+        "title": "Moth Watch",
+        "genre": "Shooter",
+        "description": "Red moths fly to the lamp in the middle. Click them before they reach it. Blue fireflies are friends, and hitting one hurts the lamp. The lamp has 5 health. Score is the number of moths hit; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click shoots at the pointer, at most four times a second.",
+        "entry": "Shooter/moth_watch/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "moths_hit",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 67,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "echo_vault": {
+      "role": "pointer memory puzzle",
+      "seed": 2693144455,
+      "spec": {
+        "title": "Echo Vault",
+        "genre": "Puzzle",
+        "description": "Six tiles light up one after another. Then repeat them by clicking: in the same order when the bars are green, backwards when they are red. Each solved round is one tile longer. Three mistakes end the run. Score is the number of rounds solved; maximize it.",
+        "controls": "Press Enter to start, and again after a game over. Left click a tile.",
+        "entry": "Puzzle/echo_vault/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "rounds_solved",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 32,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "viewport": [
+        1280,
+        800
+      ]
+    },
+    "off_line": {
+      "role": "published keyboard timing",
+      "seed": 2088259693,
+      "spec": {
+        "title": "Off Line",
+        "genre": "Racing",
+        "description": "Stay on the green line to preserve health, collect blue healing squares, and avoid orange squares. Score is time spent on the line.",
+        "controls": "Press Space to start, and again after dying; use the arrow keys to steer. The playfield is the square in the centre of the frame.",
+        "split": "public",
+        "published": true,
+        "entry": "Racing/off-line/web_build/src/index.html",
+        "scoring": {
+          "metric": "score",
+          "direction": "maximize",
+          "reference": 781
+        },
+        "viewport": [
+          640,
+          640
+        ],
+        "comment": "Fixed 512x512 canvas, centred; a 640x640 viewport shows it at native size instead of 0.6x (survey 2026-09-11). script.js changed 2026-10-08: the course comes from its own generator, seeded with 20260927 and reset every attempt, so every attempt and episode meets the same squares; a collected potion no longer respawns early. Reference 781 was measured on the original random course.",
+        "host_split": "public",
+        "leaderboard": "public"
+      },
+      "viewport": [
+        640,
+        640
+      ]
+    }
+  },
+  "decision_grid": 4,
+  "labels_withheld": [
+    "game_id",
+    "title",
+    "genre"
+  ],
+  "organizer": "5069720c6bd5b522081fedc2257be4952b14ae92",
+  "score_rule": "Compare independently pictured scores on pairs sharing a seed, brief, viewport and full 60-second clock. Require clean SDK input acknowledgment. Preserve missed slots and an unavailable reading. A readable Best needs two distinct organizer times. A zero can be witnessed on a sustained launch menu. The primary comparison is paired against fast-only on identical model artifacts.",
+  "held_out_titles": [
+    "lantern_cave",
+    "moth_watch",
+    "echo_vault"
+  ],
+  "known_public_routes": [
+    "off_line"
+  ]
+}
