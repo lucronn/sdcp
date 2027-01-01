@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two Mac practice games completed after storage recovery
+
+On a separate two-game Mac run with the original R50 notebook, organizer, seeds and **600-second** clocks, PuttLab scored **0** and Canvas Cruiser stayed at its menu with a normalized **0** and no raw counter. The organizer and decision journals verified **5,994** acknowledged follow-ups. [Two-title registration](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/registration.json) · [Verified scores and inputs](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/verification.json)
+
+The original six-game Mac run retained **four** 600-second console scores with complete decision journals. The PuttLab and Canvas Cruiser recordings stopped early after disk write errors. The run ended before writing its aggregate details and Parquet. The fresh results are separate per-game evidence for those two lanes. [Original Mac coverage](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/original-mac-coverage.json)
+
+The Mac and Kali agree on both 600-second normalized scores. Kaggle CPU’s per-game wall timers stopped PuttLab at **553.5** game seconds and Canvas Cruiser at **189.15**. Retrospective cuts of the recovered Mac traces agree with both shortened Kaggle scores and on **3,709 of 3,709** common programs at their effective grid. All of those programs were skips. [Cutoff score and input measurements](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/verification.json) · [Mac organizer details](benchmarks/ranked-vision/dec31/two-mac-practice-games-recovered/organizer-details.json)
+
 ## The pointer wrapper tied v5 on two Moth Watch seeds
 
 On two fresh 24-second Ubuntu Moth Watch games, Ranked Vision v5 scored **0 and 0**, the constant-velocity player scored **9 and 10**, and the wrapper that gives v5 the first decision scored **0 and 0**. All three players scored **3** in the 12-second PARKING control. Independent readers confirmed the scores from the camera pictures. Each trial matched its opening JPEG across all three players. [Nine-lane results and frozen source fingerprints](benchmarks/ranked-vision/dec31/idle-moving-ensemble/comparison.json)

@@ -1,0 +1,169 @@
+{
+  "scope": "Separate two-title Mac recovery against original full-clock and capped practice evidence.",
+  "run": "lucron/sdcp-external-practice-pack-r50-600/1",
+  "parent_registration": "4e82877bc5080b95b314d09c391ec5647fa03ccb6b837d0ff543e8657aa60f00",
+  "recovery_registration": "0864f99745f09e7bdf5010257c141deeaae549937db1cf37a0bb13cbca9ab96c",
+  "original_mac_audit": "160cde1fc38daa8f5932d621411ada686217c73ba93c0214e5924234a616875e",
+  "recovery_score": "41ca2c5561fa85aba0e50d4e03b874b868e5bce1f7538529bce5a7056e3f6166",
+  "audit_source": "fa451aed28a5389ac7e14d5a12f55ed7cf9d8eccda1fa055c3255b55c2e1b517",
+  "games": [
+    {
+      "game": "puttlab",
+      "seed": 1539451804,
+      "reference": {
+        "metric": "holes",
+        "direction": "maximize",
+        "reference": 10,
+        "floor": 0,
+        "provisional": true
+      },
+      "scores": {
+        "mac_recovery": {
+          "raw": 0,
+          "normalized": 0.0,
+          "state": "playing",
+          "game_s": 600.0
+        },
+        "kali_original": {
+          "raw": 0,
+          "normalized": 0.0,
+          "state": "playing",
+          "game_s": 600.0
+        },
+        "kaggle_cpu": {
+          "raw": 0,
+          "normalized": 0.0,
+          "state": "playing",
+          "game_s": 553.5
+        }
+      },
+      "mac_acknowledged": 2997,
+      "full_clock_input_agreement": {
+        "shared_acknowledgements": 2997,
+        "same_program": 2997,
+        "same_program_with_both_clocks": 2997,
+        "same_program_and_effective_frame": 2997,
+        "same_program_and_received_frame": 2900,
+        "same_program_and_rendered_arrival_frame": 2903,
+        "timed_non_skip": 0,
+        "same_effective_non_skip": 0
+      },
+      "mac_at_kaggle_cut": {
+        "cutoff_frame": 11070,
+        "cutoff_s": 553.5,
+        "local_seconds": 600.0,
+        "horizon_covered": true,
+        "evidence": "minute_bracket",
+        "raw": [
+          0,
+          0
+        ],
+        "normalized": [
+          0.0,
+          0.0
+        ],
+        "score_samples": {
+          "earlier": 0,
+          "later": 0
+        }
+      },
+      "at_cut_errors": {
+        "raw": {
+          "contains": true,
+          "distance": 0.0,
+          "midpoint_absolute_error": 0.0,
+          "width": 0
+        },
+        "normalized": {
+          "contains": true,
+          "distance": 0.0,
+          "midpoint_absolute_error": 0.0,
+          "width": 0.0
+        }
+      },
+      "at_cut_input_agreement": {
+        "shared_acknowledgements": 2765,
+        "same_program": 2765,
+        "same_program_with_both_clocks": 2765,
+        "same_program_and_effective_frame": 2765,
+        "same_program_and_received_frame": 1858,
+        "same_program_and_rendered_arrival_frame": 1860,
+        "timed_non_skip": 0,
+        "same_effective_non_skip": 0
+      }
+    },
+    {
+      "game": "canvas_cruiser",
+      "seed": 2500247528,
+      "reference": {
+        "metric": "laps",
+        "direction": "maximize",
+        "reference": 5,
+        "floor": 0,
+        "provisional": true
+      },
+      "scores": {
+        "mac_recovery": {
+          "raw": null,
+          "normalized": 0.0,
+          "state": "menu",
+          "game_s": 600.0
+        },
+        "kali_original": {
+          "raw": null,
+          "normalized": 0.0,
+          "state": "menu",
+          "game_s": 600.0
+        },
+        "kaggle_cpu": {
+          "raw": null,
+          "normalized": 0.0,
+          "state": "menu",
+          "game_s": 189.15
+        }
+      },
+      "mac_acknowledged": 2997,
+      "full_clock_input_agreement": {
+        "shared_acknowledgements": 2997,
+        "same_program": 2997,
+        "same_program_with_both_clocks": 2997,
+        "same_program_and_effective_frame": 2997,
+        "same_program_and_received_frame": 2924,
+        "same_program_and_rendered_arrival_frame": 2925,
+        "timed_non_skip": 0,
+        "same_effective_non_skip": 0
+      },
+      "mac_at_kaggle_cut": {
+        "cutoff_frame": 3783,
+        "cutoff_s": 189.15,
+        "local_seconds": 600.0,
+        "horizon_covered": true,
+        "evidence": "menu",
+        "raw": null,
+        "normalized": [
+          0.0,
+          0.0
+        ]
+      },
+      "at_cut_errors": {
+        "raw": null,
+        "normalized": {
+          "contains": true,
+          "distance": 0.0,
+          "midpoint_absolute_error": 0.0,
+          "width": 0.0
+        }
+      },
+      "at_cut_input_agreement": {
+        "shared_acknowledgements": 944,
+        "same_program": 944,
+        "same_program_with_both_clocks": 944,
+        "same_program_and_effective_frame": 944,
+        "same_program_and_received_frame": 934,
+        "same_program_and_rendered_arrival_frame": 934,
+        "timed_non_skip": 0,
+        "same_effective_non_skip": 0
+      }
+    }
+  ]
+}
