@@ -1,0 +1,47 @@
+{
+  "conditions": {
+    "door-memory-holdout-a": {
+      "label": "door-memory-holdout-a",
+      "salt": "sdcp-receipt-maze-exploration-20261231-door-memory-holdout-a",
+      "seed": 3299481030,
+      "seconds": 60,
+      "clock_ms": 1798675200000,
+      "order": [
+        "door-probe",
+        "remembered-door",
+        "v5",
+        "fitted-door-memory"
+      ]
+    },
+    "door-memory-holdout-b": {
+      "label": "door-memory-holdout-b",
+      "salt": "sdcp-receipt-maze-exploration-20261231-door-memory-holdout-b",
+      "seed": 3100323869,
+      "seconds": 60,
+      "clock_ms": 1798675200000,
+      "order": [
+        "fitted-door-memory",
+        "v5",
+        "remembered-door",
+        "door-probe"
+      ]
+    },
+    "door-memory-holdout-c": {
+      "label": "door-memory-holdout-c",
+      "salt": "sdcp-receipt-maze-exploration-20261231-door-memory-holdout-c",
+      "seed": 633655659,
+      "seconds": 60,
+      "clock_ms": 1798675200000,
+      "order": [
+        "v5",
+        "door-probe",
+        "fitted-door-memory",
+        "remembered-door"
+      ]
+    }
+  },
+  "ancestor": "6e71716c8336d37afded104edf56baec950e8f8657b04d211778d7490c2b370a",
+  "fit_scope": "Previously played and photographed public mazes. Withhold all three comparison seeds.",
+  "local_runtime": "Released GGA, exact v5 routes with the local Flash-Next readiness flag false for every arm.",
+  "rule": "Prefer the candidate with higher total pictured best score across three complete matched seeds. Stage warm practice if it gains over both v5 and the earlier door probe, never loses to the probe on a seed, and makes an acknowledged return toward a previously pictured exit after picking up the key. Require a matching opening, p95 below 200 ms, at most five percent missed slots and no refused, dropped or replaced inputs on the candidate. Break an equal total in favor of the simpler memory arm."
+}

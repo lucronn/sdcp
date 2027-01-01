@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four players on three fresh Lantern Cave boards
+
+Each player used the same three previously unplayed seeds and the organizer’s 60-second clock on macOS. Flash-Next was disabled for all four players. The referee independently read all twelve terminal scores from the original game pictures. [Frozen conditions](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/schedule.json) · [Paired scores](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/comparison.json)
+
+| Seed | Ranked Vision v5 | Earlier door probe | Remembered crossings | Fitted reader and memory |
+| ---: | ---: | ---: | ---: | ---: |
+| 3299481030 | 0 | 4 | 4 | 4 |
+| 3100323869 | 0 | 4 | 4 | 4 |
+| 633655659 | 0 | 4 | 4 | 4 |
+
+The registered comparison retained the earlier door probe. The fitted player missed **0** decision slots and made **10** receipt-confirmed moves toward a remembered exit after a key pickup. [Board 1 pictures](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/board-1-scores.png) · [Board 2 pictures](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/board-2-scores.png) · [Board 3 pictures](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/board-3-scores.png) · [Input receipts and timings](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/delivery.json)
+
+On a separate retained maze seed, Ubuntu reproduced the fitted reader’s **5** correct door locations, **13** ordinary poses with no door prediction and both ambiguity controls. The reader used **1,054 bytes** of weights. [Held-out camera decisions](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/reader-evaluation.json) · [Ubuntu replay](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/ubuntu-reader.json)
+
 ## The warmed mine restart rehearsal tied on all three pairs
 
 Both players scored **80** on each of two Fair Mines seeds and **8** on Echo Vault in 60-second warmed Kaggle GPU games. Both Linux point forecasts matched **2/3** orderings. The original call of **16/80** on the first Fair Mines seed moved to **48/80** after the shadow reader confirmed the fitted Linux restart. The first parent error fell from **64 to 32** raw points. Capped mean absolute error over all six arms fell from **0.1333 to 0.0667**. Both forecasts were sealed before the numbered Kaggle request. [Scores and chronology](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/README.md) · [Original errors](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/settlement.json) · [Shadow errors](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/gpu-forecast-errors.json)
