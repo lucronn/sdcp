@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Linux regrades used less temporary disk for two numbered Kaggle panels
+
+Ubuntu used **59.60 MiB less temporary disk for v5** and **52.30 MiB less for v4** by streaming the numbered Kaggle archive into the panel. At the start of regrading, scratch allocation fell **37.4%** on the ten-minute v5 panel and **40.8%** on v4. All 1,036 v5 files and 1,009 v4 files matched across the two extraction methods. Each independently reproduced its original 16-game audit, including **47,564** and **4,758** acknowledged inputs respectively. [V5 measurement](benchmarks/local-competition-judge/streamed-linux-audit/ubuntu-v5.json) · [V4 measurement](benchmarks/local-competition-judge/streamed-linux-audit/ubuntu-v4.json) · [Reproduction](benchmarks/local-competition-judge/streamed-linux-audit/README.md)
+
 ## Blarglike’s 2,618 and 308 came from different boards with the same solver
 
 The December 23 practice camera read **2,618** from floor 34 and 77 nutrients. The December 31 numbered v5 rehearsal read **308** from floor 11 and 28 nutrients, **0.3407** capped. Versions 2, 5 and 10 contain the same Blarglike solver and dispatcher. The audit reconciled all 5,991 follow-up inputs across the two ten-minute captures. In the December 31 run, four retries reached 308 and ended on the same depletion picture. Two different gateway seeds on the December 31 browser date also opened on the same pictured walls as that rehearsal. [Independent camera regrade](benchmarks/ranked-vision/january1/blarglike-source-and-board/audit.json) · [Same-date opening check](benchmarks/ranked-vision/january1/blarglike-source-and-board/same-date-openings.json) · [December 23 peak](benchmarks/ranked-vision/january1/blarglike-source-and-board/v2-peak.jpg) · [December 31 peak](benchmarks/ranked-vision/january1/blarglike-source-and-board/v5-peak.jpg)
