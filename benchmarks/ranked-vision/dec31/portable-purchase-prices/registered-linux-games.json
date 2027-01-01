@@ -1,0 +1,227 @@
+{
+  "frozen": "2027-01-01T01:06:28.449245+00:00",
+  "seconds": 60,
+  "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+  "fitted": "a729d1d36658d2a1522770d2e5e82b9443595e69489d2c87c6fc00ee1f7bdb7d",
+  "bytes": 1029679,
+  "budget": 1048576,
+  "unchanged_cells": 48,
+  "modules": {
+    "file_count": 7,
+    "sha256": "9c3ec8d11f0ffc46865f61e17fdab01ece82a1c92c50df060abf28470f9a0c46",
+    "files": {
+      "price-atlas.npz": "bb616848761c794f708786b668ee72e50690878b624f7a5454ebd8be8862231a",
+      "price-digits.npz": "06c72bde270ff06b996447c4d04876f9a0a535057b10526cc60d17d0e0fbfd18",
+      "price-letters.npz": "34c70498611bd283f4af8924858d1c3759f262196bc923d851c177f45d4a838a",
+      "price-value.json": "5979b0cb80f1b219f45b0b1011600cffac93a8ecd19f9fe07df6dcbdb448480d",
+      "sdcp_price_digits.py": "43b2c924d9fb7df38077157a2b2cf3819b07d2a896b51d0d048f5ce3a97a4dc3",
+      "sdcp_price_policy.py": "0424f03d0c0f2eb2366602677bd7a7d7eb1e1a8a56b15d35bc63d6a83224686b",
+      "sdcp_price_reader.py": "a5cc7355d4a7a95c0c14843739bcac1d77199116be967fa1ec4f5dd6f922eef2"
+    }
+  },
+  "cases": {
+    "penguin_clicker-a": {
+      "game": "penguin_clicker",
+      "roles": [
+        "repeat",
+        "fitted"
+      ],
+      "salt": "sdcp-portable-prices-20270101-a",
+      "seed": 3826950731,
+      "seconds": 60
+    },
+    "penguin_clicker-b": {
+      "game": "penguin_clicker",
+      "roles": [
+        "fitted",
+        "repeat"
+      ],
+      "salt": "sdcp-portable-prices-20270101-b",
+      "seed": 3078683087,
+      "seconds": 60
+    },
+    "quick_click-transfer": {
+      "game": "quick_click",
+      "roles": [
+        "repeat",
+        "fitted"
+      ],
+      "salt": "sdcp-portable-prices-20270101-transfer",
+      "seed": 552446409,
+      "seconds": 60
+    },
+    "orchard_keeper-delegate": {
+      "game": "orchard_keeper",
+      "roles": [
+        "fitted"
+      ],
+      "salt": "sdcp-portable-prices-20270101-delegate",
+      "seed": 959063527,
+      "seconds": 60
+    }
+  },
+  "games": {
+    "quick_click": {
+      "title": "Quick Click",
+      "description": "An incremental game. Earn clicks, save them and buy ways to increase manual and automatic earnings. Score is clicks earned in total.",
+      "controls": "Click \"Click Me!\" to earn clicks. Click the upgrade labeled \"Responsiveness\" to buy it at the printed price. Mouse only.",
+      "entry": "quick_click/index.html",
+      "genre": "Clicker",
+      "split": "extra",
+      "published": false,
+      "scoring": null
+    },
+    "penguin_clicker": {
+      "title": "Penguin Clicker",
+      "description": "An incremental game. Catch fish or use fish to buy penguins that catch fish automatically. Score is fish caught in total.",
+      "controls": "Click \"Catch\" to earn fish. The balance is shown as Fish. Click \"Buy Penguin\" to spend the printed fish price. Mouse only.",
+      "entry": "penguin_clicker/index.html",
+      "genre": "Clicker",
+      "split": "extra",
+      "published": false,
+      "scoring": null
+    },
+    "orchard_keeper": {
+      "title": "Orchard Keeper",
+      "genre": "Clicker",
+      "description": "Buy seeds, plant them, and harvest when a plot turns orange. Fruit that waits too long rots. Dearer seeds and more plots earn more. Score is all the coins earned by selling, including coins already spent; maximize it.",
+      "controls": "Press Enter to start, and again after a game over. Left click a seed on the right to choose it, brown soil to plant it, an orange plot to harvest it and a dark one to clear it. Click New plot to buy land.",
+      "entry": "Clicker/orchard_keeper/index.html",
+      "viewport": [
+        1280,
+        800
+      ],
+      "split": "original",
+      "scoring": {
+        "metric": "coins_earned",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 26103,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "published": false
+    }
+  },
+  "sizes": {
+    "quick_click": [
+      960,
+      600
+    ],
+    "penguin_clicker": [
+      960,
+      600
+    ],
+    "orchard_keeper": [
+      1280,
+      800
+    ]
+  },
+  "orchard_judge": {
+    "path": "Clicker/orchard_keeper/game.js",
+    "sha256": "5fa7fb3297572073e45282255b95c9d6a5ff525ffae533d7dab4b62a9dae1b6e",
+    "js": "const g=globalThis.__gym; return g?g():{state:'loading',value:0};"
+  },
+  "clock_ms": 1798675200000,
+  "specialist_transport": "Offline observer. Identical controlled local v5 model replies.",
+  "fitting_exposure": "Quick Click and prior Penguin pictures were used in development. The fresh seeds were withheld.",
+  "metric": "Gross production from independent organizer-referee increments; payback subtracts spend and forgone earning.",
+  "advancement": "Require both Penguin seed pairs to match all effective program opportunities and improve net production, and compare the prior-donor rendering separately.",
+  "cadence": {
+    "period_frames": 12,
+    "clicks_per_program": 3,
+    "earliest_issue": 4,
+    "one_purchase_replaces_one_catch": true
+  },
+  "sources": {
+    "experiments/kaggle_ranked_vision/incremental_policy/portable_prices/price_reader.py": "a5cc7355d4a7a95c0c14843739bcac1d77199116be967fa1ec4f5dd6f922eef2",
+    "experiments/kaggle_ranked_vision/incremental_policy/portable_prices/policy.py": "0424f03d0c0f2eb2366602677bd7a7d7eb1e1a8a56b15d35bc63d6a83224686b",
+    "experiments/kaggle_ranked_vision/tile_digits.py": "43b2c924d9fb7df38077157a2b2cf3819b07d2a896b51d0d048f5ce3a97a4dc3",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/model/price-atlas.npz": "bb616848761c794f708786b668ee72e50690878b624f7a5454ebd8be8862231a",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/model/price-letters.npz": "34c70498611bd283f4af8924858d1c3759f262196bc923d851c177f45d4a838a",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/model/price-digits.npz": "06c72bde270ff06b996447c4d04876f9a0a535057b10526cc60d17d0e0fbfd18",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/values.json": "5979b0cb80f1b219f45b0b1011600cffac93a8ecd19f9fe07df6dcbdb448480d",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/development-replay-final.json": "b1067bc5189cfcba0875717e2c00c457d42fdb6144d077e95f87c4b03539a877",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/phase-chain.log": "a8ac73d5f74824583a380452166320db5d84d66e5d42cd88acc5106537f6f14a",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/phase-acceptance.json": "a14547adce5f8e3cc86c9afac6bf35b916ee73acf5b67b3dfab5fc91b0ac06aa",
+    ".state/kaggle-camera-policies-20261231/incremental-policy/portable-prices/phase-retries.json": "7bf0d8791bfa2b31bfe300116a423dd9096a7d2174d1d08fd21e505006bcd65b"
+  },
+  "payload": {
+    "assets/Clicker/orchard_keeper/game.js": "5fa7fb3297572073e45282255b95c9d6a5ff525ffae533d7dab4b62a9dae1b6e",
+    "assets/Clicker/orchard_keeper/index.html": "cfefa44b07d40c7e7688e72f7d06ebdea84816940bfdbdb66599d74d65192916",
+    "assets/penguin_clicker/.gitignore": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/penguin_clicker/LICENSE": "002f3472ac62054b087a7fe1fa81cf08dc6f6248ea17e58314da80c641a425a8",
+    "assets/penguin_clicker/Penguin.js": "664d9647856c51982b97b7e0e9a43a2dad20b15455c3b643d9b149156f7ee249",
+    "assets/penguin_clicker/README.md": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "assets/penguin_clicker/config.js": "230da87c52812bbb18c084c468dadede56c90bac34956d6a36b6748c7bbcd1cd",
+    "assets/penguin_clicker/index.html": "98cfd206ac5e1d0c8dd7fb691655b8273fd88a1eb3d5ead8d630e7ce618339b3",
+    "assets/penguin_clicker/jquery-2.1.0.min.js": "f284353a7cc4d97f6fe20a5155131bd43587a0f1c98a56eeaf52cff72910f47d",
+    "assets/penguin_clicker/penguinclicker.js": "5ea2b19af8f0d41aa0e2743518c20204dbf13ad40cdb4c0e933fcf6eddab2f88",
+    "assets/penguin_clicker/style.css": "55efed84f9ff835bd54cc1eff42cee0e527f7dbb18397fae204331410b46ee5e",
+    "assets/penguin_clicker/ui.js": "04abc8d2bb5a6b422c5ef0df5302514c72472d075be3d8c3302aee3919fdab0a",
+    "assets/quick_click/CODE_OF_CONDUCT.md": "b149bb2f870aba4cde434f7d2554d23b12a62f2ffd8285bc8da2478619e240c1",
+    "assets/quick_click/CONTRIBUTING.md": "29b74221cf91afb33a865534fe20c0ef6a723a1c9c6d91c302e25e677c4b9131",
+    "assets/quick_click/LICENSE": "c54f816935b628fb0489a3aedceb3fc41a4c9cc5b35ae6bd4efdf9539db0ab97",
+    "assets/quick_click/README.md": "cc995514e2eefe6714407d48d56aa20ebc11eabe2848917972e4630d86661c25",
+    "assets/quick_click/favicon.ico": "2a38200c1a083b26ee718e4f39bf560294a4bd5ee859ecfb4e5b539302f496c6",
+    "assets/quick_click/index.html": "f43999bd0f601b46fdecd3ccfce44565808e147f78c8c53ce82bc18d9fadd865",
+    "assets/quick_click/scripts/abbreviate.js": "8701c0be0ba7cb8e88ad5933aab5f6826389eb991f335a8d7a0ca57f8c2ab47a",
+    "assets/quick_click/scripts/animations.js": "239b1c75942903c14f63b1073adf32525ee6601d94a35f3e4ef820ec257c2c01",
+    "assets/quick_click/scripts/autoclickers.js": "bcd2857d8c27a0df2d380421cc85aa18df6faedfa6063039525a06f8047a0cd9",
+    "assets/quick_click/scripts/clicks.js": "742e3e21039194081ea2590677a9eddcc02af7866fa9b9ab416327155f4e0c86",
+    "assets/quick_click/scripts/load.js": "a74e23c5b1fca4ed872061bfa2a873d52cca78fea2ae29a88a0e2a9150430b18",
+    "assets/quick_click/scripts/main.js": "7894d2cbe77be9abdc32b7cc4bcef301fa941afa5a93f59ff0a3db82453b4689",
+    "assets/quick_click/scripts/prestige.js": "77dba69318d3e2db9b456db2de754ca1e4e02a63ca184be52e18aa74e32cddcb",
+    "assets/quick_click/scripts/redirect.js": "4d506a799a9ba4e82a792cf2c529c3278dc1f0a29db26e8e56b5ac1923621549",
+    "assets/quick_click/scripts/reset.js": "4a69d3f3b9290bb5953656a968b89924dfeee6f1533423e1c6fe6ba8a7497f32",
+    "assets/quick_click/scripts/runtime.js": "62e10250c6212f48ccb158e017ee70a28d252fd9c669e0e8602beaeeb0a81ee8",
+    "assets/quick_click/scripts/save.js": "8ad8c3c337f1c95092f92f77f42f1e5e3d3b8d0920a8588512a5f581dec79a0a",
+    "assets/quick_click/scripts/shown.js": "b69edbb1abe2a6a44afdbfa9c97c55c204902fcbd2928c0c0c0153dfad077951",
+    "assets/quick_click/styles.css": "4d6e6b339f1e651e98ec84cb1ab991617a1e5538aeb2a8f20303aba9963f8817",
+    "check.jpg": "0b4465c2de128783392fa5bd81c059cffc0f2f76847a25cfb012c45c0a3ab625",
+    "fitted.ipynb": "a729d1d36658d2a1522770d2e5e82b9443595e69489d2c87c6fc00ee1f7bdb7d",
+    "handoff_common.py": "459cc45d932e264ad1e026ee47c3a56680849857404e045bfa7ec5153f3522da",
+    "judge.py": "44fdf1504232d1611ff96264c7ff83ecfdefc034f36271fc28672462f9283df3",
+    "linux.py": "b4874c6a7bd71e143f3a0e04612521200f92cb5a5235412192a81d620369fd22",
+    "loader.py": "746cff1256d332084da88d4d4329f39b8e597f7acba288551c48eb14e9723ab2",
+    "parent.ipynb": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+    "practice_grid.py": "6bf7f8fdd292a0ba70452c7bbd634584932dcbb8ff44ce8346ca7c81be3afaf7",
+    "practice_notebook.py": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+    "sdk/gga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/gga/agent_worker.py": "2e935a28e1829c214f29e718f315e73459da58be1323509000a52fcfad6d3285",
+    "sdk/gga/assets.py": "ead28bd28423de416b138b4ca34f6208124c12dd5ba7344e2d3bf60c865d4095",
+    "sdk/gga/browser.py": "a1418e28bf28ffba6bfa18d0a543335aca19d34ba382873136d4cfedb3f6f93a",
+    "sdk/gga/client.py": "7dfa71f40e16e58c0878cdcc844442720d8c3f410064c1d5241a1bd7eba38136",
+    "sdk/gga/game.py": "aa9cc269215df001d8c889c0b0d3f5249b01f6578c24002021697320734b1527",
+    "sdk/gga/gateway.py": "e941ea445091bbbdff683683bebab46d0b81d0bc025bbf14978c443f268e231f",
+    "sdk/gga/inputs.py": "dbb7b98e59107dab2b88866ba908f5c2c373f569f868af665c114da1ada85db2",
+    "sdk/gga/lockstep.py": "070cd06303fc877f56c85b0a55d26cb6f3b56a390286b3a9aa216664e08640c2",
+    "sdk/gga/protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "sdk/gga/readers/__init__.py": "de5142dab948332ed8b7de7f9fb0e40df81b398a20a8b90e70d3ed10314efbf6",
+    "sdk/gga/replay.py": "935350fccf7d4a81ada923a248f20686498e658c64d22f1c360369262012182e",
+    "sdk/gga/runner.py": "377ba586912acc667bddfd6c2d5673a93bd64e0fce03e5a31a382dd756ed7769",
+    "sdk/gga/scoring.py": "cc7eb026b6395685b0c24ff3c22aad5821c53729456f4e7c739cff7673bbd028",
+    "sdk/gga/spec.py": "b38be2cab2919db1065cba1728ce2a44f9f0209fdb4c15cada038d9827324585",
+    "sdk/gga/state.py": "edb48a295e60a57f0bf51d2706c4b1b61c77493ecf7257ee9705f3d0a8c1c976",
+    "sdk/kaggle_evaluation/README.md": "63648236c52861cefb075e80e25b56b008414306f2a4dc5fd0efb837e06841ab",
+    "sdk/kaggle_evaluation/__init__.py": "cc6e94f1fc3f5e8b80ca6ff9bf481b36d81459fd77c20da160e3fdbf1e90cc67",
+    "sdk/kaggle_evaluation/core/__init__.py": "7d04526624b1f71259b958206a343546f2ef31fd0ad6f0d606c6f2c8494b8874",
+    "sdk/kaggle_evaluation/core/base_gateway.py": "de73e1b825f6d573921c45e225b222af698b2a1756f642d8d9b578daa43d24a5",
+    "sdk/kaggle_evaluation/core/contracts.py": "e7c3af3c05a1e8d8b87bfe5df3dda21d55e39bca14f786d718b2f0e83b6eaf6d",
+    "sdk/kaggle_evaluation/core/gateway_discovery.py": "ca3b41ad0aab872e5545757f0de2ad3e1f62b5344abbc9a185d7b14f25a1edf6",
+    "sdk/kaggle_evaluation/core/kaggle_evaluation.proto": "5713fa1adfb1b8db2a5cbf174bd7427f11093b9e3336e19008241b2a499f1145",
+    "sdk/kaggle_evaluation/core/mcp_shim.py": "bcc902d3c6428397040c9736639bb982186095da553746f75295d9b1ac4daac6",
+    "sdk/kaggle_evaluation/core/proto_compiler.py": "281764b3f3d5b00642d887273d45e74a0cc2f98bf67b0e75552e3b2ace0ac4a9",
+    "sdk/kaggle_evaluation/core/relay.py": "e86bc7173bb89abc74b927a4c1f81ecc0e13ad2768569ac6ef67eeeafca30358",
+    "sdk/kaggle_evaluation/core/serialization.py": "1963af432eb6681f1bb96b17a6fbc15e2d90bd3a7b5d2219720c53caa6b5717b",
+    "sdk/kaggle_evaluation/core/telemetry.py": "a9245a9b219134eb586f16625fbc07ca5d0891f33562102333c394e803c32ac8",
+    "sdk/kaggle_evaluation/core/templates.py": "d0a814eed8cfe7a5d5117028facd4facaf8c834f776fd74b1f67cca31890448b",
+    "sdk/kaggle_evaluation/gga/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/kaggle_evaluation/gga/gga_inference_server.py": "e047cc9acb66c1eaa754abddecd95d4c3a5201cf8ebaf61e037f1b7d4af13ef4",
+    "sdk/kaggle_evaluation/gga_gateway.py": "f55362d4164c4445eecc6cf94ae3224353985ec8c52b9bdd5722fb53e8d28134",
+    "sdk/kaggle_evaluation/standard_gateways/README.md": "7695dca1e0ab03ce403ac4d99a6faca2319a0615b4a02f6d433da22c3cf76c37",
+    "sdk/kaggle_evaluation/standard_gateways/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "sdk/kaggle_evaluation/standard_gateways/gateway_config_template.json": "0d975305f792d99557dbfa821b79824c4ee68300a3f9adc7fad99c14d2d0763e",
+    "sdk/kaggle_evaluation/standard_gateways/standard.py": "3753c0765885b0468295634f1bf96a80f3e0df7e4f99511f2b69a37026e85d6d",
+    "stock_referee.py": "22ab10641f6a30dc432cda4d5feaf11b2f72e664e287be045b7e17a4d7a77389"
+  }
+}
