@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Linux matched Kaggle's paddle decision clock within one slot
+
+Kali reproduced Kaggle CPU's missed-decision count exactly in **5/6** matched Paddle Duel runs. The largest difference was **1 slot**. All 6 raw scores agreed. Three players each played two 45-second seeds. [Matched clocks and scores](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/comparison.json) · [Numbered Kaggle receipt](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/kaggle-receipt.json)
+
+On Kaggle, **716/729** missed grids fell strictly before the previous reply arrived. On Linux the count was **715/728**. All of those gaps followed active commands without a specialist tag. The judge also records grids on the arrival frame, unconfirmed clocks and gaps beyond the final callback. Ubuntu independently regraded both original archives and passed four clock-boundary tests. [Kaggle replies](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/kaggle-clock.json) · [Kali replies](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/kali-clock.json) · [Native verification](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/linux-check.log)
+
 ## Card and mine routes shared one v8 notebook across six fresh games
 
 Four notebooks played six new seeds through the released organizer on Kali. The combined source serialized at **1,026,031 bytes** after the v8 road module was packed losslessly. The restored road source, shared modules, card head and portable digit weights matched their measured bytes. [Source receipts](benchmarks/ranked-vision/dec31/card-mine-ensemble/wire-size.json) · [SDK branch and installed-file checks](benchmarks/ranked-vision/dec31/card-mine-ensemble/callbacks.json)
