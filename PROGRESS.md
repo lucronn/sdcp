@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ubuntu scored repeated frame crops with one third of the OCR calls
+
+The Ubuntu score reader processed **66 original Echo Vault frame crops in 3.26 seconds**, down from 8.95 seconds at the median of three paired runs. Each of the three organizer episodes now runs Tesseract once per distinct crop. Across the episodes this reduced Tesseract starts from **66 to 22**. Every filename, text line and empty reading matched the previous reader byte for byte. The pictured peaks were 0 for the opening player, 8 for the specialists and 8 for the combined player. [Ubuntu measurements](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/measurements.json) · [Registered cameras and score crops](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/registration.json) · [Reproduction](benchmarks/ranked-vision/dec31/linux-repeated-score-crops/README.md)
+
 ## The warmed card and mine rehearsal regressed on one Akhtar board
 
 Kaggle completed private GPU run lucron/sdcp-card-mine-warm/1 with the two registered notebooks and one warmed Flash-Next model. The returned source cells matched the upload. The game logs recorded **230** model completions. [Numbered receipt](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/collection.json) · [Conditions and seeds](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/registration.json)

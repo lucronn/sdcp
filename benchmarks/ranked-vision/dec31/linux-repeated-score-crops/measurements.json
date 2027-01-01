@@ -1,0 +1,75 @@
+{
+  "verified_utc": "2027-01-01T04:46:24.941635+00:00",
+  "registration_sha256": "35d48d42365f3ddfa09b7737a73f8f33f1092f6a1b0bd9b227c147cbeec30336",
+  "readers": {
+    "baseline-reader.py": "00fe2ed133ec5d78d12fbade0cf942e16d3d48a5a31b400fd7b6face4949463e",
+    "reader.py": "6f458c6cb8cc416e4f5c8f3df06b7243432d0f91dccbce4a2c53915eae9c5c89"
+  },
+  "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "tesseract": [
+    "tesseract 5.3.4",
+    " leptonica-1.82.0"
+  ],
+  "cases": {
+    "opening": {
+      "peak": 0,
+      "frames": 26,
+      "unique_crops": 2,
+      "empty_transcripts": 17,
+      "transcript_sha256": "163318ba7a3ee494469bcc2f45ef311784543301e1812e3343ad23d24115ae3f"
+    },
+    "specialists": {
+      "peak": 8,
+      "frames": 20,
+      "unique_crops": 10,
+      "empty_transcripts": 3,
+      "transcript_sha256": "a8f79112a83f26c406e91f612b5f9aadc9fe4e0fc10fa117fbb7fad227804b37"
+    },
+    "combined": {
+      "peak": 8,
+      "frames": 20,
+      "unique_crops": 10,
+      "empty_transcripts": 3,
+      "transcript_sha256": "a8f79112a83f26c406e91f612b5f9aadc9fe4e0fc10fa117fbb7fad227804b37"
+    }
+  },
+  "samples": {
+    "baseline-reader.py": [
+      {
+        "tesseract_calls": 66,
+        "wall_seconds": 8.952074751257896
+      },
+      {
+        "tesseract_calls": 66,
+        "wall_seconds": 9.085339169483632
+      },
+      {
+        "tesseract_calls": 66,
+        "wall_seconds": 8.926772587001324
+      }
+    ],
+    "reader.py": [
+      {
+        "tesseract_calls": 22,
+        "wall_seconds": 3.3437145170755684
+      },
+      {
+        "tesseract_calls": 22,
+        "wall_seconds": 3.261931538116187
+      },
+      {
+        "tesseract_calls": 22,
+        "wall_seconds": 3.174065761268139
+      }
+    ]
+  },
+  "median_seconds": {
+    "baseline-reader.py": 8.952074751257896,
+    "reader.py": 3.261931538116187
+  },
+  "wall_time_ratio": 2.74440914735686,
+  "identical_ordered_output": true,
+  "equal_basename_check": true,
+  "blank_crop_check": true,
+  "corrupt_input_check": true
+}
