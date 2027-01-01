@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted mine clues transferred to a 600-cell Canvas board
+
+On a 26-second board from Joey van Ommen’s Canvas Minesweeper, the original fitted player revealed **0/525** safe cells. Adapting its camera geometry and glyph reading raised that to **294/525** using deductions from overlapping clues. A version that also checked exact mine placements reached **292/525**. The two variants made 36 and 34 such deductions. All three shared the original fitted clue weights and saw the same opening. [Scored photograph](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/canvas-score.jpg) · [Scores, seed, timing and moves](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/comparison.json)
+
+On two Faisal Akhtar boards all three players revealed **1/80** safe cells. The adapted players sent the hint click, then failed to recognize the flag it revealed. The study used x86 Kali, three held-out seeds across two previously examined implementations, and controlled model replies. [Flag after the hint](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/hint-on-akhtar.jpg) · [Frozen comparison and fixture sources](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/registration.json)
+
 ## An earlier Linux-to-GPU score correction reduced forecast error on six fresh puzzle boards
 
 While Kaggle was running, the Linux judge recorded forecasts for 6 new boards across 4 familiar titles. It used one earlier Linux board per title and the corresponding warmed Kaggle score. All twelve player outcomes use the registered community references. Mean absolute error on the capped practice scale was **0.1430** using Linux alone and **0.0805** using the preregistered half correction. The full correction, registered as a sensitivity check, scored **0.0180**. Each title carries equal weight. [Forecasts and errors for each seed and player](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/previous-board-errors.json) · [Forecast timing and method](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/registration.json) · [Numbered GPU result](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/numbered-receipt.json)
