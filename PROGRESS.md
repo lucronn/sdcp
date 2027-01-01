@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted loss-message reader restarted two lost boards and preserved a live board
+
+The four-specialist player revealed **27** and **16** safe cells on two fresh 48-second Fair Mines boards. Adding a fitted reader for the loss message and New Game button raised these scores to **30** and **79**. Its two restart clicks came from pictures that independently showed terminal boards. After each click the referee observed a playing board at zero before the next effective input. The geometry-only player also clicked New Game on a playing board at **79** cells. All three players finished **3** rounds on the Echo Vault control. These local organizer games ran with the general model held cold. The fitted reader advanced to a warm comparison. [Exact loss picture](benchmarks/ranked-vision/dec31/loss-message-restart/lost-board.jpg) · [Active board with the same button](benchmarks/ranked-vision/dec31/loss-message-restart/active-board.jpg) · [Scores, input frames and matched camera witnesses](benchmarks/ranked-vision/dec31/loss-message-restart/frame-aligned.json)
+
+The first judge used the most recent score poll before each click. The corrected audit matched the issuing JPEG to an independently graded photograph from the same seed. It kept unmatched pictures unresolved. [Original comparison](benchmarks/ranked-vision/dec31/loss-message-restart/original-comparison.json) · [Preregistered selection rule](benchmarks/ranked-vision/dec31/loss-message-restart/registration.json) · [Model fit](benchmarks/ranked-vision/dec31/loss-message-restart/training.json)
+
 ## Two fitted puzzle readers gained 52 safe cells and eight memory rounds on Kaggle
 
 On Kaggle's offline GPU, Ranked Vision v5 revealed **28** safe cells on Fair Mines. Adding the fitted mine and memory readers raised that to **80**. On Echo Vault the two players completed **0** and **8** rounds. Both reached wave **1** on Tower Guard, where the fitted player delegated to v5. Flash-Next was ready before the matched 60-second games. The original cameras and receipts verified the scores, starting boards and protected inputs. [Numbered practice scores and timing](benchmarks/ranked-vision/dec31/warmed-mine-and-memory-readers/camera-audit.json) · [Player fingerprints and selection](benchmarks/ranked-vision/dec31/warmed-mine-and-memory-readers/selection.json)
