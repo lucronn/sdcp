@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Exact v10 and its mine-only graft played five paired GPU games
+
+Kaggle private notebook lucron/sdcp-v10-portable-mines-warm/1 ran both exact participants against one warmed Flash-Next model, which completed 119 requests during gameplay. The independent referee regraded the original pictures, clocks and input receipts. [Numbered collection](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/collection.json) · [Independent audit](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/mine-audit.json)
+
+| Game | Seed | Ranked Vision v10 | Mine-only graft |
+| --- | ---: | ---: | ---: |
+| Akhtar A | 484592187 | 0 | 0 |
+| Canvas A | 2065562778 | 12 | 3 |
+| Akhtar B | 3846018489 | 63 | 66 |
+| Canvas B | 808956538 | 51 | 236 |
+| Fair Mines | 951853749 | 2 | 1 |
+
+The registered comparison retained exact v10. [Frozen rule and outcome](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/comparison.json) · [Registration](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/registration.json)
+
 ## Versions 4 and 5 ran the same 16-game Kaggle CPU rehearsal
 
 The Kaggle CPU rehearsals used the same four published games, twelve Game Gym substitutes and registered seeds. The score references came from longer games. The local regrade reproduced every hosted audit.
