@@ -1,0 +1,143 @@
+{
+  "notebook_sha256": "69fb0afe03150a5aba95177d367e99fc5fe0b6d867d95ed99eb86765f02fb982",
+  "baseline_sha256": "16f0454af29c270efe88b0aa6f1bca0ad70dddc271ca02cc80bfdd050ac624fe",
+  "sdk_version": "1.3",
+  "install_hashes": {
+    "agent.py": "010e34d00572a207240a96a7bc3557e81efa4c5ada738c8a10d148b8881b4d22",
+    "sdcp_owned_policy.py": "584709ac2cf1303a28b3f5be583efa78a84b7d4d308509794aad5076f91ae51e",
+    "sdcp_owned_policy_base.py": "072a46620c404ebd0d5af758161ae4b50764a9a289d33819065a37184afe586b",
+    "sdcp_owned_controls.py": "55cbe6dab23d97a796bc08244d20e30d3ee82a8f99bedf00e4de45e87c059ba6",
+    "owned-policy.npz": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+    "owned-review.npz": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+    "sdcp_review_agent.py": "a9987469f7d915cc0940e344140da0316e08380288b638aadbd727425586b766",
+    "sdcp_pointer_review.py": "f7646dda9c2a46755b8c193186b659c796da6b0c5adb58d75c92e50b15aa31a8",
+    "pointer-review.npz": "815a4eb1efadb6d9cf0cce5f4e5df907a38a3c9e7f03f3d2255d6d12194596bc",
+    "solvers/__init__.py": "d7ad911d5fc9fe8a931a3295bb8877ef5438f9294adf5d512ee1a7dec3f7316a",
+    "solvers/off_line.py": "5ab74af5b1f0a3b4544fa5171667226b1640109fb804b1958b09b909fdc7e3f0",
+    "solvers/cavebots.py": "4023357464bfb681d60af1c9a3e65e834f7ffb559bf65e608298d06bf5dd121b",
+    "sdcp_road.py": "e1bd04c2bd8f8c00ee3c635514d057b9034eb08000d5ab0de0a1b74a9bd08359",
+    "change_scan.py": "d45c32f96e2d3ae26666c661bf162c7bf804dbe4e1df57005a0d88fe5a9d2ef7",
+    "mask_windows.py": "efadb1004813225798153eea153cbc1133d84b2ed328a6626c54bedd9f9a75fd",
+    "sdcp_cave.py": "3d721e6b59fd0b6d75d5a75b6292c366e3e3315e98b068d668c1e5f4a5315bcd",
+    "jpeg_rows.py": "f65392cf0f340fe15f76c3620afbf0293f073422c6e5c9cef4ab0faed043c438",
+    "sdcp_cave_native.py": "3397a1bf7543c847bdfe283f2e173ba2c162603af82be67ca3a2a76489cf55bf",
+    "sdcp_road_native.py": "79488a24f2b8dbbba195702478322ad0edcdbc16daf01247ba00214d10e8f884",
+    "sdcp_owned_v3_agent.py": "47d8de2b93651e351ad2b512d86b32707b482e64e0b54264cf5cf6bb26fd3e74",
+    "public-route-briefs.json": "aae72a8e07a4287abc5d98f8ecf4dacc204f3edcc1f99b2cdab607e7c7a03077"
+  },
+  "startup_sha256": "2330b387dd4258481cc4e50214ed813e33b4c638143500e3174b17647ebbad7e",
+  "sdk_sources": {
+    "gga/protocol.py": "73cb5a7adfc55544d8d6a1e328858a3adc4719aa09b0631ee1a27f59f40d93a6",
+    "kaggle_evaluation/gga/gga_inference_server.py": "e047cc9acb66c1eaa754abddecd95d4c3a5201cf8ebaf61e037f1b7d4af13ef4"
+  },
+  "native_accelerators": {
+    "jpeg_rows_v1.so": "4f7a83d03a5cdec0c2b55a00676451a27c63ed213dcb812b32b1ae59d6db4f68",
+    "change_grid_v1.so": "dad94041739efaa5dbf9f3a3c44761933d005ec16c2d3914e0cd0141cf1bedde",
+    "mask_windows_v1.so": "d9ccb04ac8ea3fc11198011b71bdd5840c6f33416fe2a36360848099b104ce7a",
+    "race_resize_v1.so": "6a2e59427580a7ee9c8d05537b634d26a89579162d26e6e464658df4eb6c9bd1"
+  },
+  "runtime": {
+    "platform": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.12.11"
+  },
+  "openings": {
+    "off_line": {
+      "photo": "off_line-opening.jpg",
+      "image_sha256": "0f33ef90c51e8e4354570a591210b79301bca54b5ce72caaf5dcbe8749975ddd",
+      "turns_sha256": "1c8724be94da45c3b7e5f539dec80f3cb78d1e53bec277ef622baf95916ace66",
+      "frame": 4,
+      "reply": {
+        "tool": "press_key",
+        "params": {
+          "key": "Space"
+        },
+        "meta": {
+          "published_route": "off_line"
+        }
+      },
+      "visible_id_and_withheld": true,
+      "misleading_id_ignored": true,
+      "reset_receipts": [
+        "reload",
+        "relaunch",
+        "frame_restart"
+      ],
+      "unsupported_spoofed_id_reply_matches_exact_v3": {
+        "tool": "click",
+        "params": {
+          "x": 341,
+          "y": 171,
+          "button": "left"
+        },
+        "meta": {
+          "owned_policy": {
+            "mode": "paired",
+            "fast": "model",
+            "review": "scheduled",
+            "counts": {
+              "fast_calls": 1,
+              "review_started": 1,
+              "review_completed": 0,
+              "review_accepted": 0,
+              "review_rejected": 0,
+              "review_stale": 0,
+              "review_errors": 0
+            }
+          },
+          "model": "fast",
+          "confidence": 0.96189
+        }
+      }
+    },
+    "cavebots": {
+      "photo": "cavebots-opening.jpg",
+      "image_sha256": "9b2541ecd709daba1a8c9772fa8f903943ac9135f403242d66455232460f069f",
+      "turns_sha256": "fa452b45923202066eb68e93b9634bd6c27288c502ed22547d951f997eddcb03",
+      "frame": 4,
+      "reply": {
+        "tool": "click",
+        "params": {
+          "x": 800,
+          "y": 335
+        },
+        "meta": {
+          "published_route": "cavebots"
+        }
+      },
+      "visible_id_and_withheld": true,
+      "misleading_id_ignored": true,
+      "reset_receipts": [
+        "reload",
+        "relaunch",
+        "frame_restart"
+      ],
+      "unsupported_spoofed_id_reply_matches_exact_v3": {
+        "tool": "click",
+        "params": {
+          "x": 855,
+          "y": 423,
+          "button": "left"
+        },
+        "meta": {
+          "owned_policy": {
+            "mode": "paired",
+            "fast": "model",
+            "review": "scheduled",
+            "counts": {
+              "fast_calls": 1,
+              "review_started": 1,
+              "review_completed": 0,
+              "review_accepted": 0,
+              "review_rejected": 0,
+              "review_stale": 0,
+              "review_errors": 0
+            }
+          },
+          "model": "fast",
+          "confidence": 0.8024
+        }
+      }
+    }
+  },
+  "original_receipt_sha256": "45ae74062955dfd4a7a9aa2da0d4f282850edb9c48f3efa6f82035adc6628683"
+}
