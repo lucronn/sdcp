@@ -1,0 +1,38 @@
+{
+  "initialization": "Qualified v5 hand-weighted pile evaluator, with a zero residual.",
+  "source": "Generated legal placements on 8, 10 and 12-column boards. No game files or recordings used.",
+  "seeds": {
+    "fit": 28415739,
+    "heldout": 64802613
+  },
+  "discount": 0.65,
+  "parameters": 9,
+  "weights": [
+    0.37127030600251465,
+    -0.602841657484831,
+    -0.1148759874776754,
+    0.13767900746050016,
+    -0.03634071120745623,
+    -0.22751862397658212,
+    -0.252175551376352,
+    0.03133932270789998,
+    0.0017918988199635232
+  ],
+  "teacher": "Expected best next legal landing under the v5 surface rule.",
+  "metrics": {
+    "fit": {
+      "boards": 420,
+      "actions": 3641,
+      "changed_choices": 30,
+      "baseline_regret": 0.7342956349206352,
+      "fitted_regret": 0.6923253968253973
+    },
+    "heldout": {
+      "boards": 100,
+      "actions": 847,
+      "changed_choices": 4,
+      "baseline_regret": 0.9699928571428578,
+      "fitted_regret": 0.8419107142857151
+    }
+  }
+}
