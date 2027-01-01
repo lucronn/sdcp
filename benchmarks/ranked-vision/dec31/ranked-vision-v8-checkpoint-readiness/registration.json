@@ -1,0 +1,730 @@
+{
+  "registered_at_utc": "2027-01-01T02:39:32.263665+00:00",
+  "extractor": "683fdc0487ee419b0895df8be8f2b2c9b5d9ba4d135d3545f1193ccf2010d281",
+  "kernel": "lucron/sdcp-ranked-vision",
+  "after_version": 8,
+  "retry_notebook": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+  "retry_intent": "f4e979920de3f3d7a5c0fae690028586d41e3131e3cc6c29cd5a2ae8eb6f50d7",
+  "accepted_receipt_visible_at_registration": false,
+  "calibration_versions": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "primary_shards": 5,
+  "deadline_s": 810,
+  "model": "Theil\u2013Sen median pairwise slope, constrained nonnegative, with a median intercept. Predict the launcher's measured serving elapsed from the first observed checkpoint progress at or beyond the selected count. Compare to the leave-one-version-out median readiness baseline.",
+  "clocks": "The prefetch anchor is the dated SGLang event. Each feature is tqdm's measured elapsed time from the same load, rounded down to seconds. The displayed ETA is discarded. Readiness uses the launcher elapsed marker with a genuine notebook-log time and the dated server-ready event.",
+  "models": {
+    "2": {
+      "slope": 0.0,
+      "intercept": 390.5,
+      "elapsed_training_range": [
+        2,
+        2
+      ],
+      "baseline": 390.5
+    },
+    "3": {
+      "slope": 43.666666666666664,
+      "intercept": 201.33333333333337,
+      "elapsed_training_range": [
+        4,
+        7
+      ],
+      "baseline": 390.5
+    },
+    "5": {
+      "slope": 7.1,
+      "intercept": 308.20000000000005,
+      "elapsed_training_range": [
+        7,
+        28
+      ],
+      "baseline": 390.5
+    },
+    "10": {
+      "slope": 3.404761904761905,
+      "intercept": 242.2380952380952,
+      "elapsed_training_range": [
+        34,
+        76
+      ],
+      "baseline": 390.5
+    }
+  },
+  "calibration": [
+    {
+      "version": 2,
+      "notebook": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+      "returned_source": "4f6cab601b30950ff8f6227a6fd78552e09391dce027de6b4bbea79cc66b6e54",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "1d5d8acfc3faf8a634895dbe3357005d0959336fafd893b46e89bd5f0ab718f1",
+        "status-history.jsonl": "16409c9e892a777732d4a49c5f539079c106a1453de3e30b448aed87f7c2c31e",
+        "outputs/serve.log": "ed39d5a48ccee8285bbb7ff459502ceeddd7149256326bc10583bd8161f7e422",
+        "outputs/sdcp-ranked-vision.log": "8057d5cd3eaf27bd0cf05f1d90fb7f560b4b497c973b4417bd5935838c51e36d"
+      },
+      "load": {
+        "prefetch_at_logged": "2026-12-31 08:14:04",
+        "model_server_ready_at_logged": "2026-12-31 08:20:19",
+        "observed": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 7,
+          "4": 19,
+          "5": 28,
+          "6": 36,
+          "7": 45,
+          "8": 58,
+          "9": 67,
+          "10": 76,
+          "11": 90,
+          "12": 104,
+          "13": 116,
+          "14": 130,
+          "15": 133,
+          "16": 144,
+          "17": 152,
+          "18": 161,
+          "19": 172,
+          "20": 184,
+          "21": 191,
+          "22": 201,
+          "23": 211,
+          "24": 221,
+          "25": 229,
+          "26": 237,
+          "27": 246,
+          "28": 257,
+          "29": 266,
+          "30": 278,
+          "31": 288,
+          "32": 298,
+          "33": 308,
+          "34": 316,
+          "35": 323,
+          "36": 329,
+          "37": 332,
+          "38": 338
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 513.50299563,
+        "startup_elapsed_s": 507,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 507.524,
+      "terminal": {
+        "at": "2026-12-31T08:21:18.581602+00:00",
+        "version": 2,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    },
+    {
+      "version": 3,
+      "notebook": "4a32b529702e167e4705ce57cf9e31beae6bc87639cb48026714698587a8b89f",
+      "returned_source": "3aa6b305094e8af2d77a5650f528d69deb9c52ad3f85d852fe3a27a62bfff8e3",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "4535dadff8a08b8b8515ce21ba27ee09b7275f2d5240ab2f33c2aa1aa92bf241",
+        "status-history.jsonl": "eaf096865916ef3c1336feeb568e97aaea702d2c4472efcbba05db973170cad5",
+        "outputs/serve.log": "8fe08d5163c9f448bef0343808adc74bb6be7dc1fcc970359433969e4befd530",
+        "outputs/sdcp-ranked-vision.log": "69168a3c73afc154f1cbc69712659465bd80808605efa972d41e8a312d59bda3"
+      },
+      "load": {
+        "prefetch_at_logged": "2026-12-31 15:20:04",
+        "model_server_ready_at_logged": "2026-12-31 15:24:40",
+        "observed": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 4,
+          "4": 9,
+          "5": 20,
+          "6": 28,
+          "7": 36,
+          "8": 47,
+          "9": 56,
+          "10": 65,
+          "11": 72,
+          "12": 83,
+          "13": 93,
+          "14": 100,
+          "15": 101,
+          "16": 109,
+          "17": 118,
+          "18": 124,
+          "19": 132,
+          "20": 140,
+          "21": 148,
+          "22": 155,
+          "23": 159,
+          "24": 166,
+          "25": 171,
+          "26": 178,
+          "27": 183,
+          "28": 190,
+          "29": 196,
+          "30": 205,
+          "31": 210,
+          "32": 215,
+          "33": 219,
+          "34": 224,
+          "35": 228,
+          "36": 233,
+          "37": 235,
+          "38": 240
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 411.508425229,
+        "startup_elapsed_s": 405,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 406.212,
+      "terminal": {
+        "at": "2026-12-31T15:25:13.140904+00:00",
+        "version": 3,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    },
+    {
+      "version": 4,
+      "notebook": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+      "returned_source": "a236f75c8249cc4a2f6a371ed2e2f56fa5f0316adc52cbff70f23744da1753c3",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "d29e374b6fa6498a4ec672ab1401d9da45bb1fc6c3c13b3dbffb6ca457ce859e",
+        "status-history.jsonl": "119e21c227fa56d42c5f16adbedaeae31377ffb01983acd768bd53eb04ee669a",
+        "outputs/serve.log": "31dce8f229e1c38de54609bebd7c176065972963e81f09d7b36b63694aa075ea",
+        "outputs/sdcp-ranked-vision.log": "e3a03da2ade6f41bd7d4bbd2b76b5ebefea8f81f41135a10b6ac152ac688c8fb"
+      },
+      "load": {
+        "prefetch_at_logged": "2026-12-31 20:09:28",
+        "model_server_ready_at_logged": "2026-12-31 20:13:13",
+        "observed": {
+          "0": 0,
+          "1": 1,
+          "2": 2,
+          "3": 4,
+          "4": 5,
+          "5": 7,
+          "6": 10,
+          "7": 16,
+          "8": 22,
+          "9": 28,
+          "10": 34,
+          "11": 40,
+          "12": 46,
+          "13": 52,
+          "14": 57,
+          "15": 57,
+          "16": 63,
+          "17": 68,
+          "18": 73,
+          "19": 78,
+          "20": 83,
+          "21": 88,
+          "22": 93,
+          "23": 98,
+          "24": 104,
+          "25": 109,
+          "26": 114,
+          "27": 119,
+          "28": 124,
+          "29": 130,
+          "30": 136,
+          "31": 141,
+          "32": 146,
+          "33": 151,
+          "34": 159,
+          "35": 167,
+          "36": 176,
+          "37": 178,
+          "38": 187
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 357.186035152,
+        "startup_elapsed_s": 352,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 352.089,
+      "terminal": {
+        "at": "2026-12-31T20:13:57.060272+00:00",
+        "version": 4,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    },
+    {
+      "version": 5,
+      "notebook": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "returned_source": "58633baf278fccd78aa7318699b44585439795f55263f760c12bf83fd92cf57b",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "2d413e94fcdf131f53ed29687515069663fe2b3be7da7013b8c75fe6fd3c740a",
+        "status-history.jsonl": "728164e82e5c65a08a6733222fe19b99f5269143a03b4f7afe25a2d377ed11ff",
+        "outputs/serve.log": "3242a2597e91108b64e5622a8e85da33006781199dbfc38d96585708c85aef71",
+        "outputs/sdcp-ranked-vision.log": "ca3e00924de7027fa46bf3edd40a9746bf4e80364b9a6ff48a16fab22a73333b"
+      },
+      "load": {
+        "prefetch_at_logged": "2026-12-31 21:52:22",
+        "model_server_ready_at_logged": "2026-12-31 21:56:19",
+        "observed": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 4,
+          "4": 5,
+          "5": 8,
+          "6": 17,
+          "7": 24,
+          "8": 34,
+          "9": 42,
+          "10": 49,
+          "11": 56,
+          "12": 63,
+          "13": 71,
+          "14": 78,
+          "15": 79,
+          "16": 87,
+          "17": 94,
+          "18": 101,
+          "19": 108,
+          "20": 114,
+          "21": 119,
+          "22": 124,
+          "23": 129,
+          "24": 133,
+          "25": 138,
+          "26": 143,
+          "27": 148,
+          "28": 153,
+          "29": 159,
+          "30": 167,
+          "31": 172,
+          "32": 177,
+          "33": 181,
+          "34": 186,
+          "35": 191,
+          "36": 196,
+          "37": 197,
+          "38": 202
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 370.739967749,
+        "startup_elapsed_s": 365,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 365.723,
+      "terminal": {
+        "at": "2026-12-31T21:56:51.851080+00:00",
+        "version": 5,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    },
+    {
+      "version": 6,
+      "notebook": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+      "returned_source": "c0857b77108a38ef2591d5ab0a6bd6c8cd69163fc8d2198755535269201587f3",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "df750fb44849d716aea6ac081891870dde19b77afee90c5941112a258bfaea04",
+        "status-history.jsonl": "f9747facaa55be202dc19f039ad83eaf233ea0c88725c98cb9456b170a441c30",
+        "outputs/serve.log": "dee09d8c2e86e1385c6a7746a0a2f8da333dbb958762f3c35049871b1f2771e0",
+        "outputs/sdcp-ranked-vision.log": "d0ec0524386abc7577e5d6a2f5722cea1d840f061f92908fb23694c64dd95ebe"
+      },
+      "load": {
+        "prefetch_at_logged": "2027-01-01 01:03:39",
+        "model_server_ready_at_logged": "2027-01-01 01:07:44",
+        "observed": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 4,
+          "4": 6,
+          "5": 7,
+          "6": 9,
+          "7": 14,
+          "8": 21,
+          "9": 27,
+          "10": 34,
+          "11": 40,
+          "12": 47,
+          "13": 53,
+          "14": 59,
+          "15": 59,
+          "16": 65,
+          "17": 71,
+          "18": 77,
+          "19": 83,
+          "20": 90,
+          "21": 97,
+          "22": 104,
+          "23": 111,
+          "24": 117,
+          "25": 124,
+          "26": 131,
+          "27": 138,
+          "28": 144,
+          "29": 153,
+          "30": 161,
+          "31": 169,
+          "32": 175,
+          "33": 182,
+          "34": 190,
+          "35": 196,
+          "36": 202,
+          "37": 203,
+          "38": 209
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 382.320934785,
+        "startup_elapsed_s": 376,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 377.737,
+      "terminal": {
+        "at": "2027-01-01T01:08:44.743884+00:00",
+        "version": 6,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    },
+    {
+      "version": 7,
+      "notebook": "91b995ed2b10ed67d7b8d55a3bce35b15ff2f4274a0176422c3cf457503d3f21",
+      "returned_source": "bf14530ed60e9ea21bd77ee49d37881ecc4fa92a9a468f328a6b895e2bd827b3",
+      "runtime": {
+        "models": [
+          "dfranzen/albucino-qwen3-8-flash-next-drafter/Transformers/default/1",
+          "dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/Transformers/default/1"
+        ],
+        "wheelhouse": "dfranzen/pennyroyal-v253/1",
+        "cache": "ozertuu/gga-0-414-sglang-cache-builder/76",
+        "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+        "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02"
+      },
+      "evidence": {
+        "verification.json": "c566dcec71260200aed165c4486dafd078a0c122b33dcf28b267da70bc53e4ec",
+        "status-history.jsonl": "3280425a9b22ad980bc153785a99edad4ce5c1b44c893ba472fb84fa805a6b77",
+        "outputs/serve.log": "2dd673c6a6fa823f099cf24b4199aa39a258d4a13711f2c44ca11494e9e6652d",
+        "outputs/sdcp-ranked-vision.log": "9f38fe8ec9997609fd6d6a609db5a03550228169ae1a5d80e07a4a6368b3f797"
+      },
+      "load": {
+        "prefetch_at_logged": "2027-01-01 01:49:16",
+        "model_server_ready_at_logged": "2027-01-01 01:56:40",
+        "observed": {
+          "0": 0,
+          "1": 0,
+          "2": 2,
+          "3": 4,
+          "4": 9,
+          "5": 20,
+          "6": 31,
+          "7": 42,
+          "8": 51,
+          "9": 62,
+          "10": 73,
+          "11": 83,
+          "12": 95,
+          "13": 103,
+          "14": 113,
+          "15": 114,
+          "16": 124,
+          "17": 135,
+          "18": 146,
+          "19": 160,
+          "20": 172,
+          "21": 187,
+          "22": 200,
+          "23": 214,
+          "24": 229,
+          "25": 241,
+          "26": 255,
+          "27": 268,
+          "28": 281,
+          "29": 293,
+          "30": 307,
+          "31": 320,
+          "32": 334,
+          "33": 348,
+          "34": 362,
+          "35": 373,
+          "36": 387,
+          "37": 391,
+          "38": 406
+        },
+        "final_shard": 38
+      },
+      "serving": {
+        "notebook_log_time": 577.409339289,
+        "startup_elapsed_s": 572,
+        "model": "ready"
+      },
+      "inference_probe_elapsed_s": 572.267,
+      "terminal": {
+        "at": "2027-01-01T01:57:15.369173+00:00",
+        "version": 7,
+        "status": "COMPLETE",
+        "failure": null
+      }
+    }
+  ],
+  "validation": {
+    "2": {
+      "shard_forecast_mae_s": 79.66666666666667,
+      "median_forecast_mae_s": 79.66666666666667,
+      "leave_one_out": [
+        {
+          "version": 2,
+          "elapsed_s": 2,
+          "observed_ready_s": 507,
+          "forecast_ready_s": 376.0,
+          "historical_median_s": 376
+        },
+        {
+          "version": 3,
+          "elapsed_s": 2,
+          "observed_ready_s": 405,
+          "forecast_ready_s": 376.0,
+          "historical_median_s": 376
+        },
+        {
+          "version": 4,
+          "elapsed_s": 2,
+          "observed_ready_s": 352,
+          "forecast_ready_s": 405.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 5,
+          "elapsed_s": 2,
+          "observed_ready_s": 365,
+          "forecast_ready_s": 405.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 6,
+          "elapsed_s": 2,
+          "observed_ready_s": 376,
+          "forecast_ready_s": 405.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 7,
+          "elapsed_s": 2,
+          "observed_ready_s": 572,
+          "forecast_ready_s": 376.0,
+          "historical_median_s": 376
+        }
+      ]
+    },
+    "3": {
+      "shard_forecast_mae_s": 73.33333333333333,
+      "median_forecast_mae_s": 79.66666666666667,
+      "leave_one_out": [
+        {
+          "version": 2,
+          "elapsed_s": 7,
+          "observed_ready_s": 507,
+          "forecast_ready_s": 376.0,
+          "historical_median_s": 376
+        },
+        {
+          "version": 3,
+          "elapsed_s": 4,
+          "observed_ready_s": 405,
+          "forecast_ready_s": 370.5,
+          "historical_median_s": 376
+        },
+        {
+          "version": 4,
+          "elapsed_s": 4,
+          "observed_ready_s": 352,
+          "forecast_ready_s": 390.5,
+          "historical_median_s": 405
+        },
+        {
+          "version": 5,
+          "elapsed_s": 4,
+          "observed_ready_s": 365,
+          "forecast_ready_s": 390.5,
+          "historical_median_s": 405
+        },
+        {
+          "version": 6,
+          "elapsed_s": 4,
+          "observed_ready_s": 376,
+          "forecast_ready_s": 385.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 7,
+          "elapsed_s": 4,
+          "observed_ready_s": 572,
+          "forecast_ready_s": 370.5,
+          "historical_median_s": 376
+        }
+      ]
+    },
+    "5": {
+      "shard_forecast_mae_s": 43.88217338217337,
+      "median_forecast_mae_s": 79.66666666666667,
+      "leave_one_out": [
+        {
+          "version": 2,
+          "elapsed_s": 28,
+          "observed_ready_s": 507,
+          "forecast_ready_s": 535.7692307692307,
+          "historical_median_s": 376
+        },
+        {
+          "version": 3,
+          "elapsed_s": 20,
+          "observed_ready_s": 405,
+          "forecast_ready_s": 453.57142857142856,
+          "historical_median_s": 376
+        },
+        {
+          "version": 4,
+          "elapsed_s": 7,
+          "observed_ready_s": 352,
+          "forecast_ready_s": 376.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 5,
+          "elapsed_s": 8,
+          "observed_ready_s": 365,
+          "forecast_ready_s": 370.8095238095238,
+          "historical_median_s": 405
+        },
+        {
+          "version": 6,
+          "elapsed_s": 7,
+          "observed_ready_s": 376,
+          "forecast_ready_s": 352.0,
+          "historical_median_s": 405
+        },
+        {
+          "version": 7,
+          "elapsed_s": 20,
+          "observed_ready_s": 572,
+          "forecast_ready_s": 439.85714285714283,
+          "historical_median_s": 376
+        }
+      ]
+    },
+    "10": {
+      "shard_forecast_mae_s": 58.20746845746847,
+      "median_forecast_mae_s": 79.66666666666667,
+      "leave_one_out": [
+        {
+          "version": 2,
+          "elapsed_s": 76,
+          "observed_ready_s": 507,
+          "forecast_ready_s": 457.0,
+          "historical_median_s": 376
+        },
+        {
+          "version": 3,
+          "elapsed_s": 65,
+          "observed_ready_s": 405,
+          "forecast_ready_s": 466.4047619047619,
+          "historical_median_s": 376
+        },
+        {
+          "version": 4,
+          "elapsed_s": 34,
+          "observed_ready_s": 352,
+          "forecast_ready_s": 335.96153846153845,
+          "historical_median_s": 405
+        },
+        {
+          "version": 5,
+          "elapsed_s": 49,
+          "observed_ready_s": 365,
+          "forecast_ready_s": 407.3571428571429,
+          "historical_median_s": 405
+        },
+        {
+          "version": 6,
+          "elapsed_s": 34,
+          "observed_ready_s": 376,
+          "forecast_ready_s": 319.05555555555554,
+          "historical_median_s": 405
+        },
+        {
+          "version": 7,
+          "elapsed_s": 73,
+          "observed_ready_s": 572,
+          "forecast_ready_s": 449.5,
+          "historical_median_s": 376
+        }
+      ]
+    }
+  },
+  "outcome": "Flag a predicted launch elapsed above 810 seconds. Original v8 is a known retrospective stress case. Apply the frozen primary forecast to the unchanged retry from its startup prefix and then reconcile the terminal outcome and observed readiness. The deadline marker can censor readiness."
+}

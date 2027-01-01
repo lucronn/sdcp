@@ -1,0 +1,68 @@
+{
+  "version": 8,
+  "notebook": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+  "registration": "f29016770a738c49938ba87c3ff827052f12f10b488a151a21b667722665ce27",
+  "scope": "Known failure used only after calibration and the retry rule were frozen",
+  "terminal": {
+    "at": "2027-01-01T02:36:19.021591+00:00",
+    "version": 8,
+    "status": "ERROR",
+    "failure": null
+  },
+  "serving": {
+    "notebook_log_time": 822.056624772,
+    "startup_elapsed_s": 810,
+    "model": "starting"
+  },
+  "load": {
+    "prefetch_at_logged": "2027-01-01 02:24:15",
+    "model_server_ready_at_logged": null,
+    "observed": {
+      "0": 0,
+      "1": 1,
+      "2": 60,
+      "3": 118,
+      "4": 177,
+      "5": 232,
+      "6": 282,
+      "7": 333,
+      "8": 384,
+      "9": 437,
+      "10": 497,
+      "11": 557,
+      "12": 617,
+      "13": 670
+    },
+    "final_shard": 13
+  },
+  "forecasts": {
+    "2": {
+      "elapsed_s": 60,
+      "forecast_ready_s": 390.5,
+      "past_deadline": false,
+      "outside_calibration": true,
+      "historical_median_s": 390.5
+    },
+    "3": {
+      "elapsed_s": 118,
+      "forecast_ready_s": 5353.999999999999,
+      "past_deadline": true,
+      "outside_calibration": true,
+      "historical_median_s": 390.5
+    },
+    "5": {
+      "elapsed_s": 232,
+      "forecast_ready_s": 1955.3999999999999,
+      "past_deadline": true,
+      "outside_calibration": true,
+      "historical_median_s": 390.5
+    },
+    "10": {
+      "elapsed_s": 497,
+      "forecast_ready_s": 1934.404761904762,
+      "past_deadline": true,
+      "outside_calibration": true,
+      "historical_median_s": 390.5
+    }
+  }
+}

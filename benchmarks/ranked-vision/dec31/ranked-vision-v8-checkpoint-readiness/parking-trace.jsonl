@@ -1,0 +1,40 @@
+{"index": 1, "kind": "http", "frame": null, "path": "/health", "forwarded": true, "status": 200, "completed_at_frame": null, "ms": 0.9615612216293812}
+{"index": 2, "kind": "callback", "frame": 4, "elapsed_s": 0.2, "available": false, "manager": "starting", "reply": {"tool": "skip", "params": {}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 3, "kind": "callback", "frame": 8, "elapsed_s": 0.4, "available": false, "manager": "starting", "reply": {"tool": "sequence", "params": {"steps": [{"keys": ["Space"], "buttons": [], "duration_ms": 100}, {"keys": [], "buttons": [], "duration_ms": 0}]}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 4, "kind": "callback", "frame": 12, "elapsed_s": 0.6, "available": false, "manager": "starting", "reply": {"tool": "skip", "params": {}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 5, "kind": "http", "frame": 16, "path": "/health", "forwarded": false, "status": 503, "completed_at_frame": 16, "ms": 0.004859175533056259}
+{"index": 6, "kind": "actor", "frame": 16, "route": "no-model", "fitted": null, "manager": "starting", "pad_s": 1.0, "action": {"tool": "click", "params": {"x": 320, "y": 200}}}
+{"index": 7, "kind": "callback", "frame": 16, "elapsed_s": 0.8, "available": false, "manager": "starting", "reply": {"tool": "click", "params": {"x": 320, "y": 200}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 8, "kind": "actor", "frame": 40, "route": "no-model", "fitted": null, "manager": "starting", "pad_s": 1.0, "action": {"tool": "press_key", "params": {"key": "Enter"}}}
+{"index": 9, "kind": "callback", "frame": 40, "elapsed_s": 2.0, "available": false, "manager": "starting", "reply": {"tool": "press_key", "params": {"key": "Enter"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 10, "kind": "release", "frame": 64, "registered_frame": 64}
+{"index": 11, "kind": "actor", "frame": 64, "route": "no-model", "fitted": null, "manager": "starting", "pad_s": 1.0, "action": {"tool": "press_key", "params": {"key": "Space"}}}
+{"index": 12, "kind": "callback", "frame": 64, "elapsed_s": 3.2, "available": true, "manager": "starting", "reply": {"tool": "press_key", "params": {"key": "Space"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 13, "kind": "http", "frame": 88, "path": "/health", "forwarded": true, "status": 200, "completed_at_frame": 88, "ms": 0.9238398633897305}
+{"index": 14, "kind": "http", "frame": 88, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 88, "ms": 0.9152540005743504}
+{"index": 15, "kind": "model_reply", "frame": 88, "mode": "line", "pictures": 1, "nonempty": true, "ms": 3.500001970678568}
+{"index": 16, "kind": "http", "frame": 88, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 88, "ms": 1.1540940031409264}
+{"index": 17, "kind": "model_reply", "frame": 88, "mode": "line", "pictures": 1, "nonempty": true, "ms": 3.9382590912282467}
+{"index": 18, "kind": "actor", "frame": 88, "route": "actor-wait", "fitted": null, "manager": "ready", "pad_s": 0.0, "action": {"tool": "skip", "params": {}}}
+{"index": 19, "kind": "http", "frame": 88, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 88, "ms": 7.932242937386036}
+{"index": 20, "kind": "callback", "frame": 88, "elapsed_s": 4.4, "available": true, "manager": "ready", "reply": {"tool": "skip", "params": {}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 21, "kind": "model_reply", "frame": 88, "mode": "plan", "pictures": 3, "nonempty": true, "ms": 17.681777011603117}
+{"index": 22, "kind": "http", "frame": 88, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 88, "ms": 2.537549939006567}
+{"index": 23, "kind": "model_reply", "frame": 88, "mode": "line", "pictures": 1, "nonempty": true, "ms": 8.889416232705116}
+{"index": 24, "kind": "http", "frame": 112, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 112, "ms": 1.1753542348742485}
+{"index": 25, "kind": "model_reply", "frame": 112, "mode": "line", "pictures": 1, "nonempty": true, "ms": 5.699344910681248}
+{"index": 26, "kind": "actor", "frame": 112, "route": "act", "fitted": null, "manager": "ready", "pad_s": 0.0, "action": {"tool": "press_key", "params": {"key": "Enter"}}}
+{"index": 27, "kind": "callback", "frame": 112, "elapsed_s": 5.6, "available": true, "manager": "ready", "reply": {"tool": "press_key", "params": {"key": "Enter"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 28, "kind": "http", "frame": 136, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 136, "ms": 1.1166129261255264}
+{"index": 29, "kind": "model_reply", "frame": 136, "mode": "line", "pictures": 1, "nonempty": true, "ms": 4.595535807311535}
+{"index": 30, "kind": "actor", "frame": 136, "route": "act", "fitted": null, "manager": "ready", "pad_s": 0.0, "action": {"tool": "press_key", "params": {"key": "Enter"}}}
+{"index": 31, "kind": "callback", "frame": 136, "elapsed_s": 6.8, "available": true, "manager": "ready", "reply": {"tool": "press_key", "params": {"key": "Enter"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 32, "kind": "http", "frame": 160, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 160, "ms": 1.1586332693696022}
+{"index": 33, "kind": "model_reply", "frame": 160, "mode": "line", "pictures": 1, "nonempty": true, "ms": 4.437489900738001}
+{"index": 34, "kind": "actor", "frame": 160, "route": "act", "fitted": null, "manager": "ready", "pad_s": 0.0, "action": {"tool": "press_key", "params": {"key": "Enter"}}}
+{"index": 35, "kind": "callback", "frame": 160, "elapsed_s": 8.0, "available": true, "manager": "ready", "reply": {"tool": "press_key", "params": {"key": "Enter"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 36, "kind": "http", "frame": 184, "path": "/v1/chat/completions", "forwarded": true, "status": 200, "completed_at_frame": 184, "ms": 1.4224490150809288}
+{"index": 37, "kind": "model_reply", "frame": 184, "mode": "line", "pictures": 1, "nonempty": true, "ms": 5.483189132064581}
+{"index": 38, "kind": "actor", "frame": 184, "route": "act", "fitted": null, "manager": "ready", "pad_s": 0.0, "action": {"tool": "press_key", "params": {"key": "Enter"}}}
+{"index": 39, "kind": "callback", "frame": 184, "elapsed_s": 9.2, "available": true, "manager": "ready", "reply": {"tool": "press_key", "params": {"key": "Enter"}, "meta": {"puzzle_routing": {"route": "parent", "outcome": "brief-decline", "epoch": 1}}}}
+{"index": 40, "kind": "drained", "manager": "ready", "relaunches": 0}
