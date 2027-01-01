@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ranked Vision v10 stayed selected after five card and mine pairs
+
+The repaired card and portable mine routes were attached to the exact fourteen-game Ranked Vision v10 winner. The graft kept every original notebook cell and restored all 52 original modules byte for byte. Eight inherited opening callbacks and 165 full Fair Mines and Tower Guard callbacks matched their v10 replies and model events. [Numbered v10 comparison](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273937234) · [Source fingerprints](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/candidate.json) · [Callback checks](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/checks.json)
+
+Both exact notebooks completed all five new matched pairs on the Mac organizer with a shared controlled HTTP model. The independent referees read all scores from original pictures. [Game registration](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/registration.json) · [Mine audit](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/mine-audit.json) · [Card audit](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/card-audit.json)
+
+| Game | Seed | Ranked Vision v10 | Card and mine graft |
+| --- | ---: | ---: | ---: |
+| Klondike | 1655940777 | 0 | 2 |
+| Akhtar A | 3682501195 | 20 | 23 |
+| Joey van Ommen Canvas | 98634790 | 0 | 331 |
+| Akhtar B | 3807624846 | 1 | 5 |
+| Fair Mines | 3422862027 | 0 | 0 |
+
+The registered rule retained v10. Each Klondike arm recorded four organizer replacements. All eight receipts show an inherited sequence replacing a 300 ms wait with a stationary pointer and empty key and button releases. The card specialist had zero replacements, refusals or drops. [Frozen selection](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/comparison.json) · [Original replacement receipts](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/card-input-trace.json) · [Foundation pictures](benchmarks/ranked-vision/jan01/card-and-mine-routes-on-v10/card-a-score-pictures.png)
+
 ## A fitted action selector stayed with the original on six fresh seeds
 
 The unpadded parent and fitted selector played six matched 60-second pairs using GGA 1.3 on the Mac. DIVARR tied at **148, 172 and 124**. PARKING tied at **193 and 452**, then the unpadded parent scored **336** to the selector's **111** on seed 45409861. The selector chose the fitted controller on **zero** held-out callbacks. The registered rule retained the unpadded parent. [Paired scores and pictures](benchmarks/ranked-vision/jan1/fitted-action-selection/README.md)
