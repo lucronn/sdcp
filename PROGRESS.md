@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Flash-Next hit its startup deadline in the v9 puzzle rehearsal
+
+The live log for private Kaggle notebook `lucron/sdcp-selective-mine-handoff-warm/1` shows that Flash-Next missed its 810-second startup deadline. The traceback occurred before the first registered game. Kaggle still listed the numbered notebook as running with an empty output list at 06:41 UTC on January 1. [Numbered startup error](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup/live-startup-failure.json) · [Provider output check](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup/provider-output-check.json) · [Earlier controlled Mac scores](benchmarks/ranked-vision/jan01/selective-mine-handoff/comparison.json)
+
 ## Blarglike improved on the two-board retry comparison
 
 On the 2027-01-03 board, v10 reached **496** pictured points (**0.5494** capped) and the retry policy reached **496** (**0.5494** capped). On the 2027-01-10 board, v10 reached **84** pictured points (**0.0921** capped) and the retry policy reached **2,660** (**1.0000** capped). The frozen comparison selected the retry policy. The organizer completed all four 600-second episodes, and the audit reconciled 11,958 follow-up inputs and recorded 34 missed decision slots. Both notebooks reached the published solver from the brief. A single solver cell changed. After a visible depletion and acknowledged restart, the candidate cycled the charge reserve used to choose exits. [Independent camera regrade](benchmarks/ranked-vision/january1/blarglike-retries/comparison.json) · [Matched conditions](benchmarks/ranked-vision/january1/blarglike-retries/conditions.json) · [January 3 v10 peak](benchmarks/ranked-vision/january1/blarglike-retries/a-v10-peak.jpg) · [January 3 retry peak](benchmarks/ranked-vision/january1/blarglike-retries/a-retry-peak.jpg) · [January 10 v10 peak](benchmarks/ranked-vision/january1/blarglike-retries/b-v10-peak.jpg) · [January 10 retry peak](benchmarks/ranked-vision/january1/blarglike-retries/b-retry-peak.jpg)
