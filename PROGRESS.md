@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## One fallback program changed a Linux Fair Mines replay from 80 cells to 29
+
+On the 60-second Fair Mines seed from Kaggle's numbered three-reader rehearsal, both original fitted players lost with **29 cells** revealed. At grid **112** the offline GPU player sent a click to the pictured New game button. The controlled Linux fallback sent a pointer sequence near the title. We replayed both choices on an x86 Ubuntu host with the stock organizer and the rest of the GPU inputs fixed. The original GPU program scored **80**. Substituting the Linux program scored **29**. Each replay delivered **121/121** active programs on its registered grids. [Scores, applied programs and referee states](benchmarks/ranked-vision/dec31/linux-fair-mines-restart-replay/measurement.json) · [Two original board pictures at ten seconds](benchmarks/ranked-vision/dec31/linux-fair-mines-restart-replay/boards-at-10-seconds.png)
+
+Before the next non-skip fallback program, the original restart returned to play at the referee's frame **118** and reached **72** cells. The substitute stayed on the loss board throughout that interval. Ubuntu also reproduced **4/4** original 60-second raw scores across the two captured players and both input sources. These are replays of recorded actions on one known board. New-board prediction has a separate frozen comparison. [Original scores and replayed scores](benchmarks/ranked-vision/dec31/linux-fair-mines-restart-replay/matched-scores.json) · [Frozen study](benchmarks/ranked-vision/dec31/linux-fair-mines-restart-replay/registration.json)
+
 ## Linux and Kaggle CPU compared the same R50 notebook on six practice games
 
 On a numbered Kaggle CPU rehearsal, the x86 Linux judge reproduced **4 of 5** available raw counters and **5 of 6** normalized scores. The Mac had the same counts. The only positive normalized score came from 2048. Both local hosts scored **184** against Kaggle's **176**. Canvas Cruiser stayed at its menu. All 18 episodes used the same R50 player, seeds and 12-second clocks. [Per-game scores and clocks](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/three-host-comparison.json) · [Forecast before Kaggle finished](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/forecast-timing.json)
