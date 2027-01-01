@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two eligible game briefs account for the four-specialist practice forecast
+
+Ubuntu reproduced the forecast for the next 16-game, 60-second v8 Kaggle practice panel. Fair Mines and Echo Vault activate the added specialists. On two earlier warmed boards each, v8 achieved **80/80** safe cells and **8/32** rounds on the released practice references. Using those readings on the two eligible titles and the earlier v5 Kaggle readings on the other 14 gives **0.1877–0.2441**. The prior v5 panel measured **0.1123–0.1687**. The width comes from the Cavebots survival counter. The forecast uses four published games and twelve substitutes. [Sources, seeds and predictions](benchmarks/ranked-vision/dec31/practice-forecast-on-eligible-briefs/forecast.json) · [Earlier numbered GPU game measurements](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/games.json)
+
+Ubuntu independently reproduced the original bytes and rejected a reused seed, an altered scoring reference and a different participant source. The registered comparison also applies the Ubuntu player difference on just the eligible briefs. The new numbered v8 practice result will measure forecast error. [Native Linux checks](benchmarks/ranked-vision/dec31/practice-forecast-on-eligible-briefs/linux-check.json) · [Forecast implementation](benchmarks/ranked-vision/dec31/practice-forecast-on-eligible-briefs/routed_forecast.py)
+
 ## Matching Kaggle’s Mesa revision reproduced eight more input arrivals
 
 Switching Ubuntu from Mesa package revision .04.5 to Kaggle’s .04.4 increased exact input arrivals from **236 to 244 of 348**. Both matched **21 of 38** active programs on the grid where Kaggle applied them. The same 120 of 240 pre-input JPEGs matched across hosts. Both Ubuntu runs scored **132** on 2048 against Kaggle’s **176**. The test used the same browser, player, seeds and organizer with each signed renderer revision. [Per-game scores, pictures and input clocks](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/comparison.json) · [Browser library fingerprints](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/packages.json)
