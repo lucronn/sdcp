@@ -1,0 +1,662 @@
+{
+  "numbered": "lucron/sdcp-three-reader-gpu/1",
+  "sources": {
+    "v5": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+    "joint": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+  },
+  "registration": "5cec0fdbece83c5077d64d3e701f771b07c95308d33f5f4281d583aaad8154cc",
+  "archive_sha256": "359a075ae7c6905bee90c44b52db348f89e8a7aa0adf3bfbc0bb0874e0c3b00e",
+  "pairs": [
+    {
+      "game": "fair_mines",
+      "attempt": 1,
+      "seconds": 60,
+      "seed": 3998865804,
+      "opening": [
+        4,
+        "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+      ],
+      "raw_difference": 51,
+      "capped_difference": "51/80",
+      "arms": {
+        "v5": {
+          "game": "fair_mines",
+          "seed": 3998865804,
+          "seconds": 60,
+          "arm": "v5",
+          "raw": 29,
+          "stock_raw": 29,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 130.89359999994485,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 1052,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 56,
+          "specialist_moves": {},
+          "examples": {},
+          "protected_followups": 0,
+          "model_calls": 28,
+          "picture_replies": 28,
+          "reference": 80,
+          "capped": "29/80",
+          "score_witnesses": [
+            {
+              "reading_frame": 640,
+              "camera_frame": 640,
+              "jpeg_sha256": "bfe75b55cb9a2f742376d4889da9285e32935e99a8968c63cc4758e8fd74b2d0"
+            },
+            {
+              "reading_frame": 921,
+              "camera_frame": 921,
+              "jpeg_sha256": "bfe75b55cb9a2f742376d4889da9285e32935e99a8968c63cc4758e8fd74b2d0"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "123ee471f07c91a1ea782d93943a33c5a1c6376bba00e9c376429661a6dbc7d1"
+            }
+          ]
+        },
+        "joint": {
+          "game": "fair_mines",
+          "seed": 3998865804,
+          "seconds": 60,
+          "arm": "joint",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 296,
+          "delivered": 296,
+          "acknowledged": 295,
+          "expired_replies": [],
+          "missed_slots": 3,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {
+            "mine/action": 117,
+            "mine/hold": 120,
+            "parent/mine-view-decline": 59
+          },
+          "moves": {
+            "mine/opening": 3,
+            "mine/deduced": 97,
+            "mine/frontier": 17
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 50.88229225020768,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 1373,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 121,
+          "specialist_moves": {
+            "mine/opening": 3,
+            "mine/deduced": 97,
+            "mine/frontier": 17
+          },
+          "examples": {
+            "mine/opening": {
+              "frame": 4,
+              "camera": "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19",
+              "jpeg_retained": true,
+              "tool": "click",
+              "params": {
+                "x": 121,
+                "y": 92
+              },
+              "delivery_frame": 8,
+              "next_observation_ack": true
+            },
+            "mine/deduced": {
+              "frame": 12,
+              "camera": "af7e76a8edbbf09b0ee580f1ec2ae0e381a6be604a86ecf0145a27a6fee3a9f6",
+              "jpeg_retained": true,
+              "tool": "click",
+              "params": {
+                "x": 270,
+                "y": 152
+              },
+              "delivery_frame": 16,
+              "next_observation_ack": true
+            },
+            "mine/frontier": {
+              "frame": 84,
+              "camera": "fa4ca2995f389074a8e20941c5abc8d01a17fca9702c5a889708137966bd5808",
+              "jpeg_retained": false,
+              "tool": "click",
+              "params": {
+                "x": 180,
+                "y": 272
+              },
+              "delivery_frame": 88,
+              "next_observation_ack": true
+            }
+          },
+          "protected_followups": 120,
+          "model_calls": 5,
+          "picture_replies": 5,
+          "reference": 80,
+          "capped": "1",
+          "score_witnesses": [
+            {
+              "reading_frame": 460,
+              "camera_frame": 460,
+              "jpeg_sha256": "a2121125238fb66b2165b3d5101e2b0cc1bc3e4bee19b689cd2238945d3c32d3"
+            },
+            {
+              "reading_frame": 841,
+              "camera_frame": 841,
+              "jpeg_sha256": "e205f2189e83d6f50c2dbd45988226d7928ff968fcfac0ddf6c60358a72dc778"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "be7187d59b3b23671cbaf593c1bfd0401c7bd795e2ba9bda3e45e7053262f64a"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": "echo_vault",
+      "attempt": 1,
+      "seconds": 60,
+      "seed": 1818909598,
+      "opening": [
+        4,
+        "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+      ],
+      "raw_difference": 8,
+      "capped_difference": "1/4",
+      "arms": {
+        "joint": {
+          "game": "echo_vault",
+          "seed": 1818909598,
+          "seconds": 60,
+          "arm": "joint",
+          "raw": 8,
+          "stock_raw": 8,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "earliest_camera": [
+            1,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "routes": {
+            "flash/documented-start": 1,
+            "flash/hold": 45,
+            "flash/observe": 209,
+            "flash/action": 44
+          },
+          "moves": {
+            "flash/forward": 20,
+            "flash/reverse": 24
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [
+            {
+              "issue": 4,
+              "acknowledged": 8,
+              "key": "Enter",
+              "end": 10,
+              "held": true,
+              "released": 12
+            }
+          ],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 3.17181399977926,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 1630,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 45,
+          "specialist_moves": {
+            "flash/forward": 20,
+            "flash/reverse": 24
+          },
+          "examples": {
+            "flash/forward": {
+              "frame": 60,
+              "camera": "5347de2256e8f9c0d354fee29e744d018bac8785ac9dabe650136c7c13c5f635",
+              "jpeg_retained": true,
+              "tool": "click",
+              "params": {
+                "y": 308,
+                "x": 640
+              },
+              "delivery_frame": 64,
+              "next_observation_ack": true
+            },
+            "flash/reverse": {
+              "frame": 244,
+              "camera": "75ce7c9476ea1acc7ee5f91c5b2ff559dd7abd5f0258a429f27623f7d12c7713",
+              "jpeg_retained": false,
+              "tool": "click",
+              "params": {
+                "y": 540,
+                "x": 428
+              },
+              "delivery_frame": 248,
+              "next_observation_ack": true
+            }
+          },
+          "protected_followups": 45,
+          "model_calls": 0,
+          "picture_replies": 0,
+          "reference": 32,
+          "capped": "1/4",
+          "score_witnesses": [
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "eaf04f41bd86c49a96cfe50e6499323c390c5fe5947c4fd51c5a47adad30e26a"
+            }
+          ]
+        },
+        "v5": {
+          "game": "echo_vault",
+          "seed": 1818909598,
+          "seconds": 60,
+          "arm": "v5",
+          "raw": 0,
+          "stock_raw": 0,
+          "gradeable_observations": 60,
+          "decisions": 298,
+          "delivered": 298,
+          "acknowledged": 297,
+          "expired_replies": [],
+          "missed_slots": 1,
+          "opening": [
+            4,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "earliest_camera": [
+            1,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 5,
+          "protected_interruptions": 0,
+          "p95_ms": 130.6018491500481,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 1873,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 33,
+          "specialist_moves": {},
+          "examples": {},
+          "protected_followups": 0,
+          "model_calls": 56,
+          "picture_replies": 56,
+          "reference": 32,
+          "capped": "0",
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "282782e544f168ce60ae98ea7f3a80234cf22cef18c583736ce52e793f587d6f"
+            },
+            {
+              "reading_frame": 621,
+              "camera_frame": 621,
+              "jpeg_sha256": "ec367dbb20aa82cbb9770b97d51517a7d3f845d51240153eba01845e70455b39"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "26d6c639068430ce4278fcbc7704673ddb1d3fb881a4375e96ab0dd01cd58548"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": "glitched_15",
+      "attempt": 1,
+      "seconds": 120,
+      "seed": 3971940026,
+      "opening": [
+        4,
+        "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2"
+      ],
+      "raw_difference": 11,
+      "capped_difference": "1/4",
+      "arms": {
+        "v5": {
+          "game": "glitched_15",
+          "seed": 3971940026,
+          "seconds": 120,
+          "arm": "v5",
+          "raw": 4,
+          "stock_raw": 4,
+          "gradeable_observations": 121,
+          "decisions": 599,
+          "delivered": 599,
+          "acknowledged": 598,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2"
+          ],
+          "earliest_camera": [
+            1,
+            "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 1,
+          "protected_interruptions": 0,
+          "p95_ms": 130.279469000061,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 2123,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 43,
+          "specialist_moves": {},
+          "examples": {},
+          "protected_followups": 0,
+          "model_calls": 65,
+          "picture_replies": 65,
+          "reference": 5.0,
+          "capped": "3/4",
+          "score_witnesses": [
+            {
+              "reading_frame": 736,
+              "camera_frame": 736,
+              "jpeg_sha256": "c26c2a6a4b7179726d912907374ee2083628ce9ded1dae82314b87b1f8773c37"
+            },
+            {
+              "reading_frame": 1573,
+              "camera_frame": 1573,
+              "jpeg_sha256": "501a60afa4a51ab73a0646e80baa1a4416d89ec98471f18b963fbb46221e2618"
+            },
+            {
+              "reading_frame": 2400,
+              "camera_frame": 2396,
+              "jpeg_sha256": "e58982eb6a3c9f3f5299a2e8d9c991cfcdc4a8678c51dad8f1f1dd0ff04902db"
+            }
+          ]
+        },
+        "joint": {
+          "game": "glitched_15",
+          "seed": 3971940026,
+          "seconds": 120,
+          "arm": "joint",
+          "raw": 15,
+          "stock_raw": 15,
+          "gradeable_observations": 122,
+          "decisions": 580,
+          "delivered": 580,
+          "acknowledged": 579,
+          "expired_replies": [],
+          "missed_slots": 19,
+          "opening": [
+            4,
+            "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2"
+          ],
+          "earliest_camera": [
+            1,
+            "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2"
+          ],
+          "routes": {
+            "parent/brief-decline": 580
+          },
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 2,
+          "protected_interruptions": 0,
+          "p95_ms": 131.11234700020304,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 2391,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 143,
+          "specialist_moves": {
+            "tile/fitted": 53
+          },
+          "examples": {
+            "tile/fitted": {
+              "frame": 4,
+              "camera": "16296e74fe4f294bdb824f37ea772623c636a46c6b6595d557af6249fefe5ea2",
+              "jpeg_retained": true,
+              "tool": "click",
+              "params": {
+                "x": 855,
+                "y": 664
+              },
+              "delivery_frame": 12,
+              "next_observation_ack": true
+            }
+          },
+          "protected_followups": 107,
+          "model_calls": 100,
+          "picture_replies": 100,
+          "reference": 5.0,
+          "capped": "1",
+          "score_witnesses": [
+            {
+              "reading_frame": 728,
+              "camera_frame": 728,
+              "jpeg_sha256": "201aa5bda4410935948535a08a56b34f886cf909daaae75fe24725d9d64d9c2f"
+            },
+            {
+              "reading_frame": 1589,
+              "camera_frame": 1589,
+              "jpeg_sha256": "fa92bdf935924b8f7bf369fdaf00348d83999ff7dc229ea0c74d89ee8129d0c2"
+            },
+            {
+              "reading_frame": 2400,
+              "camera_frame": 2396,
+              "jpeg_sha256": "1a6077500e68648159ca73c04c2f67682d788d8b69c190958045e4eb3a94af6d"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "game": "tower_guard",
+      "attempt": 1,
+      "seconds": 60,
+      "seed": 1206925806,
+      "opening": [
+        4,
+        "03c0f45e9f3b482039e5fbd7bcb7a28b3cf3b992ebc4d3231c0c9fce7b1a5412"
+      ],
+      "raw_difference": 0,
+      "capped_difference": "0",
+      "arms": {
+        "joint": {
+          "game": "tower_guard",
+          "seed": 1206925806,
+          "seconds": 60,
+          "arm": "joint",
+          "raw": 1,
+          "stock_raw": 1,
+          "gradeable_observations": 86,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "03c0f45e9f3b482039e5fbd7bcb7a28b3cf3b992ebc4d3231c0c9fce7b1a5412"
+          ],
+          "earliest_camera": [
+            1,
+            "03c0f45e9f3b482039e5fbd7bcb7a28b3cf3b992ebc4d3231c0c9fce7b1a5412"
+          ],
+          "routes": {
+            "parent/brief-decline": 299
+          },
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 2,
+          "protected_interruptions": 0,
+          "p95_ms": 132.85887509978238,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 2641,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 98,
+          "specialist_moves": {},
+          "examples": {},
+          "protected_followups": 0,
+          "model_calls": 86,
+          "picture_replies": 86,
+          "reference": 10,
+          "capped": "1/10",
+          "score_witnesses": [
+            {
+              "reading_frame": 15,
+              "camera_frame": 15,
+              "jpeg_sha256": "e3e06ab53c42d674edf87358554e86f8af4890143641d3fc93ec627f5f2efbc8"
+            },
+            {
+              "reading_frame": 637,
+              "camera_frame": 637,
+              "jpeg_sha256": "116c0aa2ef0da16fea8378dca2ff1009a12ba525a661e7834ad21f1f72d7b74c"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "75efa7526f929f8b192121dce385813b79ee0ef739282d1e2cc0893ed669d269"
+            }
+          ]
+        },
+        "v5": {
+          "game": "tower_guard",
+          "seed": 1206925806,
+          "seconds": 60,
+          "arm": "v5",
+          "raw": 1,
+          "stock_raw": 1,
+          "gradeable_observations": 86,
+          "decisions": 299,
+          "delivered": 298,
+          "acknowledged": 298,
+          "expired_replies": [
+            {
+              "frame": 1196,
+              "tool": "skip",
+              "wall_at_s": 86.106
+            }
+          ],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "03c0f45e9f3b482039e5fbd7bcb7a28b3cf3b992ebc4d3231c0c9fce7b1a5412"
+          ],
+          "earliest_camera": [
+            1,
+            "03c0f45e9f3b482039e5fbd7bcb7a28b3cf3b992ebc4d3231c0c9fce7b1a5412"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 132.97336000027826,
+          "browser": "148.0.7778.96",
+          "sdk_pid": 2916,
+          "shared_model": "http://127.0.0.1:8001",
+          "accepted_non_skip": 95,
+          "specialist_moves": {},
+          "examples": {},
+          "protected_followups": 0,
+          "model_calls": 83,
+          "picture_replies": 83,
+          "reference": 10,
+          "capped": "1/10",
+          "score_witnesses": [
+            {
+              "reading_frame": 15,
+              "camera_frame": 15,
+              "jpeg_sha256": "e3e06ab53c42d674edf87358554e86f8af4890143641d3fc93ec627f5f2efbc8"
+            },
+            {
+              "reading_frame": 633,
+              "camera_frame": 633,
+              "jpeg_sha256": "b3ebf742ca42cdfa74bc80cf1369fbfb524a957150352c832e7e88d60bea9476"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "5d97cc9cb7db613d19e8cba5d23022f08c60c17898db59d9ae8c439d0c9ab8fb"
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "mean_capped_difference": "91/320",
+  "delivered_specialist_moves": {
+    "fair_mines": 114,
+    "echo_vault": 44,
+    "glitched_15": 53
+  },
+  "completed_sequence_holds": true,
+  "tower_picture_replies": {
+    "joint": 86,
+    "v5": 83
+  },
+  "clean_routes_and_programs": true,
+  "route_evidence_complete": true,
+  "advances": true
+}

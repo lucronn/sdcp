@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three fitted readers won three warmed Kaggle games, and Linux forecast all four outcomes
+
+On Kaggle's offline GPU, a player with three fitted readers raised Fair Mines from **29 to 80** safe cells, Echo Vault from **0 to 8** rounds and Glitched 15 from **4 to 15** correctly placed tiles. Both players reached wave **1** on Tower Guard, where they delegated to Ranked Vision v5. The mean gain across the four familiar practice titles was **0.284375** at the registered practice references. The trial used one new board per title and one shared Flash-Next startup. [Scores, moves and model responses](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/gpu-games.json) · [Source and selection](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/selection.json)
+
+The x86 Linux judge recorded its prediction while the numbered GPU trial was running. It predicted **4 of 4** raw win-or-tie outcomes and **4 of 4** capped outcomes. It matched **5 of 8** raw scores and had mean absolute error **0.15625** on the capped scale. Linux used controlled model replies. Identical seeds produced byte-identical first decision pictures on **0 of 4** boards across hosts. [Forecast as recorded](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/forecast.json) · [Kaggle status at forecast time](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/pending-witness.json) · [Errors for all eight scores](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/settlement.json)
+
 ## A model fitted on 32 shots reached hole six on two fresh Comet Golf boards
 
 A camera model fitted to 32 acknowledged practice shots scored **25 and 24** on two fresh Comet Golf boards. Geometric aim scored **10 and 5**, and cold Ranked Vision v5 scored **0 and 0**. Each player had 32 seconds from the same opening picture on each seed. The fitted player reached hole six on both boards. The second geometric run spent longer between decisions. All six runs used local organizer play with Flash-Next held cold. [Six terminal scores and hole numbers](benchmarks/ranked-vision/dec31/fitted-comet-golf/final-scores.png) · [Points, timing and acknowledged inputs](benchmarks/ranked-vision/dec31/fitted-comet-golf/comparison.json)
