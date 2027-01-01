@@ -1,0 +1,93 @@
+{
+  "comparison": "a132f59fec3d6c8007795cee203158ea912b1f86579be5f650f4c1290bc58611",
+  "game": "g2048",
+  "profiles": {
+    "kaggle": {
+      "raw_score": 176,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+      "first_input": {
+        "effect_frame": 8,
+        "counted_arrival_frame": 7,
+        "render_arrival_frame": 7
+      },
+      "frame12_program": {
+        "tool": "skip",
+        "params": {}
+      },
+      "following_acknowledgement": {
+        "tool": "skip",
+        "ok": true,
+        "error": null,
+        "received_frame": 14,
+        "run_frame": 14,
+        "wall_latency_s": 0.058,
+        "frame": 16
+      },
+      "picture_sha256": {
+        "4": "30102b3a3690166c5b0139df1f305e54112ad0cca47c7b531c2fe2b01dcbf384",
+        "8": "30102b3a3690166c5b0139df1f305e54112ad0cca47c7b531c2fe2b01dcbf384",
+        "12": "2fe1db70bf62d5168857e6aafe54c66202d01b4b283c545f9125d31e15e653ad"
+      },
+      "error_vs_kaggle": {}
+    },
+    "default": {
+      "raw_score": 152,
+      "renderer": "ANGLE (AMD, AMD Radeon Graphics (radeonsi renoir ACO), OpenGL ES 3.2 Mesa 26.1.6-1)",
+      "first_input": {
+        "effect_frame": 8,
+        "counted_arrival_frame": 7,
+        "render_arrival_frame": 7
+      },
+      "frame12_program": {
+        "tool": "press_key",
+        "params": {
+          "key": "ArrowLeft"
+        }
+      },
+      "following_acknowledgement": {
+        "tool": "press_key",
+        "ok": true,
+        "error": null,
+        "received_frame": 13,
+        "run_frame": 13,
+        "wall_latency_s": 0.017,
+        "frame": 16
+      },
+      "picture_sha256": {
+        "4": "d5bb5837fcd1ad628c6a449fd950c1c6111204c7a437ddba9dcbe66638373b10",
+        "8": "d5bb5837fcd1ad628c6a449fd950c1c6111204c7a437ddba9dcbe66638373b10",
+        "12": "3f99c99e7fd013d1e61e045d4177018a1d95c7250605a9553b81637ebc3e95e0"
+      },
+      "error_vs_kaggle": {
+        "4": {
+          "frame": 4,
+          "same_jpeg": false,
+          "rgb_mae": 0.18554770833333334,
+          "max_channel_error": 57
+        }
+      }
+    },
+    "llvmpipe": {
+      "raw_score": 152,
+      "renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+      "first_input": {
+        "effect_frame": 16,
+        "counted_arrival_frame": 13,
+        "render_arrival_frame": 13
+      },
+      "frame12_program": null,
+      "following_acknowledgement": null,
+      "picture_sha256": {
+        "4": "923d35c897f2cfb2b6b9e4f558ac173684d6dd55cefddaa8866839e83a1ce9dc"
+      },
+      "error_vs_kaggle": {
+        "4": {
+          "frame": 4,
+          "same_jpeg": false,
+          "rgb_mae": 0.18209604166666668,
+          "max_channel_error": 65
+        }
+      }
+    }
+  }
+}
