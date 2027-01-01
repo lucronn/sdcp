@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted action selector stayed with the original on six fresh seeds
+
+The unpadded parent and fitted selector played six matched 60-second pairs using GGA 1.3 on the Mac. DIVARR tied at **148, 172 and 124**. PARKING tied at **193 and 452**, then the unpadded parent scored **336** to the selector's **111** on seed 45409861. The selector chose the fitted controller on **zero** held-out callbacks. The registered rule retained the unpadded parent. [Paired scores and pictures](benchmarks/ranked-vision/jan1/fitted-action-selection/README.md)
+
+Both arms delivered **1,784** acknowledged follow-ups and missed four slots across the six games. On the losing PARKING seed the selector missed three slots, and the effective programs first differed at frame 816. The independent score reader reproduced all twelve scores from the original JPEGs. [Pictured regrade](benchmarks/ranked-vision/jan1/fitted-action-selection/pictured-regrade.json)
+
 ## Sharing repeated opening pictures saved 16% of an Ubuntu judge panel
 
 Ubuntu extracted the numbered Ranked Vision v5 rehearsal twice. Sharing 316 identical opening JPEGs reduced the extracted panel from **103,120,896 to 86,593,536 allocated bytes** on ext4. With the downloaded archive included, the saving was **10.0%**. [Allocation by game](benchmarks/local-competition-judge/collector-opening-storage/ubuntu-v5.json)

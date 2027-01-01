@@ -1,0 +1,135 @@
+{
+  "settings": {
+    "outcome": "Within the next 240 frames, change in the highest adjacent-frame-confirmed camera score divided by the registered reference and bounded to one.",
+    "features": "Frozen portable tap/hold action probabilities and effect magnitudes, visible frame change, family from written controls, and elapsed fraction.",
+    "horizon_frames": 240,
+    "sample_grid": 20,
+    "apply_from_frame": 40,
+    "ridge": 0.15,
+    "advantage_threshold": 0.075,
+    "max_abs_z": 3.0,
+    "split": "Equal weight per calibration trajectory, fit independently per control family and route. No holdout observations or scores enter calibration.",
+    "limitation": "Observational progress model on each policy's own trajectory. Matched holdout games provide the intervention test."
+  },
+  "source_weights": {
+    "camera-policy-tap.npz": "6f37072dd63534c0dae16fb07d9888c9660ab96cc7e04a3de021220a7e5d67f5",
+    "camera-policy-hold.npz": "827ca77d45256721a81c681809444bb70142f7b609d77250774ebb3cfc692da7"
+  },
+  "episodes": [
+    {
+      "game": "divarr",
+      "arm": "combined",
+      "seed": 1164383270,
+      "family": "tap",
+      "raw": 100,
+      "total": 46,
+      "outside_support": 0,
+      "select_frames": [
+        280,
+        600,
+        680,
+        700,
+        760,
+        840,
+        860,
+        880,
+        900,
+        920
+      ]
+    },
+    {
+      "game": "divarr",
+      "arm": "combined",
+      "seed": 730599984,
+      "family": "tap",
+      "raw": 24,
+      "total": 46,
+      "outside_support": 3,
+      "select_frames": [
+        360,
+        640,
+        660,
+        700,
+        760,
+        780,
+        860,
+        880,
+        900,
+        920,
+        940
+      ]
+    },
+    {
+      "game": "divarr",
+      "arm": "fitted",
+      "seed": 1164383270,
+      "family": "tap",
+      "raw": 100,
+      "total": 46,
+      "outside_support": 1,
+      "select_frames": [
+        240,
+        260
+      ]
+    },
+    {
+      "game": "divarr",
+      "arm": "fitted",
+      "seed": 730599984,
+      "family": "tap",
+      "raw": 1,
+      "total": 46,
+      "outside_support": 3,
+      "select_frames": [
+        220
+      ]
+    },
+    {
+      "game": "parking",
+      "arm": "combined",
+      "seed": 3228013639,
+      "family": "hold",
+      "raw": 100,
+      "total": 46,
+      "outside_support": 0,
+      "select_frames": []
+    },
+    {
+      "game": "parking",
+      "arm": "combined",
+      "seed": 886950416,
+      "family": "hold",
+      "raw": 100,
+      "total": 46,
+      "outside_support": 0,
+      "select_frames": []
+    },
+    {
+      "game": "parking",
+      "arm": "fitted",
+      "seed": 3228013639,
+      "family": "hold",
+      "raw": 30,
+      "total": 46,
+      "outside_support": 2,
+      "select_frames": []
+    },
+    {
+      "game": "parking",
+      "arm": "fitted",
+      "seed": 886950416,
+      "family": "hold",
+      "raw": 41,
+      "total": 46,
+      "outside_support": 0,
+      "select_frames": []
+    }
+  ],
+  "model_sha256": "18d28e095b17fd8b3654998a78f88c6cdf9e14de62a1a49a14470a5c4dfc578a",
+  "corpus_sha256": "6aee551bfb0355e69644766ed03a57bcc0d9619098c2bab2506d8b7a05032cf0",
+  "installed_selector": {
+    "sdcp_cold_selector_features.py": "d2b8cd9e26f44fccd94f7d671d4ab459a9ce56646e9c0eb5c295eafc5e8f4d94",
+    "sdcp_cold_selector_model.py": "f9dd398afa8db57fdde362995caeb3dc21cd25e89ebba59f5a8213817791746f",
+    "sdcp_routed_cold_camera.py": "d0b6dc61ba8e75dbb9f02c4fe081301e3afad264050b6961c14f5873aa232083"
+  }
+}
