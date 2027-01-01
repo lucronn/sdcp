@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Owned vision v1 played four held-out titles on Ubuntu
+
+The fast-only and paired modes of the same standalone notebook each completed four 60-second episodes. The fast-only and paired camera scores were Lantern Cave 0 and 0, Moth Watch 0 and 0, Echo Vault 0 and 0, Off Line 0 and 0. The independent audit reconciled 2,384 follow-up inputs and recorded 0 missed slots. The reviewer completed 4 calls and applied 0 corrections. It started 0 reviews across 546 neutral-tail grids with room to start one. [Camera scores, timing and reviewer activity](benchmarks/ranked-vision/january1/owned-vision-v1-linux/comparison.json) · [Frozen match conditions](benchmarks/ranked-vision/january1/owned-vision-v1-linux/conditions.json)
+
 ## Lucron trained a fast vision actor and a full-frame reviewer
 
 The fast actor learned from a motion-selected 48 by 32 crop. The reviewer used the entire playfield resampled to 96 by 64. Both started with random weights and trained for 900 AdamW steps on 2,939 scripted decisions from seven public games. Two separate games set the correction rule.
