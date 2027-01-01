@@ -2,6 +2,27 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Card and mine routes shared one v8 notebook across six fresh games
+
+Four notebooks played six new seeds through the released organizer on Kali. The combined source serialized at **1,026,031 bytes** after the v8 road module was packed losslessly. The restored road source, shared modules, card head and portable digit weights matched their measured bytes. [Source receipts](benchmarks/ranked-vision/dec31/card-mine-ensemble/wire-size.json) · [SDK branch and installed-file checks](benchmarks/ranked-vision/dec31/card-mine-ensemble/callbacks.json)
+
+| Fresh game | Ranked Vision v8 | Compact cards | Portable mines | Combined |
+|---|---:|---:|---:|---:|
+| Klondike A | 0 | 2 | 0 | 2 |
+| Klondike B | 0 | 2 | 0 | 2 |
+| Akhtar A | 36 | 36 | 80 | 80 |
+| Joey van Ommen Canvas | 0 | 0 | 474 | 474 |
+| Akhtar B | 0 | 0 | 0 | 0 |
+| Fair Mines | 80 | 80 | 80 | 80 |
+
+The combination passed the registered local comparison.
+
+The portable and combined notebooks missed 42 and 42 Canvas decision slots respectively. All four players hit the same opening mine on Akhtar B. The fresh Fair Mines pair had 70 and 72 held observations for v8 and the combination. [Independent score and opening photographs](benchmarks/ranked-vision/dec31/card-mine-ensemble/visual-controls.json)
+
+On identical recorded inputs the two notebooks reproduced all 117 Fair Mines and 48 Tower Guard replies, including matching Fair Mines actor and coach completion boundaries. [Protected reply replay](benchmarks/ranked-vision/dec31/card-mine-ensemble/protected-replay.json)
+
+[Mine scores and input timings](benchmarks/ranked-vision/dec31/card-mine-ensemble/mine-comparison.json) · [Card actions and scores](benchmarks/ranked-vision/dec31/card-mine-ensemble/card-comparison.json) · [Klondike A photographs](benchmarks/ranked-vision/dec31/card-mine-ensemble/card-a-score-pictures.png) · [Klondike B photographs](benchmarks/ranked-vision/dec31/card-mine-ensemble/card-b-score-pictures.png) · [Complete comparison](benchmarks/ranked-vision/dec31/card-mine-ensemble/comparison.json)
+
 ## Linux regraded six scores at the predicted Kaggle CPU game time
 
 Kali's traces at the Ubuntu-predicted game times covered **5/6** normalized Kaggle CPU scores and **4/5** available raw scores. The capped-score mean absolute error was **0.0162** using the predicted stops and **0.0162** using the unadjusted terminal scores. The two shortened Linux readings fell on a menu and a score plateau. 2048 supplied the only positive normalized result and missed by 2,232 raw points. [Six score comparisons](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/comparison.json) · [Per-title Linux predictions](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/forecast.json)
