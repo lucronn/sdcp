@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Historical Kaggle entries changed by different amounts on alternate public boards
+
+On a different virtual date and organizer seed, the Blarglike contribution fell by **0.047239** on the sixteen-game scale for each of two historical notebooks. On a fresh seed using the same virtual date, entry 60604440 again capped that game's contribution at 0.0625. The completed 600-second retry recorded at least 10,115 points and missed one decision slot. For entry 60649316, the repeated four-title measurements still exceeded its official 0.161 by at least **0.012794** under the highest-balance cash rule and **0.041657** under summed cash. The historical comparisons vary by seed, date and runtime. Kaggle supplies the other twelve games and their references. [Four-game contributions and both cash rules](benchmarks/ranked-vision/dec31/public-seed-transfer/measured-contributions.json) · [Same-date test](benchmarks/ranked-vision/dec31/public-seed-transfer/fresh-seed.json) · [Notebook and evidence identities](benchmarks/ranked-vision/dec31/public-seed-transfer/sources.json)
+
 ## Two fitted puzzle readers played from one Ranked Vision notebook
 
 On a fresh Fair Mines seed, the combined player and the standalone digit reader each revealed **80 safe cells** in 28 seconds. V5 revealed 0. On Echo Vault the combined player and the standalone flash reader each completed **5 rounds** in 32 seconds. V5 completed 0. On Tower Guard the router delegated to v5, and both players scored 1. All arms ran on the Mac with Flash-Next unavailable. The two specialist games were familiar titles with new seeds. [Eight organizer episodes](benchmarks/ranked-vision/dec31/puzzle-reader-pair/episodes.json) · [Participant sources and fitted assets](benchmarks/ranked-vision/dec31/puzzle-reader-pair/players.json)
