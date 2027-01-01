@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Reading the play-area edges changed the fitted landing score
+
+On a board where the original landing controller scored 0, locating the play area inside the camera frame allowed the fitted controller to score **3**. Across two fresh 30-second boards it scored **19 and 13**. The previous landing and timing combination scored **12 and 5**, median-duration holds scored **2 and 4**, and Ranked Vision v5 scored **3 and 0**. Flash-Next was cold for every arm. The fitted player qualified for a warmed GPU comparison. [Paired organizer scores and input receipts](benchmarks/ranked-vision/dec31/inset-landing/scores.json) · [First score photograph](benchmarks/ranked-vision/dec31/inset-landing/first-score.jpg) · [Second score photograph](benchmarks/ranked-vision/dec31/inset-landing/second-score.jpg) · [52 training holds and fitted weights](benchmarks/ranked-vision/dec31/inset-landing/training.json)
+
+The previous referee missed the labels on the wider Mac typeface. Reading the two HUD fields separately confirmed the original tap/hold, combined, v5 and placement scores of 1, 0, 1, 0. [Original JPEG identities and corrected readings](benchmarks/ranked-vision/dec31/inset-landing/first-board-audit.json)
+
 ## The fitted tile and landing player gained 0.006244 across six Kaggle GPU games
 
 On Kaggle's offline GPU the combined fitted tile and landing player gained **0.006244** in mean reference-capped score over Ranked Vision v5 across six matched two-minute games. Bridge the Gap rose from **2 to 15** points. Glitched 15 rose from **5 to 15** correctly placed tiles. Both tile scores reached the practice reference. The registered rule selected the combined player for numbered private qualification. [Six game scores and timing](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/scores.json) · [GPU and model receipt](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/numbered-save.json) · [Fitted model identities and selection rule](benchmarks/ranked-vision/dec31/warmed-tile-and-landing/selection.json)
