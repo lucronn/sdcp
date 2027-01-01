@@ -1,0 +1,140 @@
+{
+  "weights": "02454086252e2f5c2339d7a00dbf95fb74f91a32855bf903fc17b7f9907560dc",
+  "bytes": 2357,
+  "examples": 11,
+  "positive": 6,
+  "fit_coverage": {
+    "counts": [
+      {
+        "source": "two",
+        "seed": 258975129,
+        "arm": "combined",
+        "counts": {
+          "specialist_or_unproven_origin": 122,
+          "missing_original_issue_image": 2,
+          "label_1": 2
+        }
+      },
+      {
+        "source": "two",
+        "seed": 258975129,
+        "arm": "v5",
+        "counts": {
+          "label_0": 4,
+          "duplicate_view_and_label": 17,
+          "specialist_or_unproven_origin": 4,
+          "label_1": 2,
+          "missing_original_issue_image": 4
+        }
+      },
+      {
+        "source": "three",
+        "seed": 3998865804,
+        "arm": "joint",
+        "counts": {
+          "specialist_or_unproven_origin": 116,
+          "label_1": 2
+        }
+      },
+      {
+        "source": "three",
+        "seed": 3998865804,
+        "arm": "v5",
+        "counts": {
+          "duplicate_view_and_label": 16,
+          "label_0": 1,
+          "specialist_or_unproven_origin": 2,
+          "missing_original_issue_image": 1
+        }
+      }
+    ],
+    "seed_group_validation": [
+      {
+        "file": "two-combined-0704.jpg",
+        "expected": 1,
+        "predicted": 1,
+        "distance": 0.28595224022865295,
+        "margin": 0.08830174803733826
+      },
+      {
+        "file": "two-combined-1104.jpg",
+        "expected": 1,
+        "predicted": 1,
+        "distance": 0.0,
+        "margin": 0.3918898105621338
+      },
+      {
+        "file": "two-v5-0344.jpg",
+        "expected": 0,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "two-v5-0368.jpg",
+        "expected": 0,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "two-v5-0600.jpg",
+        "expected": 1,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "two-v5-0644.jpg",
+        "expected": 1,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "two-v5-0696.jpg",
+        "expected": 0,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "two-v5-1148.jpg",
+        "expected": 0,
+        "predicted": 0,
+        "distance": 0.3918898105621338,
+        "margin": -0.3918898105621338
+      },
+      {
+        "file": "three-joint-0108.jpg",
+        "expected": 1,
+        "predicted": 1,
+        "distance": 0.0,
+        "margin": 0.3918898105621338
+      },
+      {
+        "file": "three-joint-1036.jpg",
+        "expected": 1,
+        "predicted": 1,
+        "distance": 0.0,
+        "margin": 0.3918898105621338
+      },
+      {
+        "file": "three-v5-0384.jpg",
+        "expected": 0,
+        "predicted": 0,
+        "distance": 0.0,
+        "margin": 0.0
+      }
+    ],
+    "correct": 9
+  },
+  "actual_arrays": {
+    "shape": [
+      11,
+      1156
+    ],
+    "dtype": "float32"
+  },
+  "fit_plan": "e5cb4d347d6f5deeed5c0f20f49db4e349dacaa46efb8f0555101c389978b489"
+}

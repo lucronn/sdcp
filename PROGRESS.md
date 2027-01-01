@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted Linux model reproduced seven post-win restarts
+
+A compact model fitted on **11 earlier photographs** answered **9** actor requests from the four-specialist player on Ubuntu. It delivered **7 clicks** on the pictured New game button used by warmed Flash-Next. The previous Linux service delivered **0**. On both fresh Fair Mines seeds the first restart followed a visible win. Six post-click photographs showed a fresh board. [Original camera after delivery](benchmarks/ranked-vision/dec31/linux-model-replies-after-a-pictured-win/cleared-board.jpg) · [Click and camera identities](benchmarks/ranked-vision/dec31/linux-model-replies-after-a-pictured-win/restart-witnesses.json)
+
+The original Linux service, fitted service and numbered Kaggle GPU all scored **80, 80 and 8** on the two minefields and Echo Vault. Both Linux services had zero capped score error. The registered score rule retained the original service. The fitted HTTP response took **57–62 ms p95** on the minefields. [Three-way scores, active programs and timing](benchmarks/ranked-vision/dec31/linux-model-replies-after-a-pictured-win/comparison.json) · [Earlier numbered training examples](benchmarks/ranked-vision/dec31/linux-model-replies-after-a-pictured-win/fit.json) · [Frozen conditions](benchmarks/ranked-vision/dec31/linux-model-replies-after-a-pictured-win/registration.json)
+
 ## Two eligible game briefs account for the four-specialist practice forecast
 
 Ubuntu reproduced the forecast for the next 16-game, 60-second v8 Kaggle practice panel. Fair Mines and Echo Vault activate the added specialists. On two earlier warmed boards each, v8 achieved **80/80** safe cells and **8/32** rounds on the released practice references. Using those readings on the two eligible titles and the earlier v5 Kaggle readings on the other 14 gives **0.1877–0.2441**. The prior v5 panel measured **0.1123–0.1687**. The width comes from the Cavebots survival counter. The forecast uses four published games and twelve substitutes. [Sources, seeds and predictions](benchmarks/ranked-vision/dec31/practice-forecast-on-eligible-briefs/forecast.json) · [Earlier numbered GPU game measurements](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/games.json)

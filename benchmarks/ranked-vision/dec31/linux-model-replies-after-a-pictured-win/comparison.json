@@ -1,0 +1,1107 @@
+{
+  "scope": "retrospective surrogate calibration",
+  "reference": "lucron/sdcp-four-specialist-gpu/1",
+  "weights": "02454086252e2f5c2339d7a00dbf95fb74f91a32855bf903fc17b7f9907560dc",
+  "participant": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+  "source": {
+    "archive": "5474a1ee964584104ef5a66312056910582b5e80eb8cdb4b95ef1712a91e5257",
+    "index": "2f4a26acb712f7fd2b72b169819615eded9a678c51b4d8a7526a3ef7a3f35452",
+    "plan": "fba14bf73d5391a422297462a7e8c76cf83af8c51a1d289376ef9da5c2120a13",
+    "filename": "four-specialist-gpu-evidence.tar.gz",
+    "index_name": "four-specialist-gpu-run.json",
+    "scope": "Reuse the previously sealed Ubuntu lanes for the same exact participant, seeds and clock. The parent batch completed these three pairs and later stopped on Glitched 15. Only the selected completed lanes of the registered assessment enter this comparison."
+  },
+  "launch": {
+    "registered": "2e17503d8e1173cbec7db060e2dbbc96cb862959f9878d7d148a69fef013f129",
+    "started_utc": "2027-01-01T02:37:31.068122+00:00",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "distro": "Ubuntu 24.04.5 LTS",
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+    "packages": {
+      "numpy": "2.6.0",
+      "pillow": "13.0.0",
+      "playwright": "1.60.0",
+      "grpcio": "1.86.1"
+    }
+  },
+  "evidence": "25f4f922873d73065e99c64df919735bff3346dbc324e70f72f391ac3a4eec6c",
+  "episodes": [
+    {
+      "case": {
+        "pair": "fair_mines-1",
+        "game": "fair_mines",
+        "route": "mine",
+        "seed_block": 1,
+        "seconds": 60,
+        "salt": "sdcp-four-specialist-warm-20261231-host-1",
+        "seed": 2975388678,
+        "arm": "four_specialists",
+        "participant": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "clock_ms": 1798675200000,
+        "attempt": 1,
+        "directory": "episodes/fair_mines-1/attempt-1/four_specialists"
+      },
+      "modes": {
+        "kaggle": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "receipts": 298,
+          "receipts_without_next_callback": 1,
+          "non_skip": 147,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "missed_slots": 1,
+          "cadence": {
+            "replies": 298,
+            "refused": 0,
+            "skipped": 151,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 297,
+              "2": 1
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 8.441774000061741,
+          "relay_ms_p95": 19.013653149954727,
+          "actor_completions": 2,
+          "coach_completions": 1,
+          "parent_clicks": [
+            {
+              "issue": 468,
+              "effective": 472,
+              "arrival": 469,
+              "point": [
+                211,
+                454
+              ],
+              "camera": "d21f85197cea750bcd9940bc75108e4b6dbeb5493c0455ed9b7fb874375056c5"
+            },
+            {
+              "issue": 584,
+              "effective": 588,
+              "arrival": 587,
+              "point": [
+                211,
+                454
+              ],
+              "camera": "25cfa3161217f033b50f474493cd1e7ddfc64be4ed4c1174f16a707724529ccc"
+            }
+          ],
+          "specialist_moves": {
+            "mine/opening": 4,
+            "mine/frontier": 10,
+            "mine/deduced": 130
+          },
+          "restart_witness": [
+            {
+              "role": "before",
+              "frame": 461,
+              "file": "fair_mines-1-kaggle-before-0461.jpg",
+              "sha256": "d21f85197cea750bcd9940bc75108e4b6dbeb5493c0455ed9b7fb874375056c5"
+            }
+          ]
+        },
+        "controlled": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "receipts": 292,
+          "receipts_without_next_callback": 1,
+          "non_skip": 90,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 7,
+          "cadence": {
+            "replies": 292,
+            "refused": 0,
+            "skipped": 202,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 286,
+              "3": 1,
+              "2": 5
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 4.885478410869837,
+          "relay_ms_p95": 79.06488133594394,
+          "actor_completions": 39,
+          "coach_completions": 6,
+          "parent_clicks": [],
+          "specialist_moves": {
+            "mine/opening": 1,
+            "mine/frontier": 5,
+            "mine/deduced": 50
+          },
+          "all_effective_grids": {
+            "shared": 292,
+            "equal": 174,
+            "extra": 0,
+            "missing": 6,
+            "first_difference": 24
+          },
+          "non_skip_effective_grids": {
+            "shared": 72,
+            "equal": 45,
+            "extra": 18,
+            "missing": 75,
+            "first_difference": 24
+          },
+          "shared_decision_cameras": {
+            "shared": 292,
+            "equal": 0,
+            "extra": 0,
+            "missing": 6,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [],
+          "fallback_points_within_8px": 0
+        },
+        "fitted": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "receipts": 295,
+          "receipts_without_next_callback": 1,
+          "non_skip": 147,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 4,
+          "cadence": {
+            "replies": 295,
+            "refused": 0,
+            "skipped": 148,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 292,
+              "3": 1,
+              "2": 2
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 18.425272312015295,
+          "relay_ms_p95": 43.91163382679224,
+          "actor_completions": 4,
+          "coach_completions": 2,
+          "parent_clicks": [
+            {
+              "issue": 464,
+              "effective": 468,
+              "arrival": 467,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+            },
+            {
+              "issue": 576,
+              "effective": 584,
+              "arrival": 580,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "60981baacc040b864dfe17f810101d9e655af708c88f5e819dd6c4e7ac4ef20d"
+            },
+            {
+              "issue": 892,
+              "effective": 896,
+              "arrival": 894,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "f83ea0e4acdbdf7e20d9b08b09bf1bbf00afd17035ba22a6e650b86b5036bebf"
+            }
+          ],
+          "specialist_moves": {
+            "mine/opening": 4,
+            "mine/frontier": 10,
+            "mine/deduced": 130
+          },
+          "all_effective_grids": {
+            "shared": 295,
+            "equal": 102,
+            "extra": 0,
+            "missing": 3,
+            "first_difference": 24
+          },
+          "non_skip_effective_grids": {
+            "shared": 56,
+            "equal": 45,
+            "extra": 91,
+            "missing": 91,
+            "first_difference": 24
+          },
+          "shared_decision_cameras": {
+            "shared": 295,
+            "equal": 0,
+            "extra": 0,
+            "missing": 3,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [
+            {
+              "linux": {
+                "issue": 464,
+                "effective": 468,
+                "arrival": 467,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+              },
+              "warm": {
+                "issue": 468,
+                "effective": 472,
+                "arrival": 469,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "d21f85197cea750bcd9940bc75108e4b6dbeb5493c0455ed9b7fb874375056c5"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            },
+            {
+              "linux": {
+                "issue": 576,
+                "effective": 584,
+                "arrival": 580,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "60981baacc040b864dfe17f810101d9e655af708c88f5e819dd6c4e7ac4ef20d"
+              },
+              "warm": {
+                "issue": 468,
+                "effective": 472,
+                "arrival": 469,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "d21f85197cea750bcd9940bc75108e4b6dbeb5493c0455ed9b7fb874375056c5"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            },
+            {
+              "linux": {
+                "issue": 892,
+                "effective": 896,
+                "arrival": 894,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "f83ea0e4acdbdf7e20d9b08b09bf1bbf00afd17035ba22a6e650b86b5036bebf"
+              },
+              "warm": {
+                "issue": 468,
+                "effective": 472,
+                "arrival": 469,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "d21f85197cea750bcd9940bc75108e4b6dbeb5493c0455ed9b7fb874375056c5"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            }
+          ],
+          "fallback_points_within_8px": 0,
+          "restart_witness": [
+            {
+              "role": "before",
+              "frame": 464,
+              "file": "fair_mines-1-fitted-before-0464.jpg",
+              "sha256": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+            },
+            {
+              "role": "after",
+              "frame": 469,
+              "file": "fair_mines-1-fitted-after-0469.jpg",
+              "sha256": "4269e541d0a211a64081bcf76994b688431a862ca4f42472a1a9bce697cead81"
+            }
+          ]
+        }
+      },
+      "http": {
+        "transport": "fitted_http_surrogate",
+        "calls": 6,
+        "actors": 4,
+        "reasons": {
+          "other_request": 2,
+          "fitted": 4
+        },
+        "eligible_actor": 4,
+        "captured_requests": [
+          {
+            "reason": "fitted",
+            "distance": 0.3041069805622101,
+            "margin": 0.30384084582328796,
+            "size": [
+              1024,
+              640
+            ],
+            "tags": true,
+            "point": [
+              117,
+              571
+            ],
+            "box": [
+              68,
+              351,
+              173,
+              381
+            ],
+            "index": 2,
+            "actor_request": true,
+            "compute_ms": 66.28334010019898,
+            "service_ms": 66.44981307908893,
+            "reply": "click 117 571",
+            "retained_http_witness": {
+              "file": "http-actor-0002.jpg",
+              "sha256": "51d066ae487c19cb1e9f4aea05f25de7c98c01bbed26f1d09aaf8b40ccdb3c64",
+              "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+              "wire_keys": [
+                "chat_template_kwargs",
+                "max_tokens",
+                "messages",
+                "model",
+                "skip_special_tokens",
+                "stop",
+                "temperature",
+                "top_k",
+                "top_p"
+              ]
+            }
+          }
+        ],
+        "compute_ms_p95": 61.9452952640131,
+        "service_ms_p95": 62.116559199057505,
+        "selected_service_ms": [
+          66.44981307908893,
+          30.684824101626873,
+          32.20441611483693,
+          37.56145387887955
+        ]
+      },
+      "specialist_same_programs": false
+    },
+    {
+      "case": {
+        "pair": "fair_mines-2",
+        "game": "fair_mines",
+        "route": "mine",
+        "seed_block": 2,
+        "seconds": 60,
+        "salt": "sdcp-four-specialist-warm-20261231-host-2",
+        "seed": 3334866678,
+        "arm": "four_specialists",
+        "participant": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "clock_ms": 1798675200000,
+        "attempt": 1,
+        "directory": "episodes/fair_mines-2/attempt-1/four_specialists"
+      },
+      "modes": {
+        "kaggle": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "receipts": 298,
+          "receipts_without_next_callback": 1,
+          "non_skip": 134,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "missed_slots": 1,
+          "cadence": {
+            "replies": 298,
+            "refused": 0,
+            "skipped": 164,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 297,
+              "2": 1
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 10.811317499928919,
+          "relay_ms_p95": 33.723790499948336,
+          "actor_completions": 1,
+          "coach_completions": 2,
+          "parent_clicks": [
+            {
+              "issue": 340,
+              "effective": 344,
+              "arrival": 342,
+              "point": [
+                211,
+                454
+              ],
+              "camera": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+            },
+            {
+              "issue": 660,
+              "effective": 664,
+              "arrival": 662,
+              "point": [
+                211,
+                454
+              ],
+              "camera": "95299c35da14626bea75aee24eacae0393d6cc1e1f3298aa33e43c34470df27b"
+            }
+          ],
+          "specialist_moves": {
+            "mine/opening": 3,
+            "mine/frontier": 11,
+            "mine/deduced": 117
+          },
+          "restart_witness": [
+            {
+              "role": "before",
+              "frame": 340,
+              "file": "fair_mines-2-kaggle-before-0340.jpg",
+              "sha256": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+            }
+          ]
+        },
+        "controlled": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "receipts": 291,
+          "receipts_without_next_callback": 1,
+          "non_skip": 80,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 8,
+          "cadence": {
+            "replies": 291,
+            "refused": 0,
+            "skipped": 211,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 284,
+              "3": 1,
+              "2": 6
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 5.390394013375044,
+          "relay_ms_p95": 84.6734105143696,
+          "actor_completions": 46,
+          "coach_completions": 7,
+          "parent_clicks": [],
+          "specialist_moves": {
+            "mine/opening": 1,
+            "mine/frontier": 2,
+            "mine/deduced": 37
+          },
+          "all_effective_grids": {
+            "shared": 291,
+            "equal": 167,
+            "extra": 0,
+            "missing": 7,
+            "first_difference": 24
+          },
+          "non_skip_effective_grids": {
+            "shared": 56,
+            "equal": 31,
+            "extra": 24,
+            "missing": 78,
+            "first_difference": 24
+          },
+          "shared_decision_cameras": {
+            "shared": 291,
+            "equal": 0,
+            "extra": 0,
+            "missing": 7,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [],
+          "fallback_points_within_8px": 0
+        },
+        "fitted": {
+          "raw": 80,
+          "capped": "1",
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "receipts": 293,
+          "receipts_without_next_callback": 1,
+          "non_skip": 144,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 6,
+          "cadence": {
+            "replies": 293,
+            "refused": 0,
+            "skipped": 149,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 288,
+              "3": 1,
+              "2": 4
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 18.49660323932767,
+          "relay_ms_p95": 46.365971583873026,
+          "actor_completions": 5,
+          "coach_completions": 4,
+          "parent_clicks": [
+            {
+              "issue": 344,
+              "effective": 348,
+              "arrival": 346,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+            },
+            {
+              "issue": 672,
+              "effective": 676,
+              "arrival": 674,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "96f9d83dfd9ad0f6cc44dbc91553bb9178868cf145790973ebb5602f7fdce915"
+            },
+            {
+              "issue": 1016,
+              "effective": 1020,
+              "arrival": 1018,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "6dafbb03d46d9be4c41b147da6f646bdda65161ae9cb7ced682de90a5fef0e9b"
+            },
+            {
+              "issue": 1192,
+              "effective": 1196,
+              "arrival": 1195,
+              "point": [
+                150,
+                457
+              ],
+              "camera": "73471417a1f5e62a459f26bbd4e423a884e3083c6ddaf6760706d80da993022a"
+            }
+          ],
+          "specialist_moves": {
+            "mine/opening": 4,
+            "mine/frontier": 14,
+            "mine/deduced": 122
+          },
+          "all_effective_grids": {
+            "shared": 293,
+            "equal": 86,
+            "extra": 0,
+            "missing": 5,
+            "first_difference": 24
+          },
+          "non_skip_effective_grids": {
+            "shared": 40,
+            "equal": 31,
+            "extra": 104,
+            "missing": 94,
+            "first_difference": 24
+          },
+          "shared_decision_cameras": {
+            "shared": 293,
+            "equal": 0,
+            "extra": 0,
+            "missing": 5,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [
+            {
+              "linux": {
+                "issue": 344,
+                "effective": 348,
+                "arrival": 346,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+              },
+              "warm": {
+                "issue": 340,
+                "effective": 344,
+                "arrival": 342,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            },
+            {
+              "linux": {
+                "issue": 672,
+                "effective": 676,
+                "arrival": 674,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "96f9d83dfd9ad0f6cc44dbc91553bb9178868cf145790973ebb5602f7fdce915"
+              },
+              "warm": {
+                "issue": 340,
+                "effective": 344,
+                "arrival": 342,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            },
+            {
+              "linux": {
+                "issue": 1016,
+                "effective": 1020,
+                "arrival": 1018,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "6dafbb03d46d9be4c41b147da6f646bdda65161ae9cb7ced682de90a5fef0e9b"
+              },
+              "warm": {
+                "issue": 340,
+                "effective": 344,
+                "arrival": 342,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            },
+            {
+              "linux": {
+                "issue": 1192,
+                "effective": 1196,
+                "arrival": 1195,
+                "point": [
+                  150,
+                  457
+                ],
+                "camera": "73471417a1f5e62a459f26bbd4e423a884e3083c6ddaf6760706d80da993022a"
+              },
+              "warm": {
+                "issue": 340,
+                "effective": 344,
+                "arrival": 342,
+                "point": [
+                  211,
+                  454
+                ],
+                "camera": "41cee8646641d0187c8e613cb015e15e7607e45884db60128bacd37410b26a46"
+              },
+              "visible_button": [
+                85,
+                438,
+                340,
+                477
+              ]
+            }
+          ],
+          "fallback_points_within_8px": 0,
+          "restart_witness": [
+            {
+              "role": "before",
+              "frame": 344,
+              "file": "fair_mines-2-fitted-before-0344.jpg",
+              "sha256": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+            },
+            {
+              "role": "after",
+              "frame": 349,
+              "file": "fair_mines-2-fitted-after-0349.jpg",
+              "sha256": "c095049835fd3d1f9e28cf5cf9c34ca0c9f88f1c3fbaf14be0a3e765ad218fe3"
+            }
+          ]
+        }
+      },
+      "http": {
+        "transport": "fitted_http_surrogate",
+        "calls": 9,
+        "actors": 5,
+        "reasons": {
+          "other_request": 4,
+          "fitted": 5
+        },
+        "eligible_actor": 5,
+        "captured_requests": [
+          {
+            "reason": "fitted",
+            "distance": 0.3041069805622101,
+            "margin": 0.30384084582328796,
+            "size": [
+              1024,
+              640
+            ],
+            "tags": true,
+            "point": [
+              117,
+              571
+            ],
+            "box": [
+              68,
+              351,
+              173,
+              381
+            ],
+            "index": 2,
+            "actor_request": true,
+            "compute_ms": 62.248670030385256,
+            "service_ms": 62.425503972917795,
+            "reply": "click 117 571",
+            "retained_http_witness": {
+              "file": "http-actor-0002.jpg",
+              "sha256": "628cc3689bff16751541b7d09c575652a7a1ce005328636ff55c454ca08f7287",
+              "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+              "wire_keys": [
+                "chat_template_kwargs",
+                "max_tokens",
+                "messages",
+                "model",
+                "skip_special_tokens",
+                "stop",
+                "temperature",
+                "top_k",
+                "top_p"
+              ]
+            }
+          }
+        ],
+        "compute_ms_p95": 56.97362404316663,
+        "service_ms_p95": 57.14464271441101,
+        "selected_service_ms": [
+          62.425503972917795,
+          30.768340919166803,
+          34.84005993232131,
+          32.38154202699661,
+          36.02119768038392
+        ]
+      },
+      "specialist_same_programs": false
+    },
+    {
+      "case": {
+        "pair": "echo_vault-1",
+        "game": "echo_vault",
+        "route": "flash",
+        "seed_block": 1,
+        "seconds": 60,
+        "salt": "sdcp-four-specialist-warm-20261231-host-1",
+        "seed": 862672404,
+        "arm": "four_specialists",
+        "participant": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "clock_ms": 1798675200000,
+        "attempt": 1,
+        "directory": "episodes/echo_vault-1/attempt-1/four_specialists"
+      },
+      "modes": {
+        "kaggle": {
+          "raw": 8,
+          "capped": "1/4",
+          "opening": [
+            4,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "receipts": 299,
+          "receipts_without_next_callback": 1,
+          "non_skip": 45,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4)",
+          "missed_slots": 0,
+          "cadence": {
+            "replies": 299,
+            "refused": 0,
+            "skipped": 254,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 299
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 2.3696179998751177,
+          "relay_ms_p95": 3.1616579000910856,
+          "actor_completions": 0,
+          "coach_completions": 0,
+          "parent_clicks": [],
+          "specialist_moves": {
+            "flash/reverse": 26,
+            "flash/forward": 18
+          }
+        },
+        "controlled": {
+          "raw": 8,
+          "capped": "1/4",
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "receipts": 299,
+          "receipts_without_next_callback": 1,
+          "non_skip": 45,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 0,
+          "cadence": {
+            "replies": 299,
+            "refused": 0,
+            "skipped": 254,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 299
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 4.384809173643589,
+          "relay_ms_p95": 6.087949639186259,
+          "actor_completions": 0,
+          "coach_completions": 0,
+          "parent_clicks": [],
+          "specialist_moves": {
+            "flash/reverse": 26,
+            "flash/forward": 18
+          },
+          "all_effective_grids": {
+            "shared": 299,
+            "equal": 299,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": null
+          },
+          "non_skip_effective_grids": {
+            "shared": 45,
+            "equal": 45,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": null
+          },
+          "shared_decision_cameras": {
+            "shared": 299,
+            "equal": 0,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [],
+          "fallback_points_within_8px": 0
+        },
+        "fitted": {
+          "raw": 8,
+          "capped": "1/4",
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "receipts": 299,
+          "receipts_without_next_callback": 1,
+          "non_skip": 45,
+          "browser": "148.0.7778.96",
+          "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver-5.0.0)",
+          "missed_slots": 0,
+          "cadence": {
+            "replies": 299,
+            "refused": 0,
+            "skipped": 254,
+            "replaced": 0,
+            "dropped": 0,
+            "relaunches": 0,
+            "reloads": 0,
+            "behind": 0,
+            "lag": {
+              "1": 299
+            }
+          },
+          "protected_interruptions": 0,
+          "action_errors": 0,
+          "dropped": 0,
+          "relay_ms_p50": 4.434964153915644,
+          "relay_ms_p95": 6.124738091602918,
+          "actor_completions": 0,
+          "coach_completions": 0,
+          "parent_clicks": [],
+          "specialist_moves": {
+            "flash/reverse": 26,
+            "flash/forward": 18
+          },
+          "all_effective_grids": {
+            "shared": 299,
+            "equal": 299,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": null
+          },
+          "non_skip_effective_grids": {
+            "shared": 45,
+            "equal": 45,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": null
+          },
+          "shared_decision_cameras": {
+            "shared": 299,
+            "equal": 0,
+            "extra": 0,
+            "missing": 0,
+            "first_difference": 4
+          },
+          "raw_error": 0,
+          "capped_error": "0",
+          "matching_fallback_points": [],
+          "fallback_points_within_8px": 0
+        }
+      },
+      "http": {
+        "transport": "fitted_http_surrogate",
+        "calls": 0,
+        "actors": 0,
+        "reasons": {},
+        "eligible_actor": 0,
+        "captured_requests": [],
+        "compute_ms_p95": null,
+        "service_ms_p95": null,
+        "selected_service_ms": []
+      },
+      "specialist_same_programs": true
+    }
+  ],
+  "checks": {
+    "non_increasing_mine": true,
+    "strictly_lower_mine": false,
+    "reached_matching_point": true,
+    "identical_linux_openings": true,
+    "specialist_same": true,
+    "clean": true
+  },
+  "selection": "existing controlled judge",
+  "mean_capped_error": {
+    "controlled": "0",
+    "fitted": "0"
+  }
+}
