@@ -1,0 +1,58 @@
+{
+  "dataset": "alexchilton/gga-open-jam-games-test-set/3",
+  "source_zip_sha256": "abb962f1cc91eda7dece3e9573471a4d8857b61cb60dae5f9b278f7e4c808feb",
+  "clock_ms": 1798675200000,
+  "game_seconds": 48,
+  "seeds": {
+    "cat_out": 194802354,
+    "boing_kat": 569697579,
+    "hyperspace": 1073587986,
+    "dive_and_pick": 1175597899,
+    "lazer_car": 2403186276
+  },
+  "notebooks": {
+    "incumbent": "fb31ef4951e17aa24b6a48ac6ee396e5986a405c799674edbf834c4fbe8e8b4c",
+    "fixed": "40d0345d6f72a2195150ed6087d86eed800287588461bcd962117afa69aa6a29",
+    "fitted": "6dcb62b67691d034f36d9593dec434fe3c5e3242b96cdaa9e4d6a261be0f652a"
+  },
+  "comparison_rule": "Require complete matched clocks and inputs. A new policy must beat the incumbent's mean normalized return and score more on at least two games. Prefer fixed timing on an aggregate tie. Report the fitted contribution against the fixed control at the same delivered action count.",
+  "normalization": {
+    "cat_out": {
+      "metric": "reader_value",
+      "direction": "maximize",
+      "reference": 29.0,
+      "idle": 0.0,
+      "provenance": "idle = idle agent; reference = best of random + fixed policies (random); 2 min, 2026-11-24"
+    },
+    "boing_kat": {
+      "metric": "reader_value",
+      "direction": "maximize",
+      "reference": 31.0,
+      "idle": 0.0,
+      "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+    },
+    "hyperspace": {
+      "metric": "reader_value",
+      "direction": "maximize",
+      "reference": 16.0,
+      "idle": 7.0,
+      "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+    },
+    "dive_and_pick": {
+      "metric": "reader_value",
+      "direction": "maximize",
+      "reference": 3.0,
+      "idle": 0.0,
+      "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+    },
+    "lazer_car": {
+      "metric": "reader_value",
+      "direction": "maximize",
+      "reference": 672.0,
+      "idle": 0.0,
+      "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+    }
+  },
+  "training_rows": 5256,
+  "fitted_weights_sha256": "fb4151fffbd6f5611dae3fb02232b9c66cc2aa0f362033b4e75e617c0bfa9408"
+}

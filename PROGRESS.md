@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fixed taps gained on four of five single-input Open Jam games
+
+Lucron’s independent save 9 and two tap controllers each played five 48-second games at matched seeds. Their mean normalized community scores were 0.274 for save 9, 0.723 for fixed taps and 0.582 for the learned timing policy. The organizer confirmed 3,570 follow-up commands and recorded 0 missed decisions. [Scores and input receipts](benchmarks/ranked-vision/january1/single-input-open-jam/comparison.json)
+
+| Game | Save 9 | Fixed taps | Camera-timed taps |
+| --- | ---: | ---: | ---: |
+| Cat Out | 22 | 46 | 46 |
+| Boing Kat | 19 | 29 | 22 |
+| Hyperspace | 4 | 4 | 3 |
+| Dive And Pick | 0 | 3 | 6 |
+| Lazer Car | Menu (0 reward) | 455 | 134 |
+
+The two tap controllers used the same number of taps on Cat Out and Lazer Car. Their counts differed on Boing Kat, Hyperspace and Dive and Pick. Normalized scores cap each game at its community reference. [Registered seeds, reference scores and participant hashes](benchmarks/ranked-vision/january1/single-input-open-jam/conditions.json)
+
 ## Lucron’s independent save 9 played fresh matched Ubuntu games
 
 The registered 90-second games compared private save 8 with save 9. Across the paired runs the organizer confirmed 2,687 follow-up inputs and recorded 1 missed decisions. [Game clocks, pictured counters and input receipts](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/ubuntu-scores.json)
