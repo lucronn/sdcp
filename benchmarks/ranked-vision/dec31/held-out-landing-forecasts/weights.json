@@ -1,0 +1,77 @@
+{
+  "created_utc": "2027-01-01T01:07:35.179852+00:00",
+  "numbered": "lucron/sdcp-inset-landing-forecast/1",
+  "status_at_fit": {
+    "at": "2027-01-01T01:06:23.929961+00:00",
+    "kernel": "lucron/sdcp-inset-landing-forecast/1",
+    "status": "RUNNING",
+    "failure": null
+  },
+  "source_sha256": "6e256bd50197531056942acf1a0ea38f2f51a584176b08456c950b7d54b84a12",
+  "earlier_games": {
+    "fair_mines": 6,
+    "glitched_15": 4,
+    "paddle_duel": 6,
+    "falling_blocks": 4,
+    "moth_watch": 6
+  },
+  "history_sha256": {
+    "local-model-order/episodes.json": "0d4872efcede776f6c555d86421139ed44fda949c4891bf99b592d9769dbe2ce",
+    "falling-blocks-forecast/results.json": "7bcb264ade39a0db00fa8b403b1f721eeb20115302cb0a42177281363dca107e",
+    "moving-target-forecast/three-host-results.json": "4b52430fe08c6ff527be762d01a6b5bd21a054e7f4cb1786bec4a600cccab298"
+  },
+  "registration": "3240c226a5073649085f8676dc8c9a1fc32c873eb54727f618d1c2b5bb62c4a5",
+  "linux_forecast": "30878fcda2e551d703fc00b7d3e7a2e784055598cb9e2413eafdb3c0a1ab184b",
+  "mac_weight": "525825/1439882",
+  "leave_one_title_out": {
+    "fair_mines": "525825/1439882",
+    "glitched_15": "4674/7091",
+    "paddle_duel": "525825/1439882",
+    "falling_blocks": "0",
+    "moth_watch": "525825/1439882"
+  },
+  "method": "Convex raw-score least squares. Titles receive equal weight and use their observed training score range as scale. A title with identical readings uses scale one. Round only for display.",
+  "test": "Four scores on two seeds of Bridge the Gap. Compare held-out raw MAE of both hosts and the blend. Apply the registered idle and reference values to the predicted raw scores.",
+  "predictions": [
+    {
+      "condition": "first",
+      "arm": "fitted",
+      "seed": 779765732,
+      "source": "b072d519e48ef3ef2180a0dd4d86043975c3948d4efbbe7e25413a6da1044450",
+      "mac": 19,
+      "linux": 12,
+      "blend": 14.556303224847591,
+      "blend_capped": 1.0
+    },
+    {
+      "condition": "first",
+      "arm": "v5",
+      "seed": 779765732,
+      "source": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "mac": 3,
+      "linux": 3,
+      "blend": 3.0,
+      "blend_capped": 1.0
+    },
+    {
+      "condition": "second",
+      "arm": "fitted",
+      "seed": 4136552591,
+      "source": "b072d519e48ef3ef2180a0dd4d86043975c3948d4efbbe7e25413a6da1044450",
+      "mac": 13,
+      "linux": 8,
+      "blend": 9.825930874891137,
+      "blend_capped": 1.0
+    },
+    {
+      "condition": "second",
+      "arm": "v5",
+      "seed": 4136552591,
+      "source": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "mac": 0,
+      "linux": 0,
+      "blend": 0.0,
+      "blend_capped": 0.0
+    }
+  ]
+}
