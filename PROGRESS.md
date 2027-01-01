@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Three versions of the independent player ran the 16-game Kaggle CPU rehearsal
+
+The Kaggle CPU rehearsals used the same four published games, twelve Game Gym substitutes and registered seeds. The score references came from longer games. The local regrade reproduced every hosted audit.
+
+| Participant version | Full 30-second clocks | Unavailable readings | Missed decisions | Normalized practice bounds |
+| --- | --- | --- | --- | --- |
+| 2 | 16/16 | 4/16 | 0 | 0.00005471–0.25005471 |
+| 3 | 16/16 | 2/16 | 0 | 0.00750002–0.13250002 |
+| 4 | 16/16 | 2/16 | 0 | 0.01869405–0.14369405 |
+
+The bounds use the highest witnessed balance for Asteroid Capitalist and allow each unavailable reading its full normalized range. The comparison includes each game's reference, clock, readings and missed decisions, plus the sum-across-lives scenario. [Comparison](benchmarks/ranked-vision/january1/independent-vision-kaggle-practice/comparison.json)
+
 ## The published Off Line controller completed a ten-minute match against owned vision v3
 
 The release organizer ran two 600-second Off Line episodes on macOS with seed 2736700454 and matching opening cameras. The published controller reached **3,526** pictured points and exact owned vision v3 reached **13**. The organizer acknowledged 2,987 and 2,994 replies and the audit counted 12 and 5 missed decision slots. [Full-clock measurements](benchmarks/ranked-vision/january1/owned-vision-public-routes/comparison.json) · [Matched conditions](benchmarks/ranked-vision/january1/owned-vision-public-routes/conditions.json) · [Capture receipts](benchmarks/ranked-vision/january1/owned-vision-public-routes/capture-receipts.json) · [Published controller's peak camera](benchmarks/ranked-vision/january1/owned-vision-public-routes/off-line-graft-peak.jpg) · [V3 peak camera](benchmarks/ranked-vision/january1/owned-vision-public-routes/off-line-exact-v3-peak.jpg)
