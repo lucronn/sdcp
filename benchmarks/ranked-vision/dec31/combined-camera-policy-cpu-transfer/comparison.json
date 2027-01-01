@@ -1,0 +1,690 @@
+{
+  "numbered": {
+    "numbered": "lucron/sdcp-combined-cold-camera-cpu/1",
+    "status": "COMPLETE",
+    "registration": "3cd097a890d0a94af6c5f9f3ad7edbf7b056f9340249d543a0f37df60db96578",
+    "practice_notebook": "e5b070b6ba28655a0abc963bf66d008705c031c68fac9e5cd99bf6db0ae773e8",
+    "files": {
+      "source/sdcp-combined-cold-camera-cpu.ipynb": "9455187fdb0308d0bfd6084a17694e47f7c325a2e1939a4a2002f3f7134f015d",
+      "source/kernel-metadata.json": "475024bdfa0b7f94c267bf28010d36f76b779f41b9e1ea5eef78d5a8fa7d5dbe",
+      "general-practice.tar.gz": "03f98c4c1813fdad555b2aed29174a2325b7ae0dcedd12dcea9f275979bf173c",
+      "run.json": "c480e7215c718eadd4248bab491874f0555c2c9ccbb93d35820d97e428f852d8",
+      "sdcp-combined-cold-camera-cpu.log": "0f9bcfc9936c259542bb6e5ba20b7b3f40d34fe355d9d93f22bf6bba11670782"
+    }
+  },
+  "build": "7230e431339d70a087ac4e2bf855801e81e64ea60f9af9543c3a861159e7eab7",
+  "source": "be24dab9c19dfe003d791b97ad0e2b1196f343b76e47c63fe9861900c86eba78",
+  "archive": "03f98c4c1813fdad555b2aed29174a2325b7ae0dcedd12dcea9f275979bf173c",
+  "registration": "3cd097a890d0a94af6c5f9f3ad7edbf7b056f9340249d543a0f37df60db96578",
+  "runtime": {
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "pillow": "13.0.0",
+    "playwright": "1.60.0",
+    "grpcio": "1.85.1"
+  },
+  "episodes": [
+    {
+      "condition": {
+        "game": "divarr",
+        "seed": 1164383270,
+        "salt": "sdcp-combined-portable-camera-20270101-v1",
+        "seconds": 60,
+        "clock_ms": 1798675200000,
+        "route": null,
+        "profile": "cold",
+        "release_frame": 1204,
+        "date": "2026-12-31",
+        "arm": "combined",
+        "notebook_sha256": "8d878aaff8d77d48dc768b436b8e1842c323ec6694d7563f231e7c53243f2b3a",
+        "directory": "00-cold-divarr-combined"
+      },
+      "opening": [
+        1,
+        "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        4
+      ],
+      "score": {
+        "raw": 100,
+        "normalized": 1.0,
+        "source": "independent_bitmap_counter",
+        "cold_pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 97,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 603,
+              "jpeg_sha256": "898d5fbaa0a93c064f53233f25887e3e7b19f69eca7961b38de34b91c1fbf9de"
+            },
+            {
+              "frame": 604,
+              "jpeg_sha256": "40dffbc7c2428b18ccba05043272da28dd3cf6b622d9b1cbaaa1b2b8518918ed"
+            }
+          ]
+        },
+        "pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 97,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 603,
+              "jpeg_sha256": "898d5fbaa0a93c064f53233f25887e3e7b19f69eca7961b38de34b91c1fbf9de"
+            },
+            {
+              "frame": 604,
+              "jpeg_sha256": "40dffbc7c2428b18ccba05043272da28dd3cf6b622d9b1cbaaa1b2b8518918ed"
+            }
+          ]
+        },
+        "pictured_agrees": true
+      },
+      "input": {
+        "delivered": 299,
+        "next_camera_receipts": 298,
+        "programs_retained": 0,
+        "program_regressions": 0,
+        "replacements": 29,
+        "tools": {
+          "press_key": 61,
+          "click": 178,
+          "sequence": 60
+        },
+        "decisions": 299,
+        "missed_slots": 0,
+        "final_receipt": {
+          "tool": "sequence",
+          "ok": true,
+          "error": null,
+          "received_frame": 1198,
+          "run_frame": 1198,
+          "wall_latency_s": 0.051,
+          "frame": 1200,
+          "wall_at_s": 60.471
+        },
+        "relay_median_ms": 67.01622400004226,
+        "relay_p95_ms": 74.0461400000072,
+        "final_undelivered": false,
+        "confirmed_specialist_clicks": 0,
+        "specialist_clicks": [],
+        "delivered_non_neutral": 299
+      },
+      "actions": {
+        "first_delivered": {
+          "frame": 4,
+          "effect": 8,
+          "camera": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+          "reply": {
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "tool": "press_key",
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "brief-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            }
+          }
+        },
+        "delivered_specialized": {},
+        "false_routes": 0
+      },
+      "model": {
+        "registered_release_frame": 1204,
+        "first_released_frame": null,
+        "actual_ready_frame": null,
+        "health_statuses": {
+          "200": 1,
+          "503": 20
+        },
+        "model_http_200": 0,
+        "model_replies": {},
+        "model_errors": 0,
+        "routes": {
+          "no-model": 298
+        },
+        "fitted_families": {},
+        "fitted_handoffs": []
+      },
+      "runtime": {
+        "seconds_after_shared_ready": 0.00021985800000834388,
+        "seconds_until_drain": 87.63051049500001,
+        "model_log_window": null
+      },
+      "complete": true,
+      "observed_actor_padding_s": [
+        0.0
+      ],
+      "score_photos": [
+        {
+          "frame": 603,
+          "jpeg_sha256": "898d5fbaa0a93c064f53233f25887e3e7b19f69eca7961b38de34b91c1fbf9de",
+          "path": "score-pictures/00-cold-divarr-combined-0603.jpg"
+        },
+        {
+          "frame": 604,
+          "jpeg_sha256": "40dffbc7c2428b18ccba05043272da28dd3cf6b622d9b1cbaaa1b2b8518918ed",
+          "path": "score-pictures/00-cold-divarr-combined-0604.jpg"
+        }
+      ],
+      "renderer": {
+        "browser": "148.0.7778.96",
+        "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+        "game_s": 60.0
+      }
+    },
+    {
+      "condition": {
+        "game": "divarr",
+        "seed": 1164383270,
+        "salt": "sdcp-combined-portable-camera-20270101-v1",
+        "seconds": 60,
+        "clock_ms": 1798675200000,
+        "route": null,
+        "profile": "cold",
+        "release_frame": 1204,
+        "date": "2026-12-31",
+        "arm": "fitted",
+        "notebook_sha256": "af7ab2e5e688cc01ba2501314c784266ed2193b9f1ba59176a21ab4fcef983bf",
+        "directory": "01-cold-divarr-fitted"
+      },
+      "opening": [
+        1,
+        "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+        4
+      ],
+      "score": {
+        "raw": 100,
+        "normalized": 1.0,
+        "source": "independent_bitmap_counter",
+        "cold_pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 4,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 603,
+              "jpeg_sha256": "3834b4705edebec8f732981572f9b94ee1f7bc2356efda40aadb109594f8a9ca"
+            },
+            {
+              "frame": 604,
+              "jpeg_sha256": "4d84114dd8958eee83ac7b2a47adea02c0c3d58ed4aed92f7b7c8ac5bfc88e65"
+            }
+          ]
+        },
+        "pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 4,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 603,
+              "jpeg_sha256": "3834b4705edebec8f732981572f9b94ee1f7bc2356efda40aadb109594f8a9ca"
+            },
+            {
+              "frame": 604,
+              "jpeg_sha256": "4d84114dd8958eee83ac7b2a47adea02c0c3d58ed4aed92f7b7c8ac5bfc88e65"
+            }
+          ]
+        },
+        "pictured_agrees": true
+      },
+      "input": {
+        "delivered": 299,
+        "next_camera_receipts": 298,
+        "programs_retained": 4,
+        "program_regressions": 0,
+        "replacements": 0,
+        "tools": {
+          "press_key": 4,
+          "skip": 295
+        },
+        "decisions": 299,
+        "missed_slots": 0,
+        "final_receipt": {
+          "tool": "skip",
+          "ok": true,
+          "error": null,
+          "received_frame": 1198,
+          "run_frame": 1198,
+          "wall_latency_s": 0.064,
+          "frame": 1200,
+          "wall_at_s": 60.231
+        },
+        "relay_median_ms": 60.46661499999573,
+        "relay_p95_ms": 67.77021599998534,
+        "final_undelivered": false,
+        "confirmed_specialist_clicks": 0,
+        "specialist_clicks": [],
+        "delivered_non_neutral": 4
+      },
+      "actions": {
+        "first_delivered": {
+          "frame": 4,
+          "effect": 8,
+          "camera": "9bb308d76adb99b80e732db0dcabbc9c9d4c1140ba8571cf94e91544d735aa3d",
+          "reply": {
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "brief-decline",
+                "epoch": 1,
+                "route": "parent"
+              }
+            },
+            "tool": "press_key",
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            }
+          }
+        },
+        "delivered_specialized": {},
+        "false_routes": 0
+      },
+      "model": {
+        "registered_release_frame": 1204,
+        "first_released_frame": null,
+        "actual_ready_frame": null,
+        "health_statuses": {
+          "200": 1,
+          "503": 20
+        },
+        "model_http_200": 0,
+        "model_replies": {},
+        "model_errors": 0,
+        "routes": {
+          "cold-camera": 298
+        },
+        "fitted_families": {
+          "tap": 298
+        },
+        "fitted_handoffs": []
+      },
+      "runtime": {
+        "seconds_after_shared_ready": 87.633173454,
+        "seconds_until_drain": 83.27042934299999,
+        "model_log_window": null
+      },
+      "complete": true,
+      "observed_actor_padding_s": [
+        0.0
+      ],
+      "score_photos": [
+        {
+          "frame": 603,
+          "jpeg_sha256": "3834b4705edebec8f732981572f9b94ee1f7bc2356efda40aadb109594f8a9ca",
+          "path": "score-pictures/01-cold-divarr-fitted-0603.jpg"
+        },
+        {
+          "frame": 604,
+          "jpeg_sha256": "4d84114dd8958eee83ac7b2a47adea02c0c3d58ed4aed92f7b7c8ac5bfc88e65",
+          "path": "score-pictures/01-cold-divarr-fitted-0604.jpg"
+        }
+      ],
+      "renderer": {
+        "browser": "148.0.7778.96",
+        "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+        "game_s": 60.0
+      }
+    },
+    {
+      "condition": {
+        "game": "parking",
+        "seed": 3228013639,
+        "salt": "sdcp-combined-portable-camera-20270101-v1",
+        "seconds": 60,
+        "clock_ms": 1798675200000,
+        "route": null,
+        "profile": "cold",
+        "release_frame": 1204,
+        "date": "2026-12-31",
+        "arm": "fitted",
+        "notebook_sha256": "af7ab2e5e688cc01ba2501314c784266ed2193b9f1ba59176a21ab4fcef983bf",
+        "directory": "02-cold-parking-fitted"
+      },
+      "opening": [
+        1,
+        "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        4
+      ],
+      "score": {
+        "raw": 30,
+        "normalized": 0.2459016393442623,
+        "source": "independent_bitmap_counter",
+        "cold_pictured": {
+          "points": 30,
+          "counter": "score",
+          "unread_frames": 5,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 962,
+              "jpeg_sha256": "01cdc84441a31de60316c43666dec6e088ad8d68307e832edcfdeb3300fa8bfd"
+            },
+            {
+              "frame": 963,
+              "jpeg_sha256": "52d6467d0d4dea8de710fa64d1dc31ca217e2200765027a97d997fb3404e4eb2"
+            }
+          ]
+        },
+        "pictured": {
+          "points": 30,
+          "counter": "score",
+          "unread_frames": 5,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 962,
+              "jpeg_sha256": "01cdc84441a31de60316c43666dec6e088ad8d68307e832edcfdeb3300fa8bfd"
+            },
+            {
+              "frame": 963,
+              "jpeg_sha256": "52d6467d0d4dea8de710fa64d1dc31ca217e2200765027a97d997fb3404e4eb2"
+            }
+          ]
+        },
+        "pictured_agrees": true
+      },
+      "input": {
+        "delivered": 299,
+        "next_camera_receipts": 298,
+        "programs_retained": 157,
+        "program_regressions": 0,
+        "replacements": 0,
+        "tools": {
+          "press_key": 142,
+          "skip": 157
+        },
+        "decisions": 299,
+        "missed_slots": 0,
+        "final_receipt": {
+          "tool": "press_key",
+          "ok": true,
+          "error": null,
+          "received_frame": 1198,
+          "run_frame": 1198,
+          "wall_latency_s": 0.083,
+          "frame": 1200,
+          "wall_at_s": 60.442
+        },
+        "relay_median_ms": 84.17160699997339,
+        "relay_p95_ms": 88.67992599999752,
+        "final_undelivered": false,
+        "confirmed_specialist_clicks": 0,
+        "specialist_clicks": [],
+        "delivered_non_neutral": 142
+      },
+      "actions": {
+        "first_delivered": {
+          "frame": 4,
+          "effect": 8,
+          "camera": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+          "reply": {
+            "tool": "press_key",
+            "params": {
+              "hold_ms": 100,
+              "key": "Space"
+            },
+            "meta": {
+              "puzzle_routing": {
+                "epoch": 1,
+                "outcome": "brief-decline",
+                "route": "parent"
+              }
+            }
+          }
+        },
+        "delivered_specialized": {},
+        "false_routes": 0
+      },
+      "model": {
+        "registered_release_frame": 1204,
+        "first_released_frame": null,
+        "actual_ready_frame": null,
+        "health_statuses": {
+          "200": 1,
+          "503": 20
+        },
+        "model_http_200": 0,
+        "model_replies": {},
+        "model_errors": 0,
+        "routes": {
+          "cold-camera": 299
+        },
+        "fitted_families": {
+          "hold": 299
+        },
+        "fitted_handoffs": []
+      },
+      "runtime": {
+        "seconds_after_shared_ready": 170.90559983799997,
+        "seconds_until_drain": 83.63244872400003,
+        "model_log_window": null
+      },
+      "complete": true,
+      "observed_actor_padding_s": [
+        0.0
+      ],
+      "score_photos": [
+        {
+          "frame": 962,
+          "jpeg_sha256": "01cdc84441a31de60316c43666dec6e088ad8d68307e832edcfdeb3300fa8bfd",
+          "path": "score-pictures/02-cold-parking-fitted-0962.jpg"
+        },
+        {
+          "frame": 963,
+          "jpeg_sha256": "52d6467d0d4dea8de710fa64d1dc31ca217e2200765027a97d997fb3404e4eb2",
+          "path": "score-pictures/02-cold-parking-fitted-0963.jpg"
+        }
+      ],
+      "renderer": {
+        "browser": "148.0.7778.96",
+        "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+        "game_s": 60.0
+      }
+    },
+    {
+      "condition": {
+        "game": "parking",
+        "seed": 3228013639,
+        "salt": "sdcp-combined-portable-camera-20270101-v1",
+        "seconds": 60,
+        "clock_ms": 1798675200000,
+        "route": null,
+        "profile": "cold",
+        "release_frame": 1204,
+        "date": "2026-12-31",
+        "arm": "combined",
+        "notebook_sha256": "8d878aaff8d77d48dc768b436b8e1842c323ec6694d7563f231e7c53243f2b3a",
+        "directory": "03-cold-parking-combined"
+      },
+      "opening": [
+        1,
+        "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+        4
+      ],
+      "score": {
+        "raw": 100,
+        "normalized": 0.819672131147541,
+        "source": "independent_bitmap_counter",
+        "cold_pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 48,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 623,
+              "jpeg_sha256": "f5902b0c9a180383fbe10a07db356a838d8c45c2d3b9486a5696ed40f50eec2d"
+            },
+            {
+              "frame": 624,
+              "jpeg_sha256": "59b65998a6b3bf0200a45124309d20555c342f7eb42c0c713aa0b77df81c740f"
+            }
+          ]
+        },
+        "pictured": {
+          "points": 100,
+          "counter": "score",
+          "unread_frames": 48,
+          "unconfirmed_peak": null,
+          "witnesses": [
+            {
+              "frame": 623,
+              "jpeg_sha256": "f5902b0c9a180383fbe10a07db356a838d8c45c2d3b9486a5696ed40f50eec2d"
+            },
+            {
+              "frame": 624,
+              "jpeg_sha256": "59b65998a6b3bf0200a45124309d20555c342f7eb42c0c713aa0b77df81c740f"
+            }
+          ]
+        },
+        "pictured_agrees": true
+      },
+      "input": {
+        "delivered": 299,
+        "next_camera_receipts": 298,
+        "programs_retained": 0,
+        "program_regressions": 0,
+        "replacements": 30,
+        "tools": {
+          "click": 179,
+          "press_key": 60,
+          "sequence": 60
+        },
+        "decisions": 299,
+        "missed_slots": 0,
+        "final_receipt": {
+          "tool": "click",
+          "ok": true,
+          "error": null,
+          "received_frame": 1198,
+          "run_frame": 1198,
+          "wall_latency_s": 0.082,
+          "frame": 1200,
+          "replaced": {
+            "tool": "sequence",
+            "released": {
+              "keys": [],
+              "buttons": []
+            }
+          },
+          "wall_at_s": 61.327
+        },
+        "relay_median_ms": 80.75331100008043,
+        "relay_p95_ms": 87.96614900006716,
+        "final_undelivered": false,
+        "confirmed_specialist_clicks": 0,
+        "specialist_clicks": [],
+        "delivered_non_neutral": 299
+      },
+      "actions": {
+        "first_delivered": {
+          "frame": 4,
+          "effect": 8,
+          "camera": "76fac47ec072d256c4bac04d5ab2771c2b9d55fde7ca9f71a7252efa0c180abf",
+          "reply": {
+            "meta": {
+              "puzzle_routing": {
+                "epoch": 1,
+                "outcome": "brief-decline",
+                "route": "parent"
+              }
+            },
+            "tool": "click",
+            "params": {
+              "x": 314,
+              "y": 138
+            }
+          }
+        },
+        "delivered_specialized": {},
+        "false_routes": 0
+      },
+      "model": {
+        "registered_release_frame": 1204,
+        "first_released_frame": null,
+        "actual_ready_frame": null,
+        "health_statuses": {
+          "200": 1,
+          "503": 20
+        },
+        "model_http_200": 0,
+        "model_replies": {},
+        "model_errors": 0,
+        "routes": {
+          "no-model": 299
+        },
+        "fitted_families": {},
+        "fitted_handoffs": []
+      },
+      "runtime": {
+        "seconds_after_shared_ready": 254.540209794,
+        "seconds_until_drain": 84.42994984100005,
+        "model_log_window": null
+      },
+      "complete": true,
+      "observed_actor_padding_s": [
+        0.0
+      ],
+      "score_photos": [
+        {
+          "frame": 623,
+          "jpeg_sha256": "f5902b0c9a180383fbe10a07db356a838d8c45c2d3b9486a5696ed40f50eec2d",
+          "path": "score-pictures/03-cold-parking-combined-0623.jpg"
+        },
+        {
+          "frame": 624,
+          "jpeg_sha256": "59b65998a6b3bf0200a45124309d20555c342f7eb42c0c713aa0b77df81c740f",
+          "path": "score-pictures/03-cold-parking-combined-0624.jpg"
+        }
+      ],
+      "renderer": {
+        "browser": "148.0.7778.96",
+        "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+        "game_s": 60.0
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "game": "divarr",
+      "seed": 1164383270,
+      "seconds": 60,
+      "matched_opening": true,
+      "scores": {
+        "combined": 100,
+        "fitted": 100
+      },
+      "missed_slots": {
+        "combined": 0,
+        "fitted": 0
+      },
+      "fitted_minus_combined": 0
+    },
+    {
+      "game": "parking",
+      "seed": 3228013639,
+      "seconds": 60,
+      "matched_opening": true,
+      "scores": {
+        "fitted": 30,
+        "combined": 100
+      },
+      "missed_slots": {
+        "fitted": 0,
+        "combined": 0
+      },
+      "fitted_minus_combined": -70
+    }
+  ],
+  "complete": true
+}
