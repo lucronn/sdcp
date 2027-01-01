@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Matching Kaggle’s Mesa revision reproduced eight more input arrivals
+
+Switching Ubuntu from Mesa package revision .04.5 to Kaggle’s .04.4 increased exact input arrivals from **236 to 244 of 348**. Both matched **21 of 38** active programs on the grid where Kaggle applied them. The same 120 of 240 pre-input JPEGs matched across hosts. Both Ubuntu runs scored **132** on 2048 against Kaggle’s **176**. The test used the same browser, player, seeds and organizer with each signed renderer revision. [Per-game scores, pictures and input clocks](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/comparison.json) · [Browser library fingerprints](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/packages.json)
+
+On a fresh 2048 board the two Linux renderers scored **104**, matched all 20 active programs, and produced byte-identical JPEGs on 58 of 59 decision frames. The earlier board had different starting tiles. [Fresh opening photograph](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/opening.jpg) · [Board and camera fingerprints](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/holdout-board.json) · [Registered conditions](benchmarks/ranked-vision/dec31/matched-mesa-revision-on-ubuntu/registration.json)
+
 ## Thirty-five taps scored on two held-out one-button games
 
 A class-balanced visual head recovered **2 of 597** accepted taps on two games held out of its fit. The sparse parent recovered **26 of 597**. On two new CATAPULT seeds and two INTOW seeds, the fitted head, the sparse parent and the frequency-matched clock control each scored zero. [Fitted decisions, original camera identities and delivered inputs](benchmarks/ranked-vision/dec31/tap-rate-and-unseen-games/measurements.json)
