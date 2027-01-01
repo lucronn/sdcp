@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The warmed mine restart rehearsal tied on all three pairs
+
+Both players scored **80** on each of two Fair Mines seeds and **8** on Echo Vault in 60-second warmed Kaggle GPU games. Both Linux point forecasts matched **2/3** orderings. The original call of **16/80** on the first Fair Mines seed moved to **48/80** after the shadow reader confirmed the fitted Linux restart. The first parent error fell from **64 to 32** raw points. Capped mean absolute error over all six arms fell from **0.1333 to 0.0667**. Both forecasts were sealed before the numbered Kaggle request. [Scores and chronology](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/README.md) · [Original errors](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/settlement.json) · [Shadow errors](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/gpu-forecast-errors.json)
+
+On the four hosted Fair Mines episodes the shadow reader agreed with **61/61** labeled statuses and confirmed four terminal-to-clean restarts. Eleven of the 15 nominated clicks remain unresolved. The stock audit kept the four-specialist parent. [Hosted picture reread](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/hosted.json) · [Stock audit](benchmarks/ranked-vision/dec31/warmed-mine-restart-forecast/kaggle-audit.json)
+
 ## Ubuntu predicted the Kaggle CPU game clock on sixteen held-out games
 
 A twelve-second Ubuntu run on each of sixteen games estimated how much of a ten-minute game Kaggle CPU would finish. The rendering slowdown factor came from six separate practice titles. On these sixteen held-out games, calibration reduced the mean absolute error from **68.9 to 19.7 game seconds**. It classified **15/16** games correctly as reaching ten minutes or stopping early. The target was the completed `lucron/sdcp-judge-ten-minute-cpu/1` practice run with matching seeds. [Per-game predictions and actual clocks](benchmarks/ranked-vision/dec31/ubuntu-clock-on-sixteen-other-games/comparison.json) · [Six-title calibration](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/pack.json)

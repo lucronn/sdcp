@@ -1,0 +1,1852 @@
+{
+  "mode": "hosted_gpu",
+  "numbered": "lucron/sdcp-mine-restart-gpu/1",
+  "registration": "362a76124704ec0f525796cab48cd5bc68ca2d5c11c92a24beb722546bc0834c",
+  "sources": {
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+    "fitted": "f3243c6a5c067ea6956a5d832d503231a834565c5a3b3ec7747f7d726a4aa3cf"
+  },
+  "archive_sha256": "a93c31f7285b5e1f34ee771b2be109231e378b2f396c446f2e671cfcc44d8e7c",
+  "model": {
+    "transport": "flashnext_gpu",
+    "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+    "model_cold_starts": 1,
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "runtime": {
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      },
+      "model_mounts": {
+        "model": "models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+        "drafter": "models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
+      },
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04"
+    },
+    "startup": {
+      "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04",
+      "model": "flashnext",
+      "model_path": "/kaggle/input/models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+      "drafter_path": "/kaggle/input/models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1",
+      "warmup": "ready",
+      "seconds_since_start": 406.508,
+      "vision": [
+        {
+          "image": "red",
+          "answer": "Red"
+        },
+        {
+          "image": "blue",
+          "answer": "Blue"
+        }
+      ],
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      }
+    },
+    "seconds_to_ready": 406.54011645700007,
+    "served_completions": 21
+  },
+  "pairs": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed": 3292718084,
+      "salt": "sdcp-mine-restart-warm-gpu-1-v1",
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "fitted"
+      ],
+      "attempt": 1,
+      "opening": [
+        4,
+        "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+      ],
+      "arms": {
+        "four_specialists": {
+          "game": "fair_mines",
+          "seed": 3292718084,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 281,
+          "delivered": 281,
+          "acknowledged": 280,
+          "expired_replies": [],
+          "missed_slots": 18,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {
+            "mine/action": 114,
+            "mine/hold": 117,
+            "parent/mine-view-decline": 50
+          },
+          "moves": {
+            "mine/opening": 4,
+            "mine/frontier": 9,
+            "mine/deduced": 101
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 149.68730900000082,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "mine/opening": 4,
+            "mine/frontier": 9,
+            "mine/deduced": 101
+          },
+          "input_count": 117,
+          "input_content_sha256": "856f414508c7b6a056b2fb0e260d03944d8927cba01b11ff439a23241149a8b8",
+          "protected_followups": 116,
+          "picture_replies": 4,
+          "restarts": [
+            {
+              "issued": 212,
+              "camera": "a14faec46233fa130b59c457242e9230c89c79a6ed0c16368065fe6b293d50a2",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 41,
+                "template_overlap": {
+                  "terminal": 0.7037735849056603,
+                  "playing": 0.2972222222222222
+                }
+              },
+              "effective": 216,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 214,
+                "run_frame": 214,
+                "wall_latency_s": 0.052,
+                "frame": 216,
+                "wall_at_s": 10.849
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 216,
+                  "end_frame": 218
+                }
+              ],
+              "next_effective_input": 224,
+              "first_ensuing": [
+                {
+                  "frame": 217,
+                  "jpeg_sha256": "dec3b3672ed485d74f4431ee5e1e02d66e3536ee915fa87d037849ac376f1a40"
+                },
+                {
+                  "frame": 218,
+                  "jpeg_sha256": "9a1e97729460fcfbc46e915c65297ac275911bc288b75ed13042669c1a718001"
+                },
+                {
+                  "frame": 219,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 220,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 221,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 222,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 223,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            },
+            {
+              "issued": 508,
+              "camera": "e3e58c083218d31749a25ecb3b407a20f612947fdb53d05b135fdd7d2e822bde",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 512,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 510,
+                "run_frame": 510,
+                "wall_latency_s": 0.059,
+                "frame": 512,
+                "wall_at_s": 25.647
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 512,
+                  "end_frame": 514
+                }
+              ],
+              "next_effective_input": 520,
+              "first_ensuing": [
+                {
+                  "frame": 513,
+                  "jpeg_sha256": "3c06788b9af3bdaa1acfae5800085256d4f8f5563317fc24e6f2b7f4f5a3b37d"
+                },
+                {
+                  "frame": 514,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 515,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 516,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 517,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 518,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 519,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "fitted",
+                  "frame": 380,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 960,
+              "camera": "4883a756064332cc1f699eba99f2ad0a48c3efb5853fe8d1f3f794f72c6eba1b",
+              "tool": "click",
+              "params": {
+                "x": 275,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 964,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 961,
+                "run_frame": 961,
+                "wall_latency_s": 0.034,
+                "frame": 964,
+                "wall_at_s": 48.247
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 275,
+                  "y": 454,
+                  "start_frame": 964,
+                  "end_frame": 966
+                }
+              ],
+              "next_effective_input": 972,
+              "first_ensuing": [
+                {
+                  "frame": 965,
+                  "jpeg_sha256": "4883a756064332cc1f699eba99f2ad0a48c3efb5853fe8d1f3f794f72c6eba1b"
+                },
+                {
+                  "frame": 966,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 967,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 968,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 969,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 970,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 971,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 860,
+                  "state": "terminal",
+                  "raw": 80
+                },
+                {
+                  "arm": "four_specialists",
+                  "frame": 900,
+                  "state": "terminal",
+                  "raw": 80
+                },
+                {
+                  "arm": "four_specialists",
+                  "frame": 960,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            }
+          ],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 3,
+          "confirmed_recoveries": 0,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 520,
+              "camera_frame": 520,
+              "jpeg_sha256": "71f9f8ddb1467de57fa583c08e4f93119f07948508f03a94dbeb810a1e78c6d5"
+            },
+            {
+              "reading_frame": 860,
+              "camera_frame": 860,
+              "jpeg_sha256": "4883a756064332cc1f699eba99f2ad0a48c3efb5853fe8d1f3f794f72c6eba1b"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "62e6a635f4ce644d1db365e5e296b6bdab370d465a54231595b42e21e6ede86f"
+            }
+          ]
+        },
+        "fitted": {
+          "game": "fair_mines",
+          "seed": 3292718084,
+          "seconds": 60,
+          "arm": "fitted",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 298,
+          "delivered": 298,
+          "acknowledged": 297,
+          "expired_replies": [],
+          "missed_slots": 1,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {
+            "mine/action": 138,
+            "mine/hold": 141,
+            "mine/observe": 1,
+            "parent/mine-view-decline": 18
+          },
+          "moves": {
+            "mine/opening": 5,
+            "mine/frontier": 11,
+            "mine/deduced": 121,
+            "mine/restart": 1
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 38.73649885006216,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "mine/opening": 5,
+            "mine/frontier": 11,
+            "mine/deduced": 121,
+            "mine/restart": 1
+          },
+          "input_count": 141,
+          "input_content_sha256": "2824815db6bd41b4a4be199b4b2d4841541125d9fbee0c905097e4a32f4b69f4",
+          "protected_followups": 140,
+          "picture_replies": 3,
+          "restarts": [
+            {
+              "issued": 72,
+              "camera": "a14faec46233fa130b59c457242e9230c89c79a6ed0c16368065fe6b293d50a2",
+              "tool": "click",
+              "params": {
+                "x": 212,
+                "y": 457
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 41,
+                "template_overlap": {
+                  "terminal": 0.7037735849056603,
+                  "playing": 0.2972222222222222
+                }
+              },
+              "effective": 76,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 73,
+                "run_frame": 73,
+                "wall_latency_s": 0.026,
+                "frame": 76,
+                "wall_at_s": 3.822
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 212,
+                  "y": 457,
+                  "start_frame": 76,
+                  "end_frame": 78
+                }
+              ],
+              "next_effective_input": 84,
+              "first_ensuing": [
+                {
+                  "frame": 77,
+                  "jpeg_sha256": "dec3b3672ed485d74f4431ee5e1e02d66e3536ee915fa87d037849ac376f1a40"
+                },
+                {
+                  "frame": 78,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 79,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 80,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 81,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 82,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 83,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "tagged"
+              ],
+              "same_board_state_samples": []
+            },
+            {
+              "issued": 388,
+              "camera": "e3e58c083218d31749a25ecb3b407a20f612947fdb53d05b135fdd7d2e822bde",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 392,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 389,
+                "run_frame": 389,
+                "wall_latency_s": 0.039,
+                "frame": 392,
+                "wall_at_s": 19.619
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 392,
+                  "end_frame": 394
+                }
+              ],
+              "next_effective_input": 400,
+              "first_ensuing": [
+                {
+                  "frame": 393,
+                  "jpeg_sha256": "3c06788b9af3bdaa1acfae5800085256d4f8f5563317fc24e6f2b7f4f5a3b37d"
+                },
+                {
+                  "frame": 394,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 395,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 396,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 397,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 398,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 399,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "fitted",
+                  "frame": 380,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 724,
+              "camera": "4883a756064332cc1f699eba99f2ad0a48c3efb5853fe8d1f3f794f72c6eba1b",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 728,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 726,
+                "run_frame": 726,
+                "wall_latency_s": 0.064,
+                "frame": 728,
+                "wall_at_s": 36.418
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 728,
+                  "end_frame": 730
+                }
+              ],
+              "next_effective_input": 736,
+              "first_ensuing": [
+                {
+                  "frame": 729,
+                  "jpeg_sha256": "4883a756064332cc1f699eba99f2ad0a48c3efb5853fe8d1f3f794f72c6eba1b"
+                },
+                {
+                  "frame": 730,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 731,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 732,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 733,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 734,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 735,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 860,
+                  "state": "terminal",
+                  "raw": 80
+                },
+                {
+                  "arm": "four_specialists",
+                  "frame": 900,
+                  "state": "terminal",
+                  "raw": 80
+                },
+                {
+                  "arm": "four_specialists",
+                  "frame": 960,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 1176,
+              "camera": "668e79dc70ff6c873e2ac06c4f500298b235583eff91dc4bec67b7b317fb4984",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 1180,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 1177,
+                "run_frame": 1177,
+                "wall_latency_s": 0.039,
+                "frame": 1180,
+                "wall_at_s": 59.017
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 1180,
+                  "end_frame": 1182
+                }
+              ],
+              "next_effective_input": 1188,
+              "first_ensuing": [
+                {
+                  "frame": 1181,
+                  "jpeg_sha256": "668e79dc70ff6c873e2ac06c4f500298b235583eff91dc4bec67b7b317fb4984"
+                },
+                {
+                  "frame": 1182,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 1183,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 1184,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 1185,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 1186,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 1187,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            }
+          ],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 4,
+          "confirmed_recoveries": 0,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 380,
+              "camera_frame": 380,
+              "jpeg_sha256": "e3e58c083218d31749a25ecb3b407a20f612947fdb53d05b135fdd7d2e822bde"
+            },
+            {
+              "reading_frame": 801,
+              "camera_frame": 801,
+              "jpeg_sha256": "349a6d7a93eec8764c0dc4e3b5887f5b1a4db5933d4e64e0ac4c89856c234d25"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "19b730f619b671969f6c0dd5eb673e736341e8ea9c70786c021fb35f377da869"
+            }
+          ]
+        }
+      },
+      "raw_difference": 0,
+      "capped_difference": "0"
+    },
+    {
+      "pair": "fair_mines-2",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed": 3577712253,
+      "salt": "sdcp-mine-restart-warm-gpu-2-v1",
+      "seconds": 60,
+      "order": [
+        "fitted",
+        "four_specialists"
+      ],
+      "attempt": 1,
+      "opening": [
+        4,
+        "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+      ],
+      "arms": {
+        "fitted": {
+          "game": "fair_mines",
+          "seed": 3577712253,
+          "seconds": 60,
+          "arm": "fitted",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 298,
+          "delivered": 298,
+          "acknowledged": 297,
+          "expired_replies": [],
+          "missed_slots": 1,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {
+            "mine/action": 136,
+            "mine/hold": 138,
+            "parent/mine-view-decline": 23,
+            "mine/observe": 1
+          },
+          "moves": {
+            "mine/opening": 5,
+            "mine/deduced": 118,
+            "mine/frontier": 12,
+            "mine/restart": 1
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 38.76275950009358,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "mine/opening": 5,
+            "mine/deduced": 117,
+            "mine/frontier": 12,
+            "mine/restart": 1
+          },
+          "input_count": 138,
+          "input_content_sha256": "b303c6a937daff762c575a817ad92b654b3252968016045c7b3282adf15460cc",
+          "protected_followups": 138,
+          "picture_replies": 3,
+          "restarts": [
+            {
+              "issued": 336,
+              "camera": "32acbbd1431cb004e1f9a7c33b03556512e1259f49fb0607ffcc1fad906b1318",
+              "tool": "click",
+              "params": {
+                "y": 454,
+                "x": 211
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 340,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 337,
+                "run_frame": 337,
+                "wall_latency_s": 0.04,
+                "frame": 340,
+                "wall_at_s": 17.02
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 340,
+                  "end_frame": 342
+                }
+              ],
+              "next_effective_input": 348,
+              "first_ensuing": [
+                {
+                  "frame": 341,
+                  "jpeg_sha256": "6333e6197b173249515a1957c496fbd9db3a49e09714c70a000b78521cd45f86"
+                },
+                {
+                  "frame": 342,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 343,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 344,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 345,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 346,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 347,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 340,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 704,
+              "camera": "8609859d470110dff4a0751c1b30064f5fa3f66d866ba9f663dd129b68fd4e13",
+              "tool": "click",
+              "params": {
+                "y": 454,
+                "x": 211
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 708,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 706,
+                "run_frame": 706,
+                "wall_latency_s": 0.065,
+                "frame": 708,
+                "wall_at_s": 35.419
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 708,
+                  "end_frame": 710
+                }
+              ],
+              "next_effective_input": 716,
+              "first_ensuing": [
+                {
+                  "frame": 709,
+                  "jpeg_sha256": "c1382a950f1fce26682279d2fa2263469420a4f789ac4b9277e7f555a788234a"
+                },
+                {
+                  "frame": 710,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 711,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 712,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 713,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 714,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 715,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            },
+            {
+              "issued": 748,
+              "camera": "9bd5e369d897921983ea15df7fd9ab72f69799e0308b51a817733f1faa30e457",
+              "tool": "click",
+              "params": {
+                "y": 457,
+                "x": 212
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 39,
+                "template_overlap": {
+                  "terminal": 0.7037735849056603,
+                  "playing": 0.2972222222222222
+                }
+              },
+              "effective": 752,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 749,
+                "run_frame": 749,
+                "wall_latency_s": 0.022,
+                "frame": 752,
+                "wall_at_s": 37.62
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 212,
+                  "y": 457,
+                  "start_frame": 752,
+                  "end_frame": 754
+                }
+              ],
+              "next_effective_input": 760,
+              "first_ensuing": [
+                {
+                  "frame": 753,
+                  "jpeg_sha256": "94573500177ba4c1524e15f9a6c2de949d79faf2d64a4647aa23cadf2f443398"
+                },
+                {
+                  "frame": 754,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 755,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 756,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 757,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 758,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 759,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "tagged"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 781,
+                  "state": "terminal",
+                  "raw": 17
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 1164,
+              "camera": "a13f85ef09a52d5df0cee6adb213eaf5e64fdf18611b45465c9f70f0dd226f9e",
+              "tool": "click",
+              "params": {
+                "y": 454,
+                "x": 211
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 1168,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 1165,
+                "run_frame": 1165,
+                "wall_latency_s": 0.039,
+                "frame": 1168,
+                "wall_at_s": 58.418
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 1168,
+                  "end_frame": 1170
+                }
+              ],
+              "next_effective_input": 1176,
+              "first_ensuing": [
+                {
+                  "frame": 1169,
+                  "jpeg_sha256": "9e3f1a7d5ddc43571ac88ad7edcaf8dacbdbdf155d9b77dfca1879607bfae532"
+                },
+                {
+                  "frame": 1170,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 1171,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 1172,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 1173,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 1174,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 1175,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            }
+          ],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 4,
+          "confirmed_recoveries": 0,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 340,
+              "camera_frame": 340,
+              "jpeg_sha256": "43f59b23651c5f5bfed08cee092e3a562991c3e263e8281549377a5ce51eef54"
+            },
+            {
+              "reading_frame": 781,
+              "camera_frame": 781,
+              "jpeg_sha256": "81ed75256aac485d5ebf43b5095ebbcd3cfd8a27474d35393e8186f510e6d1be"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "59d1dd9f99bd12cae77610306af75d2b1e165a27aead6c274e06a80c45eb686f"
+            }
+          ]
+        },
+        "four_specialists": {
+          "game": "fair_mines",
+          "seed": 3577712253,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 296,
+          "delivered": 296,
+          "acknowledged": 295,
+          "expired_replies": [],
+          "missed_slots": 3,
+          "opening": [
+            4,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "earliest_camera": [
+            1,
+            "cc5fad4cd7e98ed7bfd7fa952f2d9cf4af30ed8f7798598c7525f108788b4b19"
+          ],
+          "routes": {
+            "mine/action": 132,
+            "mine/hold": 135,
+            "parent/mine-view-decline": 29
+          },
+          "moves": {
+            "mine/opening": 5,
+            "mine/deduced": 117,
+            "mine/frontier": 10
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 46.864375499978905,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "mine/opening": 4,
+            "mine/deduced": 117,
+            "mine/frontier": 10
+          },
+          "input_count": 135,
+          "input_content_sha256": "725819fe194cbba02928e8faddfb01e96e71e4d3144d0723ea19e95d58b37e6f",
+          "protected_followups": 135,
+          "picture_replies": 6,
+          "restarts": [
+            {
+              "issued": 340,
+              "camera": "32acbbd1431cb004e1f9a7c33b03556512e1259f49fb0607ffcc1fad906b1318",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 344,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 341,
+                "run_frame": 341,
+                "wall_latency_s": 0.034,
+                "frame": 344,
+                "wall_at_s": 17.218
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 344,
+                  "end_frame": 346
+                }
+              ],
+              "next_effective_input": 352,
+              "first_ensuing": [
+                {
+                  "frame": 345,
+                  "jpeg_sha256": "6333e6197b173249515a1957c496fbd9db3a49e09714c70a000b78521cd45f86"
+                },
+                {
+                  "frame": 346,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 347,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 348,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 349,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 350,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 351,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 340,
+                  "state": "terminal",
+                  "raw": 80
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 708,
+              "camera": "8609859d470110dff4a0751c1b30064f5fa3f66d866ba9f663dd129b68fd4e13",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 712,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 710,
+                "run_frame": 710,
+                "wall_latency_s": 0.06,
+                "frame": 712,
+                "wall_at_s": 35.618
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 712,
+                  "end_frame": 714
+                }
+              ],
+              "next_effective_input": 720,
+              "first_ensuing": [
+                {
+                  "frame": 713,
+                  "jpeg_sha256": "c1382a950f1fce26682279d2fa2263469420a4f789ac4b9277e7f555a788234a"
+                },
+                {
+                  "frame": 714,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 715,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 716,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 717,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 718,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 719,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            },
+            {
+              "issued": 828,
+              "camera": "9bd5e369d897921983ea15df7fd9ab72f69799e0308b51a817733f1faa30e457",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 39,
+                "template_overlap": {
+                  "terminal": 0.7037735849056603,
+                  "playing": 0.2972222222222222
+                }
+              },
+              "effective": 832,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 830,
+                "run_frame": 830,
+                "wall_latency_s": 0.049,
+                "frame": 832,
+                "wall_at_s": 41.617
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 832,
+                  "end_frame": 834
+                }
+              ],
+              "next_effective_input": 840,
+              "first_ensuing": [
+                {
+                  "frame": 833,
+                  "jpeg_sha256": "94573500177ba4c1524e15f9a6c2de949d79faf2d64a4647aa23cadf2f443398"
+                },
+                {
+                  "frame": 834,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 835,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 836,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                },
+                {
+                  "frame": 837,
+                  "jpeg_sha256": "d0d66f02f03d5c226a3e54873d671efd6cfb0f1b54ae20b2cd496e4823a58c8c"
+                },
+                {
+                  "frame": 838,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                },
+                {
+                  "frame": 839,
+                  "jpeg_sha256": "ca06ea6daaf7eacb72f91d2b3a9976a5421c1c970b2d67d24037c8a809cffae5"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": [
+                {
+                  "arm": "four_specialists",
+                  "frame": 781,
+                  "state": "terminal",
+                  "raw": 17
+                }
+              ],
+              "picture_and_samples_disagree": true
+            },
+            {
+              "issued": 1188,
+              "camera": "a13f85ef09a52d5df0cee6adb213eaf5e64fdf18611b45465c9f70f0dd226f9e",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 454
+              },
+              "prior": {
+                "phase": null,
+                "clean": false,
+                "changed_cells": 100,
+                "template_overlap": {
+                  "terminal": 0.2783216783216783,
+                  "playing": 0.24841571609632446
+                }
+              },
+              "effective": 1192,
+              "delivery": {
+                "tool": "click",
+                "ok": true,
+                "error": null,
+                "received_frame": 1189,
+                "run_frame": 1189,
+                "wall_latency_s": 0.034,
+                "frame": 1192,
+                "wall_at_s": 59.617
+              },
+              "outcome": "unresolved",
+              "effective_program": [
+                {
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ],
+                  "x": 211,
+                  "y": 454,
+                  "start_frame": 1192,
+                  "end_frame": 1194
+                }
+              ],
+              "next_effective_input": 1200,
+              "first_ensuing": [
+                {
+                  "frame": 1193,
+                  "jpeg_sha256": "9e3f1a7d5ddc43571ac88ad7edcaf8dacbdbdf155d9b77dfca1879607bfae532"
+                },
+                {
+                  "frame": 1194,
+                  "jpeg_sha256": "ede3756b976d6696a06e862d5808b2c06a5a2937e6aaf0a2d87b6b890ae6cd02"
+                },
+                {
+                  "frame": 1195,
+                  "jpeg_sha256": "3c944a7444085eca2eb6d8ec6e3a49eb1ec217835b64a642226838ed923f7de8"
+                },
+                {
+                  "frame": 1196,
+                  "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+                }
+              ],
+              "clean_frame": null,
+              "clean_jpeg": null,
+              "nominated_by": [
+                "button"
+              ],
+              "same_board_state_samples": []
+            }
+          ],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 4,
+          "confirmed_recoveries": 0,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 340,
+              "camera_frame": 340,
+              "jpeg_sha256": "32acbbd1431cb004e1f9a7c33b03556512e1259f49fb0607ffcc1fad906b1318"
+            },
+            {
+              "reading_frame": 781,
+              "camera_frame": 781,
+              "jpeg_sha256": "9bd5e369d897921983ea15df7fd9ab72f69799e0308b51a817733f1faa30e457"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "123ea85ddfcd7c961189ba20dcc09f27c72b21a7f677ee133e184df7da4d31b7"
+            }
+          ]
+        }
+      },
+      "raw_difference": 0,
+      "capped_difference": "0"
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed": 1181836822,
+      "salt": "sdcp-mine-restart-warm-gpu-1-v1",
+      "seconds": 60,
+      "order": [
+        "fitted",
+        "four_specialists"
+      ],
+      "attempt": 1,
+      "opening": [
+        4,
+        "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+      ],
+      "arms": {
+        "fitted": {
+          "game": "echo_vault",
+          "seed": 1181836822,
+          "seconds": 60,
+          "arm": "fitted",
+          "raw": 8,
+          "stock_raw": 8,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "earliest_camera": [
+            1,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "routes": {
+            "flash/documented-start": 1,
+            "flash/hold": 45,
+            "flash/observe": 209,
+            "flash/action": 44
+          },
+          "moves": {
+            "flash/reverse": 32,
+            "flash/forward": 12
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [
+            {
+              "issue": 4,
+              "acknowledged": 8,
+              "key": "Enter",
+              "end": 10,
+              "held": true,
+              "released": 12
+            }
+          ],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 3.130816000179947,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "flash/reverse": 32,
+            "flash/forward": 12
+          },
+          "input_count": 45,
+          "input_content_sha256": "a9978b56637cca2fc4e64d67d790e747df3f184292cd2b4c014f00d7e1072ca0",
+          "protected_followups": 45,
+          "picture_replies": 0,
+          "restarts": [],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 0,
+          "confirmed_recoveries": 0,
+          "capped": "1/4",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "eaf04f41bd86c49a96cfe50e6499323c390c5fe5947c4fd51c5a47adad30e26a"
+            }
+          ]
+        },
+        "four_specialists": {
+          "game": "echo_vault",
+          "seed": 1181836822,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 8,
+          "stock_raw": 8,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "earliest_camera": [
+            1,
+            "81b63657ca2516d7bb91775b57366fb2f981fce0558835072b58f30f9fcd89e0"
+          ],
+          "routes": {
+            "flash/documented-start": 1,
+            "flash/hold": 45,
+            "flash/observe": 209,
+            "flash/action": 44
+          },
+          "moves": {
+            "flash/reverse": 32,
+            "flash/forward": 12
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [
+            {
+              "issue": 4,
+              "acknowledged": 8,
+              "key": "Enter",
+              "end": 10,
+              "held": true,
+              "released": 12
+            }
+          ],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 3.156736999994791,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:8001",
+          "acknowledged_moves": {
+            "flash/reverse": 32,
+            "flash/forward": 12
+          },
+          "input_count": 45,
+          "input_content_sha256": "a9978b56637cca2fc4e64d67d790e747df3f184292cd2b4c014f00d7e1072ca0",
+          "protected_followups": 45,
+          "picture_replies": 0,
+          "restarts": [],
+          "unattributed_clear_transitions": [],
+          "confirmed_early": 0,
+          "unresolved": 0,
+          "confirmed_recoveries": 0,
+          "capped": "1/4",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "eaf04f41bd86c49a96cfe50e6499323c390c5fe5947c4fd51c5a47adad30e26a"
+            }
+          ]
+        }
+      },
+      "raw_difference": 0,
+      "capped_difference": "0"
+    }
+  ],
+  "rejected_openings": [],
+  "fitted_restart_evidence": {
+    "early": 0,
+    "unresolved": 8,
+    "terminal_recoveries": 0
+  },
+  "echo_route_and_score_preserved": true,
+  "clean_controls": true,
+  "echo_same_acknowledged_inputs": true,
+  "mean_mine_capped_gain": "0",
+  "mine_raw_wins": {},
+  "mine_raw_losses": {},
+  "route_and_safety_complete": false,
+  "selected": "four_specialists",
+  "unsafe_resets_in_rejected_openings": 0
+}

@@ -1,0 +1,82 @@
+{
+  "registered_utc": "2027-01-01T01:55:59.584531+00:00",
+  "kernel": "lucron/sdcp-mine-restart-gpu",
+  "hosted_notebook": "67ef161ab4cc31d45906dadb38c14a59b864697ff12f108d4924df2d6ef69b43",
+  "hosted_plan": "362a76124704ec0f525796cab48cd5bc68ca2d5c11c92a24beb722546bc0834c",
+  "local_plan": "91602559f5a7b6601db0a62323b1817e8f606a98e7ffd8f068aaf60497459903",
+  "players": {
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+    "fitted": "f3243c6a5c067ea6956a5d832d503231a834565c5a3b3ec7747f7d726a4aa3cf"
+  },
+  "schedule": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed": 3292718084,
+      "salt": "sdcp-mine-restart-warm-gpu-1-v1",
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "fitted"
+      ]
+    },
+    {
+      "pair": "fair_mines-2",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed": 3577712253,
+      "salt": "sdcp-mine-restart-warm-gpu-2-v1",
+      "seconds": 60,
+      "order": [
+        "fitted",
+        "four_specialists"
+      ]
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed": 1181836822,
+      "salt": "sdcp-mine-restart-warm-gpu-1-v1",
+      "seconds": 60,
+      "order": [
+        "fitted",
+        "four_specialists"
+      ]
+    }
+  ],
+  "files": {
+    "camera-calibration.json": "9ae0ece0ab3ddd38f628e59df2bb8f7e1508ae42363dc71a6f8dd32569764b2e",
+    "dispatch-delta.json": "487298b076c83d8425cfcd7c8b0acab9f44e63db4acd74db826e500dbbbd7e66",
+    "gpu-runtime.json": "b4a1cd4e59926fa0b5076497b7f45c92a7c88d566754e3f3737752a643b10e06",
+    "gpu_common.py": "0daafc976ecdc8eb6651af8438f6d02254c753cfe72c40f109473f97295fd1e1",
+    "gpu_panel.py": "483e7821906175dd5f99445df3b2831c1e63af46fe6ea7b8cdd60f5758bc9757",
+    "gpu_player.py": "d4475f2c2a89d2de8936fb0af97a241bd31901aa7103a1109a6f2430e8301d1f",
+    "hosted_practice.py": "dbae932d4b6e642025be0fdd445421467c7f958a0c799d5807f45a4524392b87",
+    "install_browser.py": "644258950c4ea0cefebad797088093a63650cb00fb4400246bae0a24909e9d0b",
+    "installed.json": "31b4e0d87419eb88b3cbc1a0fd9aa912d5723e376ba8a67585e64513432e1613",
+    "judge-registration.json": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+    "judge_schedule.py": "1b76f87c7741a42423ed9ea5d70a36136f610c864923cca0f4ac536582f04d4a",
+    "local_judge.py": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+    "organizer-lock.json": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+    "parent.ipynb": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+    "participant.py": "73e99ff587504299c4ac762df27d903338a991ca7c8791a114719c0bef0c2b73",
+    "referee.py": "7df4733beb5d3d782bb9e4fb2e4bbe9236d52f3ef3ad6dd2b01abc5e1d9b51e4",
+    "referee_adapter.py": "0f3161623b051ae49b9c9b8af8a06c63e99453f78fdf7468dfd84d51dcd7c7ce",
+    "registration.json": "91602559f5a7b6601db0a62323b1817e8f606a98e7ffd8f068aaf60497459903",
+    "restart_evidence.py": "599d8e63b007f22675bcb0157fa236ed5e7b8817202f8578d97291e802f34ad5",
+    "run_four.py": "941d1319fd34648e74cf2f4504aefaa7e08ed60dabb1b8256749973be73d727f",
+    "run_panel.py": "9f4392ed8ed475eea938919a11ba6af657c760940ee5da614769d58822d19c09",
+    "run_restart.py": "00366fa4f3e9a98c7014286060824ceb33a62f14da164e98a49c478613a6f517",
+    "warm_callbacks.py": "4d59db86eb1fe40726fc7ccb753450bdce49e5580b9e02f0fc53088dc997ac81"
+  },
+  "study": "022b62f85b25a714071907e58df97cb7ee78d7a8a286a7e168c41df0959b5507",
+  "launcher": "061200ec21f2e388f04edc116702edda2fe963f6fba23b91d760e358cf7fa977",
+  "grader": "711ae733e18949685638caf476ea78118546de4a946f7625066df9fbe1246414",
+  "fps": 20,
+  "grid_frames": 4,
+  "source_settings": "7654677d641eeb54e833b95ad32f4ec8007e34a4920b4081ec6443d69a77993e",
+  "rule": "Use each fresh Linux raw counter and its reference-capped value as the direct forecast. On Fair Mines, use the midpoint of parent and fitted raw scores for the parent if its final SDK decision JPEG shows terminal loss, the preceding second of camera fingerprints equals that JPEG, the final score witness is terminal, and the child has an independently confirmed terminal-to-clean restart with zero early or unresolved resets. Both arms must have clean routes and protected delivery. Apply the registered normalization to the midpoint. On a triggered board report the interval between the two observed endpoints. The interval measures sensitivity to the assumed recovery, with no statistical coverage. Keep the child at its direct value. Use the direct forecast everywhere else, including Echo Vault.",
+  "scope": "Fresh x86 Linux play with controlled HTTP versus warm Kaggle Flash-Next GPU practice."
+}
