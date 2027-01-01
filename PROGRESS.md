@@ -2,6 +2,23 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The warmed card and mine rehearsal regressed on one Akhtar board
+
+Kaggle completed private GPU run lucron/sdcp-card-mine-warm/1 with the two registered notebooks and one warmed Flash-Next model. The returned source cells matched the upload. The game logs recorded **230** model completions. [Numbered receipt](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/collection.json) · [Conditions and seeds](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/registration.json)
+
+| Game | Ranked Vision v8 | Card and mine combination |
+| --- | ---: | ---: |
+| Klondike A | 0 | 1 |
+| Klondike B | 0 | 2 |
+| Akhtar A | 36 | 1 |
+| Joey van Ommen Canvas | 1 | 487 |
+| Akhtar B | 0 | 0 |
+| Fair Mines | 80 | 80 |
+
+The registered rule retained Ranked Vision v8 after the loss on Akhtar A. Both players first clicked the same cell. The combination revealed one safe cell and returned **127** skips without a proved next move. [First clicks and original score pictures](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/akhtar-a.json) · [Settled selection](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/qualification.json)
+
+The card audit confirmed the photographed foundation moves and zero refused, dropped or replaced card inputs from the challenger. In Fair Mines it preserved **62** held observations with zero interruptions. [Klondike A picture](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/card-a-score-pictures.png) · [Klondike B picture](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/card-b-score-pictures.png) · [Card audit](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/card-audit.json) · [Mine audit](benchmarks/ranked-vision/dec31/warmed-card-mine-ensemble/mine-audit.json)
+
 ## Two fresh schedules compared the vision player's opening
 
 Private Kaggle GPU rehearsals selected **the opening change** across two seeds of eight anonymous games. The selected player earned **0.994365** on the registered capped practice measure and missed 8 decision slots. Kaggle returned numbered Ranked Vision version 10 with its source cells and two correct offline vision responses. [Game scores and selection](benchmarks/ranked-vision/dec31/opening/comparison.json) · [Numbered GPU receipt](benchmarks/ranked-vision/dec31/opening/gpu-save.json)
