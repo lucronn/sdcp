@@ -1,0 +1,54 @@
+Fri Jan  1 03:07:18 UTC 2027
+Linux 6.8.0-151-generic x86_64
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+Python 3.12.3
+{
+  "predicted_titles": 6
+}
+{
+  "total": 6,
+  "local_horizons_covered": 6,
+  "raw": {
+    "evaluated": 5,
+    "covered": 4,
+    "exact": 5
+  },
+  "normalized": {
+    "paired": 6,
+    "covered": 5,
+    "exact": 6,
+    "informative": 6,
+    "interval_mean_distance": 0.016166666666666663,
+    "midpoint_mae": 0.016166666666666663,
+    "unadjusted_terminal_mae": 0.016166666666666663
+  },
+  "clock_mae": 22.56824107217328,
+  "unadjusted_clock_mae": 138.275
+}
+test_cutoff_rounds_down_and_skips_current_bucket_for_upper_bound (test_clock_score_bounds.ScoreIntervalTests.test_cutoff_rounds_down_and_skips_current_bucket_for_upper_bound) ... ok
+test_incomplete_and_exact_terminal_horizons_for_maximum (test_clock_score_bounds.ScoreIntervalTests.test_incomplete_and_exact_terminal_horizons_for_maximum) ... ok
+test_menu_zero_ends_with_its_coverage (test_clock_score_bounds.ScoreIntervalTests.test_menu_zero_ends_with_its_coverage) ... ok
+test_minimizing_orders_raw_bounds_and_improves_normalized_score (test_clock_score_bounds.ScoreIntervalTests.test_minimizing_orders_raw_bounds_and_improves_normalized_score) ... ok
+test_missing_values_are_one_sided (test_clock_score_bounds.ScoreIntervalTests.test_missing_values_are_one_sided) ... ok
+test_predict_reads_neither_target_timing_nor_score (test_clock_score_bounds.ScoreIntervalTests.test_predict_reads_neither_target_timing_nor_score) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.001s
+
+OK
+0dac6302bc6a320265c08c223a837fb724d5e079addc26ba5823d2f83369ac9a  forecast.json
+0d1bbe1be0a4713545602facc02bfa5f34b308596dc67de39a73794462233b9a  comparison.json
+84932f5f05c6859c746ea850469085942e908a7ebf74f5cd5192b494f9b182ea  clock_score_bounds.py
+32473f8b40e41a22851a003bafb765070f0ec8c37657f9abb02f08eb07a2a49c  inputs/pack.json

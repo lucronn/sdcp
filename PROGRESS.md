@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Linux regraded six scores at the predicted Kaggle CPU game time
+
+Kali's traces at the Ubuntu-predicted game times covered **5/6** normalized Kaggle CPU scores and **4/5** available raw scores. The capped-score mean absolute error was **0.0162** using the predicted stops and **0.0162** using the unadjusted terminal scores. The two shortened Linux readings fell on a menu and a score plateau. 2048 supplied the only positive normalized result and missed by 2,232 raw points. [Six score comparisons](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/comparison.json) · [Per-title Linux predictions](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/forecast.json)
+
+The collector now records an organizer wall stop when the game's seed, elapsed game time and render record agree with the gateway's own terminal receipt. On the existing sixteen-title CPU panel it recovered all five early stops and eleven full games. The existing one-minute GPU panel still reports sixteen full games. The score-bound evaluator also covers missing readings and metrics where a lower raw value is better. [Numbered clock receipts](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/clock-coverage.json) · [Ubuntu regression run](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/linux-run.log) · [Evaluator](benchmarks/ranked-vision/dec31/linux-scores-at-the-predicted-game-clock/clock_score_bounds.py)
+
 ## Short Linux runs forecast the game time available on Kaggle
 
 Across six public practice games, the local Ubuntu rendering rate predicted Kaggle CPU's playable time with a mean absolute error of **99.4 seconds**. Scaling the slowdown using the five other titles reduced that to **22.6 seconds**. The calibrated Ubuntu estimate identified early stops or full runs on **5/6**. Assuming every game reached ten minutes gave an error of **138.3 seconds**. [Per-title held-out predictions](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/pack.json) · [Original Ubuntu short run](benchmarks/ranked-vision/dec31/linux-game-time-before-kaggle-wall-limits/ubuntu-short.json)
