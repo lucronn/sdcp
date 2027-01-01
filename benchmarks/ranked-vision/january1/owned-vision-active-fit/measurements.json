@@ -1,0 +1,1047 @@
+{
+  "models": {
+    "fast": {
+      "parameters": 77257,
+      "optimizer_steps": 1200,
+      "sha256": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+      "bytes": 147000
+    },
+    "wide": {
+      "parameters": 232965,
+      "optimizer_steps": 1200,
+      "sha256": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+      "bytes": 434770
+    }
+  },
+  "sources": {
+    "rows": 5191,
+    "tools": {
+      "press_key": 404,
+      "skip": 2739,
+      "sequence": 1078,
+      "click": 683,
+      "hold_keys": 218,
+      "wait": 13,
+      "drag": 56
+    },
+    "keys": {
+      "ArrowUp": 492,
+      "ArrowDown": 254,
+      "ArrowLeft": 421,
+      "ArrowRight": 530,
+      "Space": 33,
+      "Enter": 46,
+      "e": 10,
+      "q": 6,
+      "r": 14,
+      "w": 8,
+      "z": 112
+    },
+    "games": {
+      "buoy_run": 442,
+      "rail_switch": 445,
+      "brick_breaker": 302,
+      "weigh_house": 410,
+      "rooftop_runner": 418,
+      "bubble_merge": 445,
+      "polarity_gates": 433,
+      "ice_slide": 434,
+      "comet_golf": 383,
+      "bullet_storm": 446,
+      "puttlab": 438,
+      "asteroid_capitalist": 200,
+      "blarglike": 195,
+      "cavebots": 200
+    },
+    "active": 2452,
+    "pointer": 941,
+    "by_source": {
+      "public_scripted": 4158,
+      "owned_camera_geometry": 438,
+      "CC0 publisher game_aware_heuristic": 595
+    },
+    "sessions": 38
+  },
+  "timing": {
+    "fast": {
+      "samples": 80,
+      "p50_model_ms": 0.2744580269791186,
+      "p95_model_ms": 0.5640020390274003
+    },
+    "wide": {
+      "samples": 80,
+      "p50_model_ms": 0.6624580128118396,
+      "p95_model_ms": 1.4531231601722536
+    }
+  },
+  "corrections": {
+    "neutral": 16,
+    "harmful": 3,
+    "helpful": 1,
+    "accepted": 20
+  },
+  "matched_offline": {
+    "v1_fit": "35d5904792bb0cefc32c47f61b35c6cc28a8176895a57cd47ad6ae8f023060b9",
+    "v2_fit": "1825a067b3b4856ea3380f9e7819c0ae7589f42b35cdfe2227c475940ca51fd1",
+    "v2_blind_predictions": "b161ebcf9f72a555ca061918a6721803733b91502bb1b5d528a73d0928bc7ba8",
+    "holdout_titles": [
+      "paddle_duel",
+      "fair_mines"
+    ],
+    "frozen_v1_reviewer_thresholds": [
+      0.699999988079071,
+      0.8999999761581421
+    ],
+    "v1_accepted_reviews": 1,
+    "method": "Both portable packages use their frozen decoding and correction rules. Arguments are graded at the V2 tolerance. Equal-game results average each measure over Paddle Duel and Fair Mines.",
+    "results": {
+      "v1_fast": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 340,
+          "matched_actions": 136,
+          "matched_tool": 138,
+          "active_exact": 0,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "act_recall": 0.6078431372549019,
+          "act_precision": 0.45588235294117646,
+          "no_act_recall": 0.4236760124610592,
+          "act_detection_balanced_accuracy": 0.5157595748579805,
+          "argument_balanced_accuracy": 0.2118380062305296,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 85,
+              "exact": 41,
+              "active_exact": 0
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 255,
+              "exact": 95,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "press_key": 257,
+            "skip": 236,
+            "click": 74,
+            "sequence": 9
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.5951862420867176,
+          "argument_balanced_accuracy": 0.2504657451923077,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "argument_match_rate": 0.22642225031605562
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 255,
+            "matched_actions": 95,
+            "matched_tool": 95,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 1.0,
+            "act_precision": 0.3686274509803922,
+            "no_act_recall": 0.37109375,
+            "act_detection_balanced_accuracy": 0.685546875,
+            "argument_balanced_accuracy": 0.185546875,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 255,
+                "exact": 95,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "press_key": 255,
+              "skip": 95
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 85,
+            "matched_actions": 41,
+            "matched_tool": 43,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.37888198757763975,
+            "act_precision": 0.7176470588235294,
+            "no_act_recall": 0.6307692307692307,
+            "act_detection_balanced_accuracy": 0.5048256091734352,
+            "argument_balanced_accuracy": 0.3153846153846154,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 85,
+                "exact": 41,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "press_key": 2,
+              "skip": 141,
+              "click": 74,
+              "sequence": 9
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "v1_wide": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 289,
+          "matched_actions": 152,
+          "matched_tool": 152,
+          "active_exact": 0,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "act_recall": 0.47058823529411764,
+          "act_precision": 0.41522491349480967,
+          "no_act_recall": 0.4735202492211838,
+          "act_detection_balanced_accuracy": 0.4720542422576507,
+          "argument_balanced_accuracy": 0.2367601246105919,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 34,
+              "exact": 57,
+              "active_exact": 0
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 255,
+              "exact": 95,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "skip": 287,
+            "sequence": 34,
+            "press_key": 255
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.6023768775382227,
+          "argument_balanced_accuracy": 0.31200420673076923,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "argument_match_rate": 0.2618204804045512
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 255,
+            "matched_actions": 95,
+            "matched_tool": 95,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 1.0,
+            "act_precision": 0.3686274509803922,
+            "no_act_recall": 0.37109375,
+            "act_detection_balanced_accuracy": 0.685546875,
+            "argument_balanced_accuracy": 0.185546875,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 255,
+                "exact": 95,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "press_key": 255,
+              "skip": 95
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 34,
+            "matched_actions": 57,
+            "matched_tool": 57,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.16149068322981366,
+            "act_precision": 0.7647058823529411,
+            "no_act_recall": 0.8769230769230769,
+            "act_detection_balanced_accuracy": 0.5192068800764453,
+            "argument_balanced_accuracy": 0.43846153846153846,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 34,
+                "exact": 57,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "skip": 192,
+              "sequence": 34
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "v1_paired": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 339,
+          "matched_actions": 136,
+          "matched_tool": 138,
+          "active_exact": 0,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "act_recall": 0.6039215686274509,
+          "act_precision": 0.45427728613569324,
+          "no_act_recall": 0.4236760124610592,
+          "act_detection_balanced_accuracy": 0.513798790544255,
+          "argument_balanced_accuracy": 0.2118380062305296,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 84,
+              "exact": 41,
+              "active_exact": 0
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 255,
+              "exact": 95,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "press_key": 257,
+            "skip": 237,
+            "click": 73,
+            "sequence": 9
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.5936334470556617,
+          "argument_balanced_accuracy": 0.2504657451923077,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "argument_match_rate": 0.22642225031605562
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 255,
+            "matched_actions": 95,
+            "matched_tool": 95,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 1.0,
+            "act_precision": 0.3686274509803922,
+            "no_act_recall": 0.37109375,
+            "act_detection_balanced_accuracy": 0.685546875,
+            "argument_balanced_accuracy": 0.185546875,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 255,
+                "exact": 95,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "press_key": 255,
+              "skip": 95
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 84,
+            "matched_actions": 41,
+            "matched_tool": 43,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.37267080745341613,
+            "act_precision": 0.7142857142857143,
+            "no_act_recall": 0.6307692307692307,
+            "act_detection_balanced_accuracy": 0.5017200191113235,
+            "argument_balanced_accuracy": 0.3153846153846154,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 84,
+                "exact": 41,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "press_key": 2,
+              "skip": 142,
+              "click": 73,
+              "sequence": 9
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "v2_fast": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 40,
+          "matched_actions": 310,
+          "matched_tool": 312,
+          "active_exact": 2,
+          "active_action_recall": 0.00784313725490196,
+          "active_action_precision": 0.05,
+          "act_recall": 0.10588235294117647,
+          "act_precision": 0.675,
+          "no_act_recall": 0.9595015576323987,
+          "act_detection_balanced_accuracy": 0.5326919552867876,
+          "argument_balanced_accuracy": 0.48367234744365034,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 38,
+              "exact": 54,
+              "active_exact": 2
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 2,
+              "exact": 256,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "press_key": 38,
+            "skip": 536,
+            "click": 2
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.4941390247125677,
+          "argument_balanced_accuracy": 0.4531055900621118,
+          "active_action_recall": 0.006211180124223602,
+          "active_action_precision": 0.02631578947368421,
+          "argument_match_rate": 0.4851833122629583
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 2,
+            "matched_actions": 256,
+            "matched_tool": 258,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.02127659574468085,
+            "act_precision": 1.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5106382978723404,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 2,
+                "exact": 256,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "click": 2,
+              "skip": 348
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 38,
+            "matched_actions": 54,
+            "matched_tool": 54,
+            "active_exact": 2,
+            "active_action_recall": 0.012422360248447204,
+            "active_action_precision": 0.05263157894736842,
+            "act_recall": 0.15527950310559005,
+            "act_precision": 0.6578947368421053,
+            "no_act_recall": 0.8,
+            "act_detection_balanced_accuracy": 0.47763975155279503,
+            "argument_balanced_accuracy": 0.40621118012422364,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 38,
+                "exact": 54,
+                "active_exact": 2
+              }
+            },
+            "predicted_tools": {
+              "press_key": 38,
+              "skip": 188
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "v2_wide": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 49,
+          "matched_actions": 305,
+          "matched_tool": 307,
+          "active_exact": 2,
+          "active_action_recall": 0.00784313725490196,
+          "active_action_precision": 0.04081632653061224,
+          "act_recall": 0.12156862745098039,
+          "act_precision": 0.6326530612244898,
+          "no_act_recall": 0.9439252336448598,
+          "act_detection_balanced_accuracy": 0.5327469305479201,
+          "argument_balanced_accuracy": 0.47588418544988087,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 47,
+              "exact": 49,
+              "active_exact": 2
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 2,
+              "exact": 256,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "press_key": 47,
+            "skip": 527,
+            "click": 2
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.4811194356060221,
+          "argument_balanced_accuracy": 0.43387482083134254,
+          "active_action_recall": 0.006211180124223602,
+          "active_action_precision": 0.02127659574468085,
+          "argument_match_rate": 0.4741213653603034
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 2,
+            "matched_actions": 256,
+            "matched_tool": 258,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.02127659574468085,
+            "act_precision": 1.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5106382978723404,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 2,
+                "exact": 256,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "click": 2,
+              "skip": 348
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 47,
+            "matched_actions": 49,
+            "matched_tool": 49,
+            "active_exact": 2,
+            "active_action_recall": 0.012422360248447204,
+            "active_action_precision": 0.0425531914893617,
+            "act_recall": 0.18012422360248448,
+            "act_precision": 0.6170212765957447,
+            "no_act_recall": 0.7230769230769231,
+            "act_detection_balanced_accuracy": 0.45160057333970377,
+            "argument_balanced_accuracy": 0.36774964166268514,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 47,
+                "exact": 49,
+                "active_exact": 2
+              }
+            },
+            "predicted_tools": {
+              "press_key": 47,
+              "skip": 179
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "v2_paired": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 42,
+          "matched_actions": 308,
+          "matched_tool": 310,
+          "active_exact": 2,
+          "active_action_recall": 0.00784313725490196,
+          "active_action_precision": 0.047619047619047616,
+          "act_recall": 0.10588235294117647,
+          "act_precision": 0.6428571428571429,
+          "no_act_recall": 0.9532710280373832,
+          "act_detection_balanced_accuracy": 0.5295766904892798,
+          "argument_balanced_accuracy": 0.48055708264614255,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 40,
+              "exact": 52,
+              "active_exact": 2
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 2,
+              "exact": 256,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "press_key": 40,
+            "skip": 534,
+            "click": 2
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.48644671702026,
+          "argument_balanced_accuracy": 0.44541328236980415,
+          "active_action_recall": 0.006211180124223602,
+          "active_action_precision": 0.025,
+          "argument_match_rate": 0.48075853350189635
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 2,
+            "matched_actions": 256,
+            "matched_tool": 258,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.02127659574468085,
+            "act_precision": 1.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5106382978723404,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 2,
+                "exact": 256,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "click": 2,
+              "skip": 348
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 40,
+            "matched_actions": 52,
+            "matched_tool": 52,
+            "active_exact": 2,
+            "active_action_recall": 0.012422360248447204,
+            "active_action_precision": 0.05,
+            "act_recall": 0.15527950310559005,
+            "act_precision": 0.625,
+            "no_act_recall": 0.7692307692307693,
+            "act_detection_balanced_accuracy": 0.46225513616817965,
+            "argument_balanced_accuracy": 0.39082656473960825,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 40,
+                "exact": 52,
+                "active_exact": 2
+              }
+            },
+            "predicted_tools": {
+              "press_key": 40,
+              "skip": 186
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      },
+      "always_skip": {
+        "all_rows": {
+          "rows": 576,
+          "teacher_active": 255,
+          "predicted_active": 0,
+          "matched_actions": 321,
+          "matched_tool": 321,
+          "active_exact": 0,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "act_recall": 0.0,
+          "act_precision": 0.0,
+          "no_act_recall": 1.0,
+          "act_detection_balanced_accuracy": 0.5,
+          "argument_balanced_accuracy": 0.5,
+          "by_game": {
+            "paddle_duel": {
+              "rows": 226,
+              "teacher_active": 161,
+              "predicted_active": 0,
+              "exact": 65,
+              "active_exact": 0
+            },
+            "fair_mines": {
+              "rows": 350,
+              "teacher_active": 94,
+              "predicted_active": 0,
+              "exact": 256,
+              "active_exact": 0
+            }
+          },
+          "predicted_tools": {
+            "skip": 576
+          },
+          "teacher_tools": {
+            "press_key": 2,
+            "skip": 321,
+            "hold_keys": 159,
+            "click": 94
+          }
+        },
+        "equal_game_mean": {
+          "act_detection_balanced_accuracy": 0.5,
+          "argument_balanced_accuracy": 0.5,
+          "active_action_recall": 0.0,
+          "active_action_precision": 0.0,
+          "argument_match_rate": 0.509519595448799
+        },
+        "per_game": {
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 0,
+            "matched_actions": 256,
+            "matched_tool": 256,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.0,
+            "act_precision": 0.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 0,
+                "exact": 256,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "skip": 350
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            }
+          },
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 0,
+            "matched_actions": 65,
+            "matched_tool": 65,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.0,
+            "act_precision": 0.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 0,
+                "exact": 65,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "skip": 226
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            }
+          }
+        }
+      }
+    }
+  },
+  "full_frame": {
+    "test_games": [
+      "paddle_duel",
+      "fair_mines"
+    ],
+    "fit_sha256": "1825a067b3b4856ea3380f9e7819c0ae7589f42b35cdfe2227c475940ca51fd1",
+    "predictions_sha256": "b161ebcf9f72a555ca061918a6721803733b91502bb1b5d528a73d0928bc7ba8",
+    "study_sha256": "971ba4826558fb5bc324026e4491bde1147065fcb7e7c8b45a0a087acb33234d",
+    "crop": [
+      48,
+      32
+    ],
+    "full_frame": [
+      96,
+      64
+    ],
+    "groups": {
+      "no_pointer_endpoint": {
+        "rows": 482,
+        "fast_exact": 310,
+        "wide_exact": 305,
+        "paired_exact": 308,
+        "masked_wide_exact": 320,
+        "wide_action_changed_after_masking": 39,
+        "neutral": 16,
+        "harmful": 3,
+        "helpful": 1
+      },
+      "pointer_outside_fast_crop": {
+        "rows": 71,
+        "fast_exact": 0,
+        "wide_exact": 0,
+        "paired_exact": 0,
+        "masked_wide_exact": 0,
+        "wide_action_changed_after_masking": 2
+      },
+      "pointer_inside_fast_crop": {
+        "rows": 23,
+        "fast_exact": 0,
+        "wide_exact": 0,
+        "paired_exact": 0,
+        "masked_wide_exact": 0,
+        "wide_action_changed_after_masking": 0
+      }
+    },
+    "masked_action_changes": 41,
+    "protocol": "Replay the sealed offline test. Keep color and motion within the actor's crop. Set all RGB channels outside that same crop to 128 on all three frames and rerun the frozen reviewer. Count target arguments and actions using the fitted policy's registered tolerances. Helpful or harmful refers to the unmodified selective reviewer against the recorded action."
+  },
+  "numbered_save": {
+    "kernel": "lucron/sdcp-owned-game-policy",
+    "kernel_id": 156785962,
+    "version": 3,
+    "private": true,
+    "internet": false,
+    "compute": "CPU",
+    "completed_at_utc": "2027-01-01T07:24:23.325782+00:00",
+    "matched_cells": 3,
+    "uploaded_notebook_sha256": "68fb70d892d3c0898b0e41e869527d2928f11ed40627af5b0df5cf643b3ce0b7",
+    "returned_notebook_sha256": "3473a16566a14ec14af4471c2aa18cc943c8c574b91d299efdd4bc0065c99ef9",
+    "weights_sha256": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+    "review_weights_sha256": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+    "returned_weights": {
+      "owned-policy.npz": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+      "owned-review.npz": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b"
+    },
+    "remote_check_sha256": "ca28bea78cbc0aecebfe76413c1aa7aaf85bfbe22d510a02ba58c31c1b917178",
+    "sdk_version": "1.3",
+    "counts": {
+      "fast_calls": 6,
+      "review_started": 6,
+      "review_completed": 3,
+      "review_accepted": 0,
+      "review_rejected": 3,
+      "review_stale": 0,
+      "review_errors": 0
+    },
+    "parquet_sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+    "submission_output": {
+      "kind": "save_placeholder",
+      "rows": [
+        {
+          "game_id": "placeholder",
+          "score": 0.0
+        }
+      ]
+    }
+  },
+  "pictured_decision": {
+    "game": "fair_mines",
+    "seed": 2237894981,
+    "frame": 28,
+    "picture": "e97d0e045f07f302db5475eeaa098d3c6217aa4721dd8084db42c320c1712b51",
+    "viewport": [
+      1280,
+      800
+    ],
+    "truth": [
+      "click",
+      {
+        "y": 212,
+        "x": 181
+      }
+    ],
+    "fast": [
+      "skip",
+      {}
+    ],
+    "wide": [
+      "skip",
+      {}
+    ],
+    "accepted_review": false,
+    "fast_crop_in_reviewer_pixels": [
+      24,
+      16,
+      72,
+      48
+    ]
+  }
+}

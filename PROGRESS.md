@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The second owned vision pair matched two of 255 active actions
+
+Lucron trained the fast actor and full-frame reviewer from scratch on 5,191 decisions from 14 public titles. Both ran through the released SDK in private CPU save 3. On the same 576 blind decisions from Paddle Duel and Fair Mines, the first pair matched 136 and the second matched 308. The second fast actor alone matched 310. An always-skip policy matched 321. Two of 255 active commands matched, both starts.
+
+The full-frame reviewer changed 20 proposed commands. One change recovered the recorded action, three lost a match, and 16 changed an incorrect proposal to another incorrect action. The reviewer missed all 71 click targets outside the fast crop. Median model inference on the local blind timing sample was 0.27 ms for the fast actor and 0.66 ms for the reviewer. [Measured actions and numbered save](benchmarks/ranked-vision/january1/owned-vision-active-fit/measurements.json) · [Actual model views on an off-crop click](benchmarks/ranked-vision/january1/owned-vision-active-fit/fair-mines-inputs.png)
+
 ## Owned vision v1 played four held-out titles on Ubuntu
 
 The fast-only and paired modes of the same standalone notebook each completed four 60-second episodes. The fast-only and paired camera scores were Lantern Cave 0 and 0, Moth Watch 0 and 0, Echo Vault 0 and 0, Off Line 0 and 0. The independent audit reconciled 2,384 follow-up inputs and recorded 0 missed slots. The reviewer completed 4 calls and applied 0 corrections. It started 0 reviews across 546 neutral-tail grids with room to start one. [Camera scores, timing and reviewer activity](benchmarks/ranked-vision/january1/owned-vision-v1-linux/comparison.json) · [Frozen match conditions](benchmarks/ranked-vision/january1/owned-vision-v1-linux/conditions.json)
