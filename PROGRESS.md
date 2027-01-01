@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Lucron trained a fast vision actor and a full-frame reviewer
+
+The fast actor learned from a motion-selected 48 by 32 crop. The reviewer used the entire playfield resampled to 96 by 64. Both started with random weights and trained for 900 AdamW steps on 2,939 scripted decisions from seven public games. Two separate games set the correction rule.
+
+On Comet Golf and Bullet Storm, the fast actor matched 600 of 829 demonstrations. The reviewer alone matched 241. Selective review changed three actions, with one helpful, one harmful and one neutral change. The pair matched 598 of 692 skips and two of 137 active commands. Always skipping matched 692 of 829. The six local SDK probes ran both fitted models and produced six keyboard actions, including on a click-only brief. [Model, action and timing measurements](benchmarks/ranked-vision/january1/owned-vision-first-fit/measurements.json)
+
 ## The v9 GPU archive showed slow Flash-Next checkpoint reads
 
 Kaggle marked private notebook `lucron/sdcp-selective-mine-handoff-warm/1` ERROR at 06:46 UTC and returned the archived startup logs. SGLang had loaded 8 of 38 model shards after 9 minutes and 52 seconds of checkpoint reads. The launcher still reported `starting` at 811 seconds. The organizer index recorded zero completed game pairs. [Numbered terminal receipt](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/incomplete.json) · [Archived startup timings](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/startup-failure.json) · [Organizer index](benchmarks/ranked-vision/jan01/selective-mine-handoff-startup-terminal/organizer-index.json)
