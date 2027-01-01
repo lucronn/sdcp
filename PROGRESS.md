@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted card readers placed seven and five foundation cards on Ubuntu
+
+On two fresh 48-second Ubuntu Klondike shuffles, the privately qualified mine-and-memory player placed **0 and 0** cards on the foundations. Adding fitted rank and suit heads raised these scores to **7 and 5**. Both players scored **172** on the protected 16-second 2048 board. The independent readings of all six final photographs agreed with the released pack referee. [First shuffle](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/first-shuffle.png) · [Second shuffle](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/second-shuffle.png) · [2048 score](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/protected.png)
+
+The fitted ensemble’s highest relay p95 was **111.5 ms**. Its inputs had zero refusals, drops or replacements. The v7 parent recorded 14 program replacements across its two card games. Linux used a shared controlled HTTP model. The prospective Kaggle comparison uses the same seeds and fitted card weights with a v5 parent and warmed Flash-Next. Its two forecasts use earlier Mac boards and the matched Ubuntu boards respectively. [Scores, timing and verified moves](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/comparison.json) · [Source-bound forecast](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/forecast.json) · [Kaggle state after the forecast](benchmarks/ranked-vision/dec31/linux-fitted-card-and-puzzle-ensemble/pending.json)
+
 ## Fitted mine clues transferred to a 600-cell Canvas board
 
 On a 26-second board from Joey van Ommen’s Canvas Minesweeper, the original fitted player revealed **0/525** safe cells. Adapting its camera geometry and glyph reading raised that to **294/525** using deductions from overlapping clues. A version that also checked exact mine placements reached **292/525**. The two variants made 36 and 34 such deductions. All three shared the original fitted clue weights and saw the same opening. [Scored photograph](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/canvas-score.jpg) · [Scores, seed, timing and moves](benchmarks/ranked-vision/dec31/independent-minefields-and-fitted-clues/comparison.json)

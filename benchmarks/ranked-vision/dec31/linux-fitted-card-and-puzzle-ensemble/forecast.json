@@ -1,0 +1,83 @@
+{
+  "target_kernel": "lucron/sdcp-playing-cards-warm",
+  "target_notebook": "03f15dadec7ce6a67e232beb262f535aa93301c515f0e95a297991b655a47ff0",
+  "target_registration": "dbfcf72dad7609833f846b90744326dfbbf24a87877f1d6d3c30b01c909945a9",
+  "target_players": {
+    "v5": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+    "fitted": "f6c28c100a256f11d4be4e9c6ca6120ffd60af30a61102ad86ef1539d4bd8910"
+  },
+  "mac_sources": "208c0782fcd4f320a051ef392282283afad6f5afaa422733269e5645cd6da07a",
+  "ubuntu_sources": "17a862727cd266c7d8e41bd066aaf3a03c1812de8dcc86227fd744937c781cda",
+  "ubuntu_original": "11b7b87c7525839d70a9997b44f49b9af4fbf2d4264a9c26ac2e0135dd846fc5",
+  "ubuntu_players": {
+    "v7": "91b995ed2b10ed67d7b8d55a3bce35b15ff2f4274a0176422c3cf457503d3f21",
+    "ensemble": "1234b542f644e86f1813e2114718011660dd480a517cca347211012db742aef8"
+  },
+  "forecasts": {
+    "warm-a": {
+      "game": "klondike",
+      "seed": 3874580336,
+      "seconds": 48,
+      "grade": {
+        "v5": {
+          "earlier_mac_mean": "0",
+          "matched_ubuntu": 0,
+          "linux_role": "v7",
+          "score_jpeg": "bd76274f548d19306445428b8c9916d9ad5c2ffb950f59a37c73a5e918fbda3e",
+          "reference": 52
+        },
+        "fitted": {
+          "earlier_mac_mean": "7",
+          "matched_ubuntu": 7,
+          "linux_role": "ensemble",
+          "score_jpeg": "168f8829392e5b306fc4d3b00b3a60cf0be00f141daff09ade8c7a083fa66af8",
+          "reference": 52
+        }
+      }
+    },
+    "warm-b": {
+      "game": "klondike",
+      "seed": 231136371,
+      "seconds": 48,
+      "grade": {
+        "v5": {
+          "earlier_mac_mean": "0",
+          "matched_ubuntu": 0,
+          "linux_role": "v7",
+          "score_jpeg": "7f8d2fb9a97609f3213d8aef6f5339370be9653812d05a7a51e020d1116cebad",
+          "reference": 52
+        },
+        "fitted": {
+          "earlier_mac_mean": "7",
+          "matched_ubuntu": 5,
+          "linux_role": "ensemble",
+          "score_jpeg": "a0de5ca379570fd7f154b00723950ed77cdc8530991a04d8f7b472edca8271a0",
+          "reference": 52
+        }
+      }
+    },
+    "warm-protected": {
+      "game": "g2048",
+      "seed": 1093317214,
+      "seconds": 16,
+      "grade": {
+        "v5": {
+          "earlier_mac_mean": "228",
+          "matched_ubuntu": 172,
+          "linux_role": "v7",
+          "score_jpeg": "f777dd8237140155ef3f6e6cbb042110acfd64d469873c00925fd33f20b01565",
+          "reference": 8000
+        },
+        "fitted": {
+          "earlier_mac_mean": "228",
+          "matched_ubuntu": 172,
+          "linux_role": "ensemble",
+          "score_jpeg": "f777dd8237140155ef3f6e6cbb042110acfd64d469873c00925fd33f20b01565",
+          "reference": 8000
+        }
+      }
+    }
+  },
+  "scope": "Forecast the raw and normalized outcomes of two public Klondike shuffles and one 2048 control. Mac uses the same v5 sources on earlier seeds with a controlled endpoint. Ubuntu uses the same target seeds with v7 and cards-on-v7, controlled replies, and the original fitted card weights. The target uses v5 and cards-on-v5 with real offline Flash-Next.",
+  "sealed_utc": "2027-01-01T02:25:47.034154+00:00"
+}
