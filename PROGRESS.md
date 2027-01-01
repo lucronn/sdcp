@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Local judges compared the same policies as Kaggle CPU on three games
+
+On Fair Mines, Glitched 15 and Paddle Duel, the local x86 Linux judge and Kaggle CPU agreed on **14/14** within-seed policy comparisons, including all **8** with different scores. The Mac agreed on **12/14**, including **6/8** with different scores on Kaggle. On both Glitched 15 shuffles the Mac gave both fitted readers 15. The single reader scored 0 and 11 on Linux and Kaggle CPU, while the combined reader scored 15 on both. Each of the three titles contributed two matched seeds. On the two three-player trials each seed contributed three comparisons. These measurements use CPU gameplay with the registered model settings. [Per-episode scores and source identities](benchmarks/ranked-vision/dec31/local-model-order/episodes.json) · [Every paired outcome](benchmarks/ranked-vision/dec31/local-model-order/comparison.json) · [Reproduction script](benchmarks/ranked-vision/dec31/local-model-order/policy_order.py) · [Kaggle paddle receipt](benchmarks/ranked-vision/dec31/local-model-order/paddle-save.json)
+
 ## Kaggle accepted Ranked Vision v5 for official scoring
 
 Kaggle scored Lucron’s Ranked Vision v2 submission **60761579** at **0.342**. At 7:00:01 p.m. Eastern on December 31, Kaggle accepted Ranked Vision v5 as submission **60789802**. The account roster identifies v5 source `1393c021ecbd` and reported **PENDING** at this check. The one-entry daily allowance was then exhausted. The judge’s pre-submission family baseline was **0.342**, based on v2 alone. [Scored v2 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686) · [Submitted v5 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=391163463) · [Reconciled account receipts](benchmarks/ranked-vision/dec31/accepted-ranked-v5/accepted.json)
