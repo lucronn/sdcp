@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fitted puzzle readers played from one Ranked Vision notebook
+
+On a fresh Fair Mines seed, the combined player and the standalone digit reader each revealed **80 safe cells** in 28 seconds. V5 revealed 0. On Echo Vault the combined player and the standalone flash reader each completed **5 rounds** in 32 seconds. V5 completed 0. On Tower Guard the router delegated to v5, and both players scored 1. All arms ran on the Mac with Flash-Next unavailable. The two specialist games were familiar titles with new seeds. [Eight organizer episodes](benchmarks/ranked-vision/dec31/puzzle-reader-pair/episodes.json) · [Participant sources and fitted assets](benchmarks/ranked-vision/dec31/puzzle-reader-pair/players.json)
+
 ## Two local judges forecast a fitted Falling Blocks player's scores before Kaggle CPU ran it
 
 The Mac forecast raw gains of 90 and 320 for a nine-parameter block-placement model on two 64-second seeds. Local x86 Linux forecast ties at 480 and 880. Both forecasts were frozen before the numbered Kaggle CPU run. On Kaggle the fitted player scored **480 and 470**, and v5 scored **480 and 470**. Local Linux predicted the direction or tie in 2/2 comparisons and the Mac in 0/2. A separate repeat of the two Linux seeds measured fitted-minus-v5 gains of 0 and 0. Both players used the same board reader and input controller with Flash-Next unavailable. [Frozen forecasts](benchmarks/ranked-vision/dec31/falling-blocks-forecast/forecast.json) · [Kaggle outcomes and forecast errors](benchmarks/ranked-vision/dec31/falling-blocks-forecast/results.json) · [Per-episode timing and receipt counts](benchmarks/ranked-vision/dec31/falling-blocks-forecast/kaggle.json) · [Cross-host and repeat input alignment](benchmarks/ranked-vision/dec31/falling-blocks-forecast/alignments.json) · [Fit and held-out boards](benchmarks/ranked-vision/dec31/falling-blocks-forecast/fit.json)
