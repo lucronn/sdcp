@@ -2,6 +2,19 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Motion routing scored on Moth Watch and Clear Shots
+
+Checking a moving target before v5 queued the next program delivered **20** specialist clicks per router across the four matched trials. Both routed players waited through **275** active-program callbacks without replacing an input. The fitted aim changed all **21** issued coordinates on the same camera strips. The two routed players tied on every score. All 16 lanes completed with matched openings and zero refusals or action errors. [Scores, input receipts and frozen source fingerprints](benchmarks/ranked-vision/dec31/motion-routing/comparison.json)
+
+| Trial | Game seconds | Ranked Vision v5 | Earlier constant velocity | Routed constant velocity | Routed fitted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Moth Watch A | 24 | 0 | 9 | 9 | 9 |
+| Moth Watch B | 24 | 0 | 8 | 7 | 7 |
+| Clear Shots | 30 | 0 | 0 | 4 | 4 |
+| PARKING | 12 | 0 | 0 | 0 | 0 |
+
+The registered rule retained the earlier constant-velocity player for its **17** Moth Watch points. Both routers hit four targets with zero forbidden-color marks in Clear Shots. All four PARKING players delegated with zero specialist clicks. The released SDK used a ready controlled HTTP service on Ubuntu. [Published Clear Shots arena](https://github.com/lucronn/sdcp/tree/e9c7a0518c23b126ddce6a5ef4111b0d39a8f3d2/benchmarks/clear-shots) · [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## The warmed v5 clock forecast identified the one early stop
 
 The 60-second GPU rehearsal predicted which of sixteen games would run out of wall time in the full v5 GPU run. Fifteen games reached **600 seconds**. Tower Guard reached **536.25 seconds**, against a forecast of **563.19**, and scored **3** raw. Mean absolute clock error fell from **3.984 to 1.684 seconds** against the all-600-seconds baseline. The frozen forecast classified **16/16** outcomes correctly. Kaggle was still running when the forecast was sealed. [Forecast, measurements and chronology](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/README.md) · [Every game clock](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/comparison.json)
