@@ -1,0 +1,66 @@
+{
+  "registered": "a39a68729ae99e3f7a398467dd3609fb7599a7c074f1f0a0eeaa503ec99d544d",
+  "recognition": "1f316b44f61e1d01ea9f66e6854de87184b70080fe0e64d0b30e6847d5a7607b",
+  "unchanged_heads": "c0e79a615c3b92d26f74be9ef4ba63768ef825bb1761ec9a70597162a2c5471b",
+  "candidates": [
+    {
+      "name": "stock-a",
+      "game": "klondike",
+      "seconds": 48,
+      "salt": "sdcp-card-stock-states-v1-stock-a",
+      "seed": 3052443800,
+      "order": [
+        "fitted",
+        "candidate"
+      ],
+      "clock_ms": 1798675200000
+    },
+    {
+      "name": "stock-b",
+      "game": "klondike",
+      "seconds": 48,
+      "salt": "sdcp-card-stock-states-v1-stock-b",
+      "seed": 1590109083,
+      "order": [
+        "candidate",
+        "fitted"
+      ],
+      "clock_ms": 1798675200000
+    },
+    {
+      "name": "protected-2048",
+      "game": "g2048",
+      "seconds": 16,
+      "salt": "sdcp-card-stock-states-v1-protected-2048",
+      "seed": 3633256142,
+      "order": [
+        "fitted",
+        "candidate"
+      ],
+      "clock_ms": 1798675200000
+    }
+  ],
+  "overlay": 48,
+  "players": {
+    "fitted": {
+      "path": ".state/kaggle-camera-policies-20261231/playing-cards/players/fitted.ipynb",
+      "sha256": "f6c28c100a256f11d4be4e9c6ca6120ffd60af30a61102ad86ef1539d4bd8910",
+      "weight_sha256": "c0e79a615c3b92d26f74be9ef4ba63768ef825bb1761ec9a70597162a2c5471b",
+      "overlay_cell": 47
+    },
+    "candidate": {
+      "path": ".state/kaggle-camera-policies-20261231/card-stock-states/candidate/stock-states.ipynb",
+      "sha256": "7351158906538cdf7b2793640760179e1be04b1ddb12c76fbb05199dcbcbb5a5"
+    }
+  },
+  "runtime": {
+    "experiments/kaggle_ranked_vision/card_stock_states/play.py": "c89eccb75a7c5b11677571580edc7adbb03d682247c15904a54037936a81b50a",
+    "experiments/kaggle_ranked_vision/playing_cards/capture.py": "bc7ca6988517081e5f048210c752f864b9c3ad7cb359bfcda03d8274e543ebb9",
+    "experiments/kaggle_ranked_vision/playing_cards/serve.py": "15496fbbd2a9c7da3027b8bcc5a2e518c2ffaeedeec3d5c3e6d671ad7d5a2d72"
+  },
+  "installed_addition": {
+    "stock_visibility.py": "40f994140473741f6ad5b0548e3d30df23bb86452c43b1f6270bc5a29bb05702",
+    "stock-states.npz": "4bbdc9bc07bc6382780c79291f8853e7bf7577c160a718b0c12ef953423ee521"
+  },
+  "transport": "Existing ready controlled HTTP from the pinned point_candidates/gpu_panel.py"
+}

@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted stock reader added one card on each of two shuffles
+
+A fitted model for the stock and waste piles added one foundation card on each of two fresh 48-second Klondike shuffles. The scores rose from **8 to 9** and **6 to 7**. On the second board the player recycled the stock twice. Both players reached **360** on the 2048 control with identical action traces and final photographs. All six Mac organizer episodes used controlled model replies. [Stock after the two recycle actions](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/recycles.jpg) · [Scores, matched inputs and timings](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/comparison.json)
+
+Both the fitted ridge reader and the nearest-image control identified **154/154** reviewed pile crops. The previous rule identified **149/154** and abstained five times. The pictured recycle icon was identical across fit and evaluation shuffles. [Recognition results and original image identities](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/recognition.json) · [Registered player weights and seeds](benchmarks/ranked-vision/dec31/fitted-stock-and-waste-reader/release.json)
+
 ## Recognizing the flag after a minefield hint raised one board from 1 to 78
 
 On three new 18-second boards from Faisal Akhtar’s Minesweeper, the previous player revealed **63, 79 and 1** safe cells. Checking a newly displayed flag against the reference at the foot of the board raised the last score to **78/80**. A fitted flag classifier reached the same three scores. The registered comparison selected the direct visual reference. [Last board at 78](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/scored-board.jpg) · [Photograph after the hint](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/flagged-cell.jpg) · [Scored games and confirmed inputs](benchmarks/ranked-vision/dec31/confirming-mine-hints-from-the-visible-flag/comparison.json)
