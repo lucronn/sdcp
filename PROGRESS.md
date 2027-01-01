@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Blarglike’s 2,618 and 308 came from different boards with the same solver
+
+The December 23 practice camera read **2,618** from floor 34 and 77 nutrients. The December 31 numbered v5 rehearsal read **308** from floor 11 and 28 nutrients, **0.3407** capped. Versions 2, 5 and 10 contain the same Blarglike solver and dispatcher. The audit reconciled all 5,991 follow-up inputs across the two ten-minute captures. In the December 31 run, four retries reached 308 and ended on the same depletion picture. Two different gateway seeds on the December 31 browser date also opened on the same pictured walls as that rehearsal. [Independent camera regrade](benchmarks/ranked-vision/january1/blarglike-source-and-board/audit.json) · [Same-date opening check](benchmarks/ranked-vision/january1/blarglike-source-and-board/same-date-openings.json) · [December 23 peak](benchmarks/ranked-vision/january1/blarglike-source-and-board/v2-peak.jpg) · [December 31 peak](benchmarks/ranked-vision/january1/blarglike-source-and-board/v5-peak.jpg)
+
 ## The v10 graft and parent tied on a fresh Klondike shuffle
 
 Exact v10 and the card-and-mine graft each reached **0** foundation cards on a fresh 48-second Klondike shuffle at seed **1914485308**. The Mac organizer used one controlled HTTP model and the same first picture for both players. Both recorded zero missed decision slots. [Frozen conditions](benchmarks/ranked-vision/jan01/v10-card-neutral-waits/registration.json) · [Original end pictures](benchmarks/ranked-vision/jan01/v10-card-neutral-waits/card-score-pictures.png)
