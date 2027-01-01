@@ -4,7 +4,7 @@
 
 ## The corrected card and mine ensemble won five fresh pairs
 
-The numbered card-and-mine player had skipped after its first Akhtar A reveal. On the original Kaggle camera the lowercase **g** in “Flags left” registered **0.4699** against a **0.45** glyph cutoff. The corrected SDK replay delivered the same opening and held input, then selected the pictured hint at frame 12. [Numbered result](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273310808) · [Measured glyph](benchmarks/ranked-vision/jan01/selective-mine-handoff/flag-label-fit.json) · [Original photo and replay fingerprints](benchmarks/ranked-vision/jan01/selective-mine-handoff/sdk-replay.json)
+The numbered card-and-mine player had skipped after its first Akhtar A reveal. On the original Kaggle camera the lowercase **g** in “Flags left” registered **0.4699** against a **0.45** glyph cutoff. The repaired SDK replay reproduced the opening reply and the held-click skip, then returned a click on the pictured hint at frame 12. [Numbered result](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273310808) · [Measured glyph](benchmarks/ranked-vision/jan01/selective-mine-handoff/flag-label-fit.json) · [Original photo and replay fingerprints](benchmarks/ranked-vision/jan01/selective-mine-handoff/sdk-replay.json)
 
 Twelve complete Mac organizer games compared the corrected notebook with exact Ranked Vision v9 using a shared controlled HTTP model. Independent score readers checked both card shuffles and each mine board from original photographs. [Frozen conditions](benchmarks/ranked-vision/jan01/selective-mine-handoff/registration.json) · [Complete comparison](benchmarks/ranked-vision/jan01/selective-mine-handoff/comparison.json)
 
