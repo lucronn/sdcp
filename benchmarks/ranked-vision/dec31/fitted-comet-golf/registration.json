@@ -1,0 +1,81 @@
+{
+  "plan_sha256": "59cf53ec3da673703bea8af88857ea7fb6d32e9946b3be911bba25d3318ed8d0",
+  "fit_sha256": "46ad061baa41694ff982fa4566aba4eea2c3977eb3f44d99b973093b472b77e8",
+  "cases": {
+    "comet-fresh-a": {
+      "label": "comet-fresh-a",
+      "game": "comet_golf",
+      "salt": "sdcp-acknowledged-ball-aim-20261231-comet-fresh-a",
+      "seed": 3428986127,
+      "seconds": 32,
+      "order": [
+        "v5",
+        "geometry",
+        "fitted"
+      ],
+      "clock_ms": 1798675200000,
+      "thumbnails": true
+    },
+    "comet-fresh-b": {
+      "label": "comet-fresh-b",
+      "game": "comet_golf",
+      "salt": "sdcp-acknowledged-ball-aim-20261231-comet-fresh-b",
+      "seed": 3153919999,
+      "seconds": 32,
+      "order": [
+        "fitted",
+        "geometry",
+        "v5"
+      ],
+      "clock_ms": 1798675200000,
+      "thumbnails": true
+    }
+  },
+  "players": {
+    "v5": {
+      "source": ".state/kaggle-ranked-0600-20261231/points-build/private/sdcp-ranked-vision.ipynb",
+      "source_sha256": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+      "notebook_sha256": "a52d333e7dd74225b1c51aff83c4dd18225d71084d2a9b6ab08085455216256f",
+      "modules": {}
+    },
+    "geometry": {
+      "source": ".state/kaggle-camera-policies-20261231/ball-aim/players/v5-ball-geometry.ipynb",
+      "source_sha256": "7defba3b7c50cdea027ad54dc7db79eca86d2bfd849641bb610b4e32aad7ae8d",
+      "notebook_sha256": "d59f01ad5958f2bdd3dea5e87c74aa1efdf6c86d40af33fb1f6b00c5269e6773",
+      "modules": {
+        "ball_vision.py": "dac49212db033e6fed97170e79aa4ede5818dcb4eac719f247d0aa3ab053f4bc",
+        "ball_policy.py": "ac0d77c2a14d44088dce05229bd176340b0621c9a98542eb0c7a48fa9f0746b4"
+      }
+    },
+    "fitted": {
+      "source": ".state/kaggle-camera-policies-20261231/ball-aim/players/v5-ball-fitted.ipynb",
+      "source_sha256": "5789dfbb869b4b44d2fc538d12c7d8ee5464c4c5ae25aea58cd81dd2917cfcf9",
+      "notebook_sha256": "d1efcd0ab3e491f89646f78c026f13bb0b6c252d4679e52a1c9e0fa4636c254b",
+      "modules": {
+        "ball_policy.py": "ac0d77c2a14d44088dce05229bd176340b0621c9a98542eb0c7a48fa9f0746b4",
+        "ball_vision.py": "dac49212db033e6fed97170e79aa4ede5818dcb4eac719f247d0aa3ab053f4bc",
+        "fitted_policy.py": "998ae2315f8451f79ebb2e2b4d35e2a162e3b18aacfa3b80bebca48e2d67eccd",
+        "shot_dynamics.py": "2338652ce86e806cfde908d35cfcbc9aa846c02b91b5449b690564483a7b1c81",
+        "ball-heads.npz": "3075b343f3d7a3b4514cebcbb3a377648ff13ae104ed52f1700a2626087a1453"
+      }
+    }
+  },
+  "sources": {
+    "experiments/kaggle_ranked_vision/ball_aim/live.py": "d3c0e9c39f8b238d529995707aea6cf5936880aecb31e961b7a52ac513e5fbff",
+    "experiments/kaggle_ranked_vision/ball_aim/release.py": "79bcee4b81659bc2f12c1b880d1746545d24d9c3830cd953efecaa5c49e4fceb",
+    "experiments/kaggle_ranked_vision/ball_aim/fit.py": "0678e8b5520edb9a383be21cf613dbc1d754e30c0296fc5a3eb395181b5dd6dc",
+    ".state/kaggle-camera-policies-20261231/ball-aim/fit.json": "46ad061baa41694ff982fa4566aba4eea2c3977eb3f44d99b973093b472b77e8",
+    ".state/kaggle-camera-policies-20261231/ball-aim/fit-plan.json": "cba5d2657732e23ec23c7a75c1c3a5b8656ce76ae2e8f54e64425c00717f8393",
+    ".state/kaggle-camera-policies-20261231/ball-aim/ball-heads.npz": "3075b343f3d7a3b4514cebcbb3a377648ff13ae104ed52f1700a2626087a1453",
+    "experiments/kaggle_ranked_vision/ball_aim/ball_policy.py": "ac0d77c2a14d44088dce05229bd176340b0621c9a98542eb0c7a48fa9f0746b4",
+    "experiments/kaggle_ranked_vision/ball_aim/ball_vision.py": "dac49212db033e6fed97170e79aa4ede5818dcb4eac719f247d0aa3ab053f4bc",
+    "experiments/kaggle_ranked_vision/ball_aim/fitted_policy.py": "998ae2315f8451f79ebb2e2b4d35e2a162e3b18aacfa3b80bebca48e2d67eccd",
+    "experiments/kaggle_ranked_vision/ball_aim/shot_dynamics.py": "2338652ce86e806cfde908d35cfcbc9aa846c02b91b5449b690564483a7b1c81"
+  },
+  "selection": "Among frozen Comet arms, a candidate must beat or tie exact v5 on both fresh seeds, improve total independently pictured raw points by at least 5, and show on-grid ball motion on each seed. The original same-seed opening must match; require no refusals/drops/replacements and p95 below 200 ms. Select higher total raw points and prefer geometry on ties. Gravity is a separate transfer check and runs only after the documented press/release action is grounded on its diagnostic conditions.",
+  "scoring": {
+    "comet_golf": "Read the original terminal Score field from the organizer photographs in raw points. Count a first-shot geometric movement or hit only with an acknowledged command and pictured evidence.",
+    "gravity_golf": "The public score field is null. Compare number of observed completed levels and the recorded strokes used on the completed levels, supported by original screenshots and delivered release receipts. A zero completion count requires readable initial and terminal level evidence. Unreadable fields remain null, with a reason. Retain any aborted or unclear run."
+  },
+  "arm_difference": "Both children use the same ready/cold parent hook and preserve the parent optical and start routes. Geometry uses a fixed 0.8 target-relative click. Fitted changes the object-role ranking and aims through a clipped-gain launch fit and a short radial-motion rollout. All arms are cold here."
+}

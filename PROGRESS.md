@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A model fitted on 32 shots reached hole six on two fresh Comet Golf boards
+
+A camera model fitted to 32 acknowledged practice shots scored **25 and 24** on two fresh Comet Golf boards. Geometric aim scored **10 and 5**, and cold Ranked Vision v5 scored **0 and 0**. Each player had 32 seconds from the same opening picture on each seed. The fitted player reached hole six on both boards. The second geometric run spent longer between decisions. All six runs used local organizer play with Flash-Next held cold. [Six terminal scores and hole numbers](benchmarks/ranked-vision/dec31/fitted-comet-golf/final-scores.png) · [Points, timing and acknowledged inputs](benchmarks/ranked-vision/dec31/fitted-comet-golf/comparison.json)
+
+The model learned how far the ball traveled after a click and how its path curved near a planet. The localizer and the simpler color reader each found both pictured objects in all ten opposite-seed test pictures. The fitted player's gameplay result qualified it for a fresh warmed practice comparison. The two evaluation seeds came from a title already used for fitting. [Model fit and held-out errors](benchmarks/ranked-vision/dec31/fitted-comet-golf/fit.json) · [Registered comparison](benchmarks/ranked-vision/dec31/fitted-comet-golf/registration.json)
+
 ## A fitted loss-message reader restarted two lost boards and preserved a live board
 
 The four-specialist player revealed **27** and **16** safe cells on two fresh 48-second Fair Mines boards. Adding a fitted reader for the loss message and New Game button raised these scores to **30** and **79**. Its two restart clicks came from pictures that independently showed terminal boards. After each click the referee observed a playing board at zero before the next effective input. The geometry-only player also clicked New Game on a playing board at **79** cells. All three players finished **3** rounds on the Echo Vault control. These local organizer games ran with the general model held cold. The fitted reader advanced to a warm comparison. [Exact loss picture](benchmarks/ranked-vision/dec31/loss-message-restart/lost-board.jpg) · [Active board with the same button](benchmarks/ranked-vision/dec31/loss-message-restart/active-board.jpg) · [Scores, input frames and matched camera witnesses](benchmarks/ranked-vision/dec31/loss-message-restart/frame-aligned.json)
