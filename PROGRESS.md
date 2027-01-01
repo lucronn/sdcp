@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The general players tried six Open Jam games
+
+The original player and its opening change played two-minute episodes on six public browser games. The separate community referee and camera receipts produced 6 complete matched pairs. The community references use idle and scripted or random play. [Raw game readings and private rehearsal identities](benchmarks/ranked-vision/dec31/jam/transfer.json)
+
 ## Ubuntu reproduced the 16-game Ranked Vision v5 GPU audit
 
 Ubuntu independently graded the saved inputs, score pictures and organizer outputs from Kaggle rehearsal **lucron/sdcp-judge-full-v5-1393c021ecbd/1**. Its audit matched Kaggle’s audit byte for byte across **16 games, 47,564 acknowledged inputs and 952 opening pictures**. The same archived evidence also passed the Mac audit. [Ubuntu audit](benchmarks/local-competition-judge/full-clock-v5-ubuntu/ubuntu-audit.json) · [Numbered Kaggle audit](benchmarks/local-competition-judge/full-clock-v5-ubuntu/kaggle-audit.json)
