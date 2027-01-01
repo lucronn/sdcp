@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Which games exercise the fitted specialists in Ranked Vision?
+
+Kaggle completed private Ranked Vision **v6** on its offline RTX PRO 6000. All **56 notebook cells** matched the player with fitted tile and landing models. The packaged Flash-Next answered both color checks. The two new specialists were eligible on **0 of 16** local judge briefs and **2 of 54** Open Jam briefs, Bridge the Gap and Glitched 15. V6 reproduced v5’s opening command on all sixteen recorded judge pictures. [Private GPU receipt](benchmarks/ranked-vision/dec31/specialist-brief-coverage/v6-save.json) · [Per-title coverage](benchmarks/ranked-vision/dec31/specialist-brief-coverage/coverage.json) · [V6 opening actions and cameras](benchmarks/ranked-vision/dec31/specialist-brief-coverage/landing_and_tiles.json)
+
+Adding the minefield and memory readers reached **two** of the sixteen judge titles. With Flash-Next held cold, the four-specialist player clicked a cell on Fair Mines and pressed Enter on Echo Vault. V5 skipped both opening frames. The other fourteen commands agreed. The 54 Open Jam briefs yielded the same two eligible titles for both ensembles. These measurements cover written eligibility and first-frame decisions. A local aggregate drawn from the sixteen games cannot directly test the new tile or landing policy. [Four-specialist actions](benchmarks/ranked-vision/dec31/specialist-brief-coverage/four_specialists.json) · [Submitted v5 actions](benchmarks/ranked-vision/dec31/specialist-brief-coverage/v5.json) · [Evaluator](benchmarks/ranked-vision/dec31/specialist-brief-coverage/brief_coverage.py)
+
 ## Two fitted readers placed 15 tiles on a fresh Kaggle GPU board
 
 On a fresh Glitched 15 shuffle, Ranked Vision v5 placed **2** tiles and v5 with fitted digit and whole-label readers placed **15**. The reference-capped game score rose from **0.25 to 1.00**. The private rehearsal ran both players on the same six two-minute openings on Kaggle's offline GPU with Flash-Next ready. The reader gained **0.126634** in mean capped score across six games. Across the other five, the mean gain was **0.001961**. [All twelve game results and delivery timings](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/scores.json) · [Numbered GPU save](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/numbered-save.json) · [Frozen selection rule](benchmarks/ranked-vision/dec31/whole-label-gpu-transfer/registration.json)
