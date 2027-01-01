@@ -1,0 +1,613 @@
+{
+  "created_utc": "2027-01-01T00:06:59.793745+00:00",
+  "plan_sha256": "f270e63b83c592c6f85141c02a5f5a414334e1cb1139abb8494fb137eda5ad09",
+  "competition": "generalist-gaming-agent",
+  "ranked_kernel": "lucron/sdcp-ranked-vision",
+  "anchor_ref": 60761579,
+  "official_anchor": 0.342,
+  "baseline_sha256": "aba6a723269689b971c33dfd8ffd5d75078a35a777cb4fc16d4a7ccf16b99722",
+  "candidate_sha256": "19b53f2db834b2f739f8621c0210f3988e348c7b3c02ddd46de91cffea7cc00f",
+  "baseline_save": "lucron/sdcp-judge-imports-v2/1",
+  "candidate_save": "lucron/sdcp-judge-imports-v4/1",
+  "report_sha256": [
+    "dff2809283bfc32c21150bbce574ae96db44687a22178422d018553d582f792e",
+    "bc3e823cd8d25709ab953e1184b8b9dc825afc8fb6205b98f5a7e037a2a7caed"
+  ],
+  "registered_conditions": {
+    "registration_sha256": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+    "judge_sha256": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+    "camera_source_sha256": "9b378059c9505e3a262e2e4448307b74a633f4289efc7159d44f336282133b0a",
+    "practice_runner_sha256": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+    "organizer_commit": "5069720c6bd5b522081fedc2257be4952b14ae92",
+    "requested_game_seconds": 60,
+    "practice_date": "2026-12-31",
+    "seed_salt": "sdcp-local-judge-20261231"
+  },
+  "hypotheses": {
+    "published_change_only": "The four published-game deltas transfer to the ten-minute competition. The combined contribution of the twelve hidden games stays at its v2 value.",
+    "published_and_substitute_changes": "The four published-game deltas and the mean of the twelve substitute-game deltas transfer to the ten-minute competition."
+  },
+  "limitations": "The GPU panel samples 60 of 600 seconds per game. Twelve substitute references come from community bots. The two conditional transfers use assumed changes in hidden scores. Their bounds reflect missing and lower-bound practice readings. They do not have measured prediction coverage.",
+  "per_game": [
+    {
+      "game": "ledge_runner",
+      "group": "substitute",
+      "seed": 2416036283,
+      "baseline_readings": {
+        "observed": {
+          "value": 41,
+          "normalized": 0.20812182741116753,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 148,
+          "normalized": 0.751269035532995,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        164,
+        1
+      ],
+      "confirmed_inputs": [
+        134,
+        297
+      ]
+    },
+    {
+      "game": "off_line",
+      "group": "published",
+      "seed": 788662190,
+      "baseline_readings": {
+        "observed": {
+          "value": 348,
+          "normalized": 0.44558258642765686,
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 348,
+          "normalized": 0.44558258642765686,
+          "evidence": "corroborated_racing_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "missed_slots": [
+        0,
+        0
+      ],
+      "confirmed_inputs": [
+        298,
+        298
+      ]
+    },
+    {
+      "game": "echo_vault",
+      "group": "substitute",
+      "seed": 3042839591,
+      "baseline_readings": {
+        "observed": {
+          "value": 0,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 1,
+          "normalized": 0.03125,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        109,
+        0
+      ],
+      "confirmed_inputs": [
+        189,
+        298
+      ]
+    },
+    {
+      "game": "fair_mines",
+      "group": "substitute",
+      "seed": 929926709,
+      "baseline_readings": {
+        "observed": {
+          "value": 18,
+          "normalized": 0.225,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 4,
+          "normalized": 0.05,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        26,
+        0
+      ],
+      "confirmed_inputs": [
+        272,
+        298
+      ]
+    },
+    {
+      "game": "lantern_cave",
+      "group": "substitute",
+      "seed": 3904021224,
+      "baseline_readings": {
+        "observed": {
+          "value": 0,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 0,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        105,
+        1
+      ],
+      "confirmed_inputs": [
+        193,
+        297
+      ]
+    },
+    {
+      "game": "vector_rocks",
+      "group": "substitute",
+      "seed": 1860685481,
+      "baseline_readings": {
+        "observed": {
+          "value": 60,
+          "normalized": 0.012145748987854251,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 280,
+          "normalized": 0.05668016194331984,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        73,
+        1
+      ],
+      "confirmed_inputs": [
+        225,
+        297
+      ]
+    },
+    {
+      "game": "blarglike",
+      "group": "published",
+      "seed": 457432931,
+      "baseline_readings": {
+        "observed": {
+          "value": 133,
+          "normalized": 0.146503884572697,
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 133,
+          "normalized": 0.146503884572697,
+          "evidence": "attempt_hud",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "missed_slots": [
+        0,
+        0
+      ],
+      "confirmed_inputs": [
+        298,
+        298
+      ]
+    },
+    {
+      "game": "paddle_duel",
+      "group": "substitute",
+      "seed": 4192222311,
+      "baseline_readings": {
+        "observed": {
+          "value": null,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "menu"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": null,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "menu"
+        }
+      },
+      "missed_slots": [
+        124,
+        0
+      ],
+      "confirmed_inputs": [
+        174,
+        298
+      ]
+    },
+    {
+      "game": "orchard_keeper",
+      "group": "substitute",
+      "seed": 3748755271,
+      "baseline_readings": {
+        "observed": {
+          "value": 108,
+          "normalized": 0.004137455464889093,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 108,
+          "normalized": 0.004137455464889093,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        123,
+        1
+      ],
+      "confirmed_inputs": [
+        175,
+        297
+      ]
+    },
+    {
+      "game": "falling_blocks",
+      "group": "substitute",
+      "seed": 3746401150,
+      "baseline_readings": {
+        "observed": {
+          "value": 100,
+          "normalized": 0.009267840593141797,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 470,
+          "normalized": 0.04355885078776645,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        105,
+        0
+      ],
+      "confirmed_inputs": [
+        193,
+        298
+      ]
+    },
+    {
+      "game": "sunset_racer",
+      "group": "substitute",
+      "seed": 845600978,
+      "baseline_readings": {
+        "observed": {
+          "value": 1519,
+          "normalized": 0.12088174438962279,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 4196,
+          "normalized": 0.3339169186694254,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "terminal"
+        }
+      },
+      "missed_slots": [
+        102,
+        5
+      ],
+      "confirmed_inputs": [
+        196,
+        293
+      ]
+    },
+    {
+      "game": "ember_courier",
+      "group": "substitute",
+      "seed": 4157626433,
+      "baseline_readings": {
+        "observed": {
+          "value": 0,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 0,
+          "normalized": 0.0,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        187,
+        0
+      ],
+      "confirmed_inputs": [
+        111,
+        298
+      ]
+    },
+    {
+      "game": "cavebots",
+      "group": "published",
+      "seed": 4125543128,
+      "baseline_readings": {
+        "observed": {
+          "value": 59,
+          "normalized": 0.09833333333333333,
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "unavailable": null
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 59,
+          "normalized": 0.09833333333333333,
+          "evidence": "continuous_battle_hud",
+          "lower_bound": true,
+          "unavailable": null
+        }
+      },
+      "missed_slots": [
+        0,
+        0
+      ],
+      "confirmed_inputs": [
+        298,
+        298
+      ]
+    },
+    {
+      "game": "asteroid_capitalist",
+      "group": "published",
+      "seed": 1921684990,
+      "baseline_readings": {
+        "highest_single_balance": {
+          "value": 940,
+          "normalized": 0.16319444444444445,
+          "evidence": "corroborated_flight_legs",
+          "lower_bound": false,
+          "unavailable": null
+        },
+        "sum_across_lives": {
+          "value": 940,
+          "normalized": 0.16319444444444445,
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "candidate_readings": {
+        "highest_single_balance": {
+          "value": 940,
+          "normalized": 0.16319444444444445,
+          "evidence": "corroborated_flight_legs",
+          "lower_bound": false,
+          "unavailable": null
+        },
+        "sum_across_lives": {
+          "value": 940,
+          "normalized": 0.16319444444444445,
+          "evidence": "reconciled_earnings_across_lives",
+          "lower_bound": false,
+          "unavailable": null
+        }
+      },
+      "missed_slots": [
+        0,
+        0
+      ],
+      "confirmed_inputs": [
+        298,
+        298
+      ]
+    },
+    {
+      "game": "tower_guard",
+      "group": "substitute",
+      "seed": 4120118929,
+      "baseline_readings": {
+        "observed": {
+          "value": 1,
+          "normalized": 0.1,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 1,
+          "normalized": 0.1,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        116,
+        1
+      ],
+      "confirmed_inputs": [
+        182,
+        297
+      ]
+    },
+    {
+      "game": "moth_watch",
+      "group": "substitute",
+      "seed": 20293162,
+      "baseline_readings": {
+        "observed": {
+          "value": 26,
+          "normalized": 0.3880597014925373,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "terminal"
+        }
+      },
+      "candidate_readings": {
+        "observed": {
+          "value": 9,
+          "normalized": 0.13432835820895522,
+          "lower_bound": false,
+          "evidence": "Game Gym v3 referee",
+          "state": "playing"
+        }
+      },
+      "missed_slots": [
+        25,
+        0
+      ],
+      "confirmed_inputs": [
+        273,
+        298
+      ]
+    }
+  ],
+  "scenarios": {
+    "highest_single_balance": {
+      "practice_differences": {
+        "published": {
+          "recorded_difference": 0.0,
+          "difference_bounds": [
+            -0.05635416666666666,
+            0.05635416666666666
+          ]
+        },
+        "substitute": {
+          "recorded_difference": 0.02734540389175863,
+          "difference_bounds": [
+            0.02734540389175863,
+            0.02734540389175863
+          ]
+        }
+      },
+      "conditional_transfers": {
+        "published_change_only": {
+          "from_recorded_values": 0.342,
+          "bounds_under_hypothesis": [
+            0.2856458333333334,
+            0.3983541666666667
+          ]
+        },
+        "published_and_substitute_changes": {
+          "from_recorded_values": 0.36934540389175863,
+          "bounds_under_hypothesis": [
+            0.312991237225092,
+            0.42569957055842533
+          ]
+        }
+      }
+    },
+    "sum_across_lives": {
+      "practice_differences": {
+        "published": {
+          "recorded_difference": 0.0,
+          "difference_bounds": [
+            -0.05635416666666666,
+            0.05635416666666666
+          ]
+        },
+        "substitute": {
+          "recorded_difference": 0.02734540389175863,
+          "difference_bounds": [
+            0.02734540389175863,
+            0.02734540389175863
+          ]
+        }
+      },
+      "conditional_transfers": {
+        "published_change_only": {
+          "from_recorded_values": 0.342,
+          "bounds_under_hypothesis": [
+            0.2856458333333334,
+            0.3983541666666667
+          ]
+        },
+        "published_and_substitute_changes": {
+          "from_recorded_values": 0.36934540389175863,
+          "bounds_under_hypothesis": [
+            0.312991237225092,
+            0.42569957055842533
+          ]
+        }
+      }
+    }
+  }
+}
