@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The pointer wrapper tied v5 on two Moth Watch seeds
+
+On two fresh 24-second Ubuntu Moth Watch games, Ranked Vision v5 scored **0 and 0**, the constant-velocity player scored **9 and 10**, and the wrapper that gives v5 the first decision scored **0 and 0**. All three players scored **3** in the 12-second PARKING control. Independent readers confirmed the scores from the camera pictures. Each trial matched its opening JPEG across all three players. [Nine-lane results and frozen source fingerprints](benchmarks/ranked-vision/dec31/idle-moving-ensemble/comparison.json)
+
+The wrapper preserved **60** incumbent input sequences and added **0** clicks. Active programs blocked **169** combined Moth Watch callbacks. The one eligible tracking check found no target. All nine lanes completed their clocks with zero refusals or action errors. The controlled HTTP model gave all three PARKING players nonempty replies to requests that included pictures. The frozen rule retained v5. [Issue #399](https://github.com/lucronn/sdcp/issues/399)
+
 ## Linux matched Kaggle's paddle decision clock within one slot
 
 Kali reproduced Kaggle CPU's missed-decision count exactly in **5/6** matched Paddle Duel runs. The largest difference was **1 slot**. All 6 raw scores agreed. Three players each played two 45-second seeds. [Matched clocks and scores](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/comparison.json) · [Numbered Kaggle receipt](benchmarks/ranked-vision/dec31/paddle-decision-clocks-on-linux-and-kaggle/kaggle-receipt.json)
