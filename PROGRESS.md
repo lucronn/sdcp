@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted puzzle readers reached seven rounds on an independently authored Simon game
+
+Four players completed twelve cold Mac organizer episodes on three independently authored puzzles. On Soriano’s Simon the fitted overlay and the simple rule each reached **7 rounds**, up from **3** for v5. On Akhtar’s Minesweeper the fitted player and v5 each revealed **77 safe cells**. The rule revealed **29**. All four solved **1 round** on Kumari’s SimonSays. Each overlay delivered **437 inputs** and missed zero decision slots. The games supplied no native score. A review of the mine camera added a black printed five omitted by the automatic counter. The fitted player tied the rule on both memory games. [Scores and input delivery](benchmarks/ranked-vision/dec31/independent-puzzle-transfer/scores.json) · [Mine score review](benchmarks/ranked-vision/dec31/independent-puzzle-transfer/mine-score-review.json) · [Digit recognition](benchmarks/ranked-vision/dec31/independent-puzzle-transfer/digit-check.json) · [Fixtures and notebook sources](benchmarks/ranked-vision/dec31/independent-puzzle-transfer/registration.json)
+
 ## A fitted Linux relay delay was tested against fresh Kaggle CPU gameplay
 
 Two new Falling Blocks seeds compared plain x86 Linux with Linux using a relay delay fitted from an earlier Kaggle CPU run. Each host played both v5 and the fitted placement model. Across four fresh scores, mean absolute error relative to Kaggle CPU was **52.5 points on plain Linux** and **50.0 with the fitted delay**. Plain Linux agreed on 450/1,264 input programs at their effective grid frames. The calibrated run agreed on 793/1,257. The study used 64-second games, the released organizer and cold models. [Prospective results by seed and player](benchmarks/ranked-vision/dec31/fitted-linux-relay/comparison.json) · [Pre-run timing profile](benchmarks/ranked-vision/dec31/fitted-linux-relay/profile.json) · [Frozen comparison](benchmarks/ranked-vision/dec31/fitted-linux-relay/registration.json)
