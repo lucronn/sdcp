@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Sharing repeated opening pictures saved 16% of an Ubuntu judge panel
+
+Ubuntu extracted the numbered Ranked Vision v5 rehearsal twice. Sharing 316 identical opening JPEGs reduced the extracted panel from **103,120,896 to 86,593,536 allocated bytes** on ext4. With the downloaded archive included, the saving was **10.0%**. [Allocation by game](benchmarks/local-competition-judge/collector-opening-storage/ubuntu-v5.json)
+
+All 1,036 paths and file contents matched across the two extractions. The released referee reproduced the original 16-game audit byte for byte on both, including 47,564 acknowledged inputs and 952 opening pictures. [Reproduction and collector option](benchmarks/local-competition-judge/collector-opening-storage/README.md)
+
 ## The corrected card and mine ensemble won five fresh pairs
 
 The numbered card-and-mine player had skipped after its first Akhtar A reveal. On the original Kaggle camera the lowercase **g** in “Flags left” registered **0.4699** against a **0.45** glyph cutoff. The repaired SDK replay reproduced the opening reply and the held-click skip, then returned a click on the pictured hint at frame 12. [Numbered result](https://github.com/lucronn/sdcp/issues/399#issuecomment-8273310808) · [Measured glyph](benchmarks/ranked-vision/jan01/selective-mine-handoff/flag-label-fit.json) · [Original photo and replay fingerprints](benchmarks/ranked-vision/jan01/selective-mine-handoff/sdk-replay.json)
