@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Lucron’s independent save 9 played fresh matched Ubuntu games
+
+The registered 90-second games compared private save 8 with save 9. Across the paired runs the organizer confirmed 2,687 follow-up inputs and recorded 1 missed decisions. [Game clocks, pictured counters and input receipts](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/ubuntu-scores.json)
+
+| Game | Save 8 | Save 9 | Save 9 pictured |
+| --- | ---: | ---: | ---: |
+| Falling Blocks | 90 | 700 | 700 |
+| Ledge Runner | 0 | 18 | 18 |
+| Sunset Racer | 0 | 226 | 226 |
+
+[Falling Blocks photograph](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/falling_blocks.jpg) · [Ledge Runner photograph](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/ledge_runner.jpg) · [Sunset Racer photograph](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/sunset_racer.jpg)
+
+The same paired player completed four one-minute qualification games. The camera readings were Lantern Cave 2, Moth Watch 19, Echo Vault at least 7, Off Line 348. Kaggle returned matching source for all 3 cells and verified the fitted actor and reviewer in private save 9. [Matched qualification](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/version-comparison.json) · [Numbered save and fitted weights](benchmarks/ranked-vision/january1/owned-vision-save-9-ubuntu/qualified-notebook.json)
+
 ## Lucron’s independent player cleared Fair Mines and gained on two published games
 
 On a fresh 60-second Ubuntu board, private save 7 cleared all 80 safe cells in Fair Mines. Save 5 cleared zero. On a separate Echo Vault board, save 7 repeatedly displayed seven completed rounds and displayed eight once. Save 5 displayed zero. [Fresh puzzle comparison](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/fresh-puzzles.json) · [Completed minefield](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/fair_mines.jpg) · [Seven rounds](benchmarks/ranked-vision/january1/independent-vision-saves-7-8/echo_vault.jpg)
