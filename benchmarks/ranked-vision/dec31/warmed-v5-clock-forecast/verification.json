@@ -1,0 +1,51 @@
+{
+  "kernel": "lucron/sdcp-judge-full-v5-1393c021ecbd/1",
+  "status": "COMPLETE",
+  "participant_sha256": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+  "uploaded_notebook_sha256": "01d63564af2aa6df1b54b1cc9a4b0dd729e6df915b74b91b0dcbf2973fab9fa6",
+  "returned_notebook_sha256": "74f5717c1e82b8af37b4d4132c1d8f431819daaab442827aadf314aada5782f2",
+  "archive_sha256": "e97f31331d8f744360a33e38a42a2861d5c53556d8922cc33a9633c96f28453b",
+  "report_sha256": "42ada9ccf1bb7b47d64edf9aa8632fc73d91ab58f529fad190ba875823457e9e",
+  "audited_games": 16,
+  "platform": "Linux-6.18.67+-x86_64-with-glibc2.39",
+  "environment": {
+    "python": "3.13.16 (main, Oct  1 2026, 15:40:24) [GCC 13.3.0]",
+    "gpu_runtime": {
+      "requirements_sha256": "4b0ee12848c1e7c3a51b0819de3a1ae63a967313fd1f62b9e2ca6b9c82b8da02",
+      "cache": {
+        "name": "sgl-intel-prebuilt.tar.gz",
+        "bytes": 7215554546,
+        "prefix_4096_sha256": "56f038acf02bcdd2f502d0f121d37be579a0c0e987f14c5d6cd59e36678105e5"
+      },
+      "model_mounts": {
+        "model": "models/dfranzen/intel-qwen3.8-flash-next-w4a16-autoround/transformers/default/1",
+        "drafter": "models/dfranzen/albucino-qwen3-8-flash-next-drafter/transformers/default/1"
+      },
+      "hardware": "NVIDIA RTX PRO 6000 Blackwell Server Edition, 97887 MiB, 580.178.04"
+    },
+    "playwright": "1.60.0",
+    "pillow": "13.0.0",
+    "grpcio": "1.85.1",
+    "polars": "1.35.2"
+  },
+  "gpu_gameplay": {
+    "start_byte": 36968,
+    "end_byte": 4579121,
+    "log_sha256": "31c33d33a279cd6b67b4cd91b2e5d0cd50ea2e39016ad426f382ea03f4899427",
+    "startup": {
+      "elapsed_s": 329.0,
+      "state": "ready"
+    },
+    "successful_model_calls_during_panel": 4617,
+    "completed_games": 15,
+    "organizer_closed_games": 16,
+    "wall_capped_games": {
+      "tower_guard": {
+        "game_seconds": 536.25,
+        "wall_seconds": 840.0
+      }
+    },
+    "ready_at_opening": true,
+    "inference_observed_during_play": true
+  }
+}

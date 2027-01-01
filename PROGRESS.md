@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The warmed v5 clock forecast identified the one early stop
+
+The 60-second GPU rehearsal predicted which of sixteen games would run out of wall time in the full v5 GPU run. Fifteen games reached **600 seconds**. Tower Guard reached **536.25 seconds**, against a forecast of **563.19**, and scored **3** raw. Mean absolute clock error fell from **3.984 to 1.684 seconds** against the all-600-seconds baseline. The frozen forecast classified **16/16** outcomes correctly. Kaggle was still running when the forecast was sealed. [Forecast, measurements and chronology](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/README.md) · [Every game clock](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/comparison.json)
+
+The judge recorded a **0.522745–0.522849** practice interval in the numbered run `lucron/sdcp-judge-full-v5-1393c021ecbd/1`. The audit reconciled 47,564 acknowledged inputs and 952 opening pictures. The warmed model served 4,617 calls during play. [Per-game score readings](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/judge.json) · [Numbered audit](benchmarks/ranked-vision/dec31/warmed-v5-clock-forecast/verification.json)
+
 ## Four players on three fresh Lantern Cave boards
 
 Each player used the same three previously unplayed seeds and the organizer’s 60-second clock on macOS. Flash-Next was disabled for all four players. The referee independently read all twelve terminal scores from the original game pictures. [Frozen conditions](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/schedule.json) · [Paired scores](benchmarks/ranked-vision/dec31/remembered-doors-on-three-mazes/comparison.json)
