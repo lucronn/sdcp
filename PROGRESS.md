@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two fitted puzzle readers gained 52 safe cells and eight memory rounds on Kaggle
+
+On Kaggle's offline GPU, Ranked Vision v5 revealed **28** safe cells on Fair Mines. Adding the fitted mine and memory readers raised that to **80**. On Echo Vault the two players completed **0** and **8** rounds. Both reached wave **1** on Tower Guard, where the fitted player delegated to v5. Flash-Next was ready before the matched 60-second games. The original cameras and receipts verified the scores, starting boards and protected inputs. [Numbered practice scores and timing](benchmarks/ranked-vision/dec31/warmed-mine-and-memory-readers/camera-audit.json) · [Player fingerprints and selection](benchmarks/ranked-vision/dec31/warmed-mine-and-memory-readers/selection.json)
+
+The mean gain was **0.300** across these three practice games using community bot references. The comparison used one seed per title. Kaggle's ranked score averages sixteen games. [Per-game differences and references](benchmarks/ranked-vision/dec31/warmed-mine-and-memory-readers/comparison.json)
+
 ## A fitted price reader recovered the cost of a purchase on two Linux game boards
 
 On two fresh Penguin Clicker boards the fitted player bought a worker for one fish. Through the first 18 contacts, buying left the player **2 and 4 fish ahead** of repeated catching. The purchase had covered its price and the missed catch within four seconds on each board. Both same-seed reruns reproduced **84 and 78 passive fish** over the 60-second clock. [Offer on screen](benchmarks/ranked-vision/dec31/portable-purchase-prices/before-purchase.jpg) · [Worker and new price after release](benchmarks/ranked-vision/dec31/portable-purchase-prices/after-purchase.jpg) · [Price reader fitting](benchmarks/ranked-vision/dec31/portable-purchase-prices/font-fit.json)
