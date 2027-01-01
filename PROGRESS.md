@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Omitting the opening Enter reproduced a one-round Linux judge discrepancy
+
+The first Linux replay of Echo Vault scored zero. Its first callback took 199.905 ms and missed the grid that issued the opening Enter. Two unchanged Linux repeats scored **1** and matched **298/298** acknowledged programs at their effective frames, reproducing the Kaggle score. Dropping only that Enter scored **0** and reproduced **58/58** original Linux opening JPEGs byte for byte. Ledge Runner scored **148** on every host and replay. The repeats used a shorter title warmup. [Scores, rendering and input delivery](benchmarks/ranked-vision/dec31/echo-opening-delivery/scores.json) · [Original score pictures](benchmarks/ranked-vision/dec31/echo-opening-delivery/score-witnesses.png)
+
 ## Three fitted puzzle readers matched their standalone scores in one player
 
 One notebook combined fitted sliding-tile, minefield and memory-sequence readers. On four matched Mac organizer openings it revealed **80 safe cells** on Fair Mines, solved **5 rounds** on Echo Vault and placed **15 tiles** on Glitched 15. Cold v5 scored 0, 0 and 5. Both reached wave 1 on Tower Guard. The raw sliding-tile scores both capped at the community reference. The combined player matched each standalone. The first standalone Tower Guard opening differed at frame four. Its full three-title session was repeated once under the recorded rule, and the second opening matched. [Per-game scores and inputs](benchmarks/ranked-vision/dec31/three-puzzle-readers/compared-games.json) · [Original openings and repeat rule](benchmarks/ranked-vision/dec31/three-puzzle-readers/opening-repeat.json) · [Source and transport identities](benchmarks/ranked-vision/dec31/three-puzzle-readers/sources.json)
