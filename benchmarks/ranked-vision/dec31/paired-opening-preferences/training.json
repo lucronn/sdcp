@@ -1,0 +1,78 @@
+{
+  "method": "Title-balanced ridge preference fit on distinct intervened controls",
+  "fit": {
+    "features": [
+      "written_match",
+      "written_minus_option",
+      "printed_height",
+      "contrast",
+      "top_template_matches"
+    ],
+    "scale": [
+      0.1492052674293518,
+      0.13751338422298431,
+      0.3140515685081482,
+      0.28313082456588745,
+      0.49996912479400635
+    ],
+    "weight": [
+      0.21527817845344543,
+      0.13451074063777924,
+      -0.11304109543561935,
+      -0.08256953209638596,
+      0.07349399477243423
+    ],
+    "trainable": 5,
+    "normalization": "Training-title means and second moments with fixed minimum scales",
+    "ridge": 0.85,
+    "target_margin": 0.85,
+    "prior": [
+      0.28,
+      0.2,
+      0.0,
+      0.0,
+      0.05
+    ],
+    "candidate_gate": {
+      "min_print": 0.48,
+      "advantage": 0.025,
+      "margin": 0.12
+    },
+    "deterministic": true
+  },
+  "in_fit": {
+    "roads": {
+      "pairs": 4,
+      "correct": 4,
+      "min_margin": 0.7526245349920294
+    },
+    "sciara_of_colors": {
+      "pairs": 2,
+      "correct": 2,
+      "min_margin": 0.7543155048796907
+    },
+    "terraform": {
+      "pairs": 3,
+      "correct": 3,
+      "min_margin": 0.6484518151279317
+    }
+  },
+  "leave_one_title_out": {
+    "roads": {
+      "pairs": 4,
+      "correct": 4,
+      "min_margin": 0.9893210806550393
+    },
+    "sciara_of_colors": {
+      "pairs": 2,
+      "correct": 2,
+      "min_margin": 0.7965154650845266
+    },
+    "terraform": {
+      "pairs": 3,
+      "correct": 3,
+      "min_margin": 0.3156786402409155
+    }
+  },
+  "weights": "0b8c36c9200a82a1b18be50972c1b61dc642580bee489c2926485ac6766439d6"
+}
