@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two portable mine routes played the same boards as Ranked Vision v8
+
+On Kali, the 1,025,465-byte portable mine notebook and exact Ranked Vision v8 played five matched GGA 1.3 pairs. The independent camera referee counted revealed squares and verified three delivered hints on each Akhtar board. The Canvas overlay missed 28 decision slots, up from 15. [Paired photographs](benchmarks/ranked-vision/dec31/portable-mine-route/matched-games.png) · [Akhtar hint photographs](benchmarks/ranked-vision/dec31/portable-mine-route/pictured-hint.png) · [Camera identities](benchmarks/ranked-vision/dec31/portable-mine-route/photo-index.json)
+
+| Matched game | Ranked Vision v8 | Portable mine route |
+|---|---:|---:|
+| Akhtar A | 11 | 80 |
+| Joey van Ommen Canvas | 0 | 394 |
+| Akhtar B | 6 | 11 |
+| Fair Mines | 27 | 27 |
+| Tower Guard | 1 | 1 |
+
+The original selection rule retained v8. Both Fair Mines arms delivered the same seven specialist clicks. The 21 later reply differences at matching frames and JPEGs each had a different receipt, held state, program or remaining duration. [Original comparison](benchmarks/ranked-vision/dec31/portable-mine-route/comparison.json) · [Differing input fields](benchmarks/ranked-vision/dec31/portable-mine-route/control-timing.json)
+
+A separate replay reproduced all 117 Fair Mines replies and 60 inherited holds with 9 actor and 3 coach releases at identical callback boundaries. Both Tower Guard players matched all 48 replies and issued zero model requests. The first replay required both inference roles per game. The follow-up checked both roles across the pair. [First replay](benchmarks/ranked-vision/dec31/portable-mine-route/first-protected-replay.json) · [Follow-up registration](benchmarks/ranked-vision/dec31/portable-mine-route/protected-registration.json)
+
+Fresh live SDK controls passed. Fair Mines scored 80–80 and Tower Guard scored 1–1. Fair Mines recorded 70 and 70 held observations respectively. [Protected replay and live scores](benchmarks/ranked-vision/dec31/portable-mine-route/protected-comparison.json) · [Fresh score pictures](benchmarks/ranked-vision/dec31/portable-mine-route/protected-games.png) · [Pictured score counts](benchmarks/ranked-vision/dec31/portable-mine-route/visual-grade.json)
+
 ## The compact fifth specialist placed four and six cards on Ubuntu
 
 On two fresh 48-second Ubuntu Klondike shuffles, the four-specialist player placed **0 and 0** cards on the foundations. Adding the fitted rank and suit heads raised this to **4 and 6**. The 8-bit and full-precision readers produced identical final JPEGs on both shuffles. In the 16-second 2048 control the parent, full and compact players scored **188, 188 and 188**. The compact player’s largest episode relay p95 was **109.9 ms**. The compact player passed the registered conditions for warmed GPU practice. [First shuffle](benchmarks/ranked-vision/dec31/compact-card-models-and-linux-score-reader/first-shuffle.png) · [Second shuffle](benchmarks/ranked-vision/dec31/compact-card-models-and-linux-score-reader/second-shuffle.png) · [2048 control](benchmarks/ranked-vision/dec31/compact-card-models-and-linux-score-reader/control.png) · [Scores, weights and input receipts](benchmarks/ranked-vision/dec31/compact-card-models-and-linux-score-reader/comparison.json)

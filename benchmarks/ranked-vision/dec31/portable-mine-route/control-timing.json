@@ -1,0 +1,1552 @@
+{
+  "strict_comparison_sha256": "32d33f8be59c53b07818a694bcad1fbeca341eaaf0d017b16292e11ebc6bf851",
+  "checks": {
+    "fair-mines": {
+      "logs": {
+        "base": {
+          "file": "fair-mines-base-original-turns.jsonl",
+          "sha256": "0cf712d71c4b3414dc18fb938674ced5b114c0d32599bb9204e70c2fc4e58c0d"
+        },
+        "child": {
+          "file": "fair-mines-child-original-turns.jsonl",
+          "sha256": "4d7ae2d9f3c0f69ec1783f293d6b729c6d798f647461f5927791514ac22e6c2d"
+        }
+      },
+      "matched_jpegs_at_same_frame": 116,
+      "first_fallback_frame": {
+        "base": 60,
+        "child": 60
+      },
+      "inherited_actions": [
+        {
+          "issued": 4,
+          "effective": 8,
+          "xy": {
+            "y": 92,
+            "x": 121
+          }
+        },
+        {
+          "issued": 12,
+          "effective": 16,
+          "xy": {
+            "y": 92,
+            "x": 181
+          }
+        },
+        {
+          "issued": 20,
+          "effective": 24,
+          "xy": {
+            "y": 242,
+            "x": 181
+          }
+        },
+        {
+          "issued": 28,
+          "effective": 32,
+          "xy": {
+            "y": 122,
+            "x": 211
+          }
+        },
+        {
+          "issued": 36,
+          "effective": 40,
+          "xy": {
+            "y": 152,
+            "x": 211
+          }
+        },
+        {
+          "issued": 44,
+          "effective": 48,
+          "xy": {
+            "y": 92,
+            "x": 241
+          }
+        },
+        {
+          "issued": 52,
+          "effective": 56,
+          "xy": {
+            "y": 302,
+            "x": 271
+          }
+        }
+      ],
+      "reply_differences": [
+        {
+          "frame": 260,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 268,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 100,
+                  "y": 735,
+                  "x": 640,
+                  "keys": [
+                    "Enter"
+                  ],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 735,
+                  "x": 640,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 276,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 284,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [
+                    "Enter"
+                  ],
+                  "duration_ms": 100,
+                  "buttons": [],
+                  "y": 735,
+                  "x": 640
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 735,
+                  "x": 640
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 292,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 304,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 312,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 324,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 332,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 344,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 352,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 364,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 376,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 404,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 444,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 448,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 464,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 468,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "held",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 484,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        },
+        {
+          "frame": 492,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {},
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "hold",
+                "route": "mine",
+                "epoch": 1
+              }
+            },
+            "tool": "skip"
+          },
+          "child_reply": {
+            "tool": "sequence",
+            "meta": {
+              "puzzle_routing": {
+                "route": "parent",
+                "epoch": 1,
+                "outcome": "mine-view-decline"
+              }
+            },
+            "params": {
+              "steps": [
+                {
+                  "keys": [],
+                  "duration_ms": 20,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 50,
+                  "buttons": [
+                    "left"
+                  ],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 40,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 600,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                },
+                {
+                  "keys": [],
+                  "duration_ms": 0,
+                  "buttons": [],
+                  "y": 26,
+                  "x": 181
+                }
+              ]
+            }
+          }
+        },
+        {
+          "frame": 504,
+          "camera": "15674cd72107b6b2f664aa4d6c5b1b255a0eb33b054825f7e7a5c97035a71b36",
+          "different_input_fields": [
+            "previous",
+            "program",
+            "remaining"
+          ],
+          "base_reply": {
+            "params": {
+              "steps": [
+                {
+                  "duration_ms": 20,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 50,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": [
+                    "left"
+                  ]
+                },
+                {
+                  "duration_ms": 40,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 600,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                },
+                {
+                  "duration_ms": 0,
+                  "y": 26,
+                  "x": 181,
+                  "keys": [],
+                  "buttons": []
+                }
+              ]
+            },
+            "meta": {
+              "puzzle_routing": {
+                "outcome": "mine-view-decline",
+                "route": "parent",
+                "epoch": 1
+              }
+            },
+            "tool": "sequence"
+          },
+          "child_reply": {
+            "tool": "skip",
+            "meta": {
+              "puzzle_routing": {
+                "route": "mine",
+                "epoch": 1,
+                "outcome": "hold"
+              }
+            },
+            "params": {}
+          }
+        }
+      ]
+    },
+    "unrelated": {
+      "logs": {
+        "base": {
+          "file": "unrelated-base-original-turns.jsonl",
+          "sha256": "10898ec1bc78791a7ff399cf65828040086d58908d0062f18bbfb34f1e1849b9"
+        },
+        "child": {
+          "file": "unrelated-child-original-turns.jsonl",
+          "sha256": "0a94d34df0fb38a5eeb94c3134dbfa20aca4751982dafdd0996b0e66c091b1ba"
+        }
+      },
+      "matched_jpegs_at_same_frame": 48,
+      "first_fallback_frame": {
+        "base": 4,
+        "child": 4
+      },
+      "inherited_actions": [],
+      "reply_differences": []
+    }
+  }
+}

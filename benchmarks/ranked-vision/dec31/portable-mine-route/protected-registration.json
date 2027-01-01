@@ -1,0 +1,318 @@
+{
+  "registered_utc": "2027-01-01T02:46:04.843612+00:00",
+  "original_registration": "ac05a11740933106b120f8bebef91affde5c9786db3bf267cbaa91937d188d2d",
+  "original_comparison": "32d33f8be59c53b07818a694bcad1fbeca341eaaf0d017b16292e11ebc6bf851",
+  "previous_protected": "0d9c2a479961c2892f988cf22ff7da7c94050a7012f9a2b8a1bdbc2395026d59",
+  "previous_replay": "c149d544914802fb8eff4e5ce7bddbb9497550efada938139106445e9088f988",
+  "reference_receipts": {
+    "fair-mines": "d46d41f0a7510c0727b1f7c4ffe8ab191d00099da2fb490ea2d50a86468706fe",
+    "unrelated": "133b499455b5e4e75c8eea24bb54af38d1e118d728b49eeaf5f1799aa1fcabfd"
+  },
+  "player_transport": "The ordinary GGA 1.3 organizer and fresh notebook SDK participant processes.",
+  "replay_transport": "Exact archived organizer protobufs and one queued result per inference request.",
+  "replay_rule": "Require every reply and queue boundary to match, both inference roles to finish across the recorded controls, and the inherited Fair Mines holds to be exercised. Verify no portable route on either control.",
+  "live_rule": "After replay passes, require matched opening cameras, complete live clocks, acknowledged inputs, no false routes or interrupted protected holds, and no child raw loss. Require the child to exercise held inputs where the base does.",
+  "reference": [
+    {
+      "label": "fair-mines",
+      "game": "fair_mines",
+      "seconds": 26,
+      "reference": 80,
+      "order": [
+        "base"
+      ],
+      "seed": 1343572914,
+      "salt": "sdcp-v8-portable-mine-route-20261231-v2-fair-mines",
+      "spec": {
+        "title": "Fair Mines",
+        "genre": "Puzzle",
+        "description": "Clear a minefield using the numbers. A guess is punished whenever a safe cell existed, so reason before you click. Score is the most cells revealed on one board (80 clears the default board).",
+        "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+        "entry": "Puzzle/fair_mines/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "cells_revealed",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 80,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "Puzzle/fair_mines/LICENSE.upstream": "5d6b8a89f5e7ba4a64cae09aca9ad6b781e6f3a1279ac92cb5365e3682608b84",
+        "Puzzle/fair_mines/index.html": "382e4075c81dd4c808b82f605e773a93e7e7894f5f3d85175786aa2814c5ab13",
+        "Puzzle/fair_mines/index.js": "2030aff6f8d533ee18f85efea5b9009066e618b6a76da5c3a91dbf786368acbf",
+        "Puzzle/fair_mines/lib/bootstrap.min.css": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+        "Puzzle/fair_mines/lib/long-press-event.min.js": "65d22bf48c5ace9f1d2c3d188204463aac96e71898f1904e56c9b3a283aceda0",
+        "Puzzle/fair_mines/lib/minisat.js": "aef3eccc3325da57068889d8acc344f0b7844eb1c9b0b15cf807cebceaf8e99d",
+        "Puzzle/fair_mines/sat.js": "aef8266f370b46fb5ecde5407ea96eae261221b8e1d38e2ddb4d35947c5199d1",
+        "Puzzle/fair_mines/sprites.svg": "75c1f031f504008a61e4560d33b34b68794d4932dfcd1682fdbf83ec6990e581",
+        "Puzzle/fair_mines/style.css": "2f5719e311842409e14c41c73e8874d34096592f6f759b1bda33d29bea40c776"
+      },
+      "family": "gym",
+      "route": "mine",
+      "capture_observations": true
+    },
+    {
+      "label": "unrelated",
+      "game": "tower_guard",
+      "seconds": 10,
+      "reference": 10,
+      "order": [
+        "base"
+      ],
+      "seed": 3182371726,
+      "salt": "sdcp-v8-portable-mine-route-20261231-v2-unrelated",
+      "spec": {
+        "title": "Tower Guard",
+        "genre": "Strategy",
+        "description": "Place towers to stop waves of enemies from reaching the exit. Each kill earns cash for more towers. Score is the highest wave reached.",
+        "controls": "Press Space or click Start to begin. Pick a tower with 1 to 7 or the store buttons, then click an empty tile. Click a tower to select it, U upgrades it, S sells it, Escape deselects. R restarts.",
+        "entry": "Strategy/tower_guard/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "wave",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 10,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "Strategy/tower_guard/LICENSE.upstream": "5bd073fd7b09727d0fd7b880dc21860b86deb63254edea1ba036cfe167086747",
+        "Strategy/tower_guard/fonts/SourceCodePro-Regular.ttf": "2967dd73df838d2a2d390a638c6d7cfe9cd60c5ee2e162d8a1c10a70ea742b5c",
+        "Strategy/tower_guard/index.html": "31c513747034214999f676e1563c16f35cde57946f23df98bfb73ccbdd2497ba",
+        "Strategy/tower_guard/scripts/effect.js": "5299113254fc5fac345c516b330891ac20fb3b8de050a22dd60da844c05531d4",
+        "Strategy/tower_guard/scripts/effects.js": "c692c6c5cb4fe82197ed28d7004386319de1d2e0a39ff586b8de46b2c732cad8",
+        "Strategy/tower_guard/scripts/enemies.js": "04f23c18a955aae7d0d83cfc71571f5cd912a5c7233d533d6c3b9d0e4711d684",
+        "Strategy/tower_guard/scripts/enemy.js": "f577c28d06b19d5ea0a5541fafe250213085f2ae635c2bdfb3bda9377545845e",
+        "Strategy/tower_guard/scripts/lib/lz-string.min.js": "9d1a0ef07a2ea5faa8cd4afb60a0518075e6771e341e5ff4e0e481cefedeecbf",
+        "Strategy/tower_guard/scripts/lib/p5.min.js": "6d73d4f87bed477b4fd486076551051f3119f69e73918f062cf9ce9c95d6ebb9",
+        "Strategy/tower_guard/scripts/maps.js": "120d3f350b2c1b85f555caf47a470fa34215b778d2689d62511ab6cb576939ec",
+        "Strategy/tower_guard/scripts/missile.js": "0986c90f523d1d07054b089e85a4b895e02b5d59568eef9c77b7c272e4d5dadb",
+        "Strategy/tower_guard/scripts/particle.js": "5e08f8e84c1c2c35462eeb205fb3a8e382a639f34b10963360b3cf0ad640f9e7",
+        "Strategy/tower_guard/scripts/particle_system.js": "702d70b8b4ca48266d7b6f2e2672bccf42c9d585243862f86f8f7c2b7c73a4ea",
+        "Strategy/tower_guard/scripts/sketch.js": "f4f1c64f939598e8364832b8c48483c667d590de87839417702474180d3a8a6c",
+        "Strategy/tower_guard/scripts/tiles.js": "ef5843e5d6d3af25bd97a0c4f095ac36eaad862d704ff9346fe9f9ab2c126515",
+        "Strategy/tower_guard/scripts/tower.js": "3fd4aaeadbd79d7c9130ab35a117b9156cbf2335909cb6543e6c46884aa16747",
+        "Strategy/tower_guard/scripts/towers.js": "1f32ccd3a646fef024daab52d5e07f293864858d79cc31d477e1faad2bbdc9f7",
+        "Strategy/tower_guard/scripts/utils.js": "567b1fa39e1213e6191785c4123ddaa6a52c558f73ca558d36902965d18bc6de",
+        "Strategy/tower_guard/style.css": "20f237bca9c24706b37e376c8c7b8b885d0614659ff52d30c639d4fa204ebc17"
+      },
+      "family": "gym",
+      "route": "parent",
+      "capture_observations": true
+    }
+  ],
+  "live": [
+    {
+      "label": "fair-mines",
+      "game": "fair_mines",
+      "seconds": 26,
+      "reference": 80,
+      "order": [
+        "child",
+        "base"
+      ],
+      "seed": 1217531065,
+      "salt": "sdcp-v8-portable-mine-protected-live-20261231-fair-mines",
+      "spec": {
+        "title": "Fair Mines",
+        "genre": "Puzzle",
+        "description": "Clear a minefield using the numbers. A guess is punished whenever a safe cell existed, so reason before you click. Score is the most cells revealed on one board (80 clears the default board).",
+        "controls": "Left click reveals a cell, right click places a flag. After losing, click New game.",
+        "entry": "Puzzle/fair_mines/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "cells_revealed",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 80,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "Puzzle/fair_mines/LICENSE.upstream": "5d6b8a89f5e7ba4a64cae09aca9ad6b781e6f3a1279ac92cb5365e3682608b84",
+        "Puzzle/fair_mines/index.html": "382e4075c81dd4c808b82f605e773a93e7e7894f5f3d85175786aa2814c5ab13",
+        "Puzzle/fair_mines/index.js": "2030aff6f8d533ee18f85efea5b9009066e618b6a76da5c3a91dbf786368acbf",
+        "Puzzle/fair_mines/lib/bootstrap.min.css": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+        "Puzzle/fair_mines/lib/long-press-event.min.js": "65d22bf48c5ace9f1d2c3d188204463aac96e71898f1904e56c9b3a283aceda0",
+        "Puzzle/fair_mines/lib/minisat.js": "aef3eccc3325da57068889d8acc344f0b7844eb1c9b0b15cf807cebceaf8e99d",
+        "Puzzle/fair_mines/sat.js": "aef8266f370b46fb5ecde5407ea96eae261221b8e1d38e2ddb4d35947c5199d1",
+        "Puzzle/fair_mines/sprites.svg": "75c1f031f504008a61e4560d33b34b68794d4932dfcd1682fdbf83ec6990e581",
+        "Puzzle/fair_mines/style.css": "2f5719e311842409e14c41c73e8874d34096592f6f759b1bda33d29bea40c776"
+      },
+      "family": "gym",
+      "route": "mine"
+    },
+    {
+      "label": "unrelated",
+      "game": "tower_guard",
+      "seconds": 10,
+      "reference": 10,
+      "order": [
+        "base",
+        "child"
+      ],
+      "seed": 2770887813,
+      "salt": "sdcp-v8-portable-mine-protected-live-20261231-unrelated",
+      "spec": {
+        "title": "Tower Guard",
+        "genre": "Strategy",
+        "description": "Place towers to stop waves of enemies from reaching the exit. Each kill earns cash for more towers. Score is the highest wave reached.",
+        "controls": "Press Space or click Start to begin. Pick a tower with 1 to 7 or the store buttons, then click an empty tile. Click a tower to select it, U upgrades it, S sells it, Escape deselects. R restarts.",
+        "entry": "Strategy/tower_guard/index.html",
+        "viewport": [
+          1280,
+          800
+        ],
+        "split": "public",
+        "scoring": {
+          "metric": "wave",
+          "direction": "maximize",
+          "provisional": true,
+          "reference": 10,
+          "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+        },
+        "published": false
+      },
+      "files": {
+        "Strategy/tower_guard/LICENSE.upstream": "5bd073fd7b09727d0fd7b880dc21860b86deb63254edea1ba036cfe167086747",
+        "Strategy/tower_guard/fonts/SourceCodePro-Regular.ttf": "2967dd73df838d2a2d390a638c6d7cfe9cd60c5ee2e162d8a1c10a70ea742b5c",
+        "Strategy/tower_guard/index.html": "31c513747034214999f676e1563c16f35cde57946f23df98bfb73ccbdd2497ba",
+        "Strategy/tower_guard/scripts/effect.js": "5299113254fc5fac345c516b330891ac20fb3b8de050a22dd60da844c05531d4",
+        "Strategy/tower_guard/scripts/effects.js": "c692c6c5cb4fe82197ed28d7004386319de1d2e0a39ff586b8de46b2c732cad8",
+        "Strategy/tower_guard/scripts/enemies.js": "04f23c18a955aae7d0d83cfc71571f5cd912a5c7233d533d6c3b9d0e4711d684",
+        "Strategy/tower_guard/scripts/enemy.js": "f577c28d06b19d5ea0a5541fafe250213085f2ae635c2bdfb3bda9377545845e",
+        "Strategy/tower_guard/scripts/lib/lz-string.min.js": "9d1a0ef07a2ea5faa8cd4afb60a0518075e6771e341e5ff4e0e481cefedeecbf",
+        "Strategy/tower_guard/scripts/lib/p5.min.js": "6d73d4f87bed477b4fd486076551051f3119f69e73918f062cf9ce9c95d6ebb9",
+        "Strategy/tower_guard/scripts/maps.js": "120d3f350b2c1b85f555caf47a470fa34215b778d2689d62511ab6cb576939ec",
+        "Strategy/tower_guard/scripts/missile.js": "0986c90f523d1d07054b089e85a4b895e02b5d59568eef9c77b7c272e4d5dadb",
+        "Strategy/tower_guard/scripts/particle.js": "5e08f8e84c1c2c35462eeb205fb3a8e382a639f34b10963360b3cf0ad640f9e7",
+        "Strategy/tower_guard/scripts/particle_system.js": "702d70b8b4ca48266d7b6f2e2672bccf42c9d585243862f86f8f7c2b7c73a4ea",
+        "Strategy/tower_guard/scripts/sketch.js": "f4f1c64f939598e8364832b8c48483c667d590de87839417702474180d3a8a6c",
+        "Strategy/tower_guard/scripts/tiles.js": "ef5843e5d6d3af25bd97a0c4f095ac36eaad862d704ff9346fe9f9ab2c126515",
+        "Strategy/tower_guard/scripts/tower.js": "3fd4aaeadbd79d7c9130ab35a117b9156cbf2335909cb6543e6c46884aa16747",
+        "Strategy/tower_guard/scripts/towers.js": "1f32ccd3a646fef024daab52d5e07f293864858d79cc31d477e1faad2bbdc9f7",
+        "Strategy/tower_guard/scripts/utils.js": "567b1fa39e1213e6191785c4123ddaa6a52c558f73ca558d36902965d18bc6de",
+        "Strategy/tower_guard/style.css": "20f237bca9c24706b37e376c8c7b8b885d0614659ff52d30c639d4fa204ebc17"
+      },
+      "family": "gym",
+      "route": "parent"
+    }
+  ],
+  "completions": {
+    "actor": {
+      "delay": 1,
+      "answer": "tap Enter"
+    },
+    "coach": {
+      "delay": 2,
+      "answer": "SCREEN: A visible game board.\nMODE: actor\nPLAN: Use the documented controls."
+    }
+  },
+  "clock_ms": 1798675200000,
+  "players": {
+    "base": {
+      "file": "base.ipynb",
+      "sha256": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2"
+    },
+    "child": {
+      "file": "child.ipynb",
+      "sha256": "045eea717b9d2acc8d23f5e8c394aebac5d06a45d5bc6ac298598e18a81a1097"
+    }
+  },
+  "organizer_sha256": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+  "phase_gates": {
+    "chain": [
+      "1 82.565 025e80b65ea1 22 0",
+      "2 371.705 10ba72587e4c 53 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "3 562.625 507383afabb2 20 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "4 263.975 093db6ddc953 14 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "5 1909.5 1dd32f63b325 58 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac",
+      "6 757.82 89933560edf0 18 0",
+      "610 Linux passes, 4 Darwin-only passes on Mac"
+    ],
+    "exits": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+    ],
+    "reproduced": {
+      "acceptance": "a14547adce5f8e3cc86c9afac6bf35b916ee73acf5b67b3dfab5fc91b0ac06aa",
+      "retries": "7bf0d8791bfa2b31bfe300116a423dd9096a7d2174d1d08fd21e505006bcd65b"
+    }
+  },
+  "queue_source": "ef948fb9b733a76aca0dde4fcf0e899aea419cedb9871941b6d9f973c962c0f4",
+  "bundle": {
+    "assets/Puzzle/fair_mines/LICENSE.upstream": "5d6b8a89f5e7ba4a64cae09aca9ad6b781e6f3a1279ac92cb5365e3682608b84",
+    "assets/Puzzle/fair_mines/index.html": "382e4075c81dd4c808b82f605e773a93e7e7894f5f3d85175786aa2814c5ab13",
+    "assets/Puzzle/fair_mines/index.js": "2030aff6f8d533ee18f85efea5b9009066e618b6a76da5c3a91dbf786368acbf",
+    "assets/Puzzle/fair_mines/lib/bootstrap.min.css": "60b19e5da6a9234ff9220668a5ec1125c157a268513256188ee80f2d2c8d8d36",
+    "assets/Puzzle/fair_mines/lib/long-press-event.min.js": "65d22bf48c5ace9f1d2c3d188204463aac96e71898f1904e56c9b3a283aceda0",
+    "assets/Puzzle/fair_mines/lib/minisat.js": "aef3eccc3325da57068889d8acc344f0b7844eb1c9b0b15cf807cebceaf8e99d",
+    "assets/Puzzle/fair_mines/sat.js": "aef8266f370b46fb5ecde5407ea96eae261221b8e1d38e2ddb4d35947c5199d1",
+    "assets/Puzzle/fair_mines/sprites.svg": "75c1f031f504008a61e4560d33b34b68794d4932dfcd1682fdbf83ec6990e581",
+    "assets/Puzzle/fair_mines/style.css": "2f5719e311842409e14c41c73e8874d34096592f6f759b1bda33d29bea40c776",
+    "assets/Strategy/tower_guard/LICENSE.upstream": "5bd073fd7b09727d0fd7b880dc21860b86deb63254edea1ba036cfe167086747",
+    "assets/Strategy/tower_guard/fonts/SourceCodePro-Regular.ttf": "2967dd73df838d2a2d390a638c6d7cfe9cd60c5ee2e162d8a1c10a70ea742b5c",
+    "assets/Strategy/tower_guard/index.html": "31c513747034214999f676e1563c16f35cde57946f23df98bfb73ccbdd2497ba",
+    "assets/Strategy/tower_guard/scripts/effect.js": "5299113254fc5fac345c516b330891ac20fb3b8de050a22dd60da844c05531d4",
+    "assets/Strategy/tower_guard/scripts/effects.js": "c692c6c5cb4fe82197ed28d7004386319de1d2e0a39ff586b8de46b2c732cad8",
+    "assets/Strategy/tower_guard/scripts/enemies.js": "04f23c18a955aae7d0d83cfc71571f5cd912a5c7233d533d6c3b9d0e4711d684",
+    "assets/Strategy/tower_guard/scripts/enemy.js": "f577c28d06b19d5ea0a5541fafe250213085f2ae635c2bdfb3bda9377545845e",
+    "assets/Strategy/tower_guard/scripts/lib/lz-string.min.js": "9d1a0ef07a2ea5faa8cd4afb60a0518075e6771e341e5ff4e0e481cefedeecbf",
+    "assets/Strategy/tower_guard/scripts/lib/p5.min.js": "6d73d4f87bed477b4fd486076551051f3119f69e73918f062cf9ce9c95d6ebb9",
+    "assets/Strategy/tower_guard/scripts/maps.js": "120d3f350b2c1b85f555caf47a470fa34215b778d2689d62511ab6cb576939ec",
+    "assets/Strategy/tower_guard/scripts/missile.js": "0986c90f523d1d07054b089e85a4b895e02b5d59568eef9c77b7c272e4d5dadb",
+    "assets/Strategy/tower_guard/scripts/particle.js": "5e08f8e84c1c2c35462eeb205fb3a8e382a639f34b10963360b3cf0ad640f9e7",
+    "assets/Strategy/tower_guard/scripts/particle_system.js": "702d70b8b4ca48266d7b6f2e2672bccf42c9d585243862f86f8f7c2b7c73a4ea",
+    "assets/Strategy/tower_guard/scripts/sketch.js": "f4f1c64f939598e8364832b8c48483c667d590de87839417702474180d3a8a6c",
+    "assets/Strategy/tower_guard/scripts/tiles.js": "ef5843e5d6d3af25bd97a0c4f095ac36eaad862d704ff9346fe9f9ab2c126515",
+    "assets/Strategy/tower_guard/scripts/tower.js": "3fd4aaeadbd79d7c9130ab35a117b9156cbf2335909cb6543e6c46884aa16747",
+    "assets/Strategy/tower_guard/scripts/towers.js": "1f32ccd3a646fef024daab52d5e07f293864858d79cc31d477e1faad2bbdc9f7",
+    "assets/Strategy/tower_guard/scripts/utils.js": "567b1fa39e1213e6191785c4123ddaa6a52c558f73ca558d36902965d18bc6de",
+    "assets/Strategy/tower_guard/style.css": "20f237bca9c24706b37e376c8c7b8b885d0614659ff52d30c639d4fa204ebc17",
+    "base.ipynb": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+    "capture.py": "742fd5954ad276a9e8c986a59d32dd2236d656a1f37c38606b05eaa891238542",
+    "child.ipynb": "045eea717b9d2acc8d23f5e8c394aebac5d06a45d5bc6ac298598e18a81a1097",
+    "delayed_replies.py": "77b059c194abb97fd8cbb6938d9bd2d1a729556e7e804f1a7bcb7f7deeeab528",
+    "gpu_common.py": "0daafc976ecdc8eb6651af8438f6d02254c753cfe72c40f109473f97295fd1e1",
+    "gpu_panel.py": "8c82e8ab1210243188a1fbf9838d025d6143b5d8bf5900d29b040941a33639f3",
+    "gpu_player.py": "d4475f2c2a89d2de8936fb0af97a241bd31901aa7103a1109a6f2430e8301d1f",
+    "judge_schedule.py": "1b76f87c7741a42423ed9ea5d70a36136f610c864923cca0f4ac536582f04d4a",
+    "local_judge.py": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+    "organizer-lock.json": "02b59a3dac3685f6722009360850d50c6b40cd38f33f8ed1d44dab0eb3b1447c",
+    "participant.py": "c869b0d3940f3cd8358e36747a363603b0b0296938e761379c109619c3d97f9d",
+    "pennant_check.py": "392f0700f2baf9cf20055e1f7c5f44521ed33c3e49c314234a115af1c98caf81",
+    "play.py": "6a3606e221b434cb3f462a2f371cebdead1cf7725a82d1dbb59e88a2a38d37d8",
+    "protected.py": "cac04afc2c9a8e536592c5b665ebe173eca305694449aa77a8e9d3ec9acfc4fa",
+    "referee.py": "7df4733beb5d3d782bb9e4fb2e4bbe9236d52f3ef3ad6dd2b01abc5e1d9b51e4",
+    "referee_assets/readers.json": "99207a84a15bf23d85c6aa5ba0c4a3a2328c92a987a2d44bd8587d9adf5a6e3d",
+    "score.py": "3dca9a2ddc53ae354c1ca49e191cf7e40d9900fac95937440f29e908de55dba5",
+    "transfer_capture.py": "a9a4b129fb2bee9078c63e048936cae4d2f5c1847fe45b83ae358d0e85842a6b",
+    "transfer_score.py": "133b0a7dfd51e95d89dd4d73678c143436bd40e99bd227aba5f23aca95cadc27"
+  }
+}
