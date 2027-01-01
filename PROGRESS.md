@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Linux and Kaggle CPU compared the same R50 notebook on six practice games
+
+On a numbered Kaggle CPU rehearsal, the x86 Linux judge reproduced **4 of 5** available raw counters and **5 of 6** normalized scores. The Mac had the same counts. The only positive normalized score came from 2048. Both local hosts scored **184** against Kaggle's **176**. Canvas Cruiser stayed at its menu. All 18 episodes used the same R50 player, seeds and 12-second clocks. [Per-game scores and clocks](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/three-host-comparison.json) · [Forecast before Kaggle finished](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/forecast-timing.json)
+
+Across 347 common grid acknowledgements, Linux matched Kaggle's program and execution frame 227 times and the Mac matched 216 times. Among the 38 non-skip programs, those counts were 9 and 7. The six independent practice titles use provisional scoring references. [Linux input timings](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/comparison-linux.json) · [Mac input timings](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/comparison.json) · [Numbered archive receipt](benchmarks/ranked-vision/dec31/six-title-linux-cpu-forecast/collection.json)
+
 ## Three fitted readers won three warmed Kaggle games, and Linux forecast all four outcomes
 
 On Kaggle's offline GPU, a player with three fitted readers raised Fair Mines from **29 to 80** safe cells, Echo Vault from **0 to 8** rounds and Glitched 15 from **4 to 15** correctly placed tiles. Both players reached wave **1** on Tower Guard, where they delegated to Ranked Vision v5. The mean gain across the four familiar practice titles was **0.284375** at the registered practice references. The trial used one new board per title and one shared Flash-Next startup. [Scores, moves and model responses](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/gpu-games.json) · [Source and selection](benchmarks/ranked-vision/dec31/warmed-three-readers-and-linux-forecast/selection.json)
