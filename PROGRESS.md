@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle scored Ranked Vision version 5 at 0.348
+
+Kaggle lists team Lucron's entry **60789802** as **COMPLETE**. The verified public score is **0.348** against the 0.600 target. The submission went in at 2027-01-01T00:00:01.653000+00:00 and the terminal receipt was first observed at 2027-01-01T06:12:14.687440+00:00. [Reconciled result](benchmarks/ranked-vision/dec31/official/result.json) · [Previous 0.342 entry](benchmarks/ranked-vision/ranked-v2.json)
+
 ## The mine-only v10 graft qualified on both independent renderers
 
 Exact Ranked Vision v10 and its mine-only graft played five matched 26-second pairs with one controlled HTTP model on the Mac organizer. The released SDK replay matched 11 inherited replies and all 165 Fair Mines and Tower Guard decisions and model release records. [Notebooks and source fingerprints](benchmarks/ranked-vision/jan01/v10-portable-mines-local/candidate.json) · [Archived checks](benchmarks/ranked-vision/jan01/v10-portable-mines-local/protected-callbacks.json)
