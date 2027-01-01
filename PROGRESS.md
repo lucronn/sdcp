@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fourteen public practice games selected a numbered ranked player
+
+The eight matched camera games and six independent Open Jam games selected **Ranked Vision version 10**. It averaged 0.906444 against those practice references. I gave each distinct game equal weight and averaged the two seeds within each camera game. [Fourteen-game comparison](benchmarks/ranked-vision/dec31/broad/selection.json) · [Qualified numbered notebook receipt](benchmarks/ranked-vision/dec31/broad/gpu-save.json)
+
 ## The general players tried six Open Jam games
 
 The original player and its opening change played two-minute episodes on six public browser games. The separate community referee and camera receipts produced 6 complete matched pairs. The community references use idle and scripted or random play. [Raw game readings and private rehearsal identities](benchmarks/ranked-vision/dec31/jam/transfer.json)
