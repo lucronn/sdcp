@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## An earlier Linux-to-GPU score correction reduced forecast error on six fresh puzzle boards
+
+While Kaggle was running, the Linux judge recorded forecasts for 6 new boards across 4 familiar titles. It used one earlier Linux board per title and the corresponding warmed Kaggle score. All twelve player outcomes use the registered community references. Mean absolute error on the capped practice scale was **0.1430** using Linux alone and **0.0805** using the preregistered half correction. The full correction, registered as a sensitivity check, scored **0.0180**. Each title carries equal weight. [Forecasts and errors for each seed and player](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/previous-board-errors.json) · [Forecast timing and method](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/registration.json) · [Numbered GPU result](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/numbered-receipt.json)
+
+The half correction changed the error on Fair Mines. It predicted the win or tie on **6/6** pairs. Direct Linux scored **6/6** on the same comparison. The official leaderboard includes twelve hidden titles. [Running status after registration](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/running-at-registration.json) · [Archived completion timestamp](benchmarks/ranked-vision/dec31/prospective-linux-puzzle-calibration/completed.json)
+
 ## Two minefields and two memory boards tested four fitted specialists on Kaggle
 
 Kaggle’s offline GPU ran Ranked Vision v6 and the four-specialist player on six matched 60-second boards with Flash-Next warm. On Fair Mines the two boards went 46 to 80 and 35 to 80 safe cells. Echo Vault went 0 to 8 and 0 to 8 rounds. Tower Guard went 1 to 1 waves and Glitched 15 went 15 to 15 correctly placed tiles. The registered rule selected **the four-specialist player**. The capped mean gain on the four mine and memory boards was **119/320**. [Original frames, delivered inputs and scores](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/games.json) · [Frozen selection rule and seeds](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/registration.json) · [Numbered GPU completion](benchmarks/ranked-vision/dec31/six-warmed-four-specialist-comparisons/collection.json)
