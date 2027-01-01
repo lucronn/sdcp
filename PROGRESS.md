@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Four-specialist player loaded all 38 model shards on its Kaggle retry
+
+Kaggle’s private Ranked Vision v9 completed on an offline RTX PRO 6000. Flash-Next loaded all 38 shards in 515 seconds and identified both warmup images. The submitted source matched all 57 returned notebook cells. On the preceding run, v8 reached shard 13 at its 810-second startup deadline. The two versions contain the same player source, `df3b2aa809ed`. [Numbered GPU verification](benchmarks/ranked-vision/dec31/four-specialist-model-started-on-its-numbered-retry/numbered-gpu.json) · [V8 deadline measurement](benchmarks/ranked-vision/dec31/ranked-vision-v8-checkpoint-readiness/known-v8.json)
+
+The local judge’s preregistered five-shard rule estimated 478.6 seconds, 36.4 seconds earlier than observed. The historical median was 390.5 seconds. Kaggle made the loader log available to the collector after the run ended. The timing comparison uses the first five shards from that log. [Frozen rule](benchmarks/ranked-vision/dec31/ranked-vision-v8-checkpoint-readiness/registration.json) · [Five-shard estimate](benchmarks/ranked-vision/dec31/four-specialist-model-started-on-its-numbered-retry/five-shard-forecast.json) · [Measured startup and log hashes](benchmarks/ranked-vision/dec31/four-specialist-model-started-on-its-numbered-retry/measured-startup.json)
+
 ## Motion routing scored on Moth Watch and Clear Shots
 
 Checking a moving target before v5 queued the next program delivered **20** specialist clicks per router across the four matched trials. Both routed players waited through **275** active-program callbacks without replacing an input. The fitted aim changed all **21** issued coordinates on the same camera strips. The two routed players tied on every score. All 16 lanes completed with matched openings and zero refusals or action errors. [Scores, input receipts and frozen source fingerprints](benchmarks/ranked-vision/dec31/motion-routing/comparison.json)
