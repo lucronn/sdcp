@@ -1,0 +1,152 @@
+{
+  "source": "d7d9c26602369eb59604fb2ffd8d31a15eeba17ba33aec7fe9129bd7cc482663",
+  "admission": "6268d7a2619c7465fbcab8a92046fcf347c50d11f5c0783087bfa6a67af3136b",
+  "panel": "ab224ba7afe70b12a96895c7ee9483d47fd8118da6a609b8637e50d13e2864c2",
+  "weights": "5979b0cb80f1b219f45b0b1011600cffac93a8ecd19f9fe07df6dcbdb448480d",
+  "raw": {
+    "earn": 59,
+    "save": 58,
+    "buy": 103,
+    "unaffordable": 58
+  },
+  "condition": "One independent intervention per arm. Later returns are repeated measurements.",
+  "model": "Through-origin least squares on gross purchase-minus-wait return against common suffix clicks",
+  "trainable": 2,
+  "seed": 2155411211,
+  "matched_camera": true,
+  "before": {
+    "frame": 100,
+    "value": 12,
+    "fields": {
+      "wallet": 12,
+      "power": 1,
+      "rate": 0
+    },
+    "valid": true
+  },
+  "after": {
+    "earn": {
+      "frame": 120,
+      "value": 14,
+      "fields": {
+        "wallet": 14,
+        "power": 1,
+        "rate": 0
+      },
+      "valid": true
+    },
+    "save": {
+      "frame": 120,
+      "value": 13,
+      "fields": {
+        "wallet": 13,
+        "power": 1,
+        "rate": 0
+      },
+      "valid": true
+    },
+    "buy": {
+      "frame": 120,
+      "value": 13,
+      "fields": {
+        "wallet": 3,
+        "power": 2,
+        "rate": 0
+      },
+      "valid": true
+    },
+    "unaffordable": {
+      "frame": 120,
+      "value": 13,
+      "fields": {
+        "wallet": 13,
+        "power": 1,
+        "rate": 0
+      },
+      "valid": true
+    }
+  },
+  "samples": [
+    {
+      "frame": 140,
+      "future_clicks": 3.0,
+      "uplift": 3
+    },
+    {
+      "frame": 181,
+      "future_clicks": 8.0,
+      "uplift": 8
+    },
+    {
+      "frame": 201,
+      "future_clicks": 10.0,
+      "uplift": 10
+    },
+    {
+      "frame": 221,
+      "future_clicks": 13.0,
+      "uplift": 13
+    },
+    {
+      "frame": 241,
+      "future_clicks": 15.0,
+      "uplift": 15
+    },
+    {
+      "frame": 261,
+      "future_clicks": 18.0,
+      "uplift": 18
+    },
+    {
+      "frame": 281,
+      "future_clicks": 20.0,
+      "uplift": 20
+    },
+    {
+      "frame": 301,
+      "future_clicks": 23.0,
+      "uplift": 23
+    },
+    {
+      "frame": 321,
+      "future_clicks": 25.0,
+      "uplift": 25
+    },
+    {
+      "frame": 480,
+      "future_clicks": 45.0,
+      "uplift": 45
+    }
+  ],
+  "pictures": {
+    "earn": {
+      "100": "01be32765ef658f94485f382996314b3a79faabce93ae8cd8d6da59e4fd85c31",
+      "108": "5b2e8f97dd0074c266dcd0244ee604e788b2541e79c87ab20d2b95a625855c9e",
+      "112": "8ca397d8a7520a5623b1f1756cbaf1fbaa28b38bb86721c4148df2dcba274f58",
+      "116": "a9487c755e93df55cef9023fa068290d2a0ae99bbeef747fc4b625ac178189d6",
+      "120": "4f24e53817e9902d40ad409450ac3b55306b5ca79fef1c668af5d5d66581722d"
+    },
+    "save": {
+      "100": "01be32765ef658f94485f382996314b3a79faabce93ae8cd8d6da59e4fd85c31",
+      "108": "5b2e8f97dd0074c266dcd0244ee604e788b2541e79c87ab20d2b95a625855c9e",
+      "112": "e8ce07fb465640cfbc3e39e6601d0deb0e1be7f38e6aaf2671d684d204043094",
+      "116": "9d2f95a82214d5d70ae2368b403b9994a7808c2cd687762570f05f3216ddb05d",
+      "120": "18bb0e00be9ed1d35b84b4c2e071e0024faed4313a2e2ff08fc049d41ca7a0ef"
+    },
+    "buy": {
+      "100": "01be32765ef658f94485f382996314b3a79faabce93ae8cd8d6da59e4fd85c31",
+      "108": "5b2e8f97dd0074c266dcd0244ee604e788b2541e79c87ab20d2b95a625855c9e",
+      "112": "edaf7e73a8f13170300aff49f149a2b225b6e5fb9ea635ab6ea31c40f9a8d5a0",
+      "116": "29db2182c17d1678bedd4cb75c321ee333f217098e5b449af080075732e194c3",
+      "120": "6a57bc73aabaf0af4e63e8bbf781bc024d64e9c5b388803fd1d7d34f58a08306"
+    },
+    "unaffordable": {
+      "100": "01be32765ef658f94485f382996314b3a79faabce93ae8cd8d6da59e4fd85c31",
+      "108": "5b2e8f97dd0074c266dcd0244ee604e788b2541e79c87ab20d2b95a625855c9e",
+      "112": "c479f7a872457c1c0fb1a3dcfafe8595214a70c3dcf68a91e94fb187973c59c6",
+      "116": "584ad5a02bcf656c49b6f1335f1cac095f966fe0528d4474e64ccd796a40b435",
+      "120": "18bb0e00be9ed1d35b84b4c2e071e0024faed4313a2e2ff08fc049d41ca7a0ef"
+    }
+  },
+  "fit_source": "56cc62301044616fd1e020bce6e88a8309f85ab6901ea12ba5beba50f057a276"
+}

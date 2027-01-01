@@ -1,0 +1,94 @@
+{
+  "release": "8c534929918f0bdd5ed2bf2de95e90cdc91788039ea10190aa8ace654a93e3c9",
+  "ledger": "677398ffca450d9b21b54da611fab529345fb93070043a89695126ed71b2f0d8",
+  "source": "8aef16db5bf22298ff6525eda77516195472db0050dafbc7d6803db0d4e374f5",
+  "same_opening_jpeg": true,
+  "seed": 3658255933,
+  "seconds": 32,
+  "normalizer": "100 \u00d7 raw gross production / gross production of matched repeated earning",
+  "fit_raw": {
+    "earn": 59,
+    "save": 58,
+    "buy": 103,
+    "unaffordable": 58
+  },
+  "modes": {
+    "repeat": {
+      "raw": 18,
+      "decisions": 116,
+      "confirmed_clicks": 18,
+      "accepted_non_skip": 38,
+      "misses": 43,
+      "confirmed_buy_clicks": 0,
+      "buy_results": {},
+      "workers_peak": 0,
+      "wallet_at_end": 18,
+      "errors": 0,
+      "drops": 0,
+      "policy_p95_ms": 554.5883330050856,
+      "relay_p95_ms": 367.0114579726942,
+      "ledgers": {
+        "case.json": "798d846f90b897820aa373cb8f04fd67325e12197c5baf2eb3e11df50837d45f",
+        "listening.json": "ff786af4c6e71e08c89748720570e44b4056f6772a3bef2b283137161cc50bd2",
+        "turns.jsonl": "b406c784dfcea3c00f13c4bbe340a208c3180b4d138476028fa512d4ac2a38d3",
+        "pictures.json": "04203ade760a57ab3feed471d6ab3183b0b4f74203d2893bd38f5448eb0087ec",
+        "gateway.json": "f7f1e4ae9b370bf88a60fff64a035f7339a2f731ec86cb078e1a8b2f3017b8ce",
+        "readings.jsonl": "742612f733ea8a3f932ecf334961a54f2e9df611444f289a2c8e1a3a37401499",
+        "resources.json": "66559dde607f481ffe68500fdf3c60f13948d7d2d8e755135886a0b2bcfedd4e"
+      },
+      "percent_of_repeat": 100.0
+    },
+    "parent": {
+      "raw": 0,
+      "decisions": 159,
+      "confirmed_clicks": 0,
+      "accepted_non_skip": 85,
+      "misses": 0,
+      "confirmed_buy_clicks": 0,
+      "buy_results": {},
+      "workers_peak": 0,
+      "wallet_at_end": 0,
+      "errors": 0,
+      "drops": 0,
+      "policy_p95_ms": null,
+      "relay_p95_ms": 30.386416998226196,
+      "ledgers": {
+        "case.json": "de94c3a3d9dfca1d51f75ff5d57533b1d197a7a36f94b03ad61451f3a03ae4cb",
+        "listening.json": "3034123705974f78426c0a2e043dda7c40fdbe9c78763d60de8ab62cae35348f",
+        "turns.jsonl": "8142df832174cdaa7dcf09222587de646b72546dee6521da4c5e9197541f9ea2",
+        "pictures.json": "04ea728cc056371c445958ee690af69dde9720ceff5c92638ed732485d34939c",
+        "gateway.json": "0629a645b4581d55d4943d5a3271d0b66ebcb44f1f0a1290876f51947686d907",
+        "readings.jsonl": "8f76124e306ca4286f31548776e78ebecabb3d2808b87907fafdf84e6c556ef6",
+        "resources.json": "af1374f92dca0bcc00829604438545fdcc4e90fe19bd947601a67de541678c77"
+      },
+      "percent_of_repeat": 0.0
+    },
+    "fitted": {
+      "raw": 25,
+      "decisions": 155,
+      "confirmed_clicks": 25,
+      "accepted_non_skip": 53,
+      "misses": 4,
+      "confirmed_buy_clicks": 0,
+      "buy_results": {},
+      "workers_peak": 0,
+      "wallet_at_end": 25,
+      "errors": 0,
+      "drops": 0,
+      "policy_p95_ms": 101.48599999956787,
+      "relay_p95_ms": 110.71574996458367,
+      "ledgers": {
+        "case.json": "adca7e0a702813d1891dc825e7f127a82f965099739d8fddc02fd0aa806dabf9",
+        "listening.json": "c077333118472d704ef3a87961c332189b74fbc27baa768750d44934c3644f70",
+        "turns.jsonl": "94d9aa5dea7bfb6329cded7246252f9577d970bef3e15ec4e16dd8ee3c3790d0",
+        "pictures.json": "2af6d692deec2ef46a780d6d142020614c3bfb6d567fd46a6c4295f825a83d5f",
+        "gateway.json": "104a8117263fcc679c28741e5a6be2667fc93031559790c7e618ac31b1c7af8f",
+        "readings.jsonl": "b6a1133b2652adf6a0cab0a10ca31bc497b3f2032ef8d4c253c3488b8a51f37b",
+        "resources.json": "519ee27b95f4d954cd05a8de6258882cfd37fa4d4b4e2b386c1f578ca6972146"
+      },
+      "percent_of_repeat": 138.88888888888889
+    }
+  },
+  "advance": false,
+  "rule": "Advance only if the release matches, the fitted player activates through the SDK, at least one affordable purchase visibly changes production, and gross earnings exceed both exact v5 and matched repeated earning by at least five percent of the repeat score."
+}

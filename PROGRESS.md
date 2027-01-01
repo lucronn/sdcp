@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A fitted purchase policy doubled earning power on its training game
+
+On Quick Click a pictured 10-click purchase doubled earning power. Across identical subsequent earning inputs, buying produced **103** gross clicks in 24 seconds, repeated earning produced **59**, and saving produced **58**. The unaffordable 300-click upgrade produced **58**. [Matched purchase and fit](benchmarks/ranked-vision/dec31/purchase-transfer/training.json) · [Original intervention cameras](benchmarks/ranked-vision/dec31/purchase-transfer/purchase-review.jpg)
+
+On held-out Penguin Clicker the fitted player caught **25** fish manually, repeated clicking caught **18**, and v5 caught **0**. The fitted player missed 4 decision slots and repeated clicking missed 43. The price reader failed on the Buy Penguin glyphs. Neither arm made a purchase, so the registered rule retained v5. All three 32-second episodes used the same opening and controlled local Flash-Next replies. [Scored inputs](benchmarks/ranked-vision/dec31/purchase-transfer/scores.json) · [Frozen comparison](benchmarks/ranked-vision/dec31/purchase-transfer/registration.json) · [Price readings](benchmarks/ranked-vision/dec31/purchase-transfer/price-diagnosis.json) · [Original transfer cameras](benchmarks/ranked-vision/dec31/purchase-transfer/transfer-witnesses.jpg)
+
 ## Omitting the opening Enter reproduced a one-round Linux judge discrepancy
 
 The first Linux replay of Echo Vault scored zero. Its first callback took 199.905 ms and missed the grid that issued the opening Enter. Two unchanged Linux repeats scored **1** and matched **298/298** acknowledged programs at their effective frames, reproducing the Kaggle score. Dropping only that Enter scored **0** and reproduced **58/58** original Linux opening JPEGs byte for byte. Ledge Runner scored **148** on every host and replay. The repeats used a shorter title warmup. [Scores, rendering and input delivery](benchmarks/ranked-vision/dec31/echo-opening-delivery/scores.json) · [Original score pictures](benchmarks/ranked-vision/dec31/echo-opening-delivery/score-witnesses.png)
