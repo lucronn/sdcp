@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Ranked Vision v5 and v10 played the registered 16-game GPU panel
+
+Kaggle ran the two numbered players on the same four published games and twelve Game Gym substitutes. Highest single balance gave v5 **0.522745–0.522849** and v10 **0.479187–0.479292**. Sum across lives gave v5 **0.522745–0.522849** and v10 **0.479187–0.479292**. Both players reached the 600-second clock on 15 titles. Ubuntu independently reproduced each complete audit. [Score readings and elapsed clocks](benchmarks/ranked-vision/january1/full-clock-v5-v10/comparison.json) · [V5 Linux audit](benchmarks/ranked-vision/january1/full-clock-v5-v10/ubuntu-v5.json) · [V10 Linux audit](benchmarks/ranked-vision/january1/full-clock-v5-v10/ubuntu-v10.json)
+
 ## Exact v10 and its mine-only graft played five paired GPU games
 
 Kaggle private notebook lucron/sdcp-v10-portable-mines-warm/1 ran both exact participants against one warmed Flash-Next model, which completed 119 requests during gameplay. The independent referee regraded the original pictures, clocks and input receipts. [Numbered collection](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/collection.json) · [Independent audit](benchmarks/ranked-vision/jan01/v10-portable-mines-warmed-v1/mine-audit.json)
