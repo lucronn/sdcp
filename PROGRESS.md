@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The mine-only v10 graft qualified on both independent renderers
+
+Exact Ranked Vision v10 and its mine-only graft played five matched 26-second pairs with one controlled HTTP model on the Mac organizer. The released SDK replay matched 11 inherited replies and all 165 Fair Mines and Tower Guard decisions and model release records. [Notebooks and source fingerprints](benchmarks/ranked-vision/jan01/v10-portable-mines-local/candidate.json) · [Archived checks](benchmarks/ranked-vision/jan01/v10-portable-mines-local/protected-callbacks.json)
+
+| Game | Seed | Ranked Vision v10 | Mine-only graft |
+| --- | ---: | ---: | ---: |
+| Akhtar A | 484592187 | 0 | 0 |
+| Canvas A | 2065562778 | 0 | 3 |
+| Akhtar B | 3846018489 | 15 | 80 |
+| Canvas B | 808956538 | 0 | 230 |
+| Fair Mines | 951853749 | 0 | 0 |
+
+The graft met the frozen rule and qualified for a private GPU run. The independent reader regraded the scores from the original JPEGs and matched them with the delivered inputs and clocks. Ranked Vision v10 missed 59 decision slots across the five cases and the graft missed 57. [Comparison and frozen rule](benchmarks/ranked-vision/jan01/v10-portable-mines-local/comparison.json) · [Registration](benchmarks/ranked-vision/jan01/v10-portable-mines-local/registration.json) · [Original-picture audit](benchmarks/ranked-vision/jan01/v10-portable-mines-local/mine-audit.json) · [Akhtar B v10 photograph](benchmarks/ranked-vision/jan01/v10-portable-mines-local/akhtar-second-v10.jpg) · [Akhtar B graft photograph](benchmarks/ranked-vision/jan01/v10-portable-mines-local/akhtar-second-graft.jpg) · [Canvas B v10 photograph](benchmarks/ranked-vision/jan01/v10-portable-mines-local/canvas-second-v10.jpg) · [Canvas B graft photograph](benchmarks/ranked-vision/jan01/v10-portable-mines-local/canvas-second-graft.jpg)
+
+The first attempt stopped during Canvas setup because the organizer read a partially written readiness file. The sender now publishes that file by atomic rename. Both registered notebook sources, seeds, game clocks and the selection rule were preserved in the rerun. [Interruption receipt](benchmarks/ranked-vision/jan01/v10-portable-mines-local/interruption.json)
+
 ## Linux regrades used less temporary disk for two numbered Kaggle panels
 
 Ubuntu used **59.60 MiB less temporary disk for v5** and **52.30 MiB less for v4** by streaming the numbered Kaggle archive into the panel. At the start of regrading, scratch allocation fell **37.4%** on the ten-minute v5 panel and **40.8%** on v4. All 1,036 v5 files and 1,009 v4 files matched across the two extraction methods. Each independently reproduced its original 16-game audit, including **47,564** and **4,758** acknowledged inputs respectively. [V5 measurement](benchmarks/local-competition-judge/streamed-linux-audit/ubuntu-v5.json) · [V4 measurement](benchmarks/local-competition-judge/streamed-linux-audit/ubuntu-v4.json) · [Reproduction](benchmarks/local-competition-judge/streamed-linux-audit/README.md)
