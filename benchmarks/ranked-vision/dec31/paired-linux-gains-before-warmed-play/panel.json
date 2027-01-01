@@ -1,0 +1,312 @@
+{
+  "training": [
+    {
+      "game": "fair_mines",
+      "seed": 3998865804,
+      "seconds": 60,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      },
+      "scoring": {
+        "metric": "cells_revealed",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 80,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 29
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "29/80"
+      },
+      "kaggle_raw": {
+        "parent": 29,
+        "candidate": 80
+      },
+      "kaggle": {
+        "parent": "29/80",
+        "candidate": "1"
+      }
+    },
+    {
+      "game": "echo_vault",
+      "seed": 1818909598,
+      "seconds": 60,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      },
+      "scoring": {
+        "metric": "rounds_solved",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 32,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 8
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "1/4"
+      },
+      "kaggle_raw": {
+        "parent": 0,
+        "candidate": 8
+      },
+      "kaggle": {
+        "parent": "0",
+        "candidate": "1/4"
+      }
+    },
+    {
+      "game": "glitched_15",
+      "seed": 3971940026,
+      "seconds": 120,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      },
+      "scoring": {
+        "metric": "reader_value",
+        "direction": "maximize",
+        "reference": 5.0,
+        "idle": 1.0,
+        "provenance": "idle = idle agent; reference = best of random + fixed policies (fixed_hold_Space); 2 min, 2026-11-24"
+      },
+      "linux_raw": {
+        "parent": 3,
+        "candidate": 15
+      },
+      "linux": {
+        "parent": "1/2",
+        "candidate": "1"
+      },
+      "kaggle_raw": {
+        "parent": 4,
+        "candidate": 15
+      },
+      "kaggle": {
+        "parent": "3/4",
+        "candidate": "1"
+      }
+    },
+    {
+      "game": "tower_guard",
+      "seed": 1206925806,
+      "seconds": 60,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      },
+      "scoring": {
+        "metric": "wave",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 10,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "linux_raw": {
+        "parent": 1,
+        "candidate": 1
+      },
+      "linux": {
+        "parent": "1/10",
+        "candidate": "1/10"
+      },
+      "kaggle_raw": {
+        "parent": 1,
+        "candidate": 1
+      },
+      "kaggle": {
+        "parent": "1/10",
+        "candidate": "1/10"
+      }
+    }
+  ],
+  "cold_stress": [
+    {
+      "game": "moth_watch",
+      "seed": 759412352,
+      "seconds": 48,
+      "linux_model": "cold",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "fa954969d81e15fa1fae6e982a70480136f218c5093d34818055e37f29f02c6f"
+      },
+      "scoring": {
+        "metric": "moths_hit",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 67,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 28
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "28/67"
+      },
+      "kaggle_raw": {
+        "parent": 29,
+        "candidate": 28
+      },
+      "kaggle": {
+        "parent": "29/67",
+        "candidate": "28/67"
+      },
+      "cold_wrappers": {
+        "parent": "f336c080ec5f5e24813582ee0394aaf611ca12fa9ce82ec3bf146d44f7d97dac",
+        "candidate": "063a2a3bc754978cb2e169a93fe07e24d7c2e11abedf202eddd648c571dba7c6"
+      }
+    },
+    {
+      "game": "moth_watch",
+      "seed": 1994364196,
+      "seconds": 48,
+      "linux_model": "cold",
+      "players": {
+        "parent": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "candidate": "fa954969d81e15fa1fae6e982a70480136f218c5093d34818055e37f29f02c6f"
+      },
+      "scoring": {
+        "metric": "moths_hit",
+        "direction": "maximize",
+        "provisional": true,
+        "reference": 67,
+        "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 23
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "23/67"
+      },
+      "kaggle_raw": {
+        "parent": 13,
+        "candidate": 21
+      },
+      "kaggle": {
+        "parent": "13/67",
+        "candidate": "21/67"
+      },
+      "cold_wrappers": {
+        "parent": "f336c080ec5f5e24813582ee0394aaf611ca12fa9ce82ec3bf146d44f7d97dac",
+        "candidate": "063a2a3bc754978cb2e169a93fe07e24d7c2e11abedf202eddd648c571dba7c6"
+      }
+    }
+  ],
+  "targets": [
+    {
+      "game": "klondike",
+      "seed": 1371226939,
+      "seconds": 48,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "candidate": "9abe52fa81ea2107f0c48658037cacc8fe811241008f6aa34a234f0ba61b55cb"
+      },
+      "scoring": {
+        "metric": "foundation_cards",
+        "direction": "maximize",
+        "reference": 52,
+        "floor": 0,
+        "provisional": true
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 4
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "1/13"
+      }
+    },
+    {
+      "game": "klondike",
+      "seed": 3129800760,
+      "seconds": 48,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "candidate": "9abe52fa81ea2107f0c48658037cacc8fe811241008f6aa34a234f0ba61b55cb"
+      },
+      "scoring": {
+        "metric": "foundation_cards",
+        "direction": "maximize",
+        "reference": 52,
+        "floor": 0,
+        "provisional": true
+      },
+      "linux_raw": {
+        "parent": 0,
+        "candidate": 6
+      },
+      "linux": {
+        "parent": "0",
+        "candidate": "3/26"
+      }
+    },
+    {
+      "game": "g2048",
+      "seed": 1304213006,
+      "seconds": 16,
+      "linux_model": "controlled_http",
+      "players": {
+        "parent": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "candidate": "9abe52fa81ea2107f0c48658037cacc8fe811241008f6aa34a234f0ba61b55cb"
+      },
+      "scoring": {
+        "metric": "score",
+        "direction": "maximize",
+        "reference": 8000,
+        "floor": 0,
+        "provisional": true
+      },
+      "linux_raw": {
+        "parent": 188,
+        "candidate": 188
+      },
+      "linux": {
+        "parent": "47/2000",
+        "candidate": "47/2000"
+      }
+    }
+  ],
+  "sources": {
+    "puzzles": {
+      "numbered": "lucron/sdcp-three-reader-gpu/1",
+      "linux_archive": "f695bea1fa9f7d08a41c49bb0f665030fbb8090e7708f97fe3e6d7e57ae0fbb6",
+      "kaggle_archive": "359a075ae7c6905bee90c44b52db348f89e8a7aa0adf3bfbc0bb0874e0c3b00e",
+      "settlement": "0a136b9c0c76eec7a73e89631b53da776b2d311ff76be29a7a37da8a23778e2c"
+    },
+    "pointer": {
+      "numbered": "lucron/sdcp-moving-clicks-warmed/1",
+      "linux_archive": "d439bede5a504efdab9ab9631fac7e985e88f289580de005e5daf27c2c9e3ddc",
+      "kaggle_archive": "7ae40c129de16ddb54bd29d1c08ced1e9fe6e0dff058b4a87a59b0604ac9a175"
+    },
+    "compact": {
+      "kernel": "lucron/sdcp-compact-five-specialist-gpu",
+      "notebook": "a94bc92b8e7269335f7e194498515527a825ae3e48d9f45ccc5b49b2bacfb8e0",
+      "participants": {
+        "v8": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2",
+        "ensemble": "9abe52fa81ea2107f0c48658037cacc8fe811241008f6aa34a234f0ba61b55cb"
+      },
+      "registration": "94346cca158e6ad5f525fc3837ddbcea17cc769bc0cc0c31e4edccf7eeab74d0",
+      "linux_audit": "b017aa57304cbc439ed8807941c5f68132d31fe08498c7fe6d7754d47f5345ef"
+    }
+  }
+}

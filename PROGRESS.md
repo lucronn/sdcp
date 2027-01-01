@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Linux measured specialist gains on four titles against warmed Kaggle play
+
+On four puzzle titles, the direct Linux estimate of a candidate’s gain had mean absolute error **0.1313** against warmed Kaggle practice. Fitting a fraction of the Linux gain on the other three titles gave **0.1716**, and predicting zero gain gave **0.2844**. Each comparison used the same players, board seed and game clock. Errors are in capped per-title practice score. Ubuntu reproduced the evaluation and passed four regression tests. [Per-title gains and errors](benchmarks/ranked-vision/dec31/paired-linux-gains-before-warmed-play/forecast.json) · [Ubuntu verification](benchmarks/ranked-vision/dec31/paired-linux-gains-before-warmed-play/linux-check.json)
+
+With the model cold on two Moth Watch boards, Linux measured pointer gains of **28 and 23** raw points. With Flash-Next warmed on Kaggle, the same policy gained **−1 and +8**. The cold controls have a separate error report. The forecast for the fifth specialist uses its Ubuntu gains of **4 and 6** Klondike cards and **0** points on 2048. Those card gains equal **0.0769 and 0.1154** on the capped scale. The largest observed controlled-Linux transfer error was **0.275**. [Scores, notebook fingerprints and community references](benchmarks/ranked-vision/dec31/paired-linux-gains-before-warmed-play/panel.json) · [Portable evaluator](benchmarks/ranked-vision/dec31/paired-linux-gains-before-warmed-play/calibration.py)
+
 ## Two Klondike judges matched every pictured pile on two fresh Ubuntu shuffles
 
 On two fresh 48-second Ubuntu Klondike shuffles, the original judge and the judge that also counts visible pips each read **6/6 scores and 24/24 pile ranks**. The six distinct JPEGs show the boards at 16, 32 and 48 seconds. Both judges agreed with the two terminal scores from the practice pack, **2 and 6**. The pip reader independently confirmed five numeric pile readings. [Six score pictures](benchmarks/ranked-vision/dec31/counted-card-pips-on-fresh-ubuntu-shuffles/fresh-foundations.png) · [Frozen predictions](benchmarks/ranked-vision/dec31/counted-card-pips-on-fresh-ubuntu-shuffles/prospective-predictions.json) · [Blind transcriptions](benchmarks/ranked-vision/dec31/counted-card-pips-on-fresh-ubuntu-shuffles/pictured-scores.json) · [Per-pile verification](benchmarks/ranked-vision/dec31/counted-card-pips-on-fresh-ubuntu-shuffles/prospective-result.json)

@@ -1,0 +1,154 @@
+{
+  "host": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+  "python": "3.12.3",
+  "method": "521d0a548a1cfc37e01d709bc1b1589174ab5bb8cf2c4e50986692cd6678ec54",
+  "panel": "7671395a73ee6104cbaf3330d5eec3ac27d11fc787dde8794172ab2a31d3c4bf",
+  "tests": "06749d131a65736059729991488b93224067c0250570e7c310a00dfb1e441fcc",
+  "comparison": {
+    "controlled_http": {
+      "folds": [
+        {
+          "game": "echo_vault",
+          "seed": 1818909598,
+          "other_titles": [
+            "fair_mines",
+            "glitched_15",
+            "tower_guard"
+          ],
+          "fitted_weight": "2279/2441",
+          "linux_gain": "1/4",
+          "kaggle_gain": "1/4",
+          "absolute_error": {
+            "linux": "0",
+            "carry_parent": "1/4",
+            "fitted": "81/4882"
+          },
+          "other_titles_max_error": "11/40",
+          "within_other_titles_max_error": true
+        },
+        {
+          "game": "fair_mines",
+          "seed": 3998865804,
+          "other_titles": [
+            "echo_vault",
+            "glitched_15",
+            "tower_guard"
+          ],
+          "fitted_weight": "3/5",
+          "linux_gain": "29/80",
+          "kaggle_gain": "51/80",
+          "absolute_error": {
+            "linux": "11/40",
+            "carry_parent": "51/80",
+            "fitted": "21/50"
+          },
+          "other_titles_max_error": "1/4",
+          "within_other_titles_max_error": false
+        },
+        {
+          "game": "glitched_15",
+          "seed": 3971940026,
+          "other_titles": [
+            "echo_vault",
+            "fair_mines",
+            "tower_guard"
+          ],
+          "fitted_weight": "1",
+          "linux_gain": "1/2",
+          "kaggle_gain": "1/4",
+          "absolute_error": {
+            "linux": "1/4",
+            "carry_parent": "1/4",
+            "fitted": "1/4"
+          },
+          "other_titles_max_error": "11/40",
+          "within_other_titles_max_error": true
+        },
+        {
+          "game": "tower_guard",
+          "seed": 1206925806,
+          "other_titles": [
+            "echo_vault",
+            "fair_mines",
+            "glitched_15"
+          ],
+          "fitted_weight": "893/947",
+          "linux_gain": "0",
+          "kaggle_gain": "0",
+          "absolute_error": {
+            "linux": "0",
+            "carry_parent": "0",
+            "fitted": "0"
+          },
+          "other_titles_max_error": "11/40",
+          "within_other_titles_max_error": true
+        }
+      ],
+      "title_balanced_mae": {
+        "linux": "21/160",
+        "carry_parent": "91/320",
+        "fitted": "167597/976400"
+      },
+      "titles": 4,
+      "pairs": 4,
+      "selected": "linux",
+      "selected_weight": "1",
+      "fitted_weight_all_titles": "893/947",
+      "historical_max_absolute_error": "11/40"
+    },
+    "cold_stress": [
+      {
+        "game": "moth_watch",
+        "seed": 759412352,
+        "linux_gain": "28/67",
+        "kaggle_gain": "-1/67",
+        "absolute_error": "29/67"
+      },
+      {
+        "game": "moth_watch",
+        "seed": 1994364196,
+        "linux_gain": "23/67",
+        "kaggle_gain": "8/67",
+        "absolute_error": "15/67"
+      }
+    ],
+    "forecasts": [
+      {
+        "game": "klondike",
+        "seed": 1371226939,
+        "seconds": 48,
+        "linux_gain": "1/13",
+        "estimated_gain": "1/13",
+        "historical_error_range": [
+          "-103/520",
+          "183/520"
+        ]
+      },
+      {
+        "game": "klondike",
+        "seed": 3129800760,
+        "seconds": 48,
+        "linux_gain": "3/26",
+        "estimated_gain": "3/26",
+        "historical_error_range": [
+          "-83/520",
+          "203/520"
+        ]
+      },
+      {
+        "game": "g2048",
+        "seed": 1304213006,
+        "seconds": 16,
+        "linux_gain": "0",
+        "estimated_gain": "0",
+        "historical_error_range": [
+          "-11/40",
+          "11/40"
+        ]
+      }
+    ],
+    "scale": "Difference in capped practice score, candidate minus parent, within each matched board.",
+    "range_rule": "Estimate plus or minus the largest held-title error of the selected method, clipped to the attainable difference. This is an empirical sensitivity range."
+  },
+  "passing_tests": 4
+}
