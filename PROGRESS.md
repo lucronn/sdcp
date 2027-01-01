@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Fitted tap timing gained a point on INTOW and lost one on SCREEN
+
+A fitted visual timing model and a fixed cadence each delivered **35** taps after the opening on three 24-second Mac organizer games. On CATAPULT both scored **10**. On INTOW the fitted model scored **2** and the fixed cadence **1**. On SCREEN they scored **4** and **5**. The sparse parent scored zero in all three. The organizer missed zero decision slots across the nine games. The registered rule kept the fixed cadence after the SCREEN loss. [CATAPULT picture](benchmarks/ranked-vision/dec31/relative-tap-timing-on-three-titles/catapult.jpg) · [INTOW picture](benchmarks/ranked-vision/dec31/relative-tap-timing-on-three-titles/intow.jpg) · [SCREEN picture](benchmarks/ranked-vision/dec31/relative-tap-timing-on-three-titles/screen.jpg)
+
+The fitted model changed the effective tap grids on 11, 17 and 11 occasions respectively. Shuffling the training-fold camera pictures changed 1,029 of 2,101 model choices before the evaluation. Each title contributed one previously unplayed seed. [Scores, input clocks, sources and selection](benchmarks/ranked-vision/dec31/relative-tap-timing-on-three-titles/scores.json) · [Portable weights](benchmarks/ranked-vision/dec31/relative-tap-timing-on-three-titles/weights.npz)
+
 ## Two portable mine routes played the same boards as Ranked Vision v8
 
 On Kali, the 1,025,465-byte portable mine notebook and exact Ranked Vision v8 played five matched GGA 1.3 pairs. The independent camera referee counted revealed squares and verified three delivered hints on each Akhtar board. The Canvas overlay missed 28 decision slots, up from 15. [Paired photographs](benchmarks/ranked-vision/dec31/portable-mine-route/matched-games.png) · [Akhtar hint photographs](benchmarks/ranked-vision/dec31/portable-mine-route/pictured-hint.png) · [Camera identities](benchmarks/ranked-vision/dec31/portable-mine-route/photo-index.json)

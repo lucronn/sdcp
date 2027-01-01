@@ -1,0 +1,315 @@
+{
+  "registration": "d4ce45b4ea7a7a07d9430d05d79ffc1cbf85f46196c132b5a2bb64251e3f1ef7",
+  "graded": "bf981f2d6dc347d8e2e92acbe068e20c228d242410c80d81b23904014a42e9fc",
+  "runtime": {
+    "os": "macOS-27.3-arm64-arm-64bit",
+    "python": "3.12.11 (main, Aug 18 2025, 19:02:39) [Clang 20.1.4 ]",
+    "numpy": "2.6.0",
+    "pillow": "13.0.0",
+    "grpcio": "1.86.1",
+    "playwright": "1.60.0",
+    "ipython": "9.19.1"
+  },
+  "rule": "Require a complete common opening and frame-8 opener in every arm, exactly 35 acknowledged post-opening taps for both timing arms, and independent score witnesses. Require no title losses to either control and at least one strict gain against active cadence with a different acknowledged tap clock. Missed slots, timing differences and residual tap count differences remain visible in the comparison. Also require at least one evidenced earlier-slot decision to change at neutral ranks on a case with a strict gain over cadence.",
+  "checks": {
+    "matched_openings": true,
+    "matched_budgets": true,
+    "no_title_losses": false,
+    "camera_timing_gain": true
+  },
+  "eligible": false,
+  "cases": {
+    "catapult": {
+      "episodes": {
+        "relative": {
+          "points": 10,
+          "seed": 1681376563,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            451,
+            452
+          ],
+          "confirmed_jpegs": [
+            "e4dea3cbd391b85ebf563f0a654ff80f77422fcc68e41054486b9a422dbd2908",
+            "84196e33b219cda802c6cff8786dac0b041f90509a75e2b7f3ae5645f2210552"
+          ],
+          "callback_ms": {
+            "median": 0.6799,
+            "p95": 0.8666299999999998,
+            "maximum": 4.5735
+          },
+          "missed_slots": 0,
+          "notebook": "0d219d3f4a0ea06e2cbebb68a2338f4b37cc6986915b1c60900e1b2d8563074d"
+        },
+        "cadence": {
+          "points": 10,
+          "seed": 1681376563,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            459,
+            460
+          ],
+          "confirmed_jpegs": [
+            "742ed060124271ecda9166e26149f1495136794d4f2233fb12f5ff28fa4f68de",
+            "57fc4e87dac19e09390773adc0f5b217cf99f1dffaef85eb2ae8789b03b07375"
+          ],
+          "callback_ms": {
+            "median": 0.0299,
+            "p95": 0.04328,
+            "maximum": 0.3733
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        },
+        "sparse": {
+          "points": 0,
+          "seed": 1681376563,
+          "post_opening_taps": 4,
+          "confirmed_frames": [
+            1,
+            2
+          ],
+          "confirmed_jpegs": [
+            "32896b695600297e7fa3782cb6f41119e5ce85a122b595d5933439ff1e5f1b6e",
+            "32896b695600297e7fa3782cb6f41119e5ce85a122b595d5933439ff1e5f1b6e"
+          ],
+          "callback_ms": {
+            "median": 0.9719,
+            "p95": 1.3062499999999992,
+            "maximum": 5.3272
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        }
+      },
+      "changed_tap_grids": {
+        "relative_only": [
+          40,
+          64,
+          120,
+          144,
+          184,
+          240,
+          328,
+          368,
+          424,
+          448,
+          464
+        ],
+        "cadence_only": [
+          48,
+          56,
+          128,
+          136,
+          176,
+          248,
+          320,
+          360,
+          432,
+          440,
+          472
+        ]
+      }
+    },
+    "intow": {
+      "episodes": {
+        "sparse": {
+          "points": 0,
+          "seed": 2254143554,
+          "post_opening_taps": 0,
+          "confirmed_frames": [
+            1,
+            2
+          ],
+          "confirmed_jpegs": [
+            "551899786af6df04a8cd4d07d63bc1f71c61527fd1980ef790deb2bedfee7648",
+            "551899786af6df04a8cd4d07d63bc1f71c61527fd1980ef790deb2bedfee7648"
+          ],
+          "callback_ms": {
+            "median": 0.9087,
+            "p95": 1.1929999999999994,
+            "maximum": 5.1183
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        },
+        "relative": {
+          "points": 2,
+          "seed": 2254143554,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            178,
+            179
+          ],
+          "confirmed_jpegs": [
+            "8c5f5066c01b4d5b19ef9b7e839e2d9df025db218d8e03d4f7e0b11fc1f1fa8c",
+            "6b2e1e0f8d0ec0f9e72c49649bf00bc5bf48c293ba5df3618d7ed100545dd628"
+          ],
+          "callback_ms": {
+            "median": 0.5825,
+            "p95": 0.9335999999999993,
+            "maximum": 4.8203
+          },
+          "missed_slots": 0,
+          "notebook": "0d219d3f4a0ea06e2cbebb68a2338f4b37cc6986915b1c60900e1b2d8563074d"
+        },
+        "cadence": {
+          "points": 1,
+          "seed": 2254143554,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            93,
+            94
+          ],
+          "confirmed_jpegs": [
+            "8651de3c4a2e923dcc3c47314675ca5c63a9fdf210afa9a1e13c8eab2656bed4",
+            "7dee527cdf2683719775e72a4264caa27e6caf68726c799072bd6139c6e21ceb"
+          ],
+          "callback_ms": {
+            "median": 0.0232,
+            "p95": 0.04008,
+            "maximum": 0.2744
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        }
+      },
+      "changed_tap_grids": {
+        "relative_only": [
+          40,
+          64,
+          104,
+          120,
+          144,
+          160,
+          200,
+          224,
+          240,
+          264,
+          288,
+          328,
+          344,
+          368,
+          384,
+          424,
+          448
+        ],
+        "cadence_only": [
+          48,
+          56,
+          96,
+          128,
+          136,
+          168,
+          208,
+          216,
+          248,
+          272,
+          280,
+          320,
+          352,
+          360,
+          392,
+          432,
+          440
+        ]
+      }
+    },
+    "screen": {
+      "episodes": {
+        "cadence": {
+          "points": 5,
+          "seed": 2733683788,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            372,
+            373
+          ],
+          "confirmed_jpegs": [
+            "cd5e55e9680ea78f984c82d8414aa6afbedfea7facb9d25ff4fb3da844dd0772",
+            "eee88951e35983078d673d9ebbbcae025fc18b1809f84ff26ef38a03cce64b95"
+          ],
+          "callback_ms": {
+            "median": 0.0242,
+            "p95": 0.037209999999999986,
+            "maximum": 0.3516
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        },
+        "sparse": {
+          "points": 0,
+          "seed": 2733683788,
+          "post_opening_taps": 1,
+          "confirmed_frames": [
+            1,
+            2
+          ],
+          "confirmed_jpegs": [
+            "5dfe711c148981dba690fd0d880871f000ec0d59148db0f330f79e46087fead5",
+            "5dfe711c148981dba690fd0d880871f000ec0d59148db0f330f79e46087fead5"
+          ],
+          "callback_ms": {
+            "median": 0.6884,
+            "p95": 1.3008399999999998,
+            "maximum": 4.6326
+          },
+          "missed_slots": 0,
+          "notebook": "1fcd0a22715c5c78d35b9dc1fb8486ca5ee3247aa4387ad21715d6be469c5ff6"
+        },
+        "relative": {
+          "points": 4,
+          "seed": 2733683788,
+          "post_opening_taps": 35,
+          "confirmed_frames": [
+            347,
+            348
+          ],
+          "confirmed_jpegs": [
+            "bfad10b65f4e70be1afa80cf8e1bfb456d5a48b9fb7f73ae0237415ef7ebe383",
+            "a423267f09cd5f8c533be40881e1675364b0b12327affff2bdb63d66cc2aae68"
+          ],
+          "callback_ms": {
+            "median": 0.5866,
+            "p95": 0.88955,
+            "maximum": 4.0149
+          },
+          "missed_slots": 0,
+          "notebook": "0d219d3f4a0ea06e2cbebb68a2338f4b37cc6986915b1c60900e1b2d8563074d"
+        }
+      },
+      "changed_tap_grids": {
+        "relative_only": [
+          40,
+          104,
+          120,
+          160,
+          224,
+          240,
+          264,
+          328,
+          384,
+          448,
+          464
+        ],
+        "cadence_only": [
+          48,
+          96,
+          128,
+          168,
+          216,
+          248,
+          272,
+          320,
+          392,
+          440,
+          472
+        ]
+      }
+    }
+  },
+  "weights": "230715df2cc5a2ce01b71ec9929c60ba8613395fea2a2116455cf485bf0204bd",
+  "calibration": "5ba9f6e2ca4ef153dfd8a1deb2c029c720b125b95155424b39c02c8624f02862",
+  "changed_when_donor_pictures_shuffled": 1029,
+  "donor_examples": 2101
+}
