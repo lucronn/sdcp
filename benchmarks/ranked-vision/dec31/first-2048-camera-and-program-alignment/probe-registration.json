@@ -1,0 +1,193 @@
+{
+  "numbered": "lucron/sdcp-external-practice-pack-r50-12/1",
+  "source": "8388857876db5bbb1df837ae8921df645c7d5ad68467d88a6e037c88a8ec520b",
+  "notebook": "d03f38df19800d5701bbc5cd02c866a086d209c88eee1f52b75441532a774ca9",
+  "runner": "ba4b940de56dac08832e525d52a2c4fe3ff1a1edc01fd3e72a3c57e1c82b1b9c",
+  "archive": "62237adfb5dad07a8016ce41e220c66e2433016242c70c017d7e4b314b9bd5cd",
+  "game": "g2048",
+  "seed": 3018590653,
+  "frames": [
+    4,
+    8,
+    12
+  ],
+  "viewport": [
+    1600,
+    1000
+  ],
+  "duration": 12,
+  "issue_frame": 12,
+  "sources": {
+    "local": {
+      "host": "Linux-6.18.12+kali-amd64-x86_64-with-glibc2.43",
+      "scores": "8dc1130affb17cb4cebf437f23b671b853e67efa8fc77ab6b207a556ea6adf02",
+      "prefix": [
+        {
+          "seconds": 0.2,
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "key": "ArrowDown",
+          "relay_ms": 68.757,
+          "previous": {},
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "d5bb5837fcd1ad628c6a449fd950c1c6111204c7a437ddba9dcbe66638373b10",
+          "image_bytes": 50119
+        },
+        {
+          "seconds": 0.4,
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "key": null,
+          "relay_ms": 13.806,
+          "previous": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 6,
+            "run_frame": 6,
+            "wall_latency_s": 0.069,
+            "frame": 8
+          },
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "d5bb5837fcd1ad628c6a449fd950c1c6111204c7a437ddba9dcbe66638373b10",
+          "image_bytes": 50119
+        },
+        {
+          "seconds": 0.6,
+          "frame": 12,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowLeft"
+          },
+          "key": "ArrowLeft",
+          "relay_ms": 17.57,
+          "previous": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 9,
+            "run_frame": 9,
+            "wall_latency_s": 0.014,
+            "frame": 12
+          },
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "3f99c99e7fd013d1e61e045d4177018a1d95c7250605a9553b81637ebc3e95e0",
+          "image_bytes": 49887
+        }
+      ]
+    },
+    "kaggle": {
+      "host": "Linux-6.18.67+-x86_64-with-glibc2.39",
+      "scores": "ddac7e9b146f23c915b95a9a4b40cb8c9950c9008a742b51af7b81f6550b7660",
+      "prefix": [
+        {
+          "seconds": 0.2,
+          "frame": 4,
+          "tool": "press_key",
+          "params": {
+            "key": "ArrowDown"
+          },
+          "key": "ArrowDown",
+          "relay_ms": 78.163,
+          "previous": {},
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "30102b3a3690166c5b0139df1f305e54112ad0cca47c7b531c2fe2b01dcbf384",
+          "image_bytes": 50492
+        },
+        {
+          "seconds": 0.4,
+          "frame": 8,
+          "tool": "skip",
+          "params": {},
+          "key": null,
+          "relay_ms": 18.479,
+          "previous": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 7,
+            "run_frame": 7,
+            "wall_latency_s": 0.078,
+            "frame": 8
+          },
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "30102b3a3690166c5b0139df1f305e54112ad0cca47c7b531c2fe2b01dcbf384",
+          "image_bytes": 50492
+        },
+        {
+          "seconds": 0.6,
+          "frame": 12,
+          "tool": "skip",
+          "params": {},
+          "key": null,
+          "relay_ms": 57.528,
+          "previous": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 10,
+            "run_frame": 10,
+            "wall_latency_s": 0.019,
+            "frame": 12
+          },
+          "grid_frames": 4,
+          "fps": 20,
+          "image_sha256": "2fe1db70bf62d5168857e6aafe54c66202d01b4b283c545f9125d31e15e653ad",
+          "image_bytes": 50380
+        }
+      ]
+    }
+  },
+  "arms": [
+    {
+      "prefix": "local",
+      "current": "local",
+      "receipts": "local"
+    },
+    {
+      "prefix": "local",
+      "current": "local",
+      "receipts": "kaggle"
+    },
+    {
+      "prefix": "local",
+      "current": "kaggle",
+      "receipts": "local"
+    },
+    {
+      "prefix": "local",
+      "current": "kaggle",
+      "receipts": "kaggle"
+    },
+    {
+      "prefix": "kaggle",
+      "current": "local",
+      "receipts": "local"
+    },
+    {
+      "prefix": "kaggle",
+      "current": "local",
+      "receipts": "kaggle"
+    },
+    {
+      "prefix": "kaggle",
+      "current": "kaggle",
+      "receipts": "local"
+    },
+    {
+      "prefix": "kaggle",
+      "current": "kaggle",
+      "receipts": "kaggle"
+    }
+  ],
+  "scope": "Retained decision JPEGs and receipts. Intervening frame strips and held state were not saved for this title and are empty in each controlled callback."
+}
