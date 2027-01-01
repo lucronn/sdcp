@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle listed Ranked Vision v5 as pending at the December 31 deadline
+
+Kaggle’s Generalist Gaming Agent submission lookup and the authenticated Lucron team roster both listed **60789802 as PENDING** at 11:59:47 PM Eastern on December 31 and again at 12:00:01 AM on January 1. The best completed entry at both checks was **60761579, Ranked Vision v2, at 0.342**. The team submitted Ranked Vision v5 at 7:00:01 PM Eastern on December 31. Its public result was still outstanding at the 0.600 target’s deadline. [Account observations before and after midnight](benchmarks/ranked-vision/dec31/ranked-score-at-the-december31-deadline/deadline.json) · [Scored v2 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=390888686) · [Submitted v5 notebook](https://www.kaggle.com/code/lucron/sdcp-ranked-vision?scriptVersionId=391163463)
+
 ## A Mac ablation separated the fitted controls from their one-second pacing change
 
 Two additional 60-second Mac runs per title completed the padding ablation on the original DIVARR and PARKING seeds. Exact combined and fitted policies each ran with zero and one second of actor padding. Each new notebook changed one padding literal. All four arms for each title received the same first SDK JPEG. The model stayed unavailable during gameplay. [Scores and pictured witnesses](benchmarks/ranked-vision/dec31/combined-camera-policy-pacing-ablation/README.md)
