@@ -1,0 +1,392 @@
+{
+  "sealed_utc": "2027-01-01T02:08:21.649736+00:00",
+  "numbered": "lucron/sdcp-four-specialist-gpu/1",
+  "target_notebook": "6cc8e0a36c28e973a2dbddc8a13590dd903d8e5120ee84bcdc59047bfedbf5f3",
+  "target_registration": "790d653972842a3923d522d01f4be9c4bae3f90cda1468d05c7c662524bfebb3",
+  "players": {
+    "v6": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2"
+  },
+  "source": {
+    "linux": {
+      "audit": "0c36c0db9ac3f828761a2a0f8eed5704d3dd94289e8469adccb89c4a9f050526",
+      "archive": "f695bea1fa9f7d08a41c49bb0f665030fbb8090e7708f97fe3e6d7e57ae0fbb6",
+      "players": {
+        "v5": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "joint": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      }
+    },
+    "kaggle": {
+      "audit": "14e2185edc5f2bd52dcecb8608b9df5448025bc75ee98bd3037a8a58cc6aa768",
+      "archive": "359a075ae7c6905bee90c44b52db348f89e8a7aa0adf3bfbc0bb0874e0c3b00e",
+      "players": {
+        "v5": "1393c021ecbd044b3c152654d0322a307d34d9d8387ecc9715704964042fd149",
+        "joint": "dc4d2ac78ee01db482583385b6e1634759d0de3d9a0f426487131d4e5c499439"
+      }
+    }
+  },
+  "schedules": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 2975388678
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 862672404
+    },
+    {
+      "pair": "fair_mines-2",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 3334866678
+    },
+    {
+      "pair": "echo_vault-2",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 1156941028
+    },
+    {
+      "pair": "tower_guard-1",
+      "game": "tower_guard",
+      "route": "parent",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 1254249181
+    },
+    {
+      "pair": "glitched_15-1",
+      "game": "glitched_15",
+      "route": "tile",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 3784086921
+    }
+  ],
+  "board_forecasts": {
+    "fair_mines-1": {
+      "v6": {
+        "prior_arm": "v5",
+        "prior_seed": 3998865804,
+        "linux": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 29,
+          "capped": "29/80",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "29/80",
+        "previous_board_forecasts": {
+          "linux": "0",
+          "half_offset": "29/160",
+          "full_offset": "29/80"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "joint",
+        "prior_seed": 3998865804,
+        "linux": {
+          "raw": 29,
+          "capped": "29/80",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 80,
+          "capped": "1",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "51/80",
+        "previous_board_forecasts": {
+          "linux": "29/80",
+          "half_offset": "109/160",
+          "full_offset": "1"
+        }
+      }
+    },
+    "echo_vault-1": {
+      "v6": {
+        "prior_arm": "v5",
+        "prior_seed": 1818909598,
+        "linux": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "0",
+          "half_offset": "0",
+          "full_offset": "0"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "joint",
+        "prior_seed": 1818909598,
+        "linux": {
+          "raw": 8,
+          "capped": "1/4",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 8,
+          "capped": "1/4",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1/4",
+          "half_offset": "1/4",
+          "full_offset": "1/4"
+        }
+      }
+    },
+    "fair_mines-2": {
+      "v6": {
+        "prior_arm": "v5",
+        "prior_seed": 3998865804,
+        "linux": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 29,
+          "capped": "29/80",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "29/80",
+        "previous_board_forecasts": {
+          "linux": "0",
+          "half_offset": "29/160",
+          "full_offset": "29/80"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "joint",
+        "prior_seed": 3998865804,
+        "linux": {
+          "raw": 29,
+          "capped": "29/80",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 80,
+          "capped": "1",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "51/80",
+        "previous_board_forecasts": {
+          "linux": "29/80",
+          "half_offset": "109/160",
+          "full_offset": "1"
+        }
+      }
+    },
+    "echo_vault-2": {
+      "v6": {
+        "prior_arm": "v5",
+        "prior_seed": 1818909598,
+        "linux": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 0,
+          "capped": "0",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "0",
+          "half_offset": "0",
+          "full_offset": "0"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "joint",
+        "prior_seed": 1818909598,
+        "linux": {
+          "raw": 8,
+          "capped": "1/4",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 8,
+          "capped": "1/4",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1/4",
+          "half_offset": "1/4",
+          "full_offset": "1/4"
+        }
+      }
+    },
+    "tower_guard-1": {
+      "v6": {
+        "prior_arm": "v5",
+        "prior_seed": 1206925806,
+        "linux": {
+          "raw": 1,
+          "capped": "1/10",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 1,
+          "capped": "1/10",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1/10",
+          "half_offset": "1/10",
+          "full_offset": "1/10"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "v5",
+        "prior_seed": 1206925806,
+        "linux": {
+          "raw": 1,
+          "capped": "1/10",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "kaggle": {
+          "raw": 1,
+          "capped": "1/10",
+          "seconds": 60,
+          "source": "audited endpoint"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1/10",
+          "half_offset": "1/10",
+          "full_offset": "1/10"
+        }
+      }
+    },
+    "glitched_15-1": {
+      "v6": {
+        "prior_arm": "joint",
+        "prior_seed": 3971940026,
+        "linux": {
+          "raw": 15,
+          "capped": "1",
+          "seconds": 60,
+          "last_valid_frame": 1188,
+          "source": "episodes/glitched_15/attempt-1/joint/readings.jsonl"
+        },
+        "kaggle": {
+          "raw": 15,
+          "capped": "1",
+          "seconds": 60,
+          "last_valid_frame": 1189,
+          "source": "episodes/glitched_15/attempt-1/joint/readings.jsonl"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1",
+          "half_offset": "1",
+          "full_offset": "1"
+        }
+      },
+      "four_specialists": {
+        "prior_arm": "joint",
+        "prior_seed": 3971940026,
+        "linux": {
+          "raw": 15,
+          "capped": "1",
+          "seconds": 60,
+          "last_valid_frame": 1188,
+          "source": "episodes/glitched_15/attempt-1/joint/readings.jsonl"
+        },
+        "kaggle": {
+          "raw": 15,
+          "capped": "1",
+          "seconds": 60,
+          "last_valid_frame": 1189,
+          "source": "episodes/glitched_15/attempt-1/joint/readings.jsonl"
+        },
+        "offset": "0",
+        "previous_board_forecasts": {
+          "linux": "1",
+          "half_offset": "1",
+          "full_offset": "1"
+        }
+      }
+    }
+  },
+  "rule": "Use the change in capped practice score from controlled Linux to warmed Kaggle on one earlier same-title board with the corresponding camera route and clock. Test the direct Linux estimate, half that offset and the full offset, clipping to [0,1]. First use the earlier Linux board as the base, then use actual same-seed Linux play with the exact new players. Grade each seed and arm, average within title, then give each title equal weight. Report signed paired order including ties in each panel. Half offset is the registered challenger. Full offset is a sensitivity check.",
+  "scope": "Four previously observed titles. New held-out seeds. Earlier and target notebooks have corresponding active routes with different complete sources. Community references."
+}

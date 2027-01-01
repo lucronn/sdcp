@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The Linux judge replayed both players on the six numbered puzzle seeds
+
+Both players ran on x86 Ubuntu using the same six seeds and clocks as the warmed Kaggle rehearsal. The Linux batch finished after Kaggle had returned the scores. This second comparison is retrospective. Mean absolute error on the capped practice scale was **0.0633** using Linux alone and **0.0406** using the preregistered half correction. The full correction, registered as a sensitivity check, scored **0.0180**. Each title carries equal weight. [Forecasts and errors for each seed and player](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/matched-errors.json) · [Forecast timing and method](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/registration.json) · [Numbered GPU result](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/numbered-receipt.json)
+
+The half correction changed the error on Fair Mines. It predicted the win or tie on **6/6** pairs. Direct Linux scored **6/6** on the same comparison. The official leaderboard includes twelve hidden titles. [Running status after registration](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/running-at-registration.json) · [Archived completion timestamp](benchmarks/ranked-vision/dec31/same-seed-linux-puzzle-errors/completed.json)
+
 ## Kaggle CPU reached ten minutes on three of six practice titles
 
 Kali reached **600 seconds on all six** external practice titles with the exact R50 notebook and registered seeds. Kaggle CPU reached 600 seconds on **3**. The normalized score matched in **2 of 3** complete pairs. In 2048, the only positive normalized pair, Kali scored **7,224** against Kaggle’s **9,456**, an error of **0.097** on the capped scale. The other two complete pairs scored zero. Mean absolute normalized error was **0.032333**. [Per-title scores and input receipts](benchmarks/ranked-vision/dec31/six-title-full-clock-and-wall-limits/comparison-linux.json) · [Exact numbered source and archive](benchmarks/ranked-vision/dec31/six-title-full-clock-and-wall-limits/collection.json)

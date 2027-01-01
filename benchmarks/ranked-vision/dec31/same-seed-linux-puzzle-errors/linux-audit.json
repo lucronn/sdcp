@@ -1,0 +1,1053 @@
+{
+  "mode": "controlled_local",
+  "numbered": null,
+  "registration": "fba14bf73d5391a422297462a7e8c76cf83af8c51a1d289376ef9da5c2120a13",
+  "sources": {
+    "v6": "84c26968bb022f9936d2acd1c616120002edb914609f9cc80bbc4ed2c90812ad",
+    "four_specialists": "df3b2aa809edcaf5b13f20053a3f72854b6d0a5ee8e19f92674c2c48cbafb1d2"
+  },
+  "archive_sha256": "149f75965e5b5d8f927e84456ead45a834e0c79486678ba13671876ce8a586b1",
+  "model": {
+    "transport": "controlled_http",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "model_cold_starts": 0,
+    "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]"
+  },
+  "pairs": [
+    {
+      "pair": "fair_mines-1",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 2975388678,
+      "attempt": 1,
+      "opening": [
+        4,
+        "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+      ],
+      "arms": {
+        "v6": {
+          "game": "fair_mines",
+          "seed": 2975388678,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 0,
+          "stock_raw": 0,
+          "gradeable_observations": 60,
+          "decisions": 289,
+          "delivered": 289,
+          "acknowledged": 288,
+          "expired_replies": [],
+          "missed_slots": 10,
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "earliest_camera": [
+            1,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 6,
+          "protected_interruptions": 0,
+          "p95_ms": 97.56227247416969,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 0,
+          "model_calls": 72,
+          "picture_replies": 72,
+          "capped": "0",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            },
+            {
+              "reading_frame": 622,
+              "camera_frame": 622,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            }
+          ]
+        },
+        "four_specialists": {
+          "game": "fair_mines",
+          "seed": 2975388678,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 292,
+          "delivered": 292,
+          "acknowledged": 291,
+          "expired_replies": [],
+          "missed_slots": 7,
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "earliest_camera": [
+            1,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "routes": {
+            "mine/action": 56,
+            "mine/hold": 192,
+            "parent/mine-view-decline": 44
+          },
+          "moves": {
+            "mine/opening": 1,
+            "mine/frontier": 5,
+            "mine/deduced": 50
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 79.85627308953553,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "mine/opening": 1,
+            "mine/frontier": 5,
+            "mine/deduced": 50
+          },
+          "examples": {
+            "mine/opening": {
+              "frame": 4,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a",
+              "tool": "click",
+              "params": {
+                "y": 92,
+                "x": 121
+              },
+              "delivery_frame": 8,
+              "retained_picture": true
+            },
+            "mine/frontier": {
+              "frame": 12,
+              "jpeg_sha256": "a450b218e0a0d729d4da9ce74f915cbada5131297730afe3dcbb6820586660fd",
+              "tool": "click",
+              "params": {
+                "y": 92,
+                "x": 150
+              },
+              "delivery_frame": 16,
+              "retained_picture": true
+            },
+            "mine/deduced": {
+              "frame": 20,
+              "jpeg_sha256": "84a96028c71fedb00b8921f1a38ff6b9133d35cc39e8798ef354eb4dcdce7cb7",
+              "tool": "click",
+              "params": {
+                "y": 92,
+                "x": 181
+              },
+              "delivery_frame": 24,
+              "retained_picture": true
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 191,
+          "model_calls": 45,
+          "picture_replies": 45,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 460,
+              "camera_frame": 460,
+              "jpeg_sha256": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+            },
+            {
+              "reading_frame": 841,
+              "camera_frame": 841,
+              "jpeg_sha256": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "d84e3f4a3698c058c59cafb5a907971ae358e2fb7512308a3dc33ab3c2e3128e"
+            }
+          ]
+        }
+      },
+      "raw_difference": 80,
+      "capped_difference": "1"
+    },
+    {
+      "pair": "echo_vault-1",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 862672404,
+      "attempt": 1,
+      "opening": [
+        4,
+        "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+      ],
+      "arms": {
+        "four_specialists": {
+          "game": "echo_vault",
+          "seed": 862672404,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 8,
+          "stock_raw": 8,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "earliest_camera": [
+            1,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "routes": {
+            "flash/documented-start": 1,
+            "flash/hold": 45,
+            "flash/observe": 209,
+            "flash/action": 44
+          },
+          "moves": {
+            "flash/reverse": 26,
+            "flash/forward": 18
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [
+            {
+              "issue": 4,
+              "acknowledged": 8,
+              "key": "Enter",
+              "end": 10,
+              "held": true,
+              "released": 12
+            }
+          ],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 5.969912325963378,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "flash/reverse": 26,
+            "flash/forward": 18
+          },
+          "examples": {
+            "flash/reverse": {
+              "frame": 60,
+              "jpeg_sha256": "e5e521106720013c4250f327233b839a654495c161d363751cd81e6344e72b1b",
+              "tool": "click",
+              "params": {
+                "y": 308,
+                "x": 640
+              },
+              "delivery_frame": 64,
+              "retained_picture": true
+            },
+            "flash/forward": {
+              "frame": 140,
+              "jpeg_sha256": "6cca4a30de48485af9ab419dda55e4eaa676929f39adbe70a5689bb34e135d7e",
+              "tool": "click",
+              "params": {
+                "y": 540,
+                "x": 428
+              },
+              "delivery_frame": 144,
+              "retained_picture": false
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 45,
+          "model_calls": 0,
+          "picture_replies": 0,
+          "capped": "1/4",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "ce6ef901a19bc8d2c4b68e489c2995a6cdcbde65b965cfbf4ae3db36626482a8"
+            }
+          ]
+        },
+        "v6": {
+          "game": "echo_vault",
+          "seed": 862672404,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 0,
+          "stock_raw": 0,
+          "gradeable_observations": 60,
+          "decisions": 287,
+          "delivered": 287,
+          "acknowledged": 286,
+          "expired_replies": [],
+          "missed_slots": 12,
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "earliest_camera": [
+            1,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 3,
+          "protected_interruptions": 0,
+          "p95_ms": 101.44064240157596,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 0,
+          "model_calls": 83,
+          "picture_replies": 83,
+          "capped": "0",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "af36ce19cd4b38acfdfae0031ab1d0764974750fab41f3c2ed895c59379da88d"
+            },
+            {
+              "reading_frame": 622,
+              "camera_frame": 622,
+              "jpeg_sha256": "9c356aecdccce417d969eae5e920ffc32fc344a5689cb3fcbced2bae7abf83d7"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "e4a39299a54a9197f4f56d9948a2095f30883a1ee1ac196aa05088a4614c3797"
+            }
+          ]
+        }
+      },
+      "raw_difference": 8,
+      "capped_difference": "1/4"
+    },
+    {
+      "pair": "fair_mines-2",
+      "game": "fair_mines",
+      "route": "mine",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 3334866678,
+      "attempt": 1,
+      "opening": [
+        4,
+        "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+      ],
+      "arms": {
+        "four_specialists": {
+          "game": "fair_mines",
+          "seed": 3334866678,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 80,
+          "stock_raw": 80,
+          "gradeable_observations": 60,
+          "decisions": 291,
+          "delivered": 291,
+          "acknowledged": 290,
+          "expired_replies": [],
+          "missed_slots": 8,
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "earliest_camera": [
+            1,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "routes": {
+            "mine/action": 40,
+            "mine/hold": 199,
+            "parent/mine-view-decline": 52
+          },
+          "moves": {
+            "mine/opening": 1,
+            "mine/frontier": 2,
+            "mine/deduced": 37
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 81.48185932077467,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "mine/opening": 1,
+            "mine/frontier": 2,
+            "mine/deduced": 37
+          },
+          "examples": {
+            "mine/opening": {
+              "frame": 4,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a",
+              "tool": "click",
+              "params": {
+                "x": 121,
+                "y": 92
+              },
+              "delivery_frame": 8,
+              "retained_picture": true
+            },
+            "mine/frontier": {
+              "frame": 12,
+              "jpeg_sha256": "a450b218e0a0d729d4da9ce74f915cbada5131297730afe3dcbb6820586660fd",
+              "tool": "click",
+              "params": {
+                "x": 150,
+                "y": 92
+              },
+              "delivery_frame": 16,
+              "retained_picture": true
+            },
+            "mine/deduced": {
+              "frame": 28,
+              "jpeg_sha256": "6bfd3028e0655c037d061cbd7a0e973ab8bae965f45e0cd6bc7f09b98902db0a",
+              "tool": "click",
+              "params": {
+                "x": 211,
+                "y": 92
+              },
+              "delivery_frame": 32,
+              "retained_picture": false
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 198,
+          "model_calls": 53,
+          "picture_replies": 53,
+          "capped": "1",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 339,
+              "camera_frame": 339,
+              "jpeg_sha256": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+            },
+            {
+              "reading_frame": 781,
+              "camera_frame": 781,
+              "jpeg_sha256": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "0c6c777eb6fcedd5116c180168900fa7f65a44ced6481fc84123015ec24228bf"
+            }
+          ]
+        },
+        "v6": {
+          "game": "fair_mines",
+          "seed": 3334866678,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 0,
+          "stock_raw": 0,
+          "gradeable_observations": 60,
+          "decisions": 290,
+          "delivered": 290,
+          "acknowledged": 289,
+          "expired_replies": [],
+          "missed_slots": 9,
+          "opening": [
+            4,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "earliest_camera": [
+            1,
+            "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 6,
+          "protected_interruptions": 0,
+          "p95_ms": 92.63879267964514,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 0,
+          "model_calls": 72,
+          "picture_replies": 72,
+          "capped": "0",
+          "reference": 80,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            },
+            {
+              "reading_frame": 622,
+              "camera_frame": 622,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "ba25d91aa784b08a9ec102df89c72df8e215efef42a91bf55fd305da6a7c871a"
+            }
+          ]
+        }
+      },
+      "raw_difference": 80,
+      "capped_difference": "1"
+    },
+    {
+      "pair": "echo_vault-2",
+      "game": "echo_vault",
+      "route": "flash",
+      "seed_block": 2,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-2",
+      "seed": 1156941028,
+      "attempt": 1,
+      "opening": [
+        4,
+        "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+      ],
+      "arms": {
+        "v6": {
+          "game": "echo_vault",
+          "seed": 1156941028,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 0,
+          "stock_raw": 0,
+          "gradeable_observations": 60,
+          "decisions": 287,
+          "delivered": 287,
+          "acknowledged": 286,
+          "expired_replies": [],
+          "missed_slots": 12,
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "earliest_camera": [
+            1,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 4,
+          "protected_interruptions": 0,
+          "p95_ms": 105.36268139258026,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 0,
+          "model_calls": 83,
+          "picture_replies": 83,
+          "capped": "0",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "af36ce19cd4b38acfdfae0031ab1d0764974750fab41f3c2ed895c59379da88d"
+            },
+            {
+              "reading_frame": 622,
+              "camera_frame": 622,
+              "jpeg_sha256": "9c356aecdccce417d969eae5e920ffc32fc344a5689cb3fcbced2bae7abf83d7"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "3792b69d99637d97c7fedcf2fc322880a2dca910c4e470328d2183ff304bda65"
+            }
+          ]
+        },
+        "four_specialists": {
+          "game": "echo_vault",
+          "seed": 1156941028,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 8,
+          "stock_raw": 8,
+          "gradeable_observations": 60,
+          "decisions": 299,
+          "delivered": 299,
+          "acknowledged": 298,
+          "expired_replies": [],
+          "missed_slots": 0,
+          "opening": [
+            4,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "earliest_camera": [
+            1,
+            "23c2f1b44a69f89ceb74bb075c81128782ecd5054e4a83744acdfa145d57210f"
+          ],
+          "routes": {
+            "flash/documented-start": 1,
+            "flash/hold": 45,
+            "flash/observe": 209,
+            "flash/action": 44
+          },
+          "moves": {
+            "flash/forward": 19,
+            "flash/reverse": 25
+          },
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [
+            {
+              "issue": 4,
+              "acknowledged": 8,
+              "key": "Enter",
+              "end": 10,
+              "held": true,
+              "released": 12
+            }
+          ],
+          "program_replacements": 0,
+          "protected_interruptions": 0,
+          "p95_ms": 6.636307155713438,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "flash/forward": 19,
+            "flash/reverse": 25
+          },
+          "examples": {
+            "flash/forward": {
+              "frame": 60,
+              "jpeg_sha256": "a85fa4c226a6a7e04bd125d5ae24f1ae4f26df08fe2552ee751a2985712c1c25",
+              "tool": "click",
+              "params": {
+                "x": 428,
+                "y": 540
+              },
+              "delivery_frame": 64,
+              "retained_picture": true
+            },
+            "flash/reverse": {
+              "frame": 140,
+              "jpeg_sha256": "e03f0c1448e646e7f8fdfa7c61439a35b2811243c30667ade6deb76855707070",
+              "tool": "click",
+              "params": {
+                "x": 640,
+                "y": 308
+              },
+              "delivery_frame": 144,
+              "retained_picture": false
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 45,
+          "model_calls": 0,
+          "picture_replies": 0,
+          "capped": "1/4",
+          "reference": 32,
+          "score_witnesses": [
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "ce6ef901a19bc8d2c4b68e489c2995a6cdcbde65b965cfbf4ae3db36626482a8"
+            }
+          ]
+        }
+      },
+      "raw_difference": 8,
+      "capped_difference": "1/4"
+    },
+    {
+      "pair": "tower_guard-1",
+      "game": "tower_guard",
+      "route": "parent",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "v6",
+        "four_specialists"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 1254249181,
+      "attempt": 1,
+      "opening": [
+        4,
+        "aff260f6b54d3f45a53f857472b0ee7f1b4a31ba300f62d9900b6d04be5b359d"
+      ],
+      "arms": {
+        "v6": {
+          "game": "tower_guard",
+          "seed": 1254249181,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 1,
+          "stock_raw": 1,
+          "gradeable_observations": 60,
+          "decisions": 288,
+          "delivered": 288,
+          "acknowledged": 287,
+          "expired_replies": [],
+          "missed_slots": 11,
+          "opening": [
+            4,
+            "aff260f6b54d3f45a53f857472b0ee7f1b4a31ba300f62d9900b6d04be5b359d"
+          ],
+          "earliest_camera": [
+            1,
+            "b1890a3faf4cdb21be9b8eac2c0150efb55df38c9bfd1db5db08bfe817b9631f"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 7,
+          "protected_interruptions": 0,
+          "p95_ms": 94.36853525694457,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 89,
+          "protected_followups": 0,
+          "model_calls": 70,
+          "picture_replies": 70,
+          "capped": "1/10",
+          "reference": 10,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "b17bfeacf371765b7b9635c61e0c880db1e1c794487e3778def345680138ab43"
+            },
+            {
+              "reading_frame": 621,
+              "camera_frame": 621,
+              "jpeg_sha256": "e51b4669c0d5eaba7a1a7b8ee2f2d71e0687bc41154cff0aa36c4d1e6ef0f21c"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "8d48f7dda1cf461606b7736cd1bc7a3afc5604b01bd79ce0993e5917720d1df1"
+            }
+          ]
+        },
+        "four_specialists": {
+          "game": "tower_guard",
+          "seed": 1254249181,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 1,
+          "stock_raw": 1,
+          "gradeable_observations": 60,
+          "decisions": 289,
+          "delivered": 289,
+          "acknowledged": 288,
+          "expired_replies": [],
+          "missed_slots": 10,
+          "opening": [
+            4,
+            "aff260f6b54d3f45a53f857472b0ee7f1b4a31ba300f62d9900b6d04be5b359d"
+          ],
+          "earliest_camera": [
+            1,
+            "b1890a3faf4cdb21be9b8eac2c0150efb55df38c9bfd1db5db08bfe817b9631f"
+          ],
+          "routes": {
+            "parent/brief-decline": 289
+          },
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 7,
+          "protected_interruptions": 0,
+          "p95_ms": 95.58298261836167,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {},
+          "examples": {},
+          "acknowledged_inherited_inputs": 89,
+          "protected_followups": 0,
+          "model_calls": 70,
+          "picture_replies": 70,
+          "capped": "1/10",
+          "reference": 10,
+          "score_witnesses": [
+            {
+              "reading_frame": 20,
+              "camera_frame": 20,
+              "jpeg_sha256": "b17bfeacf371765b7b9635c61e0c880db1e1c794487e3778def345680138ab43"
+            },
+            {
+              "reading_frame": 621,
+              "camera_frame": 621,
+              "jpeg_sha256": "e51b4669c0d5eaba7a1a7b8ee2f2d71e0687bc41154cff0aa36c4d1e6ef0f21c"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "8d48f7dda1cf461606b7736cd1bc7a3afc5604b01bd79ce0993e5917720d1df1"
+            }
+          ]
+        }
+      },
+      "raw_difference": 0,
+      "capped_difference": "0"
+    },
+    {
+      "pair": "glitched_15-1",
+      "game": "glitched_15",
+      "route": "tile",
+      "seed_block": 1,
+      "seconds": 60,
+      "order": [
+        "four_specialists",
+        "v6"
+      ],
+      "salt": "sdcp-four-specialist-warm-20261231-host-1",
+      "seed": 3784086921,
+      "attempt": 1,
+      "opening": [
+        4,
+        "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb"
+      ],
+      "arms": {
+        "four_specialists": {
+          "game": "glitched_15",
+          "seed": 3784086921,
+          "seconds": 60,
+          "arm": "four_specialists",
+          "raw": 15,
+          "stock_raw": 15,
+          "gradeable_observations": 61,
+          "decisions": 291,
+          "delivered": 291,
+          "acknowledged": 290,
+          "expired_replies": [],
+          "missed_slots": 8,
+          "opening": [
+            4,
+            "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb"
+          ],
+          "earliest_camera": [
+            1,
+            "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb"
+          ],
+          "routes": {
+            "parent/brief-decline": 291
+          },
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [
+            1
+          ],
+          "opener_holds": [],
+          "program_replacements": 3,
+          "protected_interruptions": 0,
+          "p95_ms": 79.35874094255269,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "tile/fitted": 39
+          },
+          "examples": {
+            "tile/fitted": {
+              "frame": 4,
+              "jpeg_sha256": "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb",
+              "tool": "click",
+              "params": {
+                "x": 964,
+                "y": 555
+              },
+              "delivery_frame": 12,
+              "retained_picture": true
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 51,
+          "model_calls": 53,
+          "picture_replies": 53,
+          "capped": "1",
+          "reference": 5.0,
+          "score_witnesses": [
+            {
+              "reading_frame": 627,
+              "camera_frame": 627,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            },
+            {
+              "reading_frame": 928,
+              "camera_frame": 928,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            }
+          ]
+        },
+        "v6": {
+          "game": "glitched_15",
+          "seed": 3784086921,
+          "seconds": 60,
+          "arm": "v6",
+          "raw": 15,
+          "stock_raw": 15,
+          "gradeable_observations": 61,
+          "decisions": 291,
+          "delivered": 291,
+          "acknowledged": 290,
+          "expired_replies": [],
+          "missed_slots": 8,
+          "opening": [
+            4,
+            "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb"
+          ],
+          "earliest_camera": [
+            1,
+            "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb"
+          ],
+          "routes": {},
+          "moves": {},
+          "false_routes": 0,
+          "epochs": [],
+          "opener_holds": [],
+          "program_replacements": 3,
+          "protected_interruptions": 0,
+          "p95_ms": 83.33544409833848,
+          "browser": "148.0.7778.96",
+          "shared_model": "http://127.0.0.1:40829",
+          "acknowledged_specialist_moves": {
+            "tile/fitted": 39
+          },
+          "examples": {
+            "tile/fitted": {
+              "frame": 4,
+              "jpeg_sha256": "a132d7f804ac52ee5e6df8d9e932a4e7fb241da2a995f42ab97b3dd17b5c0bfb",
+              "tool": "click",
+              "params": {
+                "x": 964,
+                "y": 555
+              },
+              "delivery_frame": 12,
+              "retained_picture": true
+            }
+          },
+          "acknowledged_inherited_inputs": 0,
+          "protected_followups": 51,
+          "model_calls": 53,
+          "picture_replies": 53,
+          "capped": "1",
+          "reference": 5.0,
+          "score_witnesses": [
+            {
+              "reading_frame": 627,
+              "camera_frame": 627,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            },
+            {
+              "reading_frame": 928,
+              "camera_frame": 928,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            },
+            {
+              "reading_frame": 1200,
+              "camera_frame": 1196,
+              "jpeg_sha256": "58cfd1f1324a2bff0d52132693570b4edfdd665953c4ff7a245e37a1a10eaa46"
+            }
+          ]
+        }
+      },
+      "raw_difference": 0,
+      "capped_difference": "0"
+    }
+  ],
+  "rejected_openings": [],
+  "route_proof": {
+    "fair_mines-1": true,
+    "echo_vault-1": true,
+    "fair_mines-2": true,
+    "echo_vault-2": true,
+    "tower_guard-1": true,
+    "glitched_15-1": true
+  },
+  "acknowledged_routes_and_programs": true,
+  "raw_losses": {},
+  "strict_raw_win_by_reader": {
+    "mine": true,
+    "flash": true
+  },
+  "mean_added_reference_gain": "5/8",
+  "selected": null
+}
