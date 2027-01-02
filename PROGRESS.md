@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Save 16 tested the measured pointer delivery change
+
+The combined branch added the measured click projection to exact private save 16. The implemented change reused save 16’s fitted weights and left its control exclusions in place. The same Ubuntu organizer ran four fresh seeds with 60 seconds per arm. Falling Down forbids keyboard input and Super Section forbids mouse input. [Registration](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/registration.json) · [Input and camera audit](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/audit.json)
+
+| Game | Seed | Save 16 | Combined | Missed slots |
+| --- | ---: | ---: | ---: | --- |
+| Moth Watch | 3341382081 | 19 | 23 | 0 / 0 |
+| Kite Crossing | 3109953114 | 0 | 60 | 0 / 0 |
+| Super Section | 3635789741 | 4 | 4 | 0 / 0 |
+| Falling Down | 3261006075 | 61 | 61 | 0 / 0 |
+
+The branch passed the registered comparison. The cameras confirmed 80 on-time projected clicks followed by a score gain. The two disabled-control games recorded 0 prohibited commands across the four arms. [Comparison and selection](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/selection.json) · [SDK preflight](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/sdk.json)
+
+[Application camera](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/kite_crossing-combined-application.jpg) · [Following score](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/kite_crossing-combined-score.jpg)
+
 ## The two teacher fits gained on fresh Kali seeds
 
 Exact save 16 and both teacher fits reused the three enrolled notebooks from the decoder crossover. Each of four games used two fresh seeds and 45-second clocks. The panel covered discrete keyboard navigation, continuous cursor steering, a timed mouse release and steering with held throttle. All eight triplets matched their opening JPEGs and render profiles. The 24 episodes confirmed 5,352 follow-up inputs and missed 0 slots.
