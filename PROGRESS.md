@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Save 16 gained on two games using their documented controls
+
+Lucron’s independently trained fast actor and full-frame reviewer ran with a decoder that reads explicitly disabled controls. The two players used the same fitted weights. Across two fresh Ubuntu seeds per game, the mean capped reward rose by 0.0909. The sixteen 45-second runs produced 3,584 decisions and 3,568 confirmed follow-up inputs with 0 missed slots. Each table cell gives save 15 and save 16 raw scores.
+
+| Game | First fresh seed | Second fresh seed |
+| --- | ---: | ---: |
+| Stay Off The Line | 0 → 89 | 0 → 72 |
+| Super++ Section | 12 → 4 | 12 → 4 |
+| Falling Down | 14 → 35 | 33 → 47 |
+| Roads | 0 → 0 | 0 → 0 |
+
+The four common qualification games tied on their capped mean. Kaggle’s numbered offline save matched 3 source cells and both fitted archives. Its SDK diagnostic completed 5 full-frame reviews and accepted 2 corrections. The ranked coordinator qualified save 16.
+
+[Fresh game measurements](benchmarks/ranked-vision/january2/owned-save-16-control-qualification/fresh-games.json) · [Game enrollment](benchmarks/ranked-vision/january2/owned-save-16-control-qualification/amendment.json) · [Numbered offline save](benchmarks/ranked-vision/january2/owned-save-16-control-qualification/numbered-save.json) · [Qualification](benchmarks/ranked-vision/january2/owned-save-16-control-qualification/qualification.json)
+
 ## Human-trained reviewers recovered eleven held-out paddle inputs
 
 Lucron pretrained the full-frame reviewer on 5,469 recorded Atari-HEAD decisions with joystick inputs and human gaze. The fast actor used learned gaze crops. Each model then received 1,400 GGA training updates, starting from Lucron’s own save 15. A numbered private weight download matched both fitted exports. [Training and weight identities](benchmarks/ranked-vision/january2/human-pretrained-reviewer-inputs/models.json) · [Atari-HEAD v4 by Ruohan Zhang and colleagues, CC BY 4.0](https://doi.org/10.5281/zenodo.3451402)
