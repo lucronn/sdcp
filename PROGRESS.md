@@ -2,6 +2,19 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The release gesture improved Pulse on the Save 16 decoder
+
+The combined notebook preserved Save 16’s actor, reviewer and control exclusions. It reproduced the six enrolled SDK openings and kept a proposed release within the documented pointer controls. In eight 45-second Ubuntu games the organizer confirmed 1,784 follow-ups with zero missed decision slots. Two newly seeded pairs gave these readings.
+
+| Seed | Pulse organizer peak | Pulse pictured lower bound | JunoJS organizer peak | Confirmed release gestures |
+| --- | ---: | ---: | ---: | ---: |
+| First | 0 → 50 | ≥35 | 2,030 each | 22 |
+| Second | 0 → 35 | ≥16 | 1,386 each | 19 |
+
+The matched capped mean change on the four stock Ubuntu games was **0**. Kaggle independently returned the exact combined source and all fitted weights as private save **21**.
+
+[First seed score crops](benchmarks/ranked-vision/january2/owned-save-16-release-gesture/pilot-score-crops.png) · [Second seed score crops](benchmarks/ranked-vision/january2/owned-save-16-release-gesture/fresh-score-crops.png) · [Four stock game comparisons](benchmarks/ranked-vision/january2/owned-save-16-release-gesture/primary-deltas.json) · [Numbered source and weight receipt](benchmarks/ranked-vision/january2/owned-save-16-release-gesture/numbered-save.json)
+
 ## The isolated pointer lost one point on the primary Moth Watch seed
 
 Exact save 15 and its pointer-delivery branch completed the registered four 60-second Ubuntu qualification games. Moth Watch fell from 19 to 18. Lantern Cave tied at 2, Off Line tied at 348 and the Echo Vault cameras and commands matched with a pictured lower bound of 7. The capped mean fell by 1/268, which failed the registered primary gate. [Primary score comparison](benchmarks/ranked-vision/january2/owned-save-15-pointer-primary/deltas.json) · [Ubuntu camera and input audit](benchmarks/ranked-vision/january2/owned-save-15-pointer-primary/comparison.json)
