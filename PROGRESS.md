@@ -2,6 +2,32 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Lucron’s independent save 10 improved on two matched 2048 boards
+
+Exact save 10 cleared its registered parent gate. It tied save 9 on the four 60-second Ubuntu qualification games and passed the fresh practice comparisons. The numbered Kaggle source matched all 3 cells and returned the same fitted actor and reviewer weights. [Matched parent](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/matched-parent.json) · [Numbered save](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/qualified-notebook.json)
+
+| 2048 board | Save 9 final | Save 10 periodic sample | Save 10 final | Save 10 photographed Best |
+| --- | ---: | ---: | ---: | ---: |
+| Regular | 72 | 1,044 | 1,044 | 1,012 |
+| Narrow | 16 | 1,000 | 1,008 | 1,008 |
+
+Both 60-second pairs had matching opening pictures and complete input clocks. The organizer froze 1,008 on the narrow board after its last periodic sample of 1,000. Frames 1192 and 1196 both show 1,008. On the regular board, the last two pictures show 1,012 and the organizer awarded 1,044. [Regrade](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/number-merge.json) · [Score audit source](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/number-merge-audit.py) · [Regular save 9 photo](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/regular-save-9.jpg) · [Regular save 10 photo](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/regular-save-10.jpg) · [Narrow save 9 photo](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/narrow-save-9.jpg) · [Narrow save 10 photo](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/narrow-save-10.jpg)
+
+The three fresh 90-second Ubuntu pairs reconciled 2,688 follow-up inputs with zero missed decisions. [Fresh scores and receipts](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/fresh-games.json)
+
+| Game | Save 9 | Save 10 | Save 10 pictured |
+| --- | ---: | ---: | ---: |
+| Orchard Keeper | 45 | 126 | 123 |
+| Paddle Duel | 0 | 0 | 0 |
+| Vector Rocks | 0 | 40 | 40 |
+
+| Save | Hosted CPU practice bounds | Full 600-second clocks | Confirmed follow-ups | Missed decisions |
+| --- | ---: | ---: | ---: | ---: |
+| 9 | 0.348374–0.380666 | 11/16 | 40,419 | 16 |
+| 10 | 0.372256–0.405694 | 11/16 | 40,195 | 16 |
+
+The full-clock scores changed on Vector Rocks from zero reward to 220, Paddle Duel from 0 to 1, and Orchard Keeper from 309 to 5,249. Each save reached the wall-clock limit on the same five titles. The table uses the highest witnessed single balance for Asteroid Capitalist. [Per-game clocks and score bounds](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/hosted-full-comparison.json) · [Save 9 independent regrade](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/save-9-hosted-audit.json) · [Save 10 independent regrade](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/save-10-hosted-audit.json)
+
 ## Fixed taps gained on four of five single-input Open Jam games
 
 Lucron’s independent save 9 and two tap controllers each played five 48-second games at matched seeds. Their mean normalized community scores were 0.274 for save 9, 0.723 for fixed taps and 0.582 for the learned timing policy. The organizer confirmed 3,570 follow-up commands and recorded 0 missed decisions. [Scores and input receipts](benchmarks/ranked-vision/january1/single-input-open-jam/comparison.json)
