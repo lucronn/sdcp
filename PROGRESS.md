@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fitted decoder played with the documented movement keys
+
+Save 15 and its revised fast and full-frame decoders played six matched 50-second Ubuntu games. Both used Lucron’s numbered actor and reviewer weights. The revised decoders read explicit statements that the mouse, keyboard or arrow keys are disabled. The organizer recorded 2,986 decisions, confirmed 2,974 follow-up commands and missed 2 slots.
+
+| Game | Save 15 | Revised decoder |
+| --- | ---: | ---: |
+| Super++ Section | 12 | 4 |
+| Roads | 0 | 0 |
+| Captain Katamov | 0 | 0 |
+| Stay Off The Line | 0 | 21 |
+| Glitched 15 | 15 | 15 |
+| Lovely Drive | 14 | 14 |
+
+On Stay Off The Line the parent sent 75 commands containing disabled arrow keys. The revised player sent the documented WASD keys and earned 21 points. On Super++ Section its first two Space presses came at frames 4 and 8 and it earned 4 points. Save 15 pressed Space at frames 4 and 16 and earned 12. The two control games tied. [Paired scores and disabled inputs](benchmarks/ranked-vision/january2/owned-explicit-disabled-inputs/comparison.json) · [SDK cases](benchmarks/ranked-vision/january2/owned-explicit-disabled-inputs/sdk.json) · [Registered games and seeds](benchmarks/ranked-vision/january2/owned-explicit-disabled-inputs/registration.json)
+
 ## A learned crop found more held-out click targets on Fair Mines
 
 A screen-cell predictor trained on 941 demonstrated pointer positions from 7 games. Its 48 by 32 crop contained 48 of 94 Fair Mines targets, compared with 23 using the motion crop. Computing the learned crop took 1.02 ms at the median on these 350 observations. The development calibration used Orchard Keeper. Fair Mines and Paddle Duel stayed out of fitting.
