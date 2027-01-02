@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Human pretraining improved Pulse and lost ground on two keyboard games
+
+Three independent fast actor and full-frame reviewer pairs played five anonymous Ubuntu games, each for 45 seconds. The human-pretrained pair scored 4 on Pulse, where save 15 and the GGA-only refit both scored zero. It lost 5 points on Gauntlet and 1,000 on Reverse Ground Battle against save 15. Its mean capped reward across the four transfer games changed by -0.1941. The GGA-only refit changed that mean by -0.1250.
+
+| Game | Save 15 | GGA refit | Human pretraining and GGA refit |
+| --- | ---: | ---: | ---: |
+| 13C Gauntlet | 5 | 0 | 0 |
+| Reverse Ground Battle | 1000 | 1000 | 0 |
+| Pulse | 0 | 0 | 4 |
+| Falling Down | 0 | 0 | 0 |
+| Glitched 15 | 15 | 15 | 15 |
+
+[Matched Ubuntu scores, clocks and model activity](benchmarks/ranked-vision/january2/human-pretraining-ubuntu-games/comparison.json) · [Fitted weight and notebook identities](benchmarks/ranked-vision/january2/human-pretraining-ubuntu-games/models.json)
+
 ## Teacher interventions improved mean reward on matched Kali games
 
 Lucron fine-tuned two fast actors and two full-frame reviewers from exact save 15 for 1,400 updates each. Both fits reused 5,191 original examples and added the same 599 aligned teaching frames from Brick Breaker, Rail Switch, Rooftop Runner and Buoy Run at threefold weight. One arm used teacher-driven states. In the other, the learner drove between teaching windows. The cameras differed at 564 of the aligned frames.
