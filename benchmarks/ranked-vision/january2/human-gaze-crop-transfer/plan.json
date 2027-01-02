@@ -1,0 +1,45 @@
+{
+  "sources": "40a161dac44d5a8656aac6949d6de1b005d6fd886a3fd13b8890ffd13bc8eb20",
+  "phases": "197b3436c84a99573685c9b71b76aba23c29a094f2440a32da524a3db8e07fdc",
+  "folds": {
+    "train": [
+      "breakout",
+      "freeway",
+      "ms_pacman",
+      "riverraid"
+    ],
+    "development": [
+      "space_invaders"
+    ],
+    "test": [
+      "asterix",
+      "enduro"
+    ]
+  },
+  "source": "7cbf1662a17b6d73440aa80a8bd384154940dcc612a92c92df5b7fd3922212c5",
+  "region": "8a6fad16d9e58c4fd9cba99100cd044ecf6d243f15ddd8ca8d066481bae8cb54",
+  "sample_stride": 12,
+  "history_offsets": [
+    8,
+    4,
+    0
+  ],
+  "seed": 770201,
+  "updates": 900,
+  "batch": 64,
+  "hidden": 32,
+  "rate": 0.002,
+  "blends": [
+    0.0,
+    0.25,
+    0.5,
+    0.75,
+    1.0
+  ],
+  "comparisons": [
+    "release motion crop",
+    "screen centre",
+    "fixed training fixation density"
+  ],
+  "criterion": "Select the blend with largest mean fixation coverage on the development title. Compare the frozen choice and all three baselines on Asterix and Enduro."
+}

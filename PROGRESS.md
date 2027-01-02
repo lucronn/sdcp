@@ -2,6 +2,17 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Human gaze helped the fast actor place its crop on two held-out games
+
+Lucron trained a 640-parameter crop selector for 900 updates on 5,469 aligned examples from four Atari-HEAD games and calibrated it on Space Invaders. Each crop covers one quarter of the image. The table gives the mean fraction of human fixation samples inside the crop, with each recorded frame weighted equally. [Training and held-out measurements](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/fit.json) · [Recorded trial fingerprints](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/sources.json) · [Atari-HEAD v4 by Ruohan Zhang and colleagues, CC BY 4.0](https://doi.org/10.5281/zenodo.3451402)
+
+| Held-out game | Samples | Motion crop | Center crop | Fixed training density | Learned crop |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Asterix | 1,261 | 70.0% | 74.4% | 70.2% | 84.0% |
+| Enduro | 1,378 | 65.9% | 92.1% | 88.6% | 85.4% |
+
+The pictured Asterix decision shows the learned crop following the player's gaze. The Enduro example shows the center crop retaining gaze that the learned crop misses. [Recorded frames and human fixation samples](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/recorded-crops.png) · [Frame identities and selection](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/examples.json)
+
 ## Projecting clicks to delivery improved Kite Crossing
 
 The original and refitted pointer heads compared on a new Kite Crossing seed. On the first Mac run, the original head scored 1 and the refit scored 0. The two arms missed 19 and 21 slots. The input receipts put the median click four frames after issuance. The chosen point fell behind its pictured target by delivery on 51/56 original and 41/43 refit corrections. In one missed click, the target moved 43 horizontal pixels from issuance to application. [First-pass timing audit](benchmarks/ranked-vision/january2/owned-pointer-delivery-projection/mac-aim-diagnosis.json) · [Review camera](benchmarks/ranked-vision/january2/owned-pointer-delivery-projection/mac-missed-source.jpg) · [Issuance camera](benchmarks/ranked-vision/january2/owned-pointer-delivery-projection/mac-missed-issuance.jpg) · [Application camera](benchmarks/ranked-vision/january2/owned-pointer-delivery-projection/mac-missed-application.jpg)

@@ -1,0 +1,79 @@
+{
+  "plan": "e65659ac65e2bd20487f7fc4098768ae96f5795350e00b8b685c70bcde637443",
+  "weights": "29b95396736f1f86822f69a383196c593812acf5ebfdd4caef5940490ba2e143",
+  "updates": 900,
+  "train_rows": 5469,
+  "first_loss": 4.514635968208313,
+  "final_loss": 3.5816679120063784,
+  "parameters": 640,
+  "blend": 1.0,
+  "development": {
+    "samples": 1400,
+    "mean_coverage": {
+      "motion": 0.71260017070121,
+      "center": 0.8114014660912965,
+      "static": 0.5963734908721277,
+      "0.0": 0.5963734908721277,
+      "0.25": 0.7009765961819462,
+      "0.5": 0.7798317415214011,
+      "0.75": 0.8128901954793505,
+      "1.0": 0.8300566716758269
+    },
+    "no_fixation_in_crop": {
+      "motion": 373,
+      "center": 240,
+      "static": 527,
+      "0.0": 527,
+      "0.25": 385,
+      "0.5": 284,
+      "0.75": 239,
+      "1.0": 216
+    },
+    "median_network_ms": 0.014874967746436596
+  },
+  "heldout": {
+    "asterix": {
+      "samples": 1261,
+      "mean_coverage": {
+        "motion": 0.6999788649090692,
+        "center": 0.7436953568262396,
+        "static": 0.7021052659349627,
+        "1.0": 0.8399306236131857
+      },
+      "no_fixation_in_crop": {
+        "motion": 330,
+        "center": 272,
+        "static": 315,
+        "1.0": 166
+      },
+      "median_network_ms": 0.013582990504801273
+    },
+    "enduro": {
+      "samples": 1378,
+      "mean_coverage": {
+        "motion": 0.6594639197329846,
+        "center": 0.9210572263931501,
+        "static": 0.8863841461069093,
+        "1.0": 0.8537534304349771
+      },
+      "no_fixation_in_crop": {
+        "motion": 424,
+        "center": 83,
+        "static": 124,
+        "1.0": 164
+      },
+      "median_network_ms": 0.013499986380338669
+    }
+  },
+  "feature_archives": {
+    "breakout": "757c5212584e713fbd0a1cb020b68fc257152707b3667a1bacba7635a7aa2505",
+    "freeway": "3ceb67dd4ae2ee053c138c82d5eda6fc425611388952e6bb5a5068f917ffcfda",
+    "ms_pacman": "af842e356759ff817929adb27b9572076e48e949a946fb1b75cbfb6fe6d09b65",
+    "riverraid": "8a940c6fb6b694bfe9cdefe76d4d0accaffa8e9c3dc29b42d33bf0b6b6bdc2e8",
+    "space_invaders": "5c60609af1114763f2d1f1494eb1c811b492a66f8c72d9f317fbae33f77009d7",
+    "asterix": "1f79c2a724462641a5cba9c64ae8e126f597b80599725f7f36917ea0d97c3883",
+    "enduro": "2442e3d5dc0d9fa296ddf3bc6b5f5bd69ac82f694b0a4418bd78209c184570e7"
+  },
+  "title": "Atari-HEAD v4",
+  "citation": "Ruohan Zhang et al., Atari-HEAD: Atari Human Eye-Tracking and Demonstration Dataset, doi:10.5281/zenodo.3451402, CC BY 4.0."
+}
