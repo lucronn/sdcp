@@ -1,0 +1,69 @@
+{
+  "numbered_save": "d617d2431a6577d93c725f7c8fb80cf3e2fbef86198337c91e2b9cc514e36cb7",
+  "fast": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+  "reviewer": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+  "training_corpus": "8f9e6c0c7ad8b1b06264ab52dd27285a3ab4d0872db8bb45eda7bc1e85a2f385",
+  "training_games": [
+    "asteroid_capitalist",
+    "blarglike",
+    "brick_breaker",
+    "bubble_merge",
+    "bullet_storm",
+    "buoy_run",
+    "cavebots",
+    "comet_golf",
+    "ice_slide",
+    "polarity_gates",
+    "puttlab",
+    "rail_switch",
+    "rooftop_runner",
+    "weigh_house"
+  ],
+  "folds": {
+    "development": [
+      "vector_rocks",
+      "orchard_keeper"
+    ],
+    "offline_test": [
+      "paddle_duel",
+      "fair_mines"
+    ]
+  },
+  "holdout": "d34e06be1a36a8900bdc58476db95a1c599615dfec372b0bc3aa65b4bf0bbcdf",
+  "phases": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "control": "2806c7988210bfbc2d7dd91571a27c4d588fa10c0527322343b147da8788da68",
+  "control_weights": "61713333d2e4358435aa7f373224900ddb6a759df0aabeccab4a397e6a078aa9",
+  "source": {
+    "demonstrated_regions.py": "1f95d7c7392762c0427fbce5355bf4326d5a1210090eff54920ed87a8058436b",
+    "region.py": "8a6fad16d9e58c4fd9cba99100cd044ecf6d243f15ddd8ca8d066481bae8cb54",
+    "action_transfer.py": "e0c481ab701f158f2a4ecdb626ee192ceb633cd9451af1502fab79e2819d27c6"
+  },
+  "crop_fit": {
+    "seed": 27010213,
+    "updates": 900,
+    "batch": 64,
+    "width": 40,
+    "lr": 0.002,
+    "blends": [
+      0.0,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ]
+  },
+  "actor_fit": {
+    "steps": 1400,
+    "batch": 40,
+    "lr": 0.00065,
+    "seed": 203107
+  },
+  "criterion": "Train the screen-cell distribution on first pointer positions from recorded actions. Balance training games. Select the learned versus stationary density blend by development endpoint coverage, with greater learned weight breaking ties. Use the original motion crop on briefs without a pointer control. Compare both numbered and equally refitted actors."
+}

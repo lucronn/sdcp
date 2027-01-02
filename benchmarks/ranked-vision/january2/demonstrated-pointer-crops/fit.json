@@ -1,0 +1,256 @@
+{
+  "plan": "dbb8329c41b650d6adb08d0a0364c8ea1f67bd6cad3db9e24592d9fbfe4134c8",
+  "training": {
+    "samples": 5191,
+    "eligible_endpoints": 941,
+    "per_game": {
+      "rail_switch": 35,
+      "weigh_house": 16,
+      "bubble_merge": 445,
+      "comet_golf": 23,
+      "puttlab": 56,
+      "asteroid_capitalist": 200,
+      "cavebots": 166
+    },
+    "trainable_parameters": 800,
+    "initial_loss": 4.525395107269287,
+    "final_loss": 2.6243002891540526
+  },
+  "calibration": {
+    "endpoints": {
+      "orchard_keeper": 68
+    },
+    "hits": {
+      "0.0": {
+        "orchard_keeper": 0
+      },
+      "0.25": {
+        "orchard_keeper": 8
+      },
+      "0.5": {
+        "orchard_keeper": 20
+      },
+      "0.75": {
+        "orchard_keeper": 20
+      },
+      "1.0": {
+        "orchard_keeper": 20
+      }
+    },
+    "title_means": {
+      "0.0": 0.0,
+      "0.25": 0.11764705882352941,
+      "0.5": 0.29411764705882354,
+      "0.75": 0.29411764705882354,
+      "1.0": 0.29411764705882354
+    }
+  },
+  "blend": 1.0,
+  "actor_updates": {
+    "optimizer_steps": 1400,
+    "seconds": 87.99274837499252,
+    "first_loss": 2.0732522398233413,
+    "last_loss": 0.951780991256237,
+    "exported_max_logit_error": 0.00555419921875,
+    "tensor_l2_delta": {
+      "conv1.weight": 1.0609753131866455,
+      "conv1.bias": 0.051520224660634995,
+      "conv2.weight": 1.0482840538024902,
+      "conv2.bias": 0.07140514254570007,
+      "conv3.weight": 1.7508060932159424,
+      "conv3.bias": 0.06965936720371246,
+      "hidden.weight": 8.345037460327148,
+      "hidden.bias": 0.08256471157073975,
+      "output.weight": 6.8767476081848145,
+      "output.bias": 0.888856828212738
+    },
+    "parameters": 77257,
+    "parent_weights": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e"
+  },
+  "actor_training": {
+    "rows": 5191,
+    "tools": {
+      "press_key": 404,
+      "skip": 2739,
+      "sequence": 1078,
+      "click": 683,
+      "hold_keys": 218,
+      "wait": 13,
+      "drag": 56
+    },
+    "keys": {
+      "ArrowUp": 492,
+      "ArrowDown": 254,
+      "ArrowLeft": 421,
+      "ArrowRight": 530,
+      "Space": 33,
+      "Enter": 46,
+      "e": 10,
+      "q": 6,
+      "r": 14,
+      "w": 8,
+      "z": 112
+    },
+    "games": {
+      "buoy_run": 442,
+      "rail_switch": 445,
+      "brick_breaker": 302,
+      "weigh_house": 410,
+      "rooftop_runner": 418,
+      "bubble_merge": 445,
+      "polarity_gates": 433,
+      "ice_slide": 434,
+      "comet_golf": 383,
+      "bullet_storm": 446,
+      "puttlab": 438,
+      "asteroid_capitalist": 200,
+      "blarglike": 195,
+      "cavebots": 200
+    },
+    "active": 2452,
+    "pointer": 941,
+    "by_source": {
+      "public_scripted": 4158,
+      "owned_camera_geometry": 438,
+      "CC0 publisher game_aware_heuristic": 595
+    },
+    "sessions": 38
+  },
+  "guide_latency": {
+    "calls": 350,
+    "p50_ms": 1.0226670128758997,
+    "p95_ms": 1.572258127271198
+  },
+  "exports": {
+    "pointer-regions.npz": "2f98e6f96bf14b05dccd936aff33709f70ab0529226722cbcc768b8763c686fb",
+    "owned-policy.npz": "f3fff17200fd1e9ce829f52b25ee8998b379dbae40a0e078ea4419893f315101"
+  },
+  "numbered_motion": {
+    "threshold": 0.8500000238418579,
+    "latency": {
+      "samples": 80,
+      "p50_model_ms": 0.10583351831883192,
+      "p95_model_ms": 0.21105268679093558
+    },
+    "games": {
+      "fair_mines": {
+        "rows": 350,
+        "teacher_active": 94,
+        "predicted_active": 2,
+        "matched_actions": 256,
+        "matched_active_first_input": 0,
+        "active_exact": 0,
+        "no_act_recall": 1.0,
+        "pointer_endpoints": 94,
+        "endpoints_in_crop": 23
+      },
+      "paddle_duel": {
+        "rows": 226,
+        "teacher_active": 161,
+        "predicted_active": 38,
+        "matched_actions": 54,
+        "matched_active_first_input": 5,
+        "active_exact": 2,
+        "no_act_recall": 0.8,
+        "pointer_endpoints": 0,
+        "endpoints_in_crop": 0
+      }
+    }
+  },
+  "numbered_regions": {
+    "threshold": 0.8500000238418579,
+    "latency": {
+      "samples": 80,
+      "p50_model_ms": 0.2377290220465511,
+      "p95_model_ms": 0.6192524364450945
+    },
+    "games": {
+      "fair_mines": {
+        "rows": 350,
+        "teacher_active": 94,
+        "predicted_active": 0,
+        "matched_actions": 256,
+        "matched_active_first_input": 0,
+        "active_exact": 0,
+        "no_act_recall": 1.0,
+        "pointer_endpoints": 94,
+        "endpoints_in_crop": 48
+      },
+      "paddle_duel": {
+        "rows": 226,
+        "teacher_active": 161,
+        "predicted_active": 38,
+        "matched_actions": 54,
+        "matched_active_first_input": 5,
+        "active_exact": 2,
+        "no_act_recall": 0.8,
+        "pointer_endpoints": 0,
+        "endpoints_in_crop": 0
+      }
+    }
+  },
+  "refitted_motion": {
+    "threshold": 0.25,
+    "latency": {
+      "samples": 80,
+      "p50_model_ms": 0.1195204968098551,
+      "p95_model_ms": 0.1440913416445255
+    },
+    "games": {
+      "fair_mines": {
+        "rows": 350,
+        "teacher_active": 94,
+        "predicted_active": 252,
+        "matched_actions": 96,
+        "matched_active_first_input": 0,
+        "active_exact": 0,
+        "no_act_recall": 0.375,
+        "pointer_endpoints": 94,
+        "endpoints_in_crop": 23
+      },
+      "paddle_duel": {
+        "rows": 226,
+        "teacher_active": 161,
+        "predicted_active": 57,
+        "matched_actions": 48,
+        "matched_active_first_input": 7,
+        "active_exact": 2,
+        "no_act_recall": 0.7076923076923077,
+        "pointer_endpoints": 0,
+        "endpoints_in_crop": 0
+      }
+    }
+  },
+  "refitted_regions": {
+    "threshold": 0.25,
+    "latency": {
+      "samples": 80,
+      "p50_model_ms": 0.23624999448657036,
+      "p95_model_ms": 0.5188062379602338
+    },
+    "games": {
+      "fair_mines": {
+        "rows": 350,
+        "teacher_active": 94,
+        "predicted_active": 128,
+        "matched_actions": 166,
+        "matched_active_first_input": 0,
+        "active_exact": 0,
+        "no_act_recall": 0.6484375,
+        "pointer_endpoints": 94,
+        "endpoints_in_crop": 48
+      },
+      "paddle_duel": {
+        "rows": 226,
+        "teacher_active": 161,
+        "predicted_active": 66,
+        "matched_actions": 46,
+        "matched_active_first_input": 2,
+        "active_exact": 2,
+        "no_act_recall": 0.676923076923077,
+        "pointer_endpoints": 0,
+        "endpoints_in_crop": 0
+      }
+    }
+  }
+}

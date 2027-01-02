@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A learned crop found more held-out click targets on Fair Mines
+
+A screen-cell predictor trained on 941 demonstrated pointer positions from 7 games. Its 48 by 32 crop contained 48 of 94 Fair Mines targets, compared with 23 using the motion crop. Computing the learned crop took 1.02 ms at the median on these 350 observations. The development calibration used Orchard Keeper. Fair Mines and Paddle Duel stayed out of fitting.
+
+Both fast actors started from Kaggle save 15 and received 1,400 updates on the same 5,191 decisions. On Fair Mines, both matched 0 demonstrated clicks. On Paddle Duel the motion-crop actor matched 7 first inputs out of 161 active decisions and the actor trained with the learned crop matched 2. The ranked selection retained save 15. [Frozen experiment](benchmarks/ranked-vision/january2/demonstrated-pointer-crops/registration.json) · [Crop coverage and held-out actions](benchmarks/ranked-vision/january2/demonstrated-pointer-crops/fit.json)
+
 ## Platform trials measured the takeoff window against save 13
 
 The platform branch fitted movement and jump holds on generated practice. It compared against exact save 13 in two rounds of 40-second Ubuntu practice. The independent camera readings agreed with the organizer. [Original comparison](benchmarks/ranked-vision/january2/owned-platform-takeoff/original-comparison.json) · [Projected comparison](benchmarks/ranked-vision/january2/owned-platform-takeoff/projected-comparison.json) · [Fitted actions](benchmarks/ranked-vision/january2/owned-platform-takeoff/generated-fit.json)
