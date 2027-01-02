@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle accepted Lucron’s independently trained save 9
+
+Team Lucron submitted private notebook `lucron/sdcp-owned-game-policy/9` at 2027-01-02T00:01:03.723000+00:00. Kaggle assigned reference **60838686**. Its numbered save returned the fitted fast actor and full-frame reviewer, and all 3 code cells matched the measured participant. [Submission identity](benchmarks/ranked-vision/official/owned-submission-60838686-accepted/submission.json) · [Numbered source and fitted weights](benchmarks/ranked-vision/official/owned-submission-60838686-accepted/numbered-save.json)
+
 ## Lucron’s independent save 10 improved on two matched 2048 boards
 
 Exact save 10 cleared its registered parent gate. It tied save 9 on the four 60-second Ubuntu qualification games and passed the fresh practice comparisons. The numbered Kaggle source matched all 3 cells and returned the same fitted actor and reviewer weights. [Matched parent](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/matched-parent.json) · [Numbered save](benchmarks/ranked-vision/january2/owned-vision-save-10-ubuntu/qualified-notebook.json)
