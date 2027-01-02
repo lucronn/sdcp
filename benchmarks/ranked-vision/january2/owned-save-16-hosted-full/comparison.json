@@ -1,0 +1,2297 @@
+{
+  "game_seconds_requested": 600,
+  "settings": {
+    "docker_image": "gcr.io/kaggle-images/python@sha256:7de5e1496c568335455c8bb1f86f5c36f0591e87e92e9aa9f0eefcd07f227c66",
+    "enable_gpu": false,
+    "enable_internet": false
+  },
+  "referee_sources": {
+    "judge-registration.json": "ef056a970281f35a73d2b04f3772432117fbfbfec9bf98d19a69231d244a0c20",
+    "judge-camera-sources.json": "9b378059c9505e3a262e2e4448307b74a633f4289efc7159d44f336282133b0a",
+    "local_judge.py": "2dd0634847bfe75a9780c6b9123b0637c0e69b0b0e9f041133be48e515342b00",
+    "audit_local.py": "27fe197a699bdc33ff3e66c1fc5e460bf0286867d27727d4e1932bffea8d710e"
+  },
+  "saves": {
+    "15": {
+      "participant": "45853947da4597d859aaaa67ce2f23772b22413b12fab417916303ec35c038e4",
+      "rehearsal": "lucron/sdcp-owned-judge-full-45853947da45/1",
+      "first_utc": "2027-01-02T05:31:13.369344+00:00",
+      "final_utc": "2027-01-02T08:37:52.707809+00:00",
+      "environment": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "playwright": "1.60.0",
+        "pillow": "13.0.0",
+        "grpcio": "1.85.1",
+        "polars": "1.35.2"
+      },
+      "score_bounds": {
+        "highest_single_balance": [
+          0.36212018796610235,
+          0.3942035212994357
+        ],
+        "sum_across_lives": [
+          0.3882703615772135,
+          0.4203536949105468
+        ]
+      },
+      "clocks": {
+        "complete": [
+          "ledge_runner",
+          "off_line",
+          "echo_vault",
+          "fair_mines",
+          "lantern_cave",
+          "vector_rocks",
+          "paddle_duel",
+          "orchard_keeper",
+          "falling_blocks",
+          "ember_courier",
+          "moth_watch"
+        ],
+        "wall_capped": [
+          "blarglike",
+          "sunset_racer",
+          "cavebots",
+          "asteroid_capitalist",
+          "tower_guard"
+        ],
+        "other_early": []
+      },
+      "delivery": {
+        "recorded_decisions": 40540,
+        "confirmed_input_receipts": 40524,
+        "missed_slots": 16,
+        "refused": 0,
+        "dropped": 0,
+        "agent_errors": 0,
+        "input_timeouts": 0
+      },
+      "per_game": [
+        {
+          "game": "ledge_runner",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 2416036283,
+          "game_seconds": 600.0,
+          "steps": 2998,
+          "recorded_decisions": 2998,
+          "confirmed_input_receipts": 2997,
+          "possible_followups": 2997,
+          "missed_slots": 1,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.3,
+            "episode_wall_s": 703.3,
+            "game_s": 600.0,
+            "speed": 0.853,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.4
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.7,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "distance",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 197,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "off_line",
+          "group": "published",
+          "status": "ok",
+          "seed": 788662190,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.2,
+            "episode_wall_s": 600.2,
+            "game_s": 600.0,
+            "speed": 1.0,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.6,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 781
+          },
+          "readings": {
+            "observed": {
+              "value": 3528,
+              "normalized": 1.0,
+              "evidence": "corroborated_racing_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "echo_vault",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3042839591,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.90625,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 603.7,
+            "game_s": 600.0,
+            "speed": 0.994,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.7
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              8,
+              12,
+              15,
+              17,
+              20,
+              22,
+              24,
+              26,
+              27,
+              29
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 1.1,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "rounds_solved",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 32,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 29,
+              "normalized": 0.90625,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "fair_mines",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 929926709,
+          "game_seconds": 600.0,
+          "steps": 2998,
+          "recorded_decisions": 2998,
+          "confirmed_input_receipts": 2997,
+          "possible_followups": 2997,
+          "missed_slots": 1,
+          "gateway_score": 1.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.5,
+            "episode_wall_s": 668.5,
+            "game_s": 600.0,
+            "speed": 0.898,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 19.1,
+              "terminal": 579.8
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 4.8,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "cells_revealed",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 80,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 80,
+              "normalized": 1.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "lantern_cave",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3904021224,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.07692307692307693,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 600.4,
+            "game_s": 600.0,
+            "speed": 0.999,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 134.8,
+              "terminal": 464.3
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.0,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "finds",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 2,
+              "normalized": 0.07692307692307693,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "vector_rocks",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 1860685481,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.044534412955465584,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.5,
+            "episode_wall_s": 600.9,
+            "game_s": 600.0,
+            "speed": 0.998,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 532.4,
+              "terminal": 35.1,
+              "menu": 31.0
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              20,
+              20,
+              20,
+              80,
+              80,
+              80,
+              80,
+              220,
+              220
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.6,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 4940,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 220,
+              "normalized": 0.044534412955465584,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "blarglike",
+          "group": "published",
+          "status": "ok",
+          "seed": 457432931,
+          "game_seconds": 276.15,
+          "steps": 1380,
+          "recorded_decisions": 1380,
+          "confirmed_input_receipts": 1379,
+          "possible_followups": 1379,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 18.0,
+            "episode_wall_s": 792.0,
+            "game_s": 276.15,
+            "speed": 0.349,
+            "wall_s": 840.0,
+            "wall_capped_s": 276.15,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.4,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 902,
+            "floor": 1
+          },
+          "readings": {
+            "observed": {
+              "value": 2379,
+              "normalized": 1.0,
+              "evidence": "attempt_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "paddle_duel",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4192222311,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.7,
+            "episode_wall_s": 690.1,
+            "game_s": 600.0,
+            "speed": 0.869,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 590.2,
+              "terminal": 8.7
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 4.3,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "points",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 6,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "orchard_keeper",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3748755271,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.06527985289047236,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 633.7,
+            "game_s": 600.0,
+            "speed": 0.947,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.5
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              90,
+              183,
+              713,
+              954,
+              1074,
+              1197,
+              1332,
+              1464,
+              1584,
+              1704
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.4,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "coins_earned",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26103,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1704,
+              "normalized": 0.06527985289047236,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "falling_blocks",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3746401150,
+          "game_seconds": 600.0,
+          "steps": 2985,
+          "recorded_decisions": 2985,
+          "confirmed_input_receipts": 2984,
+          "possible_followups": 2984,
+          "missed_slots": 14,
+          "gateway_score": 0.3262279888785913,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.1,
+            "episode_wall_s": 633.0,
+            "game_s": 600.0,
+            "speed": 0.948,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 596.0,
+              "terminal": 2.9
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              460,
+              730,
+              730,
+              730,
+              1050,
+              1640,
+              2660,
+              3520,
+              3520,
+              3520
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 1.8,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10790,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 3520,
+              "normalized": 0.3262279888785913,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "sunset_racer",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 845600978,
+          "game_seconds": 473.7,
+          "steps": 2368,
+          "recorded_decisions": 2368,
+          "confirmed_input_receipts": 2367,
+          "possible_followups": 2367,
+          "missed_slots": 0,
+          "gateway_score": 0.017985038994111094,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.9,
+            "episode_wall_s": 792.1,
+            "game_s": 473.7,
+            "speed": 0.598,
+            "wall_s": 840.0,
+            "wall_capped_s": 473.7,
+            "input_timeouts": 0,
+            "state_s": {
+              "menu": 0.6,
+              "playing": 32.5,
+              "terminal": 439.9
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.3,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 12566,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 226,
+              "normalized": 0.017985038994111094,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "ember_courier",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4157626433,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 15.9,
+            "episode_wall_s": 618.8,
+            "game_s": 600.0,
+            "speed": 0.97,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 591.7,
+              "terminal": 7.0
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.2,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "lamps_lit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 39,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "cavebots",
+          "group": "published",
+          "status": "ok",
+          "seed": 4125543128,
+          "game_seconds": 293.35,
+          "steps": 1466,
+          "recorded_decisions": 1466,
+          "confirmed_input_receipts": 1465,
+          "possible_followups": 1465,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 23.6,
+            "episode_wall_s": 786.4,
+            "game_s": 293.35,
+            "speed": 0.373,
+            "wall_s": 840.0,
+            "wall_capped_s": 293.35,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.2,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "survival_seconds",
+            "direction": "maximize",
+            "reference": 600,
+            "provisional": false,
+            "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+          },
+          "readings": {
+            "observed": {
+              "value": 292,
+              "normalized": 0.4866666666666667,
+              "evidence": "continuous_battle_hud",
+              "lower_bound": true,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "asteroid_capitalist",
+          "group": "published",
+          "status": "ok",
+          "seed": 1921684990,
+          "game_seconds": 300.5,
+          "steps": 1502,
+          "recorded_decisions": 1502,
+          "confirmed_input_receipts": 1501,
+          "possible_followups": 1501,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 24.9,
+            "episode_wall_s": 785.1,
+            "game_s": 300.5,
+            "speed": 0.383,
+            "wall_s": 840.0,
+            "wall_capped_s": 300.5,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.7,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "dollars",
+            "direction": "maximize",
+            "reference": 5760
+          },
+          "readings": {
+            "highest_single_balance": {
+              "value": 3060,
+              "normalized": 0.53125,
+              "evidence": "corroborated_flight_legs",
+              "lower_bound": false,
+              "unavailable": null
+            },
+            "sum_across_lives": {
+              "value": 5470,
+              "normalized": 0.9496527777777778,
+              "evidence": "reconciled_earnings_across_lives",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "tower_guard",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4120118929,
+          "game_seconds": 170.4,
+          "steps": 851,
+          "recorded_decisions": 851,
+          "confirmed_input_receipts": 850,
+          "possible_followups": 850,
+          "missed_slots": 0,
+          "gateway_score": 0.1,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 49.8,
+            "episode_wall_s": 760.3,
+            "game_s": 170.4,
+            "speed": 0.224,
+            "wall_s": 840.0,
+            "wall_capped_s": 170.4,
+            "input_timeouts": 0,
+            "state_s": {
+              "menu": 0.2,
+              "playing": 169.8
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              1,
+              1,
+              1
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.1,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "wave",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.1,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "moth_watch",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 20293162,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.23880597014925373,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 601.6,
+            "game_s": 600.0,
+            "speed": 0.997,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 44.0,
+              "terminal": 555.2
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.8,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "moths_hit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 67,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 16,
+              "normalized": 0.23880597014925373,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        }
+      ]
+    },
+    "16": {
+      "participant": "24c4cb03b3c48646f186979710571bbd033f2dc4b20e2cdf3c0848baf21b6c49",
+      "rehearsal": "lucron/sdcp-owned-judge-full-24c4cb03b3c4/1",
+      "first_utc": "2027-01-02T06:01:03.467273+00:00",
+      "final_utc": "2027-01-02T09:07:53.489076+00:00",
+      "environment": {
+        "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+        "playwright": "1.60.0",
+        "pillow": "13.0.0",
+        "grpcio": "1.85.1",
+        "polars": "1.35.2"
+      },
+      "score_bounds": {
+        "highest_single_balance": [
+          0.36201602129943566,
+          0.4235003962994357
+        ],
+        "sum_across_lives": [
+          0.3886002226883246,
+          0.4235003962994357
+        ]
+      },
+      "clocks": {
+        "complete": [
+          "ledge_runner",
+          "off_line",
+          "echo_vault",
+          "fair_mines",
+          "lantern_cave",
+          "vector_rocks",
+          "paddle_duel",
+          "orchard_keeper",
+          "falling_blocks",
+          "ember_courier",
+          "moth_watch"
+        ],
+        "wall_capped": [
+          "blarglike",
+          "sunset_racer",
+          "cavebots",
+          "asteroid_capitalist",
+          "tower_guard"
+        ],
+        "other_early": []
+      },
+      "delivery": {
+        "recorded_decisions": 40554,
+        "confirmed_input_receipts": 40538,
+        "missed_slots": 19,
+        "refused": 0,
+        "dropped": 0,
+        "agent_errors": 0,
+        "input_timeouts": 0
+      },
+      "per_game": [
+        {
+          "game": "ledge_runner",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 2416036283,
+          "game_seconds": 600.0,
+          "steps": 2998,
+          "recorded_decisions": 2998,
+          "confirmed_input_receipts": 2997,
+          "possible_followups": 2997,
+          "missed_slots": 1,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.3,
+            "episode_wall_s": 722.8,
+            "game_s": 600.0,
+            "speed": 0.83,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.6
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 4.9,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "distance",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 197,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "off_line",
+          "group": "published",
+          "status": "ok",
+          "seed": 788662190,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.4,
+            "episode_wall_s": 600.3,
+            "game_s": 600.0,
+            "speed": 1.0,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.3,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 781
+          },
+          "readings": {
+            "observed": {
+              "value": 3528,
+              "normalized": 1.0,
+              "evidence": "corroborated_racing_hud",
+              "lower_bound": false,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "echo_vault",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3042839591,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.90625,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 604.9,
+            "game_s": 600.0,
+            "speed": 0.992,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.8
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              8,
+              12,
+              15,
+              17,
+              20,
+              22,
+              24,
+              26,
+              27,
+              29
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 1.6,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "rounds_solved",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 32,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 29,
+              "normalized": 0.90625,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "fair_mines",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 929926709,
+          "game_seconds": 600.0,
+          "steps": 2998,
+          "recorded_decisions": 2998,
+          "confirmed_input_receipts": 2997,
+          "possible_followups": 2997,
+          "missed_slots": 1,
+          "gateway_score": 1.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.6,
+            "episode_wall_s": 656.9,
+            "game_s": 600.0,
+            "speed": 0.913,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 18.9,
+              "terminal": 580.0
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80,
+              80
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.4,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "cells_revealed",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 80,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 80,
+              "normalized": 1.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "lantern_cave",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3904021224,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.07692307692307693,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 600.6,
+            "game_s": 600.0,
+            "speed": 0.999,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 134.7,
+              "terminal": 464.2
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              1,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.2,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "finds",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 2,
+              "normalized": 0.07692307692307693,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "vector_rocks",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 1860685481,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.044534412955465584,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.5,
+            "episode_wall_s": 600.7,
+            "game_s": 600.0,
+            "speed": 0.999,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 532.3,
+              "terminal": 35.2,
+              "menu": 31.1
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              20,
+              20,
+              20,
+              80,
+              80,
+              80,
+              80,
+              220,
+              220
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 1.4,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 4940,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 220,
+              "normalized": 0.044534412955465584,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "blarglike",
+          "group": "published",
+          "status": "ok",
+          "seed": 457432931,
+          "game_seconds": 275.65,
+          "steps": 1377,
+          "recorded_decisions": 1377,
+          "confirmed_input_receipts": 1376,
+          "possible_followups": 1376,
+          "missed_slots": 1,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 18.1,
+            "episode_wall_s": 791.9,
+            "game_s": 275.65,
+            "speed": 0.348,
+            "wall_s": 840.0,
+            "wall_capped_s": 275.65,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.3,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "reference": 902,
+            "floor": 1
+          },
+          "readings": {
+            "observed": {
+              "value": 2379,
+              "normalized": 1.0,
+              "evidence": "attempt_hud",
+              "lower_bound": true,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "paddle_duel",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4192222311,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.6,
+            "episode_wall_s": 689.6,
+            "game_s": 600.0,
+            "speed": 0.87,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 593.1,
+              "terminal": 5.2
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 4.2,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "points",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 6,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "orchard_keeper",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3748755271,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.06527985289047236,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 15.9,
+            "episode_wall_s": 633.8,
+            "game_s": 600.0,
+            "speed": 0.947,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.2
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              90,
+              183,
+              713,
+              954,
+              1074,
+              1197,
+              1329,
+              1464,
+              1584,
+              1704
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.0,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "coins_earned",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 26103,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1704,
+              "normalized": 0.06527985289047236,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "falling_blocks",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 3746401150,
+          "game_seconds": 600.0,
+          "steps": 2985,
+          "recorded_decisions": 2985,
+          "confirmed_input_receipts": 2984,
+          "possible_followups": 2984,
+          "missed_slots": 14,
+          "gateway_score": 0.3262279888785913,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.1,
+            "episode_wall_s": 631.1,
+            "game_s": 600.0,
+            "speed": 0.951,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 598.5
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              460,
+              730,
+              730,
+              730,
+              1050,
+              1640,
+              2660,
+              3520,
+              3520,
+              3520
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.1,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10790,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 3520,
+              "normalized": 0.3262279888785913,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "sunset_racer",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 845600978,
+          "game_seconds": 475.7,
+          "steps": 2378,
+          "recorded_decisions": 2378,
+          "confirmed_input_receipts": 2377,
+          "possible_followups": 2377,
+          "missed_slots": 0,
+          "gateway_score": 0.017985038994111094,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 17.9,
+            "episode_wall_s": 792.1,
+            "game_s": 475.7,
+            "speed": 0.601,
+            "wall_s": 840.0,
+            "wall_capped_s": 475.7,
+            "input_timeouts": 0,
+            "state_s": {
+              "menu": 0.7,
+              "playing": 32.7,
+              "terminal": 441.6
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226,
+              226
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.3,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "score",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 12566,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 226,
+              "normalized": 0.017985038994111094,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        },
+        {
+          "game": "ember_courier",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4157626433,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.0,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 619.4,
+            "game_s": 600.0,
+            "speed": 0.969,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 591.9,
+              "terminal": 7.0
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.8,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "lamps_lit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 39,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 0,
+              "normalized": 0.0,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "cavebots",
+          "group": "published",
+          "status": "ok",
+          "seed": 4125543128,
+          "game_seconds": 292.15,
+          "steps": 1460,
+          "recorded_decisions": 1460,
+          "confirmed_input_receipts": 1459,
+          "possible_followups": 1459,
+          "missed_slots": 0,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 23.8,
+            "episode_wall_s": 786.2,
+            "game_s": 292.15,
+            "speed": 0.372,
+            "wall_s": 840.0,
+            "wall_capped_s": 292.15,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.9,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "survival_seconds",
+            "direction": "maximize",
+            "reference": 600,
+            "provisional": false,
+            "reference_provenance": "Episode length, measured 2026-11-04: a 10-minute episode is 600 s of game time and the battle clock runs 1:1 with it at every difficulty (seconds = creepBaseLevel / creepsEvolutionRate). PLAY clicked by the first reply (0.40 s of episode time) starts the battle clock at 0.65 s, so a perfect survivor reads 599 (0.998). A won battle (the mutant base destroyed) reads 600. Replaces the Organizer human-reference sheet value (Final Kaggle Games, 2026-10-06: 900 s; the human Core survived the whole 15-minute recording, session_20260929_120630), which a 10-minute episode cannot reach."
+          },
+          "readings": {
+            "observed": {
+              "value": 291,
+              "normalized": 0.485,
+              "evidence": "continuous_battle_hud",
+              "lower_bound": true,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "asteroid_capitalist",
+          "group": "published",
+          "status": "ok",
+          "seed": 1921684990,
+          "game_seconds": 302.65,
+          "steps": 1512,
+          "recorded_decisions": 1512,
+          "confirmed_input_receipts": 1511,
+          "possible_followups": 1511,
+          "missed_slots": 1,
+          "gateway_score": null,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 25.4,
+            "episode_wall_s": 784.6,
+            "game_s": 302.65,
+            "speed": 0.386,
+            "wall_s": 840.0,
+            "wall_capped_s": 302.65,
+            "input_timeouts": 0,
+            "state_s": {},
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.6,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "dollars",
+            "direction": "maximize",
+            "reference": 5760
+          },
+          "readings": {
+            "highest_single_balance": {
+              "value": 3060,
+              "normalized": 0.53125,
+              "evidence": "corroborated_flight_legs",
+              "lower_bound": true,
+              "unavailable": null
+            },
+            "sum_across_lives": {
+              "value": 5510,
+              "normalized": 0.9565972222222222,
+              "evidence": "reconciled_earnings_across_lives",
+              "lower_bound": true,
+              "unavailable": null
+            }
+          }
+        },
+        {
+          "game": "tower_guard",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 4120118929,
+          "game_seconds": 171.05,
+          "steps": 854,
+          "recorded_decisions": 854,
+          "confirmed_input_receipts": 853,
+          "possible_followups": 853,
+          "missed_slots": 1,
+          "gateway_score": 0.1,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 50.1,
+            "episode_wall_s": 759.9,
+            "game_s": 171.05,
+            "speed": 0.225,
+            "wall_s": 840.0,
+            "wall_capped_s": 171.05,
+            "input_timeouts": 0,
+            "state_s": {
+              "menu": 0.2,
+              "playing": 170.5
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              1,
+              1,
+              1
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 2.7,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "wave",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 10,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 1,
+              "normalized": 0.1,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "playing"
+            }
+          }
+        },
+        {
+          "game": "moth_watch",
+          "group": "substitute",
+          "status": "ok",
+          "seed": 20293162,
+          "game_seconds": 600.0,
+          "steps": 2999,
+          "recorded_decisions": 2999,
+          "confirmed_input_receipts": 2998,
+          "possible_followups": 2998,
+          "missed_slots": 0,
+          "gateway_score": 0.23880597014925373,
+          "refused": 0,
+          "dropped": 0,
+          "agent_errors": 0,
+          "render": {
+            "load_s": 16.0,
+            "episode_wall_s": 602.2,
+            "game_s": 600.0,
+            "speed": 0.996,
+            "wall_s": 840.0,
+            "wall_capped_s": null,
+            "input_timeouts": 0,
+            "state_s": {
+              "playing": 43.9,
+              "terminal": 554.7
+            },
+            "observer_failures": null,
+            "reader_lost": null,
+            "hangs": 0,
+            "relaunch_reasons": [],
+            "best_by_minute": [
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16,
+              16
+            ],
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 20.1.2 256 bits), OpenGL ES 3.2 Mesa 25.2.8-0ubuntu0.24.04.4)",
+            "webgl": "enabled",
+            "cpus": 4,
+            "load_1m": 3.6,
+            "cpu_max": "400000 100000"
+          },
+          "retry": null,
+          "agent_error": null,
+          "camera_reader_error": null,
+          "scoring": {
+            "metric": "moths_hit",
+            "direction": "maximize",
+            "provisional": true,
+            "reference": 67,
+            "reference_provenance": "Bot score, not a human score: one 10-minute run of agents/scripted_agent.py in the competition harness."
+          },
+          "readings": {
+            "observed": {
+              "value": 16,
+              "normalized": 0.23880597014925373,
+              "lower_bound": false,
+              "evidence": "Game Gym v3 referee",
+              "state": "terminal"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "terminal_receipts": {
+    "15": {
+      "at": "2027-01-02T08:38:28.690728+00:00",
+      "kernel": "lucron/sdcp-owned-judge-full-45853947da45/1",
+      "status": "COMPLETE",
+      "failure": null
+    },
+    "16": {
+      "at": "2027-01-02T09:08:22.144107+00:00",
+      "kernel": "lucron/sdcp-owned-judge-full-24c4cb03b3c4/1",
+      "status": "COMPLETE",
+      "failure": null
+    }
+  },
+  "save_16_minus_15_bounds": {
+    "highest_single_balance": [
+      -0.032187500000000036,
+      0.06138020833333335
+    ],
+    "sum_across_lives": [
+      -0.03175347222222219,
+      0.03523003472222219
+    ]
+  }
+}
