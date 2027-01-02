@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Private save 19 missed the four-game primary gate
+
+Kaggle returned the save 16 pointer graft as private CPU save 19. All three source cells and 14 weight files matched the Ubuntu participant. GGA 1.3 made ten ordinary SDK decisions and completed five full-frame reviews. [Numbered save receipt](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/numbered.json)
+
+The capped mean on the fixed Ubuntu panel fell by 1/268. Moth Watch lost one point on the primary seed and the other three games tied. Echo Vault matched across all retained cameras and commands. [Primary scores](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/primary-deltas.json) · [Original Moth Watch score](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/save-16-moth-watch.jpg) · [Save 19 Moth Watch score](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/save-19-moth-watch.jpg)
+
+| Game | Save 16 | Save 19 |
+| --- | ---: | ---: |
+| Lantern Cave | 2 | 2 |
+| Moth Watch | 19 | 18 |
+| Echo Vault | ≥7 | ≥7 |
+| Off Line | 348 | 348 |
+
+Save 19’s eight episodes reconciled 2,376 follow-up inputs. All 8 missed slots were in Off Line. Moth Watch completed the full decision grid. [Clock and camera audit](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/comparison.json) · [Registration](benchmarks/ranked-vision/january2/owned-save-19-pointer-primary/registration.json) · [Fresh save 16 comparison](https://github.com/lucronn/sdcp/issues/399#issuecomment-8301891756)
+
 ## The release gesture improved Pulse on the Save 16 decoder
 
 The combined notebook preserved Save 16’s actor, reviewer and control exclusions. It reproduced the six enrolled SDK openings and kept a proposed release within the documented pointer controls. In eight 45-second Ubuntu games the organizer confirmed 1,784 follow-ups with zero missed decision slots. Two newly seeded pairs gave these readings.
