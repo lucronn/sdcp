@@ -1,0 +1,154 @@
+{
+  "registered_utc": "2027-01-02T06:45:06.078774+00:00",
+  "seeds": {
+    "gauntlet_13c": 972718063,
+    "stay_off_the_line": 2568940932,
+    "falling_down": 2001121615,
+    "junojs": 2068852114,
+    "glitched_15": 608524396
+  },
+  "clock_ms": 1798675200000,
+  "order": [
+    [
+      "gauntlet_13c",
+      "save-16"
+    ],
+    [
+      "gauntlet_13c",
+      "demonstration"
+    ],
+    [
+      "gauntlet_13c",
+      "intervention"
+    ],
+    [
+      "stay_off_the_line",
+      "demonstration"
+    ],
+    [
+      "stay_off_the_line",
+      "intervention"
+    ],
+    [
+      "stay_off_the_line",
+      "save-16"
+    ],
+    [
+      "falling_down",
+      "intervention"
+    ],
+    [
+      "falling_down",
+      "save-16"
+    ],
+    [
+      "falling_down",
+      "demonstration"
+    ],
+    [
+      "junojs",
+      "save-16"
+    ],
+    [
+      "junojs",
+      "demonstration"
+    ],
+    [
+      "junojs",
+      "intervention"
+    ],
+    [
+      "glitched_15",
+      "demonstration"
+    ],
+    [
+      "glitched_15",
+      "intervention"
+    ],
+    [
+      "glitched_15",
+      "save-16"
+    ]
+  ],
+  "lanes": [
+    [
+      0,
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ]
+  ],
+  "seconds": 45,
+  "rule": "Reuse the exact five original seeds, clocks, renderer, and within-game arm order. Compare each weight pair across the two decoders only when both panels have matched opening JPEGs and complete score, clock and input receipts. Reconcile acknowledged navigation keys and compare capped and raw reward. Measure the interaction as the change in the intervention-minus-demonstration gap.",
+  "decoder_files": {
+    "sdcp_owned_policy.py": [
+      "584709ac2cf1303a28b3f5be583efa78a84b7d4d308509794aad5076f91ae51e",
+      "35be964744a4f91ca6c045ef3310d93c3fbc150a18d7d6d61077a357f368d2af"
+    ],
+    "sdcp_control_exclusions.py": [
+      null,
+      "5a63ce4dccaeccff23b550fcfd3fd86be571022b4b056742f5756a6d8082855e"
+    ]
+  },
+  "parent_save": "9ad687bdf226174cb3d1a1eb298183f2269a705507c17efff612355443fe861c",
+  "runner": "b6ea8ef5b25b7174962ecfc3d843c5cecbd7b4b1679f40e48424b61fa829dccd",
+  "original_registration": "5b0a18b0a2ad4fa80d15f283ed6b55c1b3cb06b8aba799a5f9d1fe8729b94edd",
+  "sha256": "8a9fc4676018f6f59454fc50886d2ab4884b1d3bbbe21159f66f949f35e561b1",
+  "planner_sha256": "a8e86c8df4b1adc351f2f886f623ef6e039e0bfb7e271fc3dba67381b69ccf82",
+  "players": {
+    "save-16": {
+      "sha256": "24c4cb03b3c48646f186979710571bbd033f2dc4b20e2cdf3c0848baf21b6c49",
+      "weight_dataset": {
+        "dataset": "lucron/sdcp-game-vision-1825a067b3b4/1",
+        "fit_sha256": "1825a067b3b4856ea3380f9e7819c0ae7589f42b35cdfe2227c475940ca51fd1",
+        "manifest_sha256": "4c15e212aadb8d56179e6ec15b439625f4e0bba87c55404fd0fc2e041f0b4cc9",
+        "files": {
+          "owned-policy.npz": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+          "owned-review.npz": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b"
+        }
+      },
+      "release": "68d936fd283e4577c159fc95c94d48d5f880be2f450aed97438b4f1bff27b250",
+      "numbered_save": "9ad687bdf226174cb3d1a1eb298183f2269a705507c17efff612355443fe861c"
+    },
+    "demonstration": {
+      "sha256": "ac0e56b390b7e6df40959a01b0f3f8ce7efb4795ccb92abca66ed5cb50e6cfa1",
+      "weight_dataset": {
+        "dataset": "lucron/sdcp-game-vision-87510b1cf5ba/1",
+        "fit_sha256": "87510b1cf5ba225ab34b88d439efed27cb054b6787e73caf2e93c268d1390c85",
+        "manifest_sha256": "501162002df75951d75257eb8fbb3550e7302238fe492b9e1360f3fefab9d8ca",
+        "files": {
+          "owned-policy.npz": "da474d75611a13f776862f8c5381408ee029aeff9059f0fe8d3a214c4795b371",
+          "owned-review.npz": "0f4695b07b3b5a4e73a3282fd87093f350aa2e3b3723fc3fff842288808aeb2d"
+        }
+      },
+      "release": "ef1b5e32139373c4e31d4fee54c0495ada5ccbe0bc5724b77c7d2d3beff064bf",
+      "sdk": "f94f9aecee8358ce4ddee2619991b8f74bcc55c3aaefbd625349225f1214629a",
+      "fit": "87510b1cf5ba225ab34b88d439efed27cb054b6787e73caf2e93c268d1390c85"
+    },
+    "intervention": {
+      "sha256": "2cc9efa1e26fbd1d006275a078f0b7957734fa879fd6b5d3b3e05cd801ec5900",
+      "weight_dataset": {
+        "dataset": "lucron/sdcp-game-vision-413a05a22898/1",
+        "fit_sha256": "413a05a22898004267f10863787f4427b2bb92e8fa0d63eb9126d6abe620cad7",
+        "manifest_sha256": "34b356071bb626769c51f30369dddf790d5190680320bf3dff9d9b4ebeba1899",
+        "files": {
+          "owned-policy.npz": "f40ec9cd3ee2e97aaa4af14152c4c65a4710464081410905af882fe73ec70fee",
+          "owned-review.npz": "c41743797874f944317bcfad9a380d2653d5faa21217c83e1b14531f2aa00737"
+        }
+      },
+      "release": "81636db4d2e269616cc2a8d1efc18330efa44462e5dff38879f52735ad6e214c",
+      "sdk": "d34106518e004fba572cd6916bccea341c1cf896a7d06ffe0acfdb47490ed834",
+      "fit": "413a05a22898004267f10863787f4427b2bb92e8fa0d63eb9126d6abe620cad7"
+    }
+  }
+}

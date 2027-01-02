@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Save 16’s control decoder changed the fitted players’ scores
+
+Lucron ran the same three fitted weight pairs behind save 16’s documented control decoder. The numbered save 15 and save 16 installations differ in two decoder files. Both refits reused their numbered actor and reviewer archives byte for byte and passed the ordinary GGA 1.3 SDK checks. Each game reused its registered seed and matched the earlier opening cameras, Kali profile and 45-second clocks. The table shows raw score before and after the decoder change.
+
+| Game | Seed | Original weights | Demonstration weights | Intervention weights |
+| --- | ---: | ---: | ---: | ---: |
+| Gauntlet 13C | 972718063 | 5 → 5 | 0 → 0 | 5 → 5 |
+| Stay Off The Line | 2568940932 | 0 → 78 | 0 → 313 | 0 → 154 |
+| Falling Down | 2001121615 | 0 → 33 | 33 → 33 | 33 → 33 |
+| JunoJS | 2068852114 | 1472 → 1472 | 1782 → 1782 | 1562 → 1562 |
+| Glitched 15 | 608524396 | 15 → 15 | 15 → 15 | 15 → 15 |
+
+On Stay Off The Line, the acknowledged programs named 58, 41 and 54 disabled arrow keys before the decoder change and 0, 0 and 0 afterward. The new programs named 54, 53 and 57 WASD keys. The counts record each occurrence of a key in an acknowledged program.
+
+Across four transfer titles, the change in mean capped reward was +0.1290 for the original pair, +0.1932 for demonstration weights and +0.0951 for intervention weights. The intervention-minus-demonstration gap changed by -0.0981. The fifteen crossover episodes confirmed 3,342 follow-up inputs and missed 3 slots.
+
+[Paired scores, keys and model actions](benchmarks/ranked-vision/january2/owned-teacher-decoder-transfer/comparison.json) · [Decoder and numbered weight identities](benchmarks/ranked-vision/january2/owned-teacher-decoder-transfer/registration.json) · [Original save 15 round](benchmarks/ranked-vision/january2/owned-teacher-interventions/comparison.json)
+
 ## Calibrating reviewer corrections tied the original human-trained pair on five games
 
 The calibrated reviewer tied the human-trained model pair on all five fresh Ubuntu games. On Pulse it accepted 8 corrections against 5 for the original pair. Both scored 5. Across four transfer titles the calibrated pair’s mean capped reward changed by -0.2706 against independent save 15. The fifteen 45-second episodes confirmed 3,342 follow-up inputs and missed 3 decision slots.

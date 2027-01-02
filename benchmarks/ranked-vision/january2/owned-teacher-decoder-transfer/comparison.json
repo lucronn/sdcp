@@ -1,0 +1,1864 @@
+{
+  "registration": "8a9fc4676018f6f59454fc50886d2ab4884b1d3bbbe21159f66f949f35e561b1",
+  "original_registration": "5b0a18b0a2ad4fa80d15f283ed6b55c1b3cb06b8aba799a5f9d1fe8729b94edd",
+  "original_comparison": "6a22ccd908a595dc4fecdeca0c4cb9039fb8458cf8d8331092b6a4f1b61eef56",
+  "decoder_files": {
+    "sdcp_owned_policy.py": [
+      "584709ac2cf1303a28b3f5be583efa78a84b7d4d308509794aad5076f91ae51e",
+      "35be964744a4f91ca6c045ef3310d93c3fbc150a18d7d6d61077a357f368d2af"
+    ],
+    "sdcp_control_exclusions.py": [
+      null,
+      "5a63ce4dccaeccff23b550fcfd3fd86be571022b4b056742f5756a6d8082855e"
+    ]
+  },
+  "rule": "Reuse the exact five original seeds, clocks, renderer, and within-game arm order. Compare each weight pair across the two decoders only when both panels have matched opening JPEGs and complete score, clock and input receipts. Reconcile acknowledged navigation keys and compare capped and raw reward. Measure the interaction as the change in the intervention-minus-demonstration gap.",
+  "games": {
+    "gauntlet_13c": {
+      "save-16": {
+        "before": {
+          "raw": 5,
+          "normalized": 0.5,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "receipt": "3d72bdf1ccaf625e983911c709d99021f9b2621f6ad659dac8966ee4259d47aa",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "enter": 60,
+              "arrowleft": 31,
+              "arrowright": 6,
+              "arrowup": 1
+            },
+            "arrows": 38,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "gauntlet_13c",
+          "seed": 972718063,
+          "seconds": 45.0,
+          "raw": 5,
+          "normalized": 0.5,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "7051da78454a9e5d737be27e5f86e183a7cad9848393e46146c7ee9b79b82596",
+          "keys": {
+            "by_key": {
+              "enter": 60,
+              "arrowleft": 31,
+              "arrowright": 6,
+              "arrowup": 1
+            },
+            "arrows": 38,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 92,
+                "skip": 128,
+                "sequence": 2
+              },
+              "wide": {
+                "press_key": 2
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 92,
+                "skip": 127,
+                "sequence": 2
+              },
+              "wide": {
+                "press_key": 2
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+                "action": {
+                  "params": {
+                    "hold_ms": 89,
+                    "key": "Enter"
+                  },
+                  "tool": "press_key",
+                  "meta": {
+                    "owned_policy": {
+                      "fast": "model",
+                      "review": "scheduled",
+                      "mode": "paired",
+                      "counts": {
+                        "review_completed": 0,
+                        "review_rejected": 0,
+                        "review_started": 1,
+                        "review_errors": 0,
+                        "fast_calls": 1,
+                        "review_stale": 0,
+                        "review_accepted": 0
+                      }
+                    },
+                    "model": "fast",
+                    "confidence": 0.4809
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.061,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 736,
+                "jpeg": "45922813c35ea8af3eddff5d4702ba2863bd7ce41f30a7837a39e3bdc1d87207",
+                "action": {
+                  "params": {
+                    "hold_ms": 115,
+                    "key": "ArrowRight"
+                  },
+                  "tool": "press_key",
+                  "meta": {
+                    "owned_policy": {
+                      "fast": "model",
+                      "review": "accepted",
+                      "mode": "paired",
+                      "counts": {
+                        "review_completed": 103,
+                        "review_rejected": 100,
+                        "review_started": 103,
+                        "review_errors": 0,
+                        "fast_calls": 184,
+                        "review_stale": 2,
+                        "review_accepted": 1
+                      }
+                    },
+                    "model": "wide",
+                    "argument_gain": 0.32578,
+                    "confidence": 0.46841
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 738,
+                  "run_frame": 738,
+                  "wall_latency_s": 0.036,
+                  "frame": 740
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 126,
+            "fast_calls": 224,
+            "review_completed": 125,
+            "review_rejected": 114,
+            "review_stale": 9,
+            "review_accepted": 2
+          }
+        },
+        "matched": true
+      },
+      "demonstration": {
+        "before": {
+          "raw": 0,
+          "normalized": 0.0,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "receipt": "aa6116295e7a2568dd51e48adba189817a58efd9e79bc0086ff511c6a9e053df",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowright": 113,
+              "arrowleft": 1
+            },
+            "arrows": 114,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "gauntlet_13c",
+          "seed": 972718063,
+          "seconds": 45.0,
+          "raw": 0,
+          "normalized": 0.0,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "e3f1762de90c60caac37717a2ef5f29a7ae33957b3f4b87d9ff67f1e86bd0b8c",
+          "keys": {
+            "by_key": {
+              "arrowright": 113,
+              "arrowleft": 1
+            },
+            "arrows": 114,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 112,
+                "skip": 111,
+                "hold_keys": 1
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 112,
+                "skip": 110,
+                "hold_keys": 1
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+                "action": {
+                  "meta": {
+                    "model": "fast",
+                    "confidence": 0.52531,
+                    "owned_policy": {
+                      "counts": {
+                        "review_started": 1,
+                        "fast_calls": 1,
+                        "review_errors": 0,
+                        "review_rejected": 0,
+                        "review_stale": 0,
+                        "review_completed": 0,
+                        "review_accepted": 0
+                      },
+                      "review": "scheduled",
+                      "mode": "paired",
+                      "fast": "model"
+                    }
+                  },
+                  "tool": "press_key",
+                  "params": {
+                    "hold_ms": 83,
+                    "key": "ArrowRight"
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.053,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 111,
+            "fast_calls": 224,
+            "review_stale": 15,
+            "review_completed": 111,
+            "review_rejected": 96
+          }
+        },
+        "matched": true
+      },
+      "intervention": {
+        "before": {
+          "raw": 5,
+          "normalized": 0.5,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "receipt": "4fe8e961c83046de8048e061dd6a29cc48dc19664491e879f5f2707ecb447d27",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "enter": 105,
+              "arrowright": 27,
+              "arrowup": 1,
+              "arrowleft": 21
+            },
+            "arrows": 49,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "gauntlet_13c",
+          "seed": 972718063,
+          "seconds": 45.0,
+          "raw": 5,
+          "normalized": 0.5,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "5e5862bc7d30d94e75374c0be4001dc9c99fdf69941ac1820b55c2dfbc7d6a94",
+          "keys": {
+            "by_key": {
+              "enter": 105,
+              "arrowright": 27,
+              "arrowup": 1,
+              "arrowleft": 21
+            },
+            "arrows": 49,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 128,
+                "skip": 82,
+                "hold_keys": 11,
+                "sequence": 3
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 128,
+                "skip": 82,
+                "hold_keys": 10,
+                "sequence": 3
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "caed5cde920447be2f9f1d7cde83e666ea336410fc2ca206f4dd39c4ef7e63bf",
+                "action": {
+                  "tool": "press_key",
+                  "params": {
+                    "key": "Enter",
+                    "hold_ms": 85
+                  },
+                  "meta": {
+                    "model": "fast",
+                    "confidence": 0.51318,
+                    "owned_policy": {
+                      "review": "scheduled",
+                      "counts": {
+                        "fast_calls": 1,
+                        "review_stale": 0,
+                        "review_started": 1,
+                        "review_completed": 0,
+                        "review_rejected": 0,
+                        "review_errors": 0,
+                        "review_accepted": 0
+                      },
+                      "fast": "model",
+                      "mode": "paired"
+                    }
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.052,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "fast_calls": 224,
+            "review_started": 83,
+            "review_completed": 83,
+            "review_rejected": 51,
+            "review_stale": 32
+          }
+        },
+        "matched": true
+      }
+    },
+    "stay_off_the_line": {
+      "demonstration": {
+        "before": {
+          "raw": 0,
+          "normalized": 0.0,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "receipt": "6f73fe3fdb2112d035f07f0c82ade0bf142baaaa7e88c03040e693989629c804",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowup": 23,
+              "space": 28,
+              "arrowleft": 1,
+              "arrowdown": 11,
+              "arrowright": 6
+            },
+            "arrows": 41,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "stay_off_the_line",
+          "seed": 2568940932,
+          "seconds": 45.0,
+          "raw": 313,
+          "normalized": 0.7728395061728395,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "1d55fd3a20f9f525f20eb6694555809829133451a4527b7bf2df2af19229834e",
+          "keys": {
+            "by_key": {
+              "w": 30,
+              "space": 29,
+              "a": 7,
+              "d": 13,
+              "s": 3
+            },
+            "arrows": 0,
+            "wasd": 53
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 24,
+                "skip": 152,
+                "sequence": 6
+              },
+              "wide": {
+                "press_key": 41,
+                "sequence": 1
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 24,
+                "skip": 151,
+                "sequence": 6
+              },
+              "wide": {
+                "press_key": 41,
+                "sequence": 1
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "tool": "press_key",
+                  "params": {
+                    "key": "w",
+                    "hold_ms": 103
+                  },
+                  "meta": {
+                    "confidence": 0.28651,
+                    "owned_policy": {
+                      "review": "scheduled",
+                      "fast": "model",
+                      "counts": {
+                        "review_started": 1,
+                        "review_completed": 0,
+                        "review_rejected": 0,
+                        "fast_calls": 1,
+                        "review_accepted": 0,
+                        "review_stale": 0,
+                        "review_errors": 0
+                      },
+                      "mode": "paired"
+                    },
+                    "model": "fast"
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.063,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 16,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "tool": "press_key",
+                  "params": {
+                    "key": "Space",
+                    "hold_ms": 100
+                  },
+                  "meta": {
+                    "confidence": 0.57233,
+                    "owned_policy": {
+                      "review": "accepted",
+                      "fast": "model",
+                      "counts": {
+                        "review_started": 2,
+                        "review_completed": 2,
+                        "review_rejected": 0,
+                        "fast_calls": 4,
+                        "review_accepted": 1,
+                        "review_stale": 1,
+                        "review_errors": 0
+                      },
+                      "mode": "paired"
+                    },
+                    "model": "wide",
+                    "argument_gain": 0.56769
+                  }
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 17,
+                  "run_frame": 17,
+                  "wall_latency_s": 0.029,
+                  "frame": 20
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 110,
+            "fast_calls": 224,
+            "review_completed": 109,
+            "review_stale": 7,
+            "review_accepted": 42,
+            "review_rejected": 60
+          }
+        },
+        "matched": true
+      },
+      "intervention": {
+        "before": {
+          "raw": 0,
+          "normalized": 0.0,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "receipt": "83a76eb699b28384a7d824ba68affd713f907a10f28984d4403776b5a619e074",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowup": 44,
+              "space": 16,
+              "arrowleft": 1,
+              "arrowdown": 8,
+              "arrowright": 1
+            },
+            "arrows": 54,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "stay_off_the_line",
+          "seed": 2568940932,
+          "seconds": 45.0,
+          "raw": 154,
+          "normalized": 0.3802469135802469,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "5efbde98f9e0ed5039d35194aeaa1dc28f2b577f7b2a661765983d074d029077",
+          "keys": {
+            "by_key": {
+              "w": 44,
+              "space": 21,
+              "a": 9,
+              "d": 3,
+              "s": 1
+            },
+            "arrows": 0,
+            "wasd": 57
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 53,
+                "skip": 147
+              },
+              "wide": {
+                "press_key": 23,
+                "sequence": 1
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 53,
+                "skip": 146
+              },
+              "wide": {
+                "press_key": 23,
+                "sequence": 1
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "meta": {
+                    "owned_policy": {
+                      "mode": "paired",
+                      "counts": {
+                        "review_accepted": 0,
+                        "review_completed": 0,
+                        "review_rejected": 0,
+                        "review_stale": 0,
+                        "review_started": 1,
+                        "review_errors": 0,
+                        "fast_calls": 1
+                      },
+                      "fast": "model",
+                      "review": "scheduled"
+                    },
+                    "confidence": 0.35403,
+                    "model": "fast"
+                  },
+                  "params": {
+                    "hold_ms": 110,
+                    "key": "w"
+                  },
+                  "tool": "press_key"
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.069,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 16,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "meta": {
+                    "owned_policy": {
+                      "mode": "paired",
+                      "counts": {
+                        "review_accepted": 1,
+                        "review_completed": 2,
+                        "review_rejected": 0,
+                        "review_stale": 1,
+                        "review_started": 2,
+                        "review_errors": 0,
+                        "fast_calls": 4
+                      },
+                      "fast": "model",
+                      "review": "accepted"
+                    },
+                    "confidence": 0.62923,
+                    "model": "wide",
+                    "argument_gain": 0.62668
+                  },
+                  "params": {
+                    "hold_ms": 99,
+                    "key": "Space"
+                  },
+                  "tool": "press_key"
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 17,
+                  "run_frame": 17,
+                  "wall_latency_s": 0.025,
+                  "frame": 20
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 122,
+            "fast_calls": 224,
+            "review_completed": 121,
+            "review_stale": 12,
+            "review_accepted": 24,
+            "review_rejected": 85
+          }
+        },
+        "matched": true
+      },
+      "save-16": {
+        "before": {
+          "raw": 0,
+          "normalized": 0.0,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "receipt": "6dda89e4a8fd70257d6fe5a316678bf08e6556bdf9404ed24d2d78cf49cb78e7",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowup": 17,
+              "space": 20,
+              "arrowleft": 6,
+              "arrowdown": 32,
+              "arrowright": 3
+            },
+            "arrows": 58,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "stay_off_the_line",
+          "seed": 2568940932,
+          "seconds": 45.0,
+          "raw": 78,
+          "normalized": 0.1925925925925926,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "15e37312eeeea61799ff68bc66d05ed0c40ee4274e7ec7a8409b7d79e2e50fd1",
+          "keys": {
+            "by_key": {
+              "a": 21,
+              "space": 25,
+              "w": 23,
+              "d": 6,
+              "s": 4
+            },
+            "arrows": 0,
+            "wasd": 54
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "press_key": 36,
+                "skip": 144
+              },
+              "wide": {
+                "press_key": 44
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "press_key": 35,
+                "skip": 144
+              },
+              "wide": {
+                "press_key": 44
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "params": {
+                    "key": "a",
+                    "hold_ms": 126
+                  },
+                  "meta": {
+                    "owned_policy": {
+                      "review": "scheduled",
+                      "counts": {
+                        "fast_calls": 1,
+                        "review_stale": 0,
+                        "review_accepted": 0,
+                        "review_rejected": 0,
+                        "review_completed": 0,
+                        "review_errors": 0,
+                        "review_started": 1
+                      },
+                      "fast": "model",
+                      "mode": "paired"
+                    },
+                    "model": "fast",
+                    "confidence": 0.28141
+                  },
+                  "tool": "press_key"
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.057,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 16,
+                "jpeg": "01d12ff2aa6120700c06c38f1a585d2d960a50fb0cf370694bb20b8ad9c4e1c3",
+                "action": {
+                  "params": {
+                    "key": "Space",
+                    "hold_ms": 95
+                  },
+                  "meta": {
+                    "owned_policy": {
+                      "review": "accepted",
+                      "counts": {
+                        "fast_calls": 4,
+                        "review_stale": 1,
+                        "review_accepted": 1,
+                        "review_rejected": 0,
+                        "review_completed": 2,
+                        "review_errors": 0,
+                        "review_started": 2
+                      },
+                      "fast": "model",
+                      "mode": "paired"
+                    },
+                    "model": "wide",
+                    "confidence": 0.5131,
+                    "argument_gain": 0.50594
+                  },
+                  "tool": "press_key"
+                },
+                "delivery": {
+                  "tool": "press_key",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 18,
+                  "run_frame": 18,
+                  "wall_latency_s": 0.036,
+                  "frame": 20
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "fast_calls": 224,
+            "review_started": 101,
+            "review_stale": 35,
+            "review_completed": 100,
+            "review_accepted": 44,
+            "review_rejected": 21
+          }
+        },
+        "matched": true
+      }
+    },
+    "falling_down": {
+      "intervention": {
+        "before": {
+          "raw": 33,
+          "normalized": 0.3235294117647059,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "receipt": "7e6eb825e76d484c318b430aafc183c950c6581d62107aa6483094a2f8dc0077",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowleft": 3
+            },
+            "arrows": 3,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "falling_down",
+          "seed": 2001121615,
+          "seconds": 45.0,
+          "raw": 33,
+          "normalized": 0.3235294117647059,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "3c1cc1c878337d8e2199319527742af6ea9b2bef97ad25f89f412864f9b2f007",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 110,
+                "skip": 3,
+                "sequence": 1
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "click": 109,
+                "skip": 3,
+                "sequence": 1
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+                "action": {
+                  "params": {
+                    "button": "left",
+                    "y": 627,
+                    "x": 683
+                  },
+                  "meta": {
+                    "confidence": 0.98215,
+                    "model": "fast",
+                    "owned_policy": {
+                      "counts": {
+                        "review_rejected": 0,
+                        "review_stale": 0,
+                        "review_accepted": 0,
+                        "fast_calls": 1,
+                        "review_errors": 0,
+                        "review_completed": 0,
+                        "review_started": 1
+                      },
+                      "review": "scheduled",
+                      "fast": "model",
+                      "mode": "paired"
+                    }
+                  },
+                  "tool": "click"
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.055,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "fast_calls": 224,
+            "review_started": 114,
+            "review_stale": 112,
+            "review_completed": 113,
+            "review_rejected": 1
+          }
+        },
+        "matched": true
+      },
+      "save-16": {
+        "before": {
+          "raw": 0,
+          "normalized": 0.0,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "receipt": "71989c085402cf8ddbf4b63fa6e3d7b785ae68a6e5c7b703d882861e6c9f8f3a",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "space": 50,
+              "arrowleft": 7
+            },
+            "arrows": 7,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "falling_down",
+          "seed": 2001121615,
+          "seconds": 45.0,
+          "raw": 33,
+          "normalized": 0.3235294117647059,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "6056bdcb973e275b4de6a2097e2d21f70decb0ab046e49b1a0ae90e8d2eb265a",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 105,
+                "skip": 12
+              },
+              "wide": {
+                "click": 1
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "click": 105,
+                "skip": 12
+              },
+              "wide": {
+                "click": 1
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+                "action": {
+                  "params": {
+                    "x": 329,
+                    "button": "left",
+                    "y": 655
+                  },
+                  "meta": {
+                    "model": "fast",
+                    "confidence": 0.99435,
+                    "owned_policy": {
+                      "counts": {
+                        "review_started": 1,
+                        "review_completed": 0,
+                        "fast_calls": 1,
+                        "review_accepted": 0,
+                        "review_errors": 0,
+                        "review_stale": 0,
+                        "review_rejected": 0
+                      },
+                      "review": "scheduled",
+                      "mode": "paired",
+                      "fast": "model"
+                    }
+                  },
+                  "tool": "click"
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.061,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 632,
+                "jpeg": "721ba2a873e3ef81242b2116c2de84b9b7db6128a81d3283371613003b128469",
+                "action": {
+                  "params": {
+                    "x": 482,
+                    "button": "left",
+                    "y": 556
+                  },
+                  "meta": {
+                    "model": "wide",
+                    "argument_gain": 0.70465,
+                    "confidence": 0.73508,
+                    "owned_policy": {
+                      "counts": {
+                        "review_started": 84,
+                        "review_completed": 84,
+                        "fast_calls": 158,
+                        "review_accepted": 1,
+                        "review_errors": 0,
+                        "review_stale": 1,
+                        "review_rejected": 82
+                      },
+                      "review": "accepted",
+                      "mode": "paired",
+                      "fast": "model"
+                    }
+                  },
+                  "tool": "click"
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 634,
+                  "run_frame": 634,
+                  "wall_latency_s": 0.044,
+                  "frame": 636
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 117,
+            "fast_calls": 224,
+            "review_completed": 117,
+            "review_stale": 5,
+            "review_rejected": 111,
+            "review_accepted": 1
+          }
+        },
+        "matched": true
+      },
+      "demonstration": {
+        "before": {
+          "raw": 33,
+          "normalized": 0.3235294117647059,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "receipt": "6ea750c1fd7ba0286c7dffcfcbc24bb5600ebba6ccf19d476d491f0c0d8ecadc",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {
+              "arrowup": 1,
+              "arrowleft": 1
+            },
+            "arrows": 2,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "falling_down",
+          "seed": 2001121615,
+          "seconds": 45.0,
+          "raw": 33,
+          "normalized": 0.3235294117647059,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "531e2e83c0ea0e631d1430d59aa4686524941a169cdcb52f0e345db23f256fdf",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 112,
+                "skip": 1
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "click": 111,
+                "skip": 1
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "79b07589c38e12c54d09ea01d1cb58069a5e9aeef9a7d8ac6da9c4d88ac57e00",
+                "action": {
+                  "meta": {
+                    "confidence": 0.98726,
+                    "model": "fast",
+                    "owned_policy": {
+                      "fast": "model",
+                      "mode": "paired",
+                      "review": "scheduled",
+                      "counts": {
+                        "review_completed": 0,
+                        "review_started": 1,
+                        "fast_calls": 1,
+                        "review_errors": 0,
+                        "review_accepted": 0,
+                        "review_stale": 0,
+                        "review_rejected": 0
+                      }
+                    }
+                  },
+                  "tool": "click",
+                  "params": {
+                    "button": "left",
+                    "x": 690,
+                    "y": 567
+                  }
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.047,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 113,
+            "fast_calls": 224,
+            "review_completed": 112,
+            "review_stale": 98,
+            "review_rejected": 14
+          }
+        },
+        "matched": true
+      }
+    },
+    "junojs": {
+      "save-16": {
+        "before": {
+          "raw": 1472,
+          "normalized": 0.7093975903614458,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "receipt": "57bf222dd80615ca89c8a87af3060188155af0e93ded0b8d8ae3b62de86c108a",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "junojs",
+          "seed": 2068852114,
+          "seconds": 45.0,
+          "raw": 1472,
+          "normalized": 0.7093975903614458,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "857b06ef0a84daab32ef444bd329b6c2b16651c193568cb9c498cff772ae1370",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 95,
+                "skip": 34
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "click": 95,
+                "skip": 33
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+                "action": {
+                  "tool": "click",
+                  "params": {
+                    "button": "left",
+                    "x": 567,
+                    "y": 344
+                  },
+                  "meta": {
+                    "confidence": 0.9908,
+                    "model": "fast",
+                    "owned_policy": {
+                      "fast": "model",
+                      "counts": {
+                        "fast_calls": 1,
+                        "review_rejected": 0,
+                        "review_completed": 0,
+                        "review_started": 1,
+                        "review_errors": 0,
+                        "review_stale": 0,
+                        "review_accepted": 0
+                      },
+                      "review": "scheduled",
+                      "mode": "paired"
+                    }
+                  }
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.06,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "fast_calls": 224,
+            "review_started": 129,
+            "review_completed": 128,
+            "review_stale": 46,
+            "review_rejected": 82
+          }
+        },
+        "matched": true
+      },
+      "demonstration": {
+        "before": {
+          "raw": 1782,
+          "normalized": 0.8587951807228915,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "receipt": "f4c4475b0407168fff84788b02d1734abafa534588c2e1ef206711f5a73dad84",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "junojs",
+          "seed": 2068852114,
+          "seconds": 45.0,
+          "raw": 1782,
+          "normalized": 0.8587951807228915,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "5b99b5a65337f49f8ab2365a518f7050819496ff0d5ecbd1aeda6ed9fb9850bc",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 86,
+                "sequence": 6,
+                "skip": 36
+              },
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {
+                "click": 86,
+                "sequence": 5,
+                "skip": 36
+              },
+              "wide": {}
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+                "action": {
+                  "tool": "click",
+                  "params": {
+                    "button": "left",
+                    "x": 521,
+                    "y": 386
+                  },
+                  "meta": {
+                    "owned_policy": {
+                      "fast": "model",
+                      "mode": "paired",
+                      "counts": {
+                        "review_rejected": 0,
+                        "review_started": 1,
+                        "review_errors": 0,
+                        "review_stale": 0,
+                        "review_accepted": 0,
+                        "fast_calls": 1,
+                        "review_completed": 0
+                      },
+                      "review": "scheduled"
+                    },
+                    "confidence": 0.99273,
+                    "model": "fast"
+                  }
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.085,
+                  "frame": 8
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "review_started": 128,
+            "fast_calls": 224,
+            "review_stale": 62,
+            "review_completed": 127,
+            "review_rejected": 65
+          }
+        },
+        "matched": true
+      },
+      "intervention": {
+        "before": {
+          "raw": 1562,
+          "normalized": 0.7527710843373494,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "receipt": "40c6d47963d28564405960aa056d427e21c2d732c4b0f473991122999a9d8b1b",
+          "missed_slots": 0,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "junojs",
+          "seed": 2068852114,
+          "seconds": 45.0,
+          "raw": 1562,
+          "normalized": 0.7527710843373494,
+          "decisions": 224,
+          "missed_slots": 0,
+          "accepted_followups": 223,
+          "opening": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "3c3bdb77f60f8b242573b56069aad7afe5c527f68f80f1f7162fb4f68389667d",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {
+                "click": 94,
+                "sequence": 8,
+                "skip": 14
+              },
+              "wide": {
+                "sequence": 2
+              }
+            },
+            "confirmed": {
+              "fast": {
+                "click": 93,
+                "sequence": 8,
+                "skip": 14
+              },
+              "wide": {
+                "sequence": 2
+              }
+            },
+            "first_active": {
+              "fast": {
+                "frame": 4,
+                "jpeg": "d05753b60f6a4a1694c37d91c4b56d8d798c64d1a4f295a1877218afe6e2c3af",
+                "action": {
+                  "tool": "click",
+                  "params": {
+                    "x": 484,
+                    "y": 367,
+                    "button": "left"
+                  },
+                  "meta": {
+                    "confidence": 0.99476,
+                    "model": "fast",
+                    "owned_policy": {
+                      "review": "scheduled",
+                      "counts": {
+                        "review_accepted": 0,
+                        "fast_calls": 1,
+                        "review_errors": 0,
+                        "review_started": 1,
+                        "review_completed": 0,
+                        "review_rejected": 0,
+                        "review_stale": 0
+                      },
+                      "fast": "model",
+                      "mode": "paired"
+                    }
+                  }
+                },
+                "delivery": {
+                  "tool": "click",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 6,
+                  "run_frame": 6,
+                  "wall_latency_s": 0.049,
+                  "frame": 8
+                }
+              },
+              "wide": {
+                "frame": 252,
+                "jpeg": "8042539471320201da11d6cf4b1b13d2c80d31bf6b45fe2effd8b02ae647bc06",
+                "action": {
+                  "tool": "sequence",
+                  "params": {
+                    "steps": [
+                      {
+                        "duration_ms": 52,
+                        "x": 871,
+                        "buttons": [
+                          "left"
+                        ],
+                        "y": 159,
+                        "keys": []
+                      },
+                      {
+                        "duration_ms": 1910,
+                        "buttons": [],
+                        "keys": []
+                      },
+                      {
+                        "duration_ms": 0,
+                        "buttons": [],
+                        "keys": []
+                      }
+                    ]
+                  },
+                  "meta": {
+                    "argument_gain": 0.84144,
+                    "confidence": 0.84144,
+                    "model": "wide",
+                    "owned_policy": {
+                      "review": "accepted",
+                      "counts": {
+                        "review_accepted": 1,
+                        "fast_calls": 63,
+                        "review_errors": 0,
+                        "review_started": 33,
+                        "review_completed": 33,
+                        "review_rejected": 8,
+                        "review_stale": 24
+                      },
+                      "fast": "model",
+                      "mode": "paired"
+                    }
+                  }
+                },
+                "delivery": {
+                  "tool": "sequence",
+                  "ok": true,
+                  "error": null,
+                  "received_frame": 254,
+                  "run_frame": 254,
+                  "wall_latency_s": 0.049,
+                  "frame": 256
+                }
+              }
+            }
+          },
+          "model_counts": {
+            "fast_calls": 224,
+            "review_started": 110,
+            "review_completed": 109,
+            "review_stale": 66,
+            "review_rejected": 41,
+            "review_accepted": 2
+          }
+        },
+        "matched": true
+      }
+    },
+    "glitched_15": {
+      "demonstration": {
+        "before": {
+          "raw": 15,
+          "normalized": 1.0,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "receipt": "94308d55dc0092c7f9ceec4c62d3beeae2301a8b41c131c68b7e91b721dc088f",
+          "missed_slots": 1,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "glitched_15",
+          "seed": 608524396,
+          "seconds": 45.0,
+          "raw": 15,
+          "normalized": 1.0,
+          "decisions": 223,
+          "missed_slots": 1,
+          "accepted_followups": 222,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "2297cb293ed1252157ec16e70b6d1584d547a00b0d8d1040291a9cdf065ba56e",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {},
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {},
+              "wide": {}
+            },
+            "first_active": {}
+          },
+          "model_counts": {}
+        },
+        "matched": true
+      },
+      "intervention": {
+        "before": {
+          "raw": 15,
+          "normalized": 1.0,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "receipt": "3b93e5e25242cbd2c92515785527090f546f8bdb3c85368203de9e2b8c06b25f",
+          "missed_slots": 1,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "glitched_15",
+          "seed": 608524396,
+          "seconds": 45.0,
+          "raw": 15,
+          "normalized": 1.0,
+          "decisions": 223,
+          "missed_slots": 1,
+          "accepted_followups": 222,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "709619263ca9c973454b268406aa0a9599a8d1c78ec6c28b9e0d0ae781a3e15c",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {},
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {},
+              "wide": {}
+            },
+            "first_active": {}
+          },
+          "model_counts": {}
+        },
+        "matched": true
+      },
+      "save-16": {
+        "before": {
+          "raw": 15,
+          "normalized": 1.0,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "receipt": "39ce801488090c7dfefda9f603425c71f0429972c50814b51d98412dee4c0362",
+          "missed_slots": 1,
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          }
+        },
+        "after": {
+          "game": "glitched_15",
+          "seed": 608524396,
+          "seconds": 45.0,
+          "raw": 15,
+          "normalized": 1.0,
+          "decisions": 223,
+          "missed_slots": 1,
+          "accepted_followups": 222,
+          "opening": "a4b75c7266e891493b64d2eb395afceb2ca83db2bfe5225e29ad47535f32b888",
+          "model_replies": null,
+          "problem": null,
+          "receipt": "c9958a4b2559168544324501943e27fa97bd13f5b9e3d7d852b1ac6ee35b7f02",
+          "keys": {
+            "by_key": {},
+            "arrows": 0,
+            "wasd": 0
+          },
+          "rendered": {
+            "headless": true,
+            "browser": "148.0.7778.96",
+            "gl_renderer": "ANGLE (Mesa, llvmpipe (LLVM 21.1.8 256 bits), OpenGL ES 3.2 Mesa 26.1.6-1)",
+            "webgl": "enabled",
+            "cpus": 6
+          },
+          "model_actions": {
+            "selected": {
+              "fast": {},
+              "wide": {}
+            },
+            "confirmed": {
+              "fast": {},
+              "wide": {}
+            },
+            "first_active": {}
+          },
+          "model_counts": {}
+        },
+        "matched": true
+      }
+    }
+  },
+  "comparisons": {
+    "gauntlet_13c": {
+      "matched": true,
+      "gains": {
+        "save-16": 0.0,
+        "demonstration": 0.0,
+        "intervention": 0.0
+      },
+      "interaction": 0.0
+    },
+    "stay_off_the_line": {
+      "matched": true,
+      "gains": {
+        "demonstration": 0.7728395061728395,
+        "intervention": 0.3802469135802469,
+        "save-16": 0.1925925925925926
+      },
+      "interaction": -0.39259259259259255
+    },
+    "falling_down": {
+      "matched": true,
+      "gains": {
+        "intervention": 0.0,
+        "save-16": 0.3235294117647059,
+        "demonstration": 0.0
+      },
+      "interaction": 0.0
+    },
+    "junojs": {
+      "matched": true,
+      "gains": {
+        "save-16": 0.0,
+        "demonstration": 0.0,
+        "intervention": 0.0
+      },
+      "interaction": 0.0
+    },
+    "glitched_15": {
+      "matched": true,
+      "gains": {
+        "demonstration": 0.0,
+        "intervention": 0.0,
+        "save-16": 0.0
+      },
+      "interaction": 0.0
+    }
+  },
+  "complete": true,
+  "mean_transfer_interaction": -0.09814814814814814
+}
