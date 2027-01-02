@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Two keyboard experiments tied save 16 across nine matched game seeds
+
+Save 16 and its fitted keyboard challenger tied on five 45-second Mac games. The full-frame keyboard readout delivered 1 new control, an Up–Right–Enter hold in Backspace. A separate four-game, three-player comparison tested an immediate repeat guard and a fitted screen-change detector over 30-second clocks. The visual guard suppressed 2 repeated key requests in Gauntlet and the organizer acknowledged the replacement skips. Both variants tied save 16 in all four games. The 22 episodes recorded 4,026 decisions, 4,004 follow-up acknowledgments and 2 missed decision slots.
+
+Lucron then trained two fast keyboard readouts for 1,100 updates each on 1,416 confirmed inputs. One used the demonstrated key state. The second also used the independent full-frame model's distribution over legal key states. On 762 development observations both selected the rule that retained the parent response. Each matched 2 of 82 active first inputs in the Paddle Duel replay. Save 16 retained its place in the ranked selection.
+
+[Five-game keyboard scores and key receipt](benchmarks/ranked-vision/january2/owned-keyboard-and-round-start/joystick-mac.json) · [Four-game start-key scores and camera checks](benchmarks/ranked-vision/january2/owned-keyboard-and-round-start/round-start-mac.json) · [Equal-budget fast model fits](benchmarks/ranked-vision/january2/owned-keyboard-and-round-start/fast-distillation.json) · [Whole-game visual calibration](benchmarks/ranked-vision/january2/owned-keyboard-and-round-start/start-model.json) · [Exact notebooks and seeds](benchmarks/ranked-vision/january2/owned-keyboard-and-round-start/participants.json)
+
 ## The projected pointer passed fresh organizer games
 
 Exact save 15 and its delivery-projected branch played two arms on each of three fresh Ubuntu seeds, with a 60-second organizer clock per arm. A change needed a gain on at least one game, zero losses and a projected input followed by a pictured gain. [Registration](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/registration.json) · [Input and camera audit](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/audit.json)
