@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The projected pointer passed fresh organizer games
+
+Exact save 15 and its delivery-projected branch played two arms on each of three fresh Ubuntu seeds, with a 60-second organizer clock per arm. A change needed a gain on at least one game, zero losses and a projected input followed by a pictured gain. [Registration](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/registration.json) · [Input and camera audit](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/audit.json)
+
+| Game | Seed | Save 15 | Projected | Missed slots |
+| --- | ---: | ---: | ---: | --- |
+| Kite Crossing | 3948985121 | 0 | 61 | 0 / 0 |
+| Moth Watch | 1703772724 | 17 | 19 | 0 / 0 |
+| JunoJS | 418249917 | 1946 | 1946 | 0 / 0 |
+
+The branch passed the registered comparison. The camera and input audit confirmed 77 on-time projected clicks followed by pictured score gains. [Selection](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/selection.json)
+
+[Example delivery camera](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/kite_crossing-combined-application.jpg) · [Following score](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/kite_crossing-combined-score.jpg)
+
 ## The local judge recovered two platform scores from the original cameras
 
 On Ledge Runner seed 3999638500, the original camera reader required a number to repeat before it would accept it. Its highest repeated reading was 50. The pictured Score and Best then rose together through 96, 97, 98 and 99 on the final four organizer observations. Both counters agree with the organizer’s terminal 99.
