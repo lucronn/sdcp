@@ -2,6 +2,19 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## A camera-confirmed sliding reader solved both fresh Glitched 15 boards
+
+Earlier save 14 recordings handed off to the general actor after 17 and 5 acknowledged tile inputs. Dense replays show the entire board rotating during that handoff. An upright frame also turned one printed 13 into a second 8 in the old decoder. The correction keeps the pending slide through unreadable views and uses label shapes from the visible opener to confirm the returning permutation.
+
+Exact private saves 13 and 14 and the correction played the same two fresh boards for 60 seconds each through the organizer on macOS. The first two correction arms both solved their boards and missed one and three decision slots. The repeats used the same notebook and seeds.
+
+| Seed | Save 13 raw | Save 14 raw | Correction raw | Acknowledged specialist inputs | Missed slots |
+| --- | ---: | ---: | ---: | --- | --- |
+| 3041724570 | 3 | 4 | 15 | 0 / 2 / 42 | 0 / 0 / 0 |
+| 143090772 | 3 | 15 | 15 | 0 / 48 / 67 | 0 / 0 / 0 |
+
+The raw measure counts numbered tiles in their goal cells. The correction uses save 14’s existing fitted weights. The saved camera replay of the rotation confirms the expected post-slide board at frame 232. [Comparison](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/comparison.json) · [Registration](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/registration.json) · [Rotation pictures](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/break-frames.jpg) · [Opening and last pictures](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/boards.jpg) · [Original receipts](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/evidence.tar.gz) · [Reader source](benchmarks/ranked-vision/january2/owned-glitched-15-slide-confirmation/reader.py)
+
 ## Kaggle loaded both independently fitted models from Lucron’s numbered private dataset
 
 Private offline CPU save 14 returned the same actor and reviewer bytes as the training exports and the numbered dataset download. All three notebook cells matched. The GGA 1.3 diagnostic made ten fast decisions and completed five full-frame reviews. Two corrections passed the player’s checks and three were rejected. The organizer produced its private-save placeholder. [Weight fingerprints and SDK counts](benchmarks/ranked-vision/january2/owned-save-14-weight-input/measurement.json)

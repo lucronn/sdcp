@@ -1,0 +1,66 @@
+{
+  "prior_save": 14,
+  "cases": {
+    "a": {
+      "original_turns": "921407217a327ae017a5ac33c3ab806d841fcb49e72fd1e2b28197ff1531fe15",
+      "original_acknowledged_route": 17,
+      "original_actor_resume": 216,
+      "dense_replay_turns": "5625a6ba2a347b2bd9233e0f9915b9e6ce15b40d47b2a8e7322596aee4008137",
+      "dense_last_slide": 200,
+      "dense_actor_resume": 220,
+      "dense_opening": "6359eb7f5eb764f1d0cd66a2173fb43ec0b63ed94a28552a6a55b8d35e45f84f",
+      "break_frames": [
+        {
+          "frame": 212,
+          "jpeg": "2c0ffb0d1d43eabf6bad6267d27a045f72f04b05f79301d4f44182ef03d0aba4"
+        },
+        {
+          "frame": 216,
+          "jpeg": "0eaa451a7c3fbdd46ed026b3a9fb7de09a6be5b236e2bfdf84f678a9d5089054"
+        },
+        {
+          "frame": 220,
+          "jpeg": "7153a443b91cb4f36012f813b408c2293553e47bc5829e0fa9d7f7bdc0f0d248"
+        }
+      ],
+      "opening_matches": true,
+      "board_read_returns_at": 232,
+      "upright_error": {
+        "frame": 300,
+        "camera": "8372b1b15eb88603d615bd4d4be5324397f274de78d136eb61be764d4ee7bfa3",
+        "expected": 13,
+        "reported": 8,
+        "consequence": "Duplicate label 8 rejects the full permutation"
+      }
+    },
+    "b": {
+      "original_turns": "4160b747db599f239ae08ea07d882e4f0816ae359909301ecda6097a92e22b4c",
+      "original_acknowledged_route": 5,
+      "original_actor_resume": 72,
+      "dense_replay_turns": "6cf71df621f75fb2e5ffbdaefc21da7499f839b3a0b9dedae5ff4f770475d117",
+      "dense_last_slide": 52,
+      "dense_actor_resume": 72,
+      "dense_opening": "b158ebed97bc753c299e1f3c6c0b52295e6a49c218e8d674880001d2e2c29fd9",
+      "break_frames": [
+        {
+          "frame": 64,
+          "jpeg": "8df98e572d77646c504c9d76b32791b4e3f8d34d3cfc3e12cd881d7359686c7a"
+        },
+        {
+          "frame": 68,
+          "jpeg": "2ec16d0b675cd97a1ae76834bf9df9d20104844b6e7201cd86d9044c8000c3db"
+        },
+        {
+          "frame": 72,
+          "jpeg": "65cf7a5d18bf887843aa2967e6ce1b1e229b3083c7ee3320a2eb20a230dfd21e"
+        }
+      ],
+      "opening_matches": true,
+      "board_read_returns_at": 84
+    }
+  },
+  "outcome": "A delivered slide starts a visible whole-board rotation. The fixed-grid reader cannot read those pictures. At one second after the last route input, the previous player hands control to its general policy while the rotation is still visible. A separate upright frame shows a duplicate numeral error.",
+  "break_photograph": "72278e9b9d8391d911aa2982a89b915ff98b44075450ef218937aef73b14c901",
+  "replay_limit": "12 second diagnostic at the same seeds. Board A missed one early slot and its last marked slide shifted by four frames. The original results and diagnostics remain separate.",
+  "correction": "Keep a pending acknowledged move through unreadable pictures and compare the settled complete permutation with the expected legal effect. Use normalized full-resolution label references from the visible opener."
+}
