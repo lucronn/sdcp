@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The full-frame reviewer trained on errors from the fast actor
+
+Lucron fine-tuned its two vision models for 1,400 updates each from the weights in Kaggle save 15. The reviewer trained with two extra copies of 5,609 examples on which the actor missed the demonstrated first input. Across 255 active decisions on two held-out games, the paired player matched the first key or pointer input 3 times before the refit and 25 times afterward. Exact action matches across all 576 decisions changed from 308 to 300. The calibrated general reviewer accepted 0 corrections in that replay. [Fitted models and held-out actions](benchmarks/ranked-vision/january2/actor-error-reviewer-training/fit.json) · [Numbered weight fingerprints](benchmarks/ranked-vision/january2/actor-error-reviewer-training/weights.json)
+
+The two participants played 4 matched 50-second games on Ubuntu. The organizer recorded 1,990 decisions, confirmed 1,982 follow-up inputs and missed 2 decision slots.
+
+| Game | Save 15 | Fine-tuned pair |
+| --- | ---: | ---: |
+| Stay Off The Line | 0 | 0 |
+| Gauntlet 13C | 5 | 0 |
+| Captain Katamov | 0 | 0 |
+| Glitched 15 | 15 | 15 |
+
+The registered comparison retained save 15. [Gameplay and reviewer activity](benchmarks/ranked-vision/january2/actor-error-reviewer-training/comparison.json) · [Game clocks and seeds](benchmarks/ranked-vision/january2/actor-error-reviewer-training/registration.json)
+
 ## Recorded target training gained on two of three Moth Watch seeds
 
 The full-frame pointer head trained on 28 recorded Clear Shots hits, 18 Signal Lanterns hits, and independent synthetic scenes. Original camera and input receipts bind the recorded hits. Moth Watch stayed out of fitting. The offline blind check found 161 useful clicks out of 175 for the refit and 163 out of 173 for the parent.
