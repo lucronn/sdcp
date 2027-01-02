@@ -2,6 +2,23 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The layer mixture tied the intervention-trained pair on six Mac games
+
+Lucron’s learned layer mixture and the teacher-intervention pair tied on all six registered Mac games. Both scored 43 on Falling Down, where independent save 16 scored 0. Each game used a matched opening and a 45-second GGA 1.3 clock. The 18 episodes confirmed 4,003 follow-up inputs and missed 11 decision slots.
+
+| Game | Save 16 | Intervention | Layer mixture |
+| --- | ---: | ---: | ---: |
+| gauntlet 13c | 5 | 5 | 5 |
+| reverse ground battle | 1000 | 1000 | 1000 |
+| falling down | 0 | 43 | 43 |
+| radius raid | 0 | 0 | 0 |
+| rainbow dash | 0 | 0 | 0 |
+| glitched 15 | 15 | 15 | 15 |
+
+The layer mixture gained 0.0843 in mean capped reward across the five transfer titles against save 16. Its matched difference against the intervention pair was zero. These measurements use the public Open Jam references.
+
+[Regraded scores and model decisions](benchmarks/ranked-vision/january2/layer-mixture-six-mac-games/comparison.json) · [Numbered weights, notebooks and seeds](benchmarks/ranked-vision/january2/layer-mixture-six-mac-games/players.json)
+
 ## A released pointer gesture played Pulse on Mac and Ubuntu
 
 Save 15 and the gesture reviewer played the same 45-second organizer games within each pair. The Ubuntu replication used a new seed per game. I checked 120 retained JPEGs against their original callback fingerprints and transcribed the visible counters. The camera sampled at gaps of up to 100 game frames. A value marked ≥ is the largest retained reading where the organizer recorded a higher peak.
