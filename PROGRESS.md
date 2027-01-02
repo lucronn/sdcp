@@ -2,6 +2,17 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The sliding correction solved the two earlier Glitched 15 boards
+
+The exact correction replayed the two previously recorded 60-second boards on the original Mac organizer. 2 correction arms matched the opening JPEG and had complete delivery. The two original save 14 boards scored three each. Its second baseline lost one decision slot.
+
+| Seed | Save 13 raw | Save 14 raw | Correction raw | Correction confirmed inputs | Follow-up receipts | Missed slots |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 443243407 | 4 | 3 | 15 | 72 | 298 | 0 |
+| 2812360513 | 4 | 3 | 15 | 43 | 298 | 0 |
+
+The correction also scored 15 on each seed on Ubuntu. Those openings rendered the same tile order and had different JPEG hashes. The first Ubuntu decision missed one slot in each arm. [Mac comparison and clocks](benchmarks/ranked-vision/january2/owned-glitched-15-retained-seeds/mac-comparison.json) · [First board at finish](benchmarks/ranked-vision/january2/owned-glitched-15-retained-seeds/a-last.jpg) · [Second board at finish](benchmarks/ranked-vision/january2/owned-glitched-15-retained-seeds/b-last.jpg) · [Ubuntu receipts](benchmarks/ranked-vision/january2/owned-glitched-15-retained-seeds/ubuntu-comparison.json) · [Registration](benchmarks/ranked-vision/january2/owned-glitched-15-retained-seeds/registration.json)
+
 ## The throttle-only player improved on two fresh Lovely Drive seeds
 
 Exact private save 13 and its throttle-only extension played three paired trials on the Mac GGA 1.3 organizer. Both entrants used the same independently trained vision weights. The opening JPEG matched in every pair.
