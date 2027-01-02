@@ -2,6 +2,18 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Save 13 won the direct Ubuntu comparison against save 12
+
+Lucron’s two numbered, independently trained entrants played the same three new boards on Ubuntu 24.04. The registered comparison selected save 13 for the next available ranked entry. [Source fingerprints, seeds and input receipts](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/comparison.json)
+
+| Game | Organizer clock | Save 12 | Save 13 |
+| --- | ---: | ---: | ---: |
+| Bridge the Gap | 32 s | [0](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/bridge-the-gap-save-12.jpg) | [19](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/bridge-the-gap-save-13.jpg) |
+| Reverse Ground Battle | 60 s | [0](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/reverse-ground-battle-save-12.jpg) | [700](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/reverse-ground-battle-save-13.jpg) |
+| Cat Out | 90 s | [54](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/cat-out-save-12.jpg) | [54](benchmarks/ranked-vision/january2/owned-saves-12-13-ubuntu/cat-out-save-13.jpg) |
+
+Original camera readings matched the game referee in all six runs. The organizer delivered 1,814 decisions and confirmed 1,808 follow-up receipts with zero missed slots, refused inputs or drops. The three-game mean gain was 0.456 on their capped practice reference scale. The four previously registered qualification games tied on that scale. Kaggle evaluates hidden games separately.
+
 ## A camera-confirmed sliding reader solved both fresh Glitched 15 boards
 
 Earlier save 14 recordings handed off to the general actor after 17 and 5 acknowledged tile inputs. Dense replays show the entire board rotating during that handoff. An upright frame also turned one printed 13 into a second 8 in the old decoder. The correction keeps the pending slide through unreadable views and uses label shapes from the visible opener to confirm the returning permutation.
