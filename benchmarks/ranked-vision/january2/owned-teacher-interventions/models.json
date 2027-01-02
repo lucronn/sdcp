@@ -1,0 +1,413 @@
+{
+  "training_data_sha256": "c778da37ce1f0e9ab75290b410ea8ea93b0d9549620644c0bb0ba174165f8b40",
+  "episodes": [
+    {
+      "game": "brick_breaker",
+      "seed": 264761036,
+      "shared_frames": 78,
+      "differing_cameras": 78
+    },
+    {
+      "game": "rail_switch",
+      "seed": 2877126626,
+      "shared_frames": 78,
+      "differing_cameras": 75
+    },
+    {
+      "game": "rooftop_runner",
+      "seed": 687647003,
+      "shared_frames": 65,
+      "differing_cameras": 49
+    },
+    {
+      "game": "buoy_run",
+      "seed": 2601723344,
+      "shared_frames": 79,
+      "differing_cameras": 79
+    },
+    {
+      "game": "brick_breaker",
+      "seed": 515540149,
+      "shared_frames": 76,
+      "differing_cameras": 76
+    },
+    {
+      "game": "rail_switch",
+      "seed": 381098796,
+      "shared_frames": 79,
+      "differing_cameras": 79
+    },
+    {
+      "game": "rooftop_runner",
+      "seed": 20192745,
+      "shared_frames": 65,
+      "differing_cameras": 49
+    },
+    {
+      "game": "buoy_run",
+      "seed": 1881448147,
+      "shared_frames": 79,
+      "differing_cameras": 79
+    }
+  ],
+  "arms": {
+    "save-15": {
+      "notebook_sha256": "45853947da4597d859aaaa67ce2f23772b22413b12fab417916303ec35c038e4",
+      "fit_sha256": "1825a067b3b4856ea3380f9e7819c0ae7589f42b35cdfe2227c475940ca51fd1",
+      "dataset": {
+        "dataset": "lucron/sdcp-game-vision-1825a067b3b4/1",
+        "owner": "lucron",
+        "private": true,
+        "manifest_sha256": "4c15e212aadb8d56179e6ec15b439625f4e0bba87c55404fd0fc2e041f0b4cc9",
+        "files": {
+          "owned-policy.npz": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+          "owned-review.npz": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b"
+        },
+        "checked_utc": "2027-01-02T04:46:29.597022+00:00"
+      },
+      "dataset_receipt_sha256": "68d936fd283e4577c159fc95c94d48d5f880be2f450aed97438b4f1bff27b250",
+      "numbered_notebook": {
+        "kernel": "lucron/sdcp-owned-game-policy",
+        "version": 15,
+        "matched_cells": 3,
+        "uploaded_notebook_sha256": "45853947da4597d859aaaa67ce2f23772b22413b12fab417916303ec35c038e4"
+      }
+    },
+    "demonstration": {
+      "notebook_sha256": "dcd576cbc5ecde515daacb4f259697357d6f2fec2d45e2e2e6ede2db82ce1e3a",
+      "fit_sha256": "87510b1cf5ba225ab34b88d439efed27cb054b6787e73caf2e93c268d1390c85",
+      "dataset": {
+        "dataset": "lucron/sdcp-game-vision-87510b1cf5ba/1",
+        "owner": "lucron",
+        "private": true,
+        "manifest_sha256": "501162002df75951d75257eb8fbb3550e7302238fe492b9e1360f3fefab9d8ca",
+        "files": {
+          "owned-policy.npz": "da474d75611a13f776862f8c5381408ee029aeff9059f0fe8d3a214c4795b371",
+          "owned-review.npz": "0f4695b07b3b5a4e73a3282fd87093f350aa2e3b3723fc3fff842288808aeb2d"
+        },
+        "checked_utc": "2027-01-02T06:38:49.126593+00:00"
+      },
+      "dataset_receipt_sha256": "ef1b5e32139373c4e31d4fee54c0495ada5ccbe0bc5724b77c7d2d3beff064bf",
+      "fit": {
+        "source": {
+          "plan": "261a50750b70cb023a72a5c206a2510756f012b31af9c81e46caae520093dcba",
+          "matched": "c778da37ce1f0e9ab75290b410ea8ea93b0d9549620644c0bb0ba174165f8b40",
+          "numbered_parent": "d617d2431a6577d93c725f7c8fb80cf3e2fbef86198337c91e2b9cc514e36cb7"
+        },
+        "original_rows": 5191,
+        "common_new_rows": 599,
+        "new_row_multiplicity": 3,
+        "models": {
+          "fast": {
+            "optimizer_steps": 1400,
+            "seconds": 74.44604112498928,
+            "first_loss": 1.393452137708664,
+            "last_loss": 1.0607370391488076,
+            "exported_max_logit_error": 0.005451202392578125,
+            "tensor_l2_delta": {
+              "conv1.weight": 0.98552006483078,
+              "conv1.bias": 0.007812019437551498,
+              "conv2.weight": 0.8655457496643066,
+              "conv2.bias": 0.06664203852415085,
+              "conv3.weight": 1.4264072179794312,
+              "conv3.bias": 0.1011221706867218,
+              "hidden.weight": 7.412276268005371,
+              "hidden.bias": 0.09922968596220016,
+              "output.weight": 7.665562152862549,
+              "output.bias": 0.9264988303184509
+            },
+            "parameters": 77257,
+            "parent_weights": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+            "sha256": "da474d75611a13f776862f8c5381408ee029aeff9059f0fe8d3a214c4795b371"
+          },
+          "wide": {
+            "optimizer_steps": 1400,
+            "seconds": 107.77299312502146,
+            "first_loss": 2.496695804595947,
+            "last_loss": 1.6849164858460426,
+            "exported_max_logit_error": 0.011810302734375,
+            "tensor_l2_delta": {
+              "conv1.weight": 1.0201826095581055,
+              "conv1.bias": 0.05861013010144234,
+              "conv2.weight": 1.4254071712493896,
+              "conv2.bias": 0.09525789320468903,
+              "conv3.weight": 1.8890790939331055,
+              "conv3.bias": 0.12819668650627136,
+              "conv4.weight": 2.848153591156006,
+              "conv4.bias": 0.12440627068281174,
+              "hidden.weight": 8.672957420349121,
+              "hidden.bias": 0.10710247606039047,
+              "output.weight": 9.4047269821167,
+              "output.bias": 0.8539983630180359
+            },
+            "parameters": 232965,
+            "parent_weights": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+            "sha256": "0f4695b07b3b5a4e73a3282fd87093f350aa2e3b3723fc3fff842288808aeb2d"
+          }
+        },
+        "heldout_by_game": {
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 20,
+            "matched_actions": 59,
+            "matched_tool": 59,
+            "active_exact": 2,
+            "active_action_recall": 0.012422360248447204,
+            "active_action_precision": 0.1,
+            "act_recall": 0.07453416149068323,
+            "act_precision": 0.6,
+            "no_act_recall": 0.8769230769230769,
+            "act_detection_balanced_accuracy": 0.4757286192068801,
+            "argument_balanced_accuracy": 0.4446727185857621,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 20,
+                "exact": 59,
+                "active_exact": 2
+              }
+            },
+            "predicted_tools": {
+              "press_key": 19,
+              "skip": 206,
+              "sequence": 1
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            },
+            "matched_active_first_input": 2
+          },
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 2,
+            "matched_actions": 256,
+            "matched_tool": 256,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.02127659574468085,
+            "act_precision": 1.0,
+            "no_act_recall": 1.0,
+            "act_detection_balanced_accuracy": 0.5106382978723404,
+            "argument_balanced_accuracy": 0.5,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 2,
+                "exact": 256,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "wait": 2,
+              "skip": 348
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            },
+            "matched_active_first_input": 0
+          }
+        }
+      },
+      "sdk": {
+        "sdk": "1.3",
+        "diagnostic": "6563b691a33d69fd6fb9bce0b9478b4c35c802f2d39dd6df555270334479cddb",
+        "counts": {
+          "fast_calls": 10,
+          "review_started": 6,
+          "review_completed": 5,
+          "review_accepted": 4,
+          "review_rejected": 1,
+          "review_stale": 0,
+          "review_errors": 0
+        },
+        "parquet": {
+          "file": "submission.parquet",
+          "sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+          "rows": [
+            {
+              "game_id": "placeholder",
+              "score": 0.0
+            }
+          ]
+        }
+      }
+    },
+    "intervention": {
+      "notebook_sha256": "ab35ce143dde87b87a26133961ffdff07bfba32215c01e4f24d695ed22db919f",
+      "fit_sha256": "413a05a22898004267f10863787f4427b2bb92e8fa0d63eb9126d6abe620cad7",
+      "dataset": {
+        "dataset": "lucron/sdcp-game-vision-413a05a22898/1",
+        "owner": "lucron",
+        "private": true,
+        "manifest_sha256": "34b356071bb626769c51f30369dddf790d5190680320bf3dff9d9b4ebeba1899",
+        "files": {
+          "owned-policy.npz": "f40ec9cd3ee2e97aaa4af14152c4c65a4710464081410905af882fe73ec70fee",
+          "owned-review.npz": "c41743797874f944317bcfad9a380d2653d5faa21217c83e1b14531f2aa00737"
+        },
+        "checked_utc": "2027-01-02T06:39:19.821567+00:00"
+      },
+      "dataset_receipt_sha256": "81636db4d2e269616cc2a8d1efc18330efa44462e5dff38879f52735ad6e214c",
+      "fit": {
+        "source": {
+          "plan": "261a50750b70cb023a72a5c206a2510756f012b31af9c81e46caae520093dcba",
+          "matched": "c778da37ce1f0e9ab75290b410ea8ea93b0d9549620644c0bb0ba174165f8b40",
+          "numbered_parent": "d617d2431a6577d93c725f7c8fb80cf3e2fbef86198337c91e2b9cc514e36cb7"
+        },
+        "original_rows": 5191,
+        "common_new_rows": 599,
+        "new_row_multiplicity": 3,
+        "models": {
+          "fast": {
+            "optimizer_steps": 1400,
+            "seconds": 73.74964699998964,
+            "first_loss": 1.4790808349847793,
+            "last_loss": 1.0189393490552903,
+            "exported_max_logit_error": 0.004337310791015625,
+            "tensor_l2_delta": {
+              "conv1.weight": 1.0897133350372314,
+              "conv1.bias": 0.03669613599777222,
+              "conv2.weight": 1.0835435390472412,
+              "conv2.bias": 0.07887592911720276,
+              "conv3.weight": 1.7222319841384888,
+              "conv3.bias": 0.1267370879650116,
+              "hidden.weight": 8.247325897216797,
+              "hidden.bias": 0.09906475245952606,
+              "output.weight": 7.122773170471191,
+              "output.bias": 0.8795228004455566
+            },
+            "parameters": 77257,
+            "parent_weights": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e",
+            "sha256": "f40ec9cd3ee2e97aaa4af14152c4c65a4710464081410905af882fe73ec70fee"
+          },
+          "wide": {
+            "optimizer_steps": 1400,
+            "seconds": 107.83485654200194,
+            "first_loss": 2.9742780715227126,
+            "last_loss": 1.775879968702793,
+            "exported_max_logit_error": 0.01446533203125,
+            "tensor_l2_delta": {
+              "conv1.weight": 1.1131610870361328,
+              "conv1.bias": 0.057903140783309937,
+              "conv2.weight": 1.5466065406799316,
+              "conv2.bias": 0.0969846248626709,
+              "conv3.weight": 1.962194561958313,
+              "conv3.bias": 0.12010905146598816,
+              "conv4.weight": 2.983196496963501,
+              "conv4.bias": 0.12318152189254761,
+              "hidden.weight": 8.722813606262207,
+              "hidden.bias": 0.09874353557825089,
+              "output.weight": 8.587810516357422,
+              "output.bias": 0.8327717781066895
+            },
+            "parameters": 232965,
+            "parent_weights": "d33810afc082badb4a2440e82ee1e657b133c636e11bce51a2d1a5ff22e7010b",
+            "sha256": "c41743797874f944317bcfad9a380d2653d5faa21217c83e1b14531f2aa00737"
+          }
+        },
+        "heldout_by_game": {
+          "paddle_duel": {
+            "rows": 226,
+            "teacher_active": 161,
+            "predicted_active": 26,
+            "matched_actions": 56,
+            "matched_tool": 56,
+            "active_exact": 2,
+            "active_action_recall": 0.012422360248447204,
+            "active_action_precision": 0.07692307692307693,
+            "act_recall": 0.09316770186335403,
+            "act_precision": 0.5769230769230769,
+            "no_act_recall": 0.8307692307692308,
+            "act_detection_balanced_accuracy": 0.4619684663162924,
+            "argument_balanced_accuracy": 0.421595795508839,
+            "by_game": {
+              "paddle_duel": {
+                "rows": 226,
+                "teacher_active": 161,
+                "predicted_active": 26,
+                "exact": 56,
+                "active_exact": 2
+              }
+            },
+            "predicted_tools": {
+              "press_key": 24,
+              "skip": 200,
+              "hold_keys": 1,
+              "sequence": 1
+            },
+            "teacher_tools": {
+              "press_key": 2,
+              "skip": 65,
+              "hold_keys": 159
+            },
+            "matched_active_first_input": 3
+          },
+          "fair_mines": {
+            "rows": 350,
+            "teacher_active": 94,
+            "predicted_active": 3,
+            "matched_actions": 255,
+            "matched_tool": 255,
+            "active_exact": 0,
+            "active_action_recall": 0.0,
+            "active_action_precision": 0.0,
+            "act_recall": 0.02127659574468085,
+            "act_precision": 0.6666666666666666,
+            "no_act_recall": 0.99609375,
+            "act_detection_balanced_accuracy": 0.5086851728723404,
+            "argument_balanced_accuracy": 0.498046875,
+            "by_game": {
+              "fair_mines": {
+                "rows": 350,
+                "teacher_active": 94,
+                "predicted_active": 3,
+                "exact": 255,
+                "active_exact": 0
+              }
+            },
+            "predicted_tools": {
+              "wait": 2,
+              "skip": 347,
+              "click": 1
+            },
+            "teacher_tools": {
+              "click": 94,
+              "skip": 256
+            },
+            "matched_active_first_input": 0
+          }
+        }
+      },
+      "sdk": {
+        "sdk": "1.3",
+        "diagnostic": "b3b833d29ed9c5b02cc0a62c94f6bdc80e609cdd5876e44271c2b7ae9fbe2e0d",
+        "counts": {
+          "fast_calls": 10,
+          "review_started": 7,
+          "review_completed": 5,
+          "review_accepted": 3,
+          "review_rejected": 2,
+          "review_stale": 0,
+          "review_errors": 0
+        },
+        "parquet": {
+          "file": "submission.parquet",
+          "sha256": "5f52384572ba82285a8c3baf0557ca4c992fcc1ee74f0e3f02ad957cdf44a068",
+          "rows": [
+            {
+              "game_id": "placeholder",
+              "score": 0.0
+            }
+          ]
+        }
+      }
+    }
+  }
+}

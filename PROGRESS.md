@@ -2,6 +2,24 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Teacher interventions improved mean reward on matched Kali games
+
+Lucron fine-tuned two fast actors and two full-frame reviewers from exact save 15 for 1,400 updates each. Both fits reused 5,191 original examples and added the same 599 aligned teaching frames from Brick Breaker, Rail Switch, Rooftop Runner and Buoy Run at threefold weight. One arm used teacher-driven states. In the other, the learner drove between teaching windows. The cameras differed at 564 of the aligned frames.
+
+The intervention fit gained **0.0917** in mean capped reward over save 15 and **0.0985** over the demonstration fit across four transfer titles. The fifteen 45-second Kali episodes used one seed per game, matched each opening JPEG and confirmed 3,342 follow-up inputs with 3 missed slots.
+
+| Game | Seed | Save 15 | Demonstration | Intervention |
+| --- | ---: | ---: | ---: | ---: |
+| Gauntlet 13C | 972718063 | 5 | 0 | 5 |
+| Stay Off The Line | 2568940932 | 0 | 0 | 0 |
+| Falling Down | 2001121615 | 0 | 33 | 33 |
+| JunoJS | 2068852114 | 1472 | 1782 | 1562 |
+| Glitched 15 | 608524396 | 15 | 15 | 15 |
+
+On Stay Off The Line, the organizer confirmed 203 replies from the intervention fast model and 20 from its full-frame reviewer. The first fast reply used ArrowUp, which the game’s brief explicitly disables. In held-out offline replay the demonstration and intervention fits matched 2 and 3 of 161 active Paddle Duel first inputs respectively. Both matched 0 of 94 Fair Mines clicks.
+
+[Kali scores, cameras and inputs](benchmarks/ranked-vision/january2/owned-teacher-interventions/comparison.json) · [Game registration](benchmarks/ranked-vision/january2/owned-teacher-interventions/registration.json) · [Fitted and numbered weight receipts](benchmarks/ranked-vision/january2/owned-teacher-interventions/models.json)
+
 ## Two keyboard experiments tied save 16 across nine matched game seeds
 
 Save 16 and its fitted keyboard challenger tied on five 45-second Mac games. The full-frame keyboard readout delivered 1 new control, an Up–Right–Enter hold in Backspace. A separate four-game, three-player comparison tested an immediate repeat guard and a fitted screen-change detector over 30-second clocks. The visual guard suppressed 2 repeated key requests in Gauntlet and the organizer acknowledged the replacement skips. Both variants tied save 16 in all four games. The 22 episodes recorded 4,026 decisions, 4,004 follow-up acknowledgments and 2 missed decision slots.

@@ -1,0 +1,147 @@
+{
+  "registered_utc": "2027-01-02T06:27:57.192544+00:00",
+  "enrolled_utc": "2027-01-02T06:40:06.668796+00:00",
+  "games": [
+    "gauntlet_13c",
+    "stay_off_the_line",
+    "falling_down",
+    "junojs",
+    "glitched_15"
+  ],
+  "seeds": {
+    "gauntlet_13c": 972718063,
+    "stay_off_the_line": 2568940932,
+    "falling_down": 2001121615,
+    "junojs": 2068852114,
+    "glitched_15": 608524396
+  },
+  "seconds": 45,
+  "salt": "lucron-teacher-interventions-live-20270102-a",
+  "clock_ms": 1798675200000,
+  "order": [
+    [
+      "gauntlet_13c",
+      "save-15"
+    ],
+    [
+      "gauntlet_13c",
+      "demonstration"
+    ],
+    [
+      "gauntlet_13c",
+      "intervention"
+    ],
+    [
+      "stay_off_the_line",
+      "demonstration"
+    ],
+    [
+      "stay_off_the_line",
+      "intervention"
+    ],
+    [
+      "stay_off_the_line",
+      "save-15"
+    ],
+    [
+      "falling_down",
+      "intervention"
+    ],
+    [
+      "falling_down",
+      "save-15"
+    ],
+    [
+      "falling_down",
+      "demonstration"
+    ],
+    [
+      "junojs",
+      "save-15"
+    ],
+    [
+      "junojs",
+      "demonstration"
+    ],
+    [
+      "junojs",
+      "intervention"
+    ],
+    [
+      "glitched_15",
+      "demonstration"
+    ],
+    [
+      "glitched_15",
+      "intervention"
+    ],
+    [
+      "glitched_15",
+      "save-15"
+    ]
+  ],
+  "lanes": [
+    [
+      0,
+      1,
+      2,
+      6,
+      7,
+      8
+    ],
+    [
+      3,
+      4,
+      5,
+      9,
+      10,
+      11
+    ]
+  ],
+  "rule": "Use matched opening JPEGs, registered seeds, complete clocks, and reconciled inputs in all three arms. Report missed slots separately. Compare mean capped community reward across the four transfer games. An intervention advantage needs a positive mean gain over both controls, preserved Glitched 15 reward against both, and at least one improved transfer game with fitted-pair activity against each control.",
+  "dataset": "alexchilton/gga-open-jam-games-test-set/3",
+  "training_plan": "261a50750b70cb023a72a5c206a2510756f012b31af9c81e46caae520093dcba",
+  "runner": "b6ea8ef5b25b7174962ecfc3d843c5cecbd7b4b1679f40e48424b61fa829dccd",
+  "sha256": "5b0a18b0a2ad4fa80d15f283ed6b55c1b3cb06b8aba799a5f9d1fe8729b94edd",
+  "planner_sha256": "6bb0b72878353ecd66dba5cbb5eeb6f36d44fc1fb9ed3ec7ad1d23421347b126",
+  "kali": {
+    "os": "Kali GNU/Linux Rolling",
+    "python": "3.13.12",
+    "platform": "Linux-6.18.12+kali-amd64-x86_64-with-glibc2.43",
+    "packages": {
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "playwright": "1.60.0",
+      "grpcio": "1.85.1"
+    },
+    "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "players": {
+    "save-15": {
+      "sha256": "45853947da4597d859aaaa67ce2f23772b22413b12fab417916303ec35c038e4",
+      "dataset": "lucron/sdcp-game-vision-1825a067b3b4/1"
+    },
+    "demonstration": {
+      "sha256": "dcd576cbc5ecde515daacb4f259697357d6f2fec2d45e2e2e6ede2db82ce1e3a",
+      "dataset": "lucron/sdcp-game-vision-87510b1cf5ba/1"
+    },
+    "intervention": {
+      "sha256": "ab35ce143dde87b87a26133961ffdff07bfba32215c01e4f24d695ed22db919f",
+      "dataset": "lucron/sdcp-game-vision-413a05a22898/1"
+    }
+  }
+}
