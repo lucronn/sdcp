@@ -2,6 +2,21 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Platform trials measured the takeoff window against save 13
+
+The platform branch fitted movement and jump holds on generated practice. It compared against exact save 13 in two rounds of 40-second Ubuntu practice. The independent camera readings agreed with the organizer. [Original comparison](benchmarks/ranked-vision/january2/owned-platform-takeoff/original-comparison.json) · [Projected comparison](benchmarks/ranked-vision/january2/owned-platform-takeoff/projected-comparison.json) · [Fitted actions](benchmarks/ranked-vision/january2/owned-platform-takeoff/generated-fit.json)
+
+| Branch | Game | Seed | Save 13 | Branch |
+| --- | --- | ---: | ---: | ---: |
+| Original | Ledge Runner | 2194494935 | 72 | 57 |
+| Original | Rooftop Runner | 963644560 | 40 | 70 |
+| Projected next input | Ledge Runner | 1150834590 | 19 | 211 |
+| Projected next input | Rooftop Runner | 1763901917 | 200 | 100 |
+
+The original Ledge run requested a jump with 10 camera pixels of ledge left. The runner moved 16 pixels before the input took effect four frames later. It was over the gap and fell. Projecting movement to the delivery frame changes the earlier decision from forward to short jump. [Request](benchmarks/ranked-vision/january2/owned-platform-takeoff/ledge-frame-40.jpg) · [Delivery](benchmarks/ranked-vision/january2/owned-platform-takeoff/ledge-frame-44.jpg) · [Life lost](benchmarks/ranked-vision/january2/owned-platform-takeoff/ledge-frame-56.jpg) · [Motion and delivery receipts](benchmarks/ranked-vision/january2/owned-platform-takeoff/first-ledge-miss.json)
+
+Each change gained on one game and lost on the other. All eight runs completed their clocks and reconciled 1,584 follow-up receipts with zero missed slots, refusals or drops. Projected branch score frames · [Ledge Runner](benchmarks/ranked-vision/january2/owned-platform-takeoff/projected-ledge-runner.jpg) · [Rooftop Runner](benchmarks/ranked-vision/january2/owned-platform-takeoff/projected-rooftop-runner.jpg)
+
 ## The full-frame reviewer trained on errors from the fast actor
 
 Lucron fine-tuned its two vision models for 1,400 updates each from the weights in Kaggle save 15. The reviewer trained with two extra copies of 5,609 examples on which the actor missed the demonstrated first input. Across 255 active decisions on two held-out games, the paired player matched the first key or pointer input 3 times before the refit and 25 times afterward. Exact action matches across all 576 decisions changed from 308 to 300. The calibrated general reviewer accepted 0 corrections in that replay. [Fitted models and held-out actions](benchmarks/ranked-vision/january2/actor-error-reviewer-training/fit.json) · [Numbered weight fingerprints](benchmarks/ranked-vision/january2/actor-error-reviewer-training/weights.json)
