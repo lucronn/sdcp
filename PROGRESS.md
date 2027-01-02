@@ -2,6 +2,16 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The local judge recovered two platform scores from the original cameras
+
+On Ledge Runner seed 3999638500, the original camera reader required a number to repeat before it would accept it. Its highest repeated reading was 50. The pictured Score and Best then rose together through 96, 97, 98 and 99 on the final four organizer observations. Both counters agree with the organizer’s terminal 99.
+
+On Rooftop Runner seed 1184540670, OCR read the SCORE label and missed its one-digit value. That glyph matched the final zero in a labelled 100 from a different seed. The match held across all 147 gameplay frames. The last camera read Score 0 and Distance 72 m.
+
+The two Rooftop opening pairs that failed the frozen byte-match differed on 9,703 and 9,763 pixels out of 1,024,000. The maximum RGB channel difference was six in each pair. The six-seed platform comparison remains incomplete.
+
+[Frame and score receipts](benchmarks/ranked-vision/january2/kali-platform-hud-reconciliation/reconciliation.json) · [Ledge Score and Best](benchmarks/ranked-vision/january2/kali-platform-hud-reconciliation/ledge-scores.jpg) · [Rooftop Score and Distance](benchmarks/ranked-vision/january2/kali-platform-hud-reconciliation/rooftop-counters.png)
+
 ## Save 16 gained on two games using their documented controls
 
 Lucron’s independently trained fast actor and full-frame reviewer ran with a decoder that reads explicitly disabled controls. The two players used the same fitted weights. Across two fresh Ubuntu seeds per game, the mean capped reward rose by 0.0909. The sixteen 45-second runs produced 3,584 decisions and 3,568 confirmed follow-up inputs with 0 missed slots. Each table cell gives save 15 and save 16 raw scores.
