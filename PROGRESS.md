@@ -2,6 +2,22 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The fine-tuned menu reader opened two games and tied on three transfer titles
+
+Exact private save 15 and its fine-tuned full-frame menu reader played seven paired 45-second games on Ubuntu. The organizer confirmed 3,119 follow-up inputs across 3,133 decisions and recorded 3 missed slots. The reader learned from 16,596 generated and rehearsal examples. [Training and export](benchmarks/ranked-vision/january2/owned-menu-review-transfer/training.json) · [Game registration](benchmarks/ranked-vision/january2/owned-menu-review-transfer/registration.json)
+
+| Game | Save 15 | Fine-tuned menu reader | Confirmed menu selection |
+| --- | ---: | ---: | --- |
+| Terraform | 0 | 37 | EASY |
+| Sopwith Back | Menu, 0 reward | 0 | CADET |
+| Radius Raid | 0 | 0 | None |
+| Rainbow Dash | 0 | 0 | None |
+| Roads | 0 | 0 | None |
+| Far From Ground Control | 534 | 534 | None |
+| Glitched 15 | 14 | 14 | None |
+
+The reader selected EASY in Terraform and CADET in Sopwith Back at organizer frame 16. Terraform scored 37 after the click. Its two opening JPEGs differed by at most two channel levels in a 136 by 40 pixel region below EASY. The three transfer games tied at zero and the ranked selection retained save 15. [Camera differences and input receipts](benchmarks/ranked-vision/january2/owned-menu-review-transfer/comparison.json) · [Terraform opening](benchmarks/ranked-vision/january2/owned-menu-review-transfer/terraform-reader-first.jpg) · [Terraform finish](benchmarks/ranked-vision/january2/owned-menu-review-transfer/terraform-reader-last.jpg) · [Sopwith Back finish](benchmarks/ranked-vision/january2/owned-menu-review-transfer/sopwith_back-reader-last.jpg)
+
 ## The independent coordinator qualified save 15 against save 13
 
 Kaggle returned private offline save 15 with matching source cells and fitted weights. The local ranked coordinator rechecked that numbered receipt, the original Ubuntu organizer records and six matched control seeds before selecting save 15 for the next eligible entry.
