@@ -1,0 +1,4570 @@
+{
+  "registration": "23ca362742dbe109a6843834c5d36e539aae48f516160cabc34d29e5bb12607d",
+  "runtime": {
+    "registration": "23ca362742dbe109a6843834c5d36e539aae48f516160cabc34d29e5bb12607d",
+    "os": "Ubuntu 24.04.5 LTS",
+    "platform": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "packages": {
+      "numpy": "2.6.0",
+      "pillow": "13.0.0",
+      "playwright": "1.60.0",
+      "grpcio": "1.86.1"
+    },
+    "browser": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+    "fixture_registries": {
+      "fixtures/junojs/games.json": "2d79da4a6313f9c3e23c8e20e03c1a50d32bd22b21bd13c236f7e7b5c0f953dc",
+      "fixtures/kite_crossing/games.json": "e6d50cd8f656220ed7d03560915f6dfe7d19c782035584a1cbdb670820e1d0d3"
+    },
+    "lanes": {
+      "0-3": {
+        "cpus": [
+          0,
+          1,
+          2,
+          3
+        ],
+        "order": [
+          [
+            "junojs",
+            "combined"
+          ]
+        ]
+      },
+      "4-7": {
+        "cpus": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "order": [
+          [
+            "kite_crossing",
+            "combined"
+          ]
+        ]
+      }
+    }
+  },
+  "games": {
+    "junojs": {
+      "combined": {
+        "official": 1718,
+        "independent": {
+          "points": 1715,
+          "recognized": 258,
+          "witnesses": [
+            {
+              "frame": 168,
+              "score": 1715,
+              "jpeg_sha256": "f340d254d317e27b8f802af3198f6905923cce1067318777bf058d85d7d748e3"
+            }
+          ]
+        },
+        "inputs": {
+          "complete": true,
+          "clean": true,
+          "decisions": 299,
+          "confirmed_followups": 298,
+          "missed_slots": 0,
+          "accepted_tools": {
+            "click": 123,
+            "skip": 176
+          },
+          "acknowledged_non_neutral": 123,
+          "terminal_undelivered": 0,
+          "replacements": 0,
+          "callbacks_with_errors": 0,
+          "p95_relay_ms": 33.276,
+          "over_one_slot": 0,
+          "refused": 0,
+          "dropped": 0
+        },
+        "opening": "8b315aac91d30323a2fb0a8e8df590e0a4c2ed43d0e1860a03955e48782d1559",
+        "confirmed_pointer_corrections": 0,
+        "pictured_hits": 0,
+        "pictured_projected_hits": 0,
+        "projected_clicks": 0,
+        "timing_match": 0,
+        "witness": null,
+        "receipt": "25f199a54b644b36d510ea971e62547031f610ab325ec220fc697d31df725cbd",
+        "camera_sequence": {
+          "4": "8b315aac91d30323a2fb0a8e8df590e0a4c2ed43d0e1860a03955e48782d1559",
+          "8": "ec102f85dc7192c4d9c1951e0395858ce58359f2a0470a9fbcc2bb191ebd4439",
+          "12": "060a2171e8e70b0b9724efcd5dba9e040ab17d608a8f9918ffaedded4ff46e0a",
+          "16": "393ef4d1f24539c333414833373f56b6c3d92faf6663ee0ec66ea107c079cc34",
+          "20": "fdb71533dfa038d0480f1b3c67bb55fba60c69e57ad9dd65d20d84090c0880ad",
+          "24": "204b94999be413cd84d0ff86a1d687dd97b0f9e02f6ec4fd29ba3617082aaf32",
+          "28": "10613f4d5e4d3c291b4e4810323e577a356097a083090d1f6dbd63537c9b7b59",
+          "32": "af964df36685c0cad7da530d23e39525eab9308a6a9860a7e0d04e74644934f4",
+          "36": "27010aa8c72aef50bd1ed447562704a1db72b3b18c772c849783c7c6b19091e1",
+          "40": "4aacf59aa0a26c26918c106ec40c4980284cf24bcda2f140645a322bcc4f9be9",
+          "44": "702188e0716ba4d9148aa8af002b061eee8e8e35e1fcc5a571fedfaac494ee23",
+          "48": "ee1f10e00bd263bdcb448fab4d94a943c8249970bab13a3907451821e922170d",
+          "52": "2d2120931db8478023084f798a5215256692a5c094423f85a5127da011d80797",
+          "56": "5996004abd3feb17ceed84f2059f54b3a7db4ef539e5c05761811f2d064a5705",
+          "60": "64f88b286a1c723d02247bd00f49d52634eb8a3ac35b962706a512fbcb2b256b",
+          "64": "456d3ca17b82203d860347c9aace0f4e09b5568d19757ddd0da97352a95ff589",
+          "68": "424e12d377dbe00b66c942e8421482d33c958e2516c22186f3a68d1111f41299",
+          "72": "9cf35d2df2d61958f21a84c195c6f3ebb1fc4a827ead4a2a8c7ed9126e4ccd25",
+          "76": "f03d1abaad7ed212446b4290a0a18b900c2ff96630970c079fcf5ab0aefe563f",
+          "80": "653a342e85d9068c97878bc7da9df38c387a9790ded83150a9f11bada1522c7e",
+          "84": "52d3d5f1296705971eea2767581979f8f78ab32a747562543a8069a4f359149b",
+          "88": "6fe492cb647a805352beead3b6254002766fa39abb7ae117d2f2eb4a0a6bca92",
+          "92": "1470b8a132fda09c54eaa3b7c27fbff5a837cc1ecdcdcd6d177153f39076fc09",
+          "96": "2cd5063357c65fd43fd49c9d9be9319daa52b72f2d7fa52200a84d6272e498e8",
+          "100": "f55c69b5ae8b1bc14c67f69d4b38c58cbbeb4298697c603787b3d63871baace9",
+          "104": "b13b10c9a5394b9bed8e48395344f4a637c4e2e14bbba3a999ff53168cbe0ac6",
+          "108": "3d36eae87f0d260e0e63772a7e48d012e54e3731668ed2986df89d576b4a7fca",
+          "112": "78304bf03300c29b4b1ba1ffb63b8aaed29a512ca4145d5a3235d95d283272e9",
+          "116": "c767fd6c0c9e3acf1b65c5bf63faef92af5c75c4f69f40a96b678ec1da8ee1e6",
+          "120": "be6405f63e284516307438b100e7d4a29b98e759626fdcdb746f7d0aba3ada91",
+          "124": "6da4b8805a49e1c5bff27549d3969edd1a44a533be536a09666d8b6bd057667d",
+          "128": "0a04c06e5cddbf14470e9fe0709a150901b6459186b62cfbad4b2bc007799a16",
+          "132": "30a786f4516057965ac5c83bc6c5473ca9b5d5f2fac2d87908bc272ef8aca811",
+          "136": "327a8e67bfd237f0dc5640fbd61a7f2438b83e00241094e6998a9b1b0c7c70e2",
+          "140": "cc930178f2a246e4826fda13f8c7cd2a2b4d6acce0b89b4e00ed480cb7459568",
+          "144": "e42e406f10538da97e4db45a6f4351c0fd24e31f6b4d31f5e91ea1ddafe60b65",
+          "148": "aaa12bd1fdb9995121fa80bdf1c6e07c06d1757c58186a97aaed81bb871d0000",
+          "152": "a556485932ad8a05f8333002548bebdb4cae8711f2d6aae54993cc02d9ecb94b",
+          "156": "340c1100a290a8585514aff723c301246f7f220407a3782056c02aa241c8ee6e",
+          "160": "9f72a240316da4b33ddcd9dc5ccc8cf94d4642c19599926b66f99abbccf0910e",
+          "164": "988e9873a2fcb1149d7f57b551708603150e70a3820f7845d130c1d5c0868e1e",
+          "168": "f340d254d317e27b8f802af3198f6905923cce1067318777bf058d85d7d748e3",
+          "172": "7029d0c899a6b7ab69edf7759480a3111ce01644e15bf31814c504d6d1c37be6",
+          "176": "bc50748fe520a451ff8c2a8f0210b5d25eb0a7a645b53321e7f42a7136ac4b65",
+          "180": "fb36641b0ef63bf2060c6461daf0a1a79b0fc5fede6b189f6fc873cba87ad135",
+          "184": "ddd72c9d939225745d9e138608c9a11341306649308faa9d693e62e028c348b2",
+          "188": "b1c2fac2639d047ec112121e2b9ecc6c4ae6e4b55167ae36925bbaf96c3f2573",
+          "192": "85e64d4a19fdd30e4a4ef4dbf22d94629e131e3610fdde804e5928e995c358b3",
+          "196": "1a0ee6afb4222aa044ce31b3c190c6b1dc819ac9eb3cde1aa66c2ca9df59a735",
+          "200": "80bc1cb5cee39481262f244df21fafd623ce0cbea58f35819545cdf4af47d7bc",
+          "204": "c331281749c786e7daf885b05902dd5cf11900b703ba065fd62571721eca2713",
+          "208": "e71799b16adc46abbb8889caa394e01cbf3ee92d6b5deb2b6425954f5707c1cc",
+          "212": "295cc227b6c7d18596b3b570f54b2136b25a4b3a2fa26d8b79a360588d97095b",
+          "216": "330344e91a3902ac2eee33dbf6e9c232df8b4df2f1bc5b7ab2daa6326eb428d3",
+          "220": "6d2122d39025c3f95154944aeb9f4b866455c2505da1457d6ce369aee6c893a5",
+          "224": "197c07b8ea4858a0761ac1e838d67f6d3985aca8f48c96a96ce83ca6e48f1a9e",
+          "228": "c0440a82a6b8bf391b82154164d8227bce4da188b98994da7ef05f095292262e",
+          "232": "f39fe11dd703c19f097dc24a7026126133655c36045b061eaccba63f98133f7d",
+          "236": "fa1107fe8ac800fe0fa07a25ad9f3c7e9155e72406f666754997db90d5702897",
+          "240": "b9c07b7511702c2b64388c488a489cf1ec487bd31ca1bbef342dfc8d59a9a7e2",
+          "244": "75456bf430fa582503605ea846b78e2688ea725d169be5e84c1d1cabbc136ed0",
+          "248": "cbd77a3cfe6c63c5f62bf4b655e5f27201631c1903de066ee113d7ba96c8563f",
+          "252": "3928a7bbb9ea5b1a724b3973df0bb0dac58faa2fcbfc498df27dd60dc46a18ec",
+          "256": "6bbfe0fca4ed1191426ebf5954d9412df59c3b912f96b0325dbab1b2f5c018d9",
+          "260": "79becf0b8f7626bd896020d893a20aab82026f73604e9e35f8f04ecb4813bf51",
+          "264": "5e6640fe8d9d1964f6fe6eecf1f0dd170f28b67fdf79874be2f2d5c7ae647ac5",
+          "268": "b4ea0344981e40864a24bc4eea021f67136a0994b069aa17821d259e293bf0bd",
+          "272": "a4397d8f1393f1c565b929d9c9a03371db5d7476f3f065aece576db5423cef22",
+          "276": "9918464350b0c24d3bc52b9aeb6f853444794261bf1fb7f7d6202e834678aaee",
+          "280": "da3e6b18d70b8aa1b353ac3c0d25c20d2eeeff6d92690d224cebcfd58e535c4d",
+          "284": "1dda4393b656a12d2662868c0d29e4fe4c1d0d5e1226e4600915b34bebe7e9f4",
+          "288": "c60be8d7d26f32ad7696ff072f626dd85e2a7f6835053a358e5c97ec7565d2fb",
+          "292": "08d5431ba3aa5a255eb83e20de4caa7f73191b3e0707377ba4e7cba786b88ddc",
+          "296": "c864d23fd4d142607c95510338ae57683a5076f4113246adfd8455a002f99268",
+          "300": "b6ee6b2dfb74557a57a6913e3d8f21a3fb13e0bac67aaecdc709a0e009fbaa5d",
+          "304": "272ef544bad21c833911f1565b1576e86af3f6f90200e55139f17ae3e02f594b",
+          "308": "5a1aa4c34fe93d0931e41b643b3d6b900498e620fd0a7ffa5c619f9894105cc3",
+          "312": "b09bb88bdcf4c92c1773daeca6baa22eec7f9caca25c5c4009afc9a5f2f24734",
+          "316": "6ec11a7b3c49d570efab62be8b83fce9e4c8718d69e912f4285756c950b897ca",
+          "320": "c91ac3d1242e17dcc16652a4c21f1a19d63b0616f7b4d245fafab3d5ee622fa6",
+          "324": "2fde69bc59f115697b8eb5684ab1c9ea9741a3863464552303cf3ecb34d4edba",
+          "328": "6754ab6effbae091327bbbdc0c7529d1cee09d89124d45770f5e3d6903b2a642",
+          "332": "1de285809839714fd6da0662a96422c716365fe0349d33a70d88d135e8d8f996",
+          "336": "2cac2528d1d1fba28c994cde6b918c2f8405eccdcf6c21badcfd816713bdbb20",
+          "340": "66a74eb1730cb1afb18205cd53a0845bad61079f616a4ec004f909a6f88f72aa",
+          "344": "9ad715a647308f9860d8e99eedaa14ce0552fb953bbb9bee4b1f489179cd2044",
+          "348": "249aab3e9aef5f3052736df1d8117bbc1db6ff9a560c75f8ee81e54854c703d0",
+          "352": "a24ad35651aa60491d7222c3eac624f79b07dfb5fd80dad41025b3b59396734e",
+          "356": "33cd5223cbc00ae80dcaeb4a8dc821dd22c44a1693ac8673c93bec8b919ef606",
+          "360": "cf2b35e33ec3941c1e8258548879de1c748a33673a94d982985898d9bf8c7121",
+          "364": "c7e9b049e770209e045773666071e00aa95a3bd352bee4636d4d723489112243",
+          "368": "ec3c9c639c08bd1aebcab9e6a19ad5c8a4b9b45d66942c121104f1ee19bb30fc",
+          "372": "7c8b043a249dd1eedd2cf758bf0fe995a7ee4bc1240e8e78e07a4527c6b9ad37",
+          "376": "870043cc20075ee8e81b7434a2c8405841da8f426f650c7f2977352455d6b9ac",
+          "380": "5922d22abbba1e7ad5bf817c21d1b5e9562f40db1dd74cb6a83c33888bdeeb2e",
+          "384": "c5a297162238fe3768c7026a039e5efaa2e8743f2dc2c7ba1fbecf3d20532814",
+          "388": "3805e9b0edf8971aa5aa1098d975a8e84d431e6b590a10e0f2fa0b6db8028bc1",
+          "392": "12158d9d004684213300885fec9e84cef891ffc3479a15724db7ec8fdce88ad8",
+          "396": "a24ba2b0fb968172b349cb2bbf4fc1a6f7bc8c88870d99f46aca05bd4a24dd01",
+          "400": "f990e2dd7295ba7ef4a1b7947b6bfcf103f43dac90d36bb53aab6d0821a9d4d5",
+          "404": "1d2b75e0f747cbf2498df156051210e50086987af3f8c93d24f88c381536a103",
+          "408": "317ae1db6b8fdb517507bb50501e25522b26f893b52028edcad59390dfd0494c",
+          "412": "0f66e718d8002f743987e9603ebde634847cf2e67e9d64671664dbe18c4d5bdd",
+          "416": "db2bb2bdd15dffe679f4aa74854a260b78bcabee18f5eb8d593194ca7b82db54",
+          "420": "2f3920427217f2e43880bf8fe2f455d5ad505410ebb17972b88d313fc98dd7b2",
+          "424": "23383a133a608a5e2c963a21b270810b67640bacd290eb67ee91593ebda024db",
+          "428": "7388868f960f68c77516356526baf3aa2b7b1f2cb7e0ca3921a68e3be3ba8e17",
+          "432": "022490cbfeaa32178b372f1453a4407b8dd9bca9f0549163640789700e0a52f7",
+          "436": "e6cb5bc650ccaa94517e37c31e9be7463a2a779f3832e94274209c7397770229",
+          "440": "3d51edd2ea169f3f642fd4cae5dd72cd7f22def2ab4c1f8c40e74b04b35db2f8",
+          "444": "21c2944a38cc104b7073090daa14585aa0a4007a7e1e41acec81ce4cb8a11e4b",
+          "448": "07e0481806192c930039b006cd76f1867aa21d48dcf0783f488bfe5b8b5b7121",
+          "452": "c802678f66f362b54a28903a69bca89072d9ce94933734109b1eaa7d6f91c5e6",
+          "456": "349fbcd536ee666108c01041582c07fe5fca5ef76da5930b84c6ec1575f2cef2",
+          "460": "5e43d6eca8cc3435e9a6d73c264035be6063e40f589516e8125598cce6a70cec",
+          "464": "3b4f074d31635198b972deab6c1cf8c38c7d0298d57e9d7a0db0220cb531b577",
+          "468": "604bcb715cb88d65106fc06d777825ac25751e41bfeb83357b5b9958ed047fed",
+          "472": "8c6417292465afcd304122a9fa8eef8f0e0a6893434131222defa947d88c1c12",
+          "476": "d051d099b828136a2c72aa4e9333619a959c0adabc2b331eae32387d3042acae",
+          "480": "fc2fb0f15f9f2c9f186460e28f840eadb0db4cb408bdf687fd16bb9968d668ab",
+          "484": "393c9f8d0ef38fcf5c23a630aa2d2846dccdb73e4c91f502d7525a09dea9695a",
+          "488": "02872beb8b55cbfddfc3ef979968f1e07f048e19b1e311df56ef4eca90e016ef",
+          "492": "af36f71b7837d3bca118fdfc18514908e34357267a3b51b92f32ae89cd3e21fb",
+          "496": "b861c9ff37335c7b58fd89b40d1453e1c63142b84281db60be980258a7d42015",
+          "500": "94b561d36a1e8aca798f5bc734739b0216460dff5caa9a843bc97e5067567df6",
+          "504": "e3574cda2a6d006c6828962989e9767d35f0b8f5c2b5a0fbb895b3eae6d519ae",
+          "508": "26fead58c0f59c0c640f4a3dab862a3e0a2c15eb7946fd96274349403bd7e029",
+          "512": "fa4f61a460e1c76b3e6da5285701662e51ee5dbaaca396a3ca17e5e57439a3e8",
+          "516": "8649a6150677a4e201420ddb47b4755983b00313070bc61ecbebb54e8307e002",
+          "520": "9e487704221121ee82d86d82eb08c4cdbfb0ce5eea847f53cc625d5336994448",
+          "524": "fa31b7a1423a75f66013b42e67c988186c1c88d1700622f06de8c9085d17abb0",
+          "528": "1508bc6c7f5c8e35af7407a37a7eba30bdaedb949f292c162340c289d71fc0ce",
+          "532": "15ad12343a8ad9fdbff56e3aa181a1e3719acb148a7eff4ac596f784588638ef",
+          "536": "426cd180d8febd74b52055b9050faed6fdfef4691e13248c8acb275b81d326c5",
+          "540": "a493b78c62f1d5a9e11495137295b9077a68802985531eb13681532e46dd6221",
+          "544": "e7239497e410d7bdc315669a8968bf5d705d8c6ce7f5d30e7a59be5044b098d3",
+          "548": "86cb5834459c6497b87c34e659c2cfc70c2d0cc546e377bff0231f3f8b54c23c",
+          "552": "76b530ae9982553e2502fc827e0fec17f15728be24b4393982aa298c2d52a550",
+          "556": "2202f4908b8f12bb2527723d4e32e3ec8f89674a3b88b61b9343eeaeea71fad3",
+          "560": "cb3efab9e347c023e7815d149c78bf49d85ad7fa02168380b441f8fb1fd29e54",
+          "564": "c444f8a33143dcbf2e282d4fa47eebde468662a37e0d7af74fbc77f881f2e767",
+          "568": "3b0138bfc635882c3086380c6aeb34460776f28a59247f58f975e98f102ad36b",
+          "572": "ea51fb1de80c44d081a006bf42bdf1b78dc05e65538a2f9c2e5be9686a6eccf3",
+          "576": "ea712799414e727643097b405256d7c4b9ab6324a42ec102cfb9f6598db42b66",
+          "580": "91451533f5fde5aeb9fcc518acd7691aada3ad2a102287b813c686e33e4e0ec8",
+          "584": "4899724f9b3703cd255a14e7abacfd2470f5ab4fbde055fc07070358a17e62e9",
+          "588": "bf03bf7abcb028790f7696de0d393e53b4db0a133454e9da7e9e7e2e35629384",
+          "592": "f6e9e250701adfd1145b663c0006f1a07dbb293ce8b24353b68734cec683c2fe",
+          "596": "758496219a2fbea0e8437ce5b5b77b1ab32913af7bf67d720518e25a60af281d",
+          "600": "9396ccd06d40878d15930a2204e31b164d7190add819ae5e9dbd8d852f26f9c0",
+          "604": "133006e99eb1c9078128c1cd5d576bd5997edf1e5bc72af5b30161e0fa86c621",
+          "608": "06411e04d1408146a6b79ae0f5fc400c76319f7b0fe8c287f1dfb8cfb4cc3175",
+          "612": "d829b1eac7fedcd2386fb07c53424bf4655531f7cfd8e37e944b9e5104e188a0",
+          "616": "cb081d9663a30a45bff6cceb11a228cc654bea2fe7e858861a7c6ac022624a55",
+          "620": "73985d94f5ca9b41747c63a86d38a4dd5948f7086bf71adf5eda1333cd0af108",
+          "624": "fbf28e365789753d45474339342483aa51936d6a7d9e484ef11f3b54373fd1c9",
+          "628": "4879b712831f212721ee37618b07496c07c8edc66f935a030e92238dcd74ca89",
+          "632": "86633809dfe2d489ad86ddaa9e562fc7ef11926c311c521b39083a23d32b9994",
+          "636": "4963c2b857c420e92117ccc282cec0ba0e556209711c49a9a86f9e074a81a37e",
+          "640": "d12235146eac308d27ee35fc73774f16019e8fcbd4d80552fb2e219dfdee7131",
+          "644": "034d146a44e2aec607cf455fea0a3f12d3db7b9d2da231cf897d7ab6bf7cf4e4",
+          "648": "6260ee31957f213fac0d6aeaa06540b8bd3e7f8fcb678879abef497c3f2dd9ea",
+          "652": "2ed9090647b6ce8f3f797122d75f0a66239d91af02a89fb7adef9333d3e787b5",
+          "656": "827d6e165d779a0ddd5f7425d7f4c5f0157e3f33e8854b094dd47768c816e400",
+          "660": "af47655555d50d27b076bd4b1610177da771d14135a586bbace5d7d0ac07e216",
+          "664": "869170c0b1b0e1f2e09184ce217843f44c7e2c2324c06a74cdca8cc89e0b2eca",
+          "668": "10dfc995024fa5dc3b39b9a906e8bc836f452d662fb8e5084570383d48944b24",
+          "672": "0171afc2bad14293f19326b9f21092485e0ed4d515ef754faf7ffc3eb1431531",
+          "676": "82d8778ad74b4d14a52504193bcaf12ea614e34078111bbaa67a96606e11a49c",
+          "680": "e2607074e65e450a3f0ecf60d4a1ffe8f7ee9c9ecdf31f0791e91b9ffb3fa2f4",
+          "684": "092eebc9ffa07ac8fccb4d78f7be5d4ff7fd63501b981eb2e163a524df08e01b",
+          "688": "ab57aca28da63ab994a960bbd11a8af556566f5be524e9f6a70834a4282c68a0",
+          "692": "382cf71d5d9b826c815775342ae3ffd10290e174a2e1da35f028f6491e3005ab",
+          "696": "a9a0b2355cfb9e4da34de491b6d2b7f037bc46fca4a4ef7429b77346a9f8716f",
+          "700": "f5605771929a7622dd99ecf52d1fbbb73478d1afc705b3db9e4d863a81b065f9",
+          "704": "02c0bc58042b3b52df9801cc1dc6421a94416ab2d9ed6d6b95e9402cb9a3828c",
+          "708": "d5e4c7ba523bddcbf6f1f31efa14580c3a900d9a1af6a850d2ff268b9b5ea9da",
+          "712": "cd341c2162e835ec9a81d9ed1c79413883582c4192c27e2c808b78a46678808e",
+          "716": "747360d8691ee9f4c25f4417a241ebdec6bf849e741181f77e63fe7b9c79bbc0",
+          "720": "87e5a4b4f9fee4cfb959a0d4908c71967ab3cb6c7acd17b5f62ce3ba4c3c1bf0",
+          "724": "e19027ddd3942cfa55f4a526212f3ef304e73a788bb839055924740d191dd4e8",
+          "728": "28dd224d4945b4c943323bfe3977dbb19e2bec4c19976419b61e0354cabaecfc",
+          "732": "8ae0d176e9feca6c4bbc32badc888bf0fc81e4ed5249e3c047f0879be625e8d8",
+          "736": "a5a808d9e4778cdf7bcd05cbc6b1ed1b8e8fdf275e625016e3595ee2155ddaff",
+          "740": "04741c7bc6b7b464869e500aa04454d00ea5dcac14e60b30561f9db2c3a7b3a9",
+          "744": "3a937c932fdf7629ec1a91ad576c45013e24a8ed41d40dd8d9050ee211930557",
+          "748": "4016ca6f261da657fc80ef510e08b11a5ed8dfd92c64d7462d12a041005a2784",
+          "752": "2fecd7e785db4dfa7472b8c2970051ab1202aa428fcb12f459cc77ef8b4ff112",
+          "756": "21e7b68437d54afb4a045ba988e690b1d223977f18e3e6b27bd5838936f8f9be",
+          "760": "88dead19aa8aa240b53ff41e591b68ecf33b6838779f87dc0167a00945e7305e",
+          "764": "3792b8aa132844f29106369888e519dd76b0ea309abd434deb57f184e03eee0a",
+          "768": "64034b82c183f76c3a6e5c1f6eacc6328997242c03af8f048c4ca11d3edee862",
+          "772": "7c0768a76a9c1134271fe72916e4a447cf866ae928213e5e6af32800c71260a9",
+          "776": "abdb895968ca26e0e4040dc74c2cf4f698274a5fa455425f8774d9e625220fc7",
+          "780": "cca724b91325b11560896452be126c7de50a966104571851702f98573e8ee445",
+          "784": "ffc56032a7920b23f23be3acc186ae83fc7cc374c3e0d3456d4535df84312734",
+          "788": "d0d3fa1a1add757cd7c8cbf778abcfe86f2e0a0e6899ecd327854a8a9f4ec11c",
+          "792": "deffc30871c5cb8e4d86bc6ffaf2d696904feef4fd15f7ff90799b07a8374f64",
+          "796": "0d5ca9a352e29121175c2ec8418d5c7de4e11515bbc8529564124b209c09a488",
+          "800": "068ab64116bee794927ec84737587017665711f8e7ffaecebd891152fc3238ed",
+          "804": "e710216078dd1ebe3cbc81b6306f2ef1eb30c278a0a40396f28777a7d32d503b",
+          "808": "d7f4f48fc9154fcfee857716bacb8532471c960199006ac0655de8fa5e43e78f",
+          "812": "a53d7767aef4722138f38f6daf4416b4d65ff4f505b4b56435792c5cb042ef4a",
+          "816": "ea12e0d109b969625e6e4cc407ff21c49267b8139735de530e0d7809003fc424",
+          "820": "aa089afb5d4b61d9f92e4497b1d64d1a5f3e92b0fd75c56cf857f9bfe9f02b45",
+          "824": "2d1522d099a882d7b5b7449a710d2c2e7e2ac9f72379a04ed4f08e9b573da8ab",
+          "828": "7a7fec2e3e5f51fa46ad98c941405e4d1efc07da302bce4dcc104f6afb30c876",
+          "832": "73a727af6e38e7c1ea3f38ebfcfaa4f0b780406533a7147f330aee7c94b23003",
+          "836": "b1cdf2024157f5b92a2a4f64f1c6c39adc5c874931f2371d3b4cbe5f54512184",
+          "840": "b36736a0f99d7a402e8a3de737e9b1609e0f96285a053c96bcb8fa6189fd4862",
+          "844": "6a1f0b7e117115d9d9de7cc9106fd5099f5e79e39b733974b69163531289d1af",
+          "848": "68c3dbf6fb567d8d8a761d9a93b30cb26fc73ec93c1f829ccdd2a4b72d78f34e",
+          "852": "ca5448e840a9f24bf0bba54925076c9970c78d086c6c8cd0dc3b4435f6079036",
+          "856": "c0c5a12b438f0983df569b2975068f90b9dd182ca38c90672275644f5d272ba4",
+          "860": "935f96c17e8305c56a0ef615173022d2d61424b0b2f16687d8bc86af2dbc458b",
+          "864": "28abeb7f013d07bd08e6f81a53ed30111879231a788872ac88a6a98c742fa489",
+          "868": "f54e655758ec85287f8d2cbcdb259acdcccb6a20e1051ab7e2badf270a8e966e",
+          "872": "c39040cab426f26c313126ed1081d6d0037cf85175b9234aad898437f94a0c45",
+          "876": "8d6b0aea7aec909b9b17ac374a81cb31aa8a26bc9351a60f2cac798c5caa66fd",
+          "880": "2c839a626c472c9ee40299a68a6b71a587124ab09edcd23e1c91cab4d8c8144d",
+          "884": "298e5bfba0f4f7eeb64329b8d2ed3c0d51fda643e3c57bd0f0968dcf7c28c609",
+          "888": "6f037d4170afcb5689967f55b1d2b5757d993b0808d3d60dc0840b525b696501",
+          "892": "e7dadd2069ac4c4cd759f5096114c1f9b91abe038fe878bd39878c48670a624a",
+          "896": "5b4e913e6fa6ffb2437ea67b5e59a5818ce71fea0370785d2ff412e8a4c59afd",
+          "900": "6e59bf50f0100e408cbe978397fec916f511b7adae9573c08da4b1419f773fac",
+          "904": "078c35f33927396bd9ddcb7f274524155b00145baaa4f1169a1b7a8a7687016d",
+          "908": "346a8a87b940411aadc3be63b7b4804fe17045b4d01b4b67d6492c0314b86bd9",
+          "912": "f09772297820ae0970dbf3b4db0f86e732e7db3ecc82e064b8e0468b8fc39741",
+          "916": "ca2267311d2464acd1c6b7f8ae92415693c9b87355d4f548be650c672a64a59e",
+          "920": "bcd8648738702389036f390d6e228ea0cb2a986f6368f46fbfa847f87111c18f",
+          "924": "38cd9928c45fea655e275b83f53aa9de0e2a389a33795dfa20bf097bfa888753",
+          "928": "01744840e7afd7add9d1ff4ae7abc0a04c0bbb30094aec754945f87b114df883",
+          "932": "860af809f219888ddf47150386e826f693e262106d55c6916698d95e416cc82d",
+          "936": "b80c6505e7669f8dae611949c00ad3a0f77360cf490b0d37c6fcefe559e1143e",
+          "940": "9a77b23840a0ed4b8d0cfb4c6ddf11b054dc82f81347d245a411a910c1a41f3c",
+          "944": "d773cfd67a16cc53f3110162c86f5fcedcf6564a9664da4d3a534eb1f84acb7f",
+          "948": "27f7cc64387a3f226c7d4bd74c44ee67fdd03d432053e10b816cde8e399243fe",
+          "952": "d1c3b5cb8d92198226922fb41d3b989f2470cc38b2cc5258322c71452961dc0e",
+          "956": "28fbf5e4ae0e0e70333806dedfc9242175aed1d2cd6371fc0129da3f2ef18c2f",
+          "960": "7a55a4b706ada4b225902928b45dbafcb5ff563848d000c3116c8517959fd6c9",
+          "964": "58ae45d3cf673abd0768e92f877d528f1cd3042b7109f0e17143577c5764ab2c",
+          "968": "bba6c71c48a897cac2720f48d87615f6c31129c5be0b578b28e80ad0e4387aeb",
+          "972": "e01f556909f7552c6f65be2b82ff3d7bb36eeb75ffc3779f6f6412d2fe3ef4ef",
+          "976": "727c8346b6c6a234664bb77eeb438188a32b945f463a4c94ab97a0b50822e225",
+          "980": "16b15d967c4585695e36ca7854e061303fbfb9c0673dd7c81f48ddf50def8091",
+          "984": "edbfa4bc29b930801cb319a73a960d46f0c075e92bac88722fd5de73213c12f4",
+          "988": "766df276caec682a579305559b0016e2e49c806940adfc1b2fea09912be058e2",
+          "992": "417ab53722d548323a8ffcfec2be522d38673ac98295bf4e2c7fabc9ad24ae78",
+          "996": "d53838b3af1101a8dbfd468289e7834b8c3a5533d5938861239191f6958e806a",
+          "1000": "3273218609a4992e23baba81c8640fbca728e9bda1450a1f9e4b75828e0f7fe4",
+          "1004": "15ffadab7bfa4ae41c31e07a0999d98fd724a976eba408fd98df687265233f4b",
+          "1008": "d52683341cc951033bf59e04ab2cc87c13783d761a4f83ff3755e8cb1e8457b6",
+          "1012": "307ea5196197fad3ac0a73be61d7504af13e1efb8cc874b75a83de3b02dae1fb",
+          "1016": "148f3850b106d4cb58817428f55157669d7adad670e7563ecf88d2ee0fabe579",
+          "1020": "c61455d606770479d0fe7cdb864b0b8930699eff6b5afcd3fad7ce9470a55ebf",
+          "1024": "844bdb61891354b77a5768f42b41cf1806f19f71d013b760720cc36879e5e5a0",
+          "1028": "95124ebb39b8a13498661357542d53d7f261e637f4e659739e058d82a0a3ae6b",
+          "1032": "daa4d3c23d2902a03ff944785b4e9e13ec396d5329718f40636536647c920056",
+          "1036": "ba9862732db82047ba8caf7a7fb3cf2bbbfde51747567ef1f93e0fda0fc500bb",
+          "1040": "425db2c64e59a97dc7ec7b0626eae0f8fb9851818c1653e5928848cbfc11b7d5",
+          "1044": "52a9c8e2c7e4d23234577de67f2844db82454576c808a8ca611a1fa6d589af92",
+          "1048": "763f5b75721690874aa4924b04220d760d33ad0b58ac7026fcad70c5d7da4988",
+          "1052": "99c8078750d6c4edb2729f679e06e63fdd202c7c4449faff8e0bbe342e162b41",
+          "1056": "c0c67d7a6c081727496675dbef80fc306950fb0bfcee870f06f5b811b6463bac",
+          "1060": "9837361aac97017db79d83313a64185da2f15d355636a0d08753e600c641f342",
+          "1064": "b68ac20ef83870a46ac899d5d485c0270653659baef94720b27d3bfbc3c1d46a",
+          "1068": "c57d7925a15847fac575b3818844aa664ff35924c5c4045d8085d64b8c68f5ed",
+          "1072": "6a7db25526d3c5df52472f2dfdc5d7430d8a727c30228399dfeed2d373df2a6e",
+          "1076": "6d6ca494f8caad9641949578ebdc6fd52ba90e8d7a49ffa424a7c28679f9a212",
+          "1080": "414e9d25aa8a2b18a7116add2ecc3b726bb8c6e137e7f22f41bc566a4d4096c1",
+          "1084": "eeaa64626120cf4946d124ac9006b480a0729e88cb3ea849a5f94d8563409143",
+          "1088": "eedc4b915a8dfaf6af4c039567cd1bfead2927c4e45f341ac2a50ce16a10282a",
+          "1092": "ecd8f6213649f9e7b03c746a172f1b64cb2114055134d2f0c3a31782b697bf0d",
+          "1096": "130ccf0a18771304fc556a22f71993d4c209e2377ed212c9043f3fe26d134e9b",
+          "1100": "41a2af28cbeef744819c7c9d965947d86eef27697188237930c43683dc9c78a6",
+          "1104": "59d4c712bbedf2c8cd9a6075bbe38fb4f5206c067175d0bc249667ca6025a2ce",
+          "1108": "2eb245aa232d81618830dcf6cafcd358cd17acb96aea4f79d51c06fcd6ef4b2c",
+          "1112": "e4abe12bafd7164b6d0212f4651bccba5b2b861ad3f3ddd60b9826fe82b4fef8",
+          "1116": "8359f9b3b96f4a2cf1a3e14eb3d99d9abfd8b4dfe287cda57beec34757f440b9",
+          "1120": "06d1e8e81ba7fd3cded76ae6aa5168e89c281f2071fc087aeb884a5473e87ca9",
+          "1124": "4d942027e336f3cb5485f7ecd8baf84fe30ba06159eec8b71cd6513aeb4ba71a",
+          "1128": "d2e263ff9fd1d3da1979a0993fd833e589b75cb6fbfe32d2ada52c0c348d5745",
+          "1132": "747e13d2e7a527d94be68a8e59d70d20804ac7573932130d39dc4c38f4e68207",
+          "1136": "f1b708fb179ed9dbdf806ebfcd9fdeb43cb4e0109549bdbdf843efe44be02269",
+          "1140": "608ef20810f599aac336e96d2fc3a25fa05318fbffd2c743c3e82dd7431c6a03",
+          "1144": "711466e647af2d609def2590462441c14390f2dee6f647fde6497230fc6def2f",
+          "1148": "c59119630c4205079c16e033fc12daf99dcfe921f688faf0760ca7c2f3248fa8",
+          "1152": "3447b15c62a78cae5526fea327773b3f06a5b24622394a56b46a98bdddfa4012",
+          "1156": "52f02b4341777b6a8eeaba93d6d46b77f312b55ca19f3ed78425447dc62d4806",
+          "1160": "6b75cc3c024c742e98cd5a2749f29bbad3c45a970c55e421ce719b3f1e821974",
+          "1164": "0497f73897c748e5af42730026956d17084d7c4835098ac6d56f319aa6e3cea0",
+          "1168": "2e77e9926d9a569c629d567c74cb8cd3ab9b385eaecc1e4ae193c08e573a1c3d",
+          "1172": "eb11f15444a1fc63416cb9f3b2d445fd0bb436a96ac29c8b619ffb65b5ddd58b",
+          "1176": "a05412005cbc861a4590fc07fcb1e3df4e99ddc3cead70ee611c6430fed0d1b4",
+          "1180": "41517e195756df5c0a8f9f05fc7130275e29e6a9cfe90438e2fa27a27cc36585",
+          "1184": "b0e09588e91bb94e4c4c414c3466e31631fa34ebb35567f86f21cf15bf6bf6d4",
+          "1188": "ac411facba0e446470a136991690daeec294508ea0e674535b5c9cb9cb29ec4d",
+          "1192": "08405d5689d270c1348cf0fc7725dfb1c9a7de1a51386440dd4ff2a01f1443a4",
+          "1196": "6d6f7d6f3074264108688749bb696bac6cfd96125c9b04621cb7e9145f6775f8"
+        },
+        "decision_sequence": [
+          [
+            4,
+            "click",
+            {
+              "button": "left",
+              "x": 567,
+              "y": 344
+            }
+          ],
+          [
+            8,
+            "skip",
+            {}
+          ],
+          [
+            12,
+            "click",
+            {
+              "button": "left",
+              "x": 766,
+              "y": 405
+            }
+          ],
+          [
+            16,
+            "skip",
+            {}
+          ],
+          [
+            20,
+            "click",
+            {
+              "button": "left",
+              "x": 722,
+              "y": 379
+            }
+          ],
+          [
+            24,
+            "skip",
+            {}
+          ],
+          [
+            28,
+            "click",
+            {
+              "button": "left",
+              "x": 720,
+              "y": 377
+            }
+          ],
+          [
+            32,
+            "skip",
+            {}
+          ],
+          [
+            36,
+            "click",
+            {
+              "button": "left",
+              "x": 721,
+              "y": 377
+            }
+          ],
+          [
+            40,
+            "skip",
+            {}
+          ],
+          [
+            44,
+            "click",
+            {
+              "button": "left",
+              "x": 723,
+              "y": 379
+            }
+          ],
+          [
+            48,
+            "skip",
+            {}
+          ],
+          [
+            52,
+            "click",
+            {
+              "button": "left",
+              "x": 722,
+              "y": 376
+            }
+          ],
+          [
+            56,
+            "skip",
+            {}
+          ],
+          [
+            60,
+            "click",
+            {
+              "button": "left",
+              "x": 720,
+              "y": 375
+            }
+          ],
+          [
+            64,
+            "skip",
+            {}
+          ],
+          [
+            68,
+            "click",
+            {
+              "button": "left",
+              "x": 718,
+              "y": 373
+            }
+          ],
+          [
+            72,
+            "skip",
+            {}
+          ],
+          [
+            76,
+            "click",
+            {
+              "button": "left",
+              "x": 492,
+              "y": 714
+            }
+          ],
+          [
+            80,
+            "skip",
+            {}
+          ],
+          [
+            84,
+            "skip",
+            {}
+          ],
+          [
+            88,
+            "click",
+            {
+              "button": "left",
+              "x": 706,
+              "y": 469
+            }
+          ],
+          [
+            92,
+            "skip",
+            {}
+          ],
+          [
+            96,
+            "click",
+            {
+              "button": "left",
+              "x": 530,
+              "y": 332
+            }
+          ],
+          [
+            100,
+            "skip",
+            {}
+          ],
+          [
+            104,
+            "click",
+            {
+              "button": "left",
+              "x": 546,
+              "y": 498
+            }
+          ],
+          [
+            108,
+            "skip",
+            {}
+          ],
+          [
+            112,
+            "skip",
+            {}
+          ],
+          [
+            116,
+            "click",
+            {
+              "button": "left",
+              "x": 754,
+              "y": 654
+            }
+          ],
+          [
+            120,
+            "skip",
+            {}
+          ],
+          [
+            124,
+            "click",
+            {
+              "button": "left",
+              "x": 833,
+              "y": 363
+            }
+          ],
+          [
+            128,
+            "skip",
+            {}
+          ],
+          [
+            132,
+            "click",
+            {
+              "button": "left",
+              "x": 673,
+              "y": 518
+            }
+          ],
+          [
+            136,
+            "skip",
+            {}
+          ],
+          [
+            140,
+            "skip",
+            {}
+          ],
+          [
+            144,
+            "click",
+            {
+              "button": "left",
+              "x": 757,
+              "y": 494
+            }
+          ],
+          [
+            148,
+            "skip",
+            {}
+          ],
+          [
+            152,
+            "click",
+            {
+              "button": "left",
+              "x": 680,
+              "y": 375
+            }
+          ],
+          [
+            156,
+            "skip",
+            {}
+          ],
+          [
+            160,
+            "click",
+            {
+              "button": "left",
+              "x": 604,
+              "y": 698
+            }
+          ],
+          [
+            164,
+            "skip",
+            {}
+          ],
+          [
+            168,
+            "click",
+            {
+              "button": "left",
+              "x": 814,
+              "y": 383
+            }
+          ],
+          [
+            172,
+            "skip",
+            {}
+          ],
+          [
+            176,
+            "click",
+            {
+              "button": "left",
+              "x": 666,
+              "y": 521
+            }
+          ],
+          [
+            180,
+            "skip",
+            {}
+          ],
+          [
+            184,
+            "skip",
+            {}
+          ],
+          [
+            188,
+            "click",
+            {
+              "button": "left",
+              "x": 773,
+              "y": 549
+            }
+          ],
+          [
+            192,
+            "skip",
+            {}
+          ],
+          [
+            196,
+            "click",
+            {
+              "button": "left",
+              "x": 833,
+              "y": 360
+            }
+          ],
+          [
+            200,
+            "skip",
+            {}
+          ],
+          [
+            204,
+            "click",
+            {
+              "button": "left",
+              "x": 674,
+              "y": 532
+            }
+          ],
+          [
+            208,
+            "skip",
+            {}
+          ],
+          [
+            212,
+            "skip",
+            {}
+          ],
+          [
+            216,
+            "click",
+            {
+              "button": "left",
+              "x": 780,
+              "y": 541
+            }
+          ],
+          [
+            220,
+            "skip",
+            {}
+          ],
+          [
+            224,
+            "click",
+            {
+              "button": "left",
+              "x": 838,
+              "y": 360
+            }
+          ],
+          [
+            228,
+            "skip",
+            {}
+          ],
+          [
+            232,
+            "click",
+            {
+              "button": "left",
+              "x": 693,
+              "y": 528
+            }
+          ],
+          [
+            236,
+            "skip",
+            {}
+          ],
+          [
+            240,
+            "click",
+            {
+              "button": "left",
+              "x": 708,
+              "y": 549
+            }
+          ],
+          [
+            244,
+            "skip",
+            {}
+          ],
+          [
+            248,
+            "skip",
+            {}
+          ],
+          [
+            252,
+            "click",
+            {
+              "button": "left",
+              "x": 627,
+              "y": 489
+            }
+          ],
+          [
+            256,
+            "skip",
+            {}
+          ],
+          [
+            260,
+            "skip",
+            {}
+          ],
+          [
+            264,
+            "click",
+            {
+              "button": "left",
+              "x": 738,
+              "y": 546
+            }
+          ],
+          [
+            268,
+            "skip",
+            {}
+          ],
+          [
+            272,
+            "skip",
+            {}
+          ],
+          [
+            276,
+            "click",
+            {
+              "button": "left",
+              "x": 648,
+              "y": 512
+            }
+          ],
+          [
+            280,
+            "skip",
+            {}
+          ],
+          [
+            284,
+            "skip",
+            {}
+          ],
+          [
+            288,
+            "click",
+            {
+              "button": "left",
+              "x": 738,
+              "y": 544
+            }
+          ],
+          [
+            292,
+            "skip",
+            {}
+          ],
+          [
+            296,
+            "skip",
+            {}
+          ],
+          [
+            300,
+            "click",
+            {
+              "button": "left",
+              "x": 642,
+              "y": 488
+            }
+          ],
+          [
+            304,
+            "skip",
+            {}
+          ],
+          [
+            308,
+            "skip",
+            {}
+          ],
+          [
+            312,
+            "click",
+            {
+              "button": "left",
+              "x": 734,
+              "y": 543
+            }
+          ],
+          [
+            316,
+            "skip",
+            {}
+          ],
+          [
+            320,
+            "skip",
+            {}
+          ],
+          [
+            324,
+            "click",
+            {
+              "button": "left",
+              "x": 642,
+              "y": 501
+            }
+          ],
+          [
+            328,
+            "skip",
+            {}
+          ],
+          [
+            332,
+            "skip",
+            {}
+          ],
+          [
+            336,
+            "click",
+            {
+              "button": "left",
+              "x": 752,
+              "y": 517
+            }
+          ],
+          [
+            340,
+            "skip",
+            {}
+          ],
+          [
+            344,
+            "skip",
+            {}
+          ],
+          [
+            348,
+            "click",
+            {
+              "button": "left",
+              "x": 643,
+              "y": 494
+            }
+          ],
+          [
+            352,
+            "skip",
+            {}
+          ],
+          [
+            356,
+            "skip",
+            {}
+          ],
+          [
+            360,
+            "click",
+            {
+              "button": "left",
+              "x": 724,
+              "y": 557
+            }
+          ],
+          [
+            364,
+            "skip",
+            {}
+          ],
+          [
+            368,
+            "skip",
+            {}
+          ],
+          [
+            372,
+            "click",
+            {
+              "button": "left",
+              "x": 639,
+              "y": 483
+            }
+          ],
+          [
+            376,
+            "skip",
+            {}
+          ],
+          [
+            380,
+            "skip",
+            {}
+          ],
+          [
+            384,
+            "click",
+            {
+              "button": "left",
+              "x": 712,
+              "y": 557
+            }
+          ],
+          [
+            388,
+            "skip",
+            {}
+          ],
+          [
+            392,
+            "skip",
+            {}
+          ],
+          [
+            396,
+            "click",
+            {
+              "button": "left",
+              "x": 655,
+              "y": 506
+            }
+          ],
+          [
+            400,
+            "skip",
+            {}
+          ],
+          [
+            404,
+            "skip",
+            {}
+          ],
+          [
+            408,
+            "click",
+            {
+              "button": "left",
+              "x": 748,
+              "y": 554
+            }
+          ],
+          [
+            412,
+            "skip",
+            {}
+          ],
+          [
+            416,
+            "click",
+            {
+              "button": "left",
+              "x": 847,
+              "y": 359
+            }
+          ],
+          [
+            420,
+            "skip",
+            {}
+          ],
+          [
+            424,
+            "click",
+            {
+              "button": "left",
+              "x": 687,
+              "y": 527
+            }
+          ],
+          [
+            428,
+            "skip",
+            {}
+          ],
+          [
+            432,
+            "click",
+            {
+              "button": "left",
+              "x": 734,
+              "y": 548
+            }
+          ],
+          [
+            436,
+            "skip",
+            {}
+          ],
+          [
+            440,
+            "skip",
+            {}
+          ],
+          [
+            444,
+            "click",
+            {
+              "button": "left",
+              "x": 658,
+              "y": 506
+            }
+          ],
+          [
+            448,
+            "skip",
+            {}
+          ],
+          [
+            452,
+            "skip",
+            {}
+          ],
+          [
+            456,
+            "click",
+            {
+              "button": "left",
+              "x": 742,
+              "y": 546
+            }
+          ],
+          [
+            460,
+            "skip",
+            {}
+          ],
+          [
+            464,
+            "skip",
+            {}
+          ],
+          [
+            468,
+            "click",
+            {
+              "button": "left",
+              "x": 654,
+              "y": 515
+            }
+          ],
+          [
+            472,
+            "skip",
+            {}
+          ],
+          [
+            476,
+            "skip",
+            {}
+          ],
+          [
+            480,
+            "click",
+            {
+              "button": "left",
+              "x": 741,
+              "y": 530
+            }
+          ],
+          [
+            484,
+            "skip",
+            {}
+          ],
+          [
+            488,
+            "skip",
+            {}
+          ],
+          [
+            492,
+            "click",
+            {
+              "button": "left",
+              "x": 654,
+              "y": 493
+            }
+          ],
+          [
+            496,
+            "skip",
+            {}
+          ],
+          [
+            500,
+            "skip",
+            {}
+          ],
+          [
+            504,
+            "click",
+            {
+              "button": "left",
+              "x": 724,
+              "y": 562
+            }
+          ],
+          [
+            508,
+            "skip",
+            {}
+          ],
+          [
+            512,
+            "skip",
+            {}
+          ],
+          [
+            516,
+            "click",
+            {
+              "button": "left",
+              "x": 627,
+              "y": 492
+            }
+          ],
+          [
+            520,
+            "skip",
+            {}
+          ],
+          [
+            524,
+            "skip",
+            {}
+          ],
+          [
+            528,
+            "click",
+            {
+              "button": "left",
+              "x": 752,
+              "y": 540
+            }
+          ],
+          [
+            532,
+            "skip",
+            {}
+          ],
+          [
+            536,
+            "skip",
+            {}
+          ],
+          [
+            540,
+            "click",
+            {
+              "button": "left",
+              "x": 660,
+              "y": 493
+            }
+          ],
+          [
+            544,
+            "skip",
+            {}
+          ],
+          [
+            548,
+            "skip",
+            {}
+          ],
+          [
+            552,
+            "click",
+            {
+              "button": "left",
+              "x": 733,
+              "y": 549
+            }
+          ],
+          [
+            556,
+            "skip",
+            {}
+          ],
+          [
+            560,
+            "skip",
+            {}
+          ],
+          [
+            564,
+            "click",
+            {
+              "button": "left",
+              "x": 640,
+              "y": 502
+            }
+          ],
+          [
+            568,
+            "skip",
+            {}
+          ],
+          [
+            572,
+            "skip",
+            {}
+          ],
+          [
+            576,
+            "click",
+            {
+              "button": "left",
+              "x": 760,
+              "y": 516
+            }
+          ],
+          [
+            580,
+            "skip",
+            {}
+          ],
+          [
+            584,
+            "skip",
+            {}
+          ],
+          [
+            588,
+            "click",
+            {
+              "button": "left",
+              "x": 653,
+              "y": 477
+            }
+          ],
+          [
+            592,
+            "skip",
+            {}
+          ],
+          [
+            596,
+            "skip",
+            {}
+          ],
+          [
+            600,
+            "click",
+            {
+              "button": "left",
+              "x": 713,
+              "y": 573
+            }
+          ],
+          [
+            604,
+            "skip",
+            {}
+          ],
+          [
+            608,
+            "skip",
+            {}
+          ],
+          [
+            612,
+            "click",
+            {
+              "button": "left",
+              "x": 645,
+              "y": 494
+            }
+          ],
+          [
+            616,
+            "skip",
+            {}
+          ],
+          [
+            620,
+            "skip",
+            {}
+          ],
+          [
+            624,
+            "click",
+            {
+              "button": "left",
+              "x": 746,
+              "y": 537
+            }
+          ],
+          [
+            628,
+            "skip",
+            {}
+          ],
+          [
+            632,
+            "skip",
+            {}
+          ],
+          [
+            636,
+            "click",
+            {
+              "button": "left",
+              "x": 643,
+              "y": 473
+            }
+          ],
+          [
+            640,
+            "skip",
+            {}
+          ],
+          [
+            644,
+            "skip",
+            {}
+          ],
+          [
+            648,
+            "click",
+            {
+              "button": "left",
+              "x": 761,
+              "y": 504
+            }
+          ],
+          [
+            652,
+            "skip",
+            {}
+          ],
+          [
+            656,
+            "click",
+            {
+              "button": "left",
+              "x": 685,
+              "y": 323
+            }
+          ],
+          [
+            660,
+            "skip",
+            {}
+          ],
+          [
+            664,
+            "click",
+            {
+              "button": "left",
+              "x": 609,
+              "y": 673
+            }
+          ],
+          [
+            668,
+            "skip",
+            {}
+          ],
+          [
+            672,
+            "skip",
+            {}
+          ],
+          [
+            676,
+            "click",
+            {
+              "button": "left",
+              "x": 699,
+              "y": 451
+            }
+          ],
+          [
+            680,
+            "skip",
+            {}
+          ],
+          [
+            684,
+            "click",
+            {
+              "button": "left",
+              "x": 544,
+              "y": 299
+            }
+          ],
+          [
+            688,
+            "skip",
+            {}
+          ],
+          [
+            692,
+            "click",
+            {
+              "button": "left",
+              "x": 673,
+              "y": 463
+            }
+          ],
+          [
+            696,
+            "skip",
+            {}
+          ],
+          [
+            700,
+            "click",
+            {
+              "button": "left",
+              "x": 678,
+              "y": 430
+            }
+          ],
+          [
+            704,
+            "skip",
+            {}
+          ],
+          [
+            708,
+            "click",
+            {
+              "button": "left",
+              "x": 758,
+              "y": 480
+            }
+          ],
+          [
+            712,
+            "skip",
+            {}
+          ],
+          [
+            716,
+            "click",
+            {
+              "button": "left",
+              "x": 691,
+              "y": 446
+            }
+          ],
+          [
+            720,
+            "skip",
+            {}
+          ],
+          [
+            724,
+            "click",
+            {
+              "button": "left",
+              "x": 661,
+              "y": 445
+            }
+          ],
+          [
+            728,
+            "skip",
+            {}
+          ],
+          [
+            732,
+            "click",
+            {
+              "button": "left",
+              "x": 730,
+              "y": 494
+            }
+          ],
+          [
+            736,
+            "skip",
+            {}
+          ],
+          [
+            740,
+            "click",
+            {
+              "button": "left",
+              "x": 1009,
+              "y": 438
+            }
+          ],
+          [
+            744,
+            "skip",
+            {}
+          ],
+          [
+            748,
+            "click",
+            {
+              "button": "left",
+              "x": 1023,
+              "y": 501
+            }
+          ],
+          [
+            752,
+            "skip",
+            {}
+          ],
+          [
+            756,
+            "click",
+            {
+              "button": "left",
+              "x": 766,
+              "y": 372
+            }
+          ],
+          [
+            760,
+            "skip",
+            {}
+          ],
+          [
+            764,
+            "skip",
+            {}
+          ],
+          [
+            768,
+            "click",
+            {
+              "button": "left",
+              "x": 565,
+              "y": 221
+            }
+          ],
+          [
+            772,
+            "skip",
+            {}
+          ],
+          [
+            776,
+            "click",
+            {
+              "button": "left",
+              "x": 675,
+              "y": 691
+            }
+          ],
+          [
+            780,
+            "skip",
+            {}
+          ],
+          [
+            784,
+            "click",
+            {
+              "button": "left",
+              "x": 822,
+              "y": 371
+            }
+          ],
+          [
+            788,
+            "skip",
+            {}
+          ],
+          [
+            792,
+            "click",
+            {
+              "button": "left",
+              "x": 691,
+              "y": 529
+            }
+          ],
+          [
+            796,
+            "skip",
+            {}
+          ],
+          [
+            800,
+            "skip",
+            {}
+          ],
+          [
+            804,
+            "click",
+            {
+              "button": "left",
+              "x": 804,
+              "y": 463
+            }
+          ],
+          [
+            808,
+            "skip",
+            {}
+          ],
+          [
+            812,
+            "click",
+            {
+              "button": "left",
+              "x": 791,
+              "y": 355
+            }
+          ],
+          [
+            816,
+            "skip",
+            {}
+          ],
+          [
+            820,
+            "click",
+            {
+              "button": "left",
+              "x": 562,
+              "y": 286
+            }
+          ],
+          [
+            824,
+            "skip",
+            {}
+          ],
+          [
+            828,
+            "skip",
+            {}
+          ],
+          [
+            832,
+            "skip",
+            {}
+          ],
+          [
+            836,
+            "click",
+            {
+              "button": "left",
+              "x": 705,
+              "y": 401
+            }
+          ],
+          [
+            840,
+            "skip",
+            {}
+          ],
+          [
+            844,
+            "skip",
+            {}
+          ],
+          [
+            848,
+            "skip",
+            {}
+          ],
+          [
+            852,
+            "click",
+            {
+              "button": "left",
+              "x": 679,
+              "y": 298
+            }
+          ],
+          [
+            856,
+            "skip",
+            {}
+          ],
+          [
+            860,
+            "click",
+            {
+              "button": "left",
+              "x": 688,
+              "y": 414
+            }
+          ],
+          [
+            864,
+            "skip",
+            {}
+          ],
+          [
+            868,
+            "click",
+            {
+              "button": "left",
+              "x": 788,
+              "y": 532
+            }
+          ],
+          [
+            872,
+            "skip",
+            {}
+          ],
+          [
+            876,
+            "click",
+            {
+              "button": "left",
+              "x": 820,
+              "y": 363
+            }
+          ],
+          [
+            880,
+            "skip",
+            {}
+          ],
+          [
+            884,
+            "click",
+            {
+              "button": "left",
+              "x": 683,
+              "y": 510
+            }
+          ],
+          [
+            888,
+            "skip",
+            {}
+          ],
+          [
+            892,
+            "skip",
+            {}
+          ],
+          [
+            896,
+            "click",
+            {
+              "button": "left",
+              "x": 791,
+              "y": 478
+            }
+          ],
+          [
+            900,
+            "skip",
+            {}
+          ],
+          [
+            904,
+            "click",
+            {
+              "button": "left",
+              "x": 635,
+              "y": 685
+            }
+          ],
+          [
+            908,
+            "skip",
+            {}
+          ],
+          [
+            912,
+            "click",
+            {
+              "button": "left",
+              "x": 836,
+              "y": 366
+            }
+          ],
+          [
+            916,
+            "skip",
+            {}
+          ],
+          [
+            920,
+            "click",
+            {
+              "button": "left",
+              "x": 691,
+              "y": 493
+            }
+          ],
+          [
+            924,
+            "skip",
+            {}
+          ],
+          [
+            928,
+            "click",
+            {
+              "button": "left",
+              "x": 688,
+              "y": 460
+            }
+          ],
+          [
+            932,
+            "skip",
+            {}
+          ],
+          [
+            936,
+            "skip",
+            {}
+          ],
+          [
+            940,
+            "skip",
+            {}
+          ],
+          [
+            944,
+            "click",
+            {
+              "button": "left",
+              "x": 640,
+              "y": 451
+            }
+          ],
+          [
+            948,
+            "skip",
+            {}
+          ],
+          [
+            952,
+            "click",
+            {
+              "button": "left",
+              "x": 671,
+              "y": 420
+            }
+          ],
+          [
+            956,
+            "skip",
+            {}
+          ],
+          [
+            960,
+            "click",
+            {
+              "button": "left",
+              "x": 756,
+              "y": 463
+            }
+          ],
+          [
+            964,
+            "skip",
+            {}
+          ],
+          [
+            968,
+            "click",
+            {
+              "button": "left",
+              "x": 685,
+              "y": 407
+            }
+          ],
+          [
+            972,
+            "skip",
+            {}
+          ],
+          [
+            976,
+            "click",
+            {
+              "button": "left",
+              "x": 687,
+              "y": 417
+            }
+          ],
+          [
+            980,
+            "skip",
+            {}
+          ],
+          [
+            984,
+            "click",
+            {
+              "button": "left",
+              "x": 756,
+              "y": 456
+            }
+          ],
+          [
+            988,
+            "skip",
+            {}
+          ],
+          [
+            992,
+            "skip",
+            {}
+          ],
+          [
+            996,
+            "skip",
+            {}
+          ],
+          [
+            1000,
+            "click",
+            {
+              "button": "left",
+              "x": 675,
+              "y": 281
+            }
+          ],
+          [
+            1004,
+            "skip",
+            {}
+          ],
+          [
+            1008,
+            "click",
+            {
+              "button": "left",
+              "x": 669,
+              "y": 397
+            }
+          ],
+          [
+            1012,
+            "skip",
+            {}
+          ],
+          [
+            1016,
+            "skip",
+            {}
+          ],
+          [
+            1020,
+            "click",
+            {
+              "button": "left",
+              "x": 762,
+              "y": 473
+            }
+          ],
+          [
+            1024,
+            "skip",
+            {}
+          ],
+          [
+            1028,
+            "click",
+            {
+              "button": "left",
+              "x": 675,
+              "y": 419
+            }
+          ],
+          [
+            1032,
+            "skip",
+            {}
+          ],
+          [
+            1036,
+            "click",
+            {
+              "button": "left",
+              "x": 653,
+              "y": 409
+            }
+          ],
+          [
+            1040,
+            "skip",
+            {}
+          ],
+          [
+            1044,
+            "click",
+            {
+              "button": "left",
+              "x": 748,
+              "y": 465
+            }
+          ],
+          [
+            1048,
+            "skip",
+            {}
+          ],
+          [
+            1052,
+            "click",
+            {
+              "button": "left",
+              "x": 701,
+              "y": 428
+            }
+          ],
+          [
+            1056,
+            "skip",
+            {}
+          ],
+          [
+            1060,
+            "click",
+            {
+              "button": "left",
+              "x": 677,
+              "y": 403
+            }
+          ],
+          [
+            1064,
+            "skip",
+            {}
+          ],
+          [
+            1068,
+            "click",
+            {
+              "button": "left",
+              "x": 724,
+              "y": 323
+            }
+          ],
+          [
+            1072,
+            "skip",
+            {}
+          ],
+          [
+            1076,
+            "skip",
+            {}
+          ],
+          [
+            1080,
+            "click",
+            {
+              "button": "left",
+              "x": 313,
+              "y": 411
+            }
+          ],
+          [
+            1084,
+            "skip",
+            {}
+          ],
+          [
+            1088,
+            "skip",
+            {}
+          ],
+          [
+            1092,
+            "click",
+            {
+              "button": "left",
+              "x": 765,
+              "y": 509
+            }
+          ],
+          [
+            1096,
+            "skip",
+            {}
+          ],
+          [
+            1100,
+            "click",
+            {
+              "button": "left",
+              "x": 690,
+              "y": 329
+            }
+          ],
+          [
+            1104,
+            "skip",
+            {}
+          ],
+          [
+            1108,
+            "click",
+            {
+              "button": "left",
+              "x": 629,
+              "y": 663
+            }
+          ],
+          [
+            1112,
+            "skip",
+            {}
+          ],
+          [
+            1116,
+            "skip",
+            {}
+          ],
+          [
+            1120,
+            "click",
+            {
+              "button": "left",
+              "x": 736,
+              "y": 453
+            }
+          ],
+          [
+            1124,
+            "skip",
+            {}
+          ],
+          [
+            1128,
+            "click",
+            {
+              "button": "left",
+              "x": 549,
+              "y": 304
+            }
+          ],
+          [
+            1132,
+            "skip",
+            {}
+          ],
+          [
+            1136,
+            "click",
+            {
+              "button": "left",
+              "x": 629,
+              "y": 486
+            }
+          ],
+          [
+            1140,
+            "skip",
+            {}
+          ],
+          [
+            1144,
+            "click",
+            {
+              "button": "left",
+              "x": 1007,
+              "y": 440
+            }
+          ],
+          [
+            1148,
+            "skip",
+            {}
+          ],
+          [
+            1152,
+            "click",
+            {
+              "button": "left",
+              "x": 1067,
+              "y": 543
+            }
+          ],
+          [
+            1156,
+            "skip",
+            {}
+          ],
+          [
+            1160,
+            "click",
+            {
+              "button": "left",
+              "x": 754,
+              "y": 373
+            }
+          ],
+          [
+            1164,
+            "skip",
+            {}
+          ],
+          [
+            1168,
+            "click",
+            {
+              "button": "left",
+              "x": 623,
+              "y": 676
+            }
+          ],
+          [
+            1172,
+            "skip",
+            {}
+          ],
+          [
+            1176,
+            "skip",
+            {}
+          ],
+          [
+            1180,
+            "click",
+            {
+              "button": "left",
+              "x": 709,
+              "y": 432
+            }
+          ],
+          [
+            1184,
+            "skip",
+            {}
+          ],
+          [
+            1188,
+            "click",
+            {
+              "button": "left",
+              "x": 565,
+              "y": 286
+            }
+          ],
+          [
+            1192,
+            "skip",
+            {}
+          ],
+          [
+            1196,
+            "click",
+            {
+              "button": "left",
+              "x": 647,
+              "y": 506
+            }
+          ]
+        ]
+      }
+    },
+    "kite_crossing": {
+      "combined": {
+        "official": 61,
+        "independent": {
+          "points": 61,
+          "upper_reading": 61,
+          "witnesses": [
+            {
+              "points": 61,
+              "frame": 1196,
+              "jpeg_sha256": "f522762b2390ba83f4148b515d84d8482d8747a03458e4efd163b06179088cd3",
+              "text": "Best 61",
+              "crop_sha256": "94fbf062135e121d3778a1e732ba4e6f41b6ed1ff20b125ac3da5358f063cc28"
+            }
+          ],
+          "recognized": 299,
+          "retained": 299,
+          "terminal_confirmation": {
+            "issued": 1188,
+            "applied": 1192,
+            "receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 1190,
+              "run_frame": 1190,
+              "wall_latency_s": 0.023,
+              "frame": 1192,
+              "wall_at_s": 59.892
+            },
+            "before": {
+              "points": 60,
+              "frame": 1192,
+              "jpeg_sha256": "326c5fbbd6823fc79b66f66fc42e0e039c7a888b6d293e0f70d0e3b25d0deaff",
+              "text": "Best 60",
+              "crop_sha256": "198ccca580687a2b8daf4050bf4e2d953621fcd7fb3cff9b571369e94e6e480a"
+            },
+            "after": {
+              "points": 61,
+              "frame": 1196,
+              "jpeg_sha256": "f522762b2390ba83f4148b515d84d8482d8747a03458e4efd163b06179088cd3",
+              "text": "Best 61",
+              "crop_sha256": "94fbf062135e121d3778a1e732ba4e6f41b6ed1ff20b125ac3da5358f063cc28"
+            }
+          }
+        },
+        "inputs": {
+          "complete": true,
+          "clean": true,
+          "decisions": 299,
+          "confirmed_followups": 298,
+          "missed_slots": 0,
+          "accepted_tools": {
+            "sequence": 1,
+            "skip": 230,
+            "click": 68
+          },
+          "acknowledged_non_neutral": 69,
+          "terminal_undelivered": 0,
+          "replacements": 0,
+          "callbacks_with_errors": 0,
+          "p95_relay_ms": 36.419,
+          "over_one_slot": 0,
+          "refused": 0,
+          "dropped": 0
+        },
+        "opening": "ab637e191980d7d257ad546db6a4cc9ad3563c8d6e01d31bcf54171c4af2587f",
+        "confirmed_pointer_corrections": 66,
+        "pictured_hits": 61,
+        "pictured_projected_hits": 61,
+        "projected_clicks": 66,
+        "timing_match": 66,
+        "witness": {
+          "action": {
+            "source": 12,
+            "issued": 16,
+            "applied": 20,
+            "proof": {
+              "region_color": "green",
+              "source_frame": 12,
+              "pointer_observed": true,
+              "target_color": "green",
+              "tracked": true,
+              "pictured_center": [
+                0.1989795918367347,
+                0.8426131322094055
+              ],
+              "model": 1,
+              "confidence": 0.97595,
+              "motion_requested": true,
+              "candidates": 36,
+              "delivery_projection": {
+                "target": [
+                  169,
+                  688
+                ],
+                "checked_point": [
+                  212,
+                  681
+                ],
+                "delivery_frame": 20,
+                "source_center": [
+                  255,
+                  674
+                ],
+                "issuance_frame": 16
+              },
+              "margin": 0.00191,
+              "point": [
+                212,
+                681
+              ]
+            },
+            "params": {
+              "y": 688,
+              "x": 169
+            },
+            "receipt": {
+              "tool": "click",
+              "ok": true,
+              "error": null,
+              "received_frame": 18,
+              "run_frame": 18,
+              "wall_latency_s": 0.029,
+              "frame": 20,
+              "wall_at_s": 1.076
+            },
+            "pictured_gain": {
+              "frame": 24,
+              "score": 1,
+              "jpeg": "287c3dd96fd57eeec515d6041824429c864395aae9290aa5e7859d2e0ad9e8ec"
+            }
+          },
+          "pictures": {
+            "source": {
+              "frame": 12,
+              "file": "kite_crossing-combined-source.jpg",
+              "sha256": "cef6b944e82c08116e42bbfca1a71efb828e8bc4d6d089916b4bfdcc55e4a61f"
+            },
+            "issuance": {
+              "frame": 16,
+              "file": "kite_crossing-combined-issuance.jpg",
+              "sha256": "776bfa97deaa625048582d630de24199d01db77c43e6e0c4d8b05110560f56c1"
+            },
+            "application": {
+              "frame": 20,
+              "file": "kite_crossing-combined-application.jpg",
+              "sha256": "bd90b384a43929aa76f74ed6d7b6dea30cd33670b73f68f62920afc34ba467ec"
+            },
+            "score": {
+              "frame": 24,
+              "file": "kite_crossing-combined-score.jpg",
+              "sha256": "287c3dd96fd57eeec515d6041824429c864395aae9290aa5e7859d2e0ad9e8ec"
+            }
+          }
+        },
+        "receipt": "3cb4d74a047e858e783edef9645d650eb3a97e4c7111e276292dc12bbd2af2dc",
+        "camera_sequence": {
+          "4": "ab637e191980d7d257ad546db6a4cc9ad3563c8d6e01d31bcf54171c4af2587f",
+          "8": "6022d480d4f6c86d85eb0a1ab4d6380093db98aee32ee13300442316d15421f5",
+          "12": "cef6b944e82c08116e42bbfca1a71efb828e8bc4d6d089916b4bfdcc55e4a61f",
+          "16": "776bfa97deaa625048582d630de24199d01db77c43e6e0c4d8b05110560f56c1",
+          "20": "bd90b384a43929aa76f74ed6d7b6dea30cd33670b73f68f62920afc34ba467ec",
+          "24": "287c3dd96fd57eeec515d6041824429c864395aae9290aa5e7859d2e0ad9e8ec",
+          "28": "528aac36cad32d1fbb1bc4b46669a6eefd074b9851dd2169d10ffcba10c66d14",
+          "32": "3746419243d7f6bea14b6e5fa552fc9f788463f226556632c7a608b8b175ecfb",
+          "36": "e19f147b72db4e5f390fb5ce637a9e99c02b93fda3bceb2e132912caf2d56904",
+          "40": "485681aaff5064f8f4f54a3137866f04dad3bd6a12cfadf9254db12a97c24bff",
+          "44": "0eac87d09ec146e8ba50f109b25e874f0e9c81987142566b7229c297dab98cbb",
+          "48": "4bce7ba9759c904d0d368f3758c5e9eeff01991d9cec8ef5f4706e81f097a738",
+          "52": "48dbf3e048e3f8887b6d1e89e85b73fd4b53ccf60c251cf212fbf8dcf6c0c24b",
+          "56": "02d4e114fc1dd2186b13649dfb7e3e9dc91e1c679cbbf74c552a04cc6ffadbe0",
+          "60": "e1fcce5931fec81d0c587c40f8b4e383e5a16b5f922626d85c283644860632bf",
+          "64": "78707e2627fa4c1f1ceec1667a4f04ddc99e4d65a1fca21a9c1de989ed6c12da",
+          "68": "99d8cb11c670aacfe5ad108be2499b06270f204bfff30663735dba8eecc620a9",
+          "72": "0b3ac903b018c6f8e86e56b57e76ea9df542f0b2c39a7ed8719672f003fbb079",
+          "76": "f4d17a8beb70db8a65aecd2f7f195dc1109664699b81b8ed77f9b6c4c90f58c1",
+          "80": "98ddf8d5dd2e760c210fb4a2924f08a6c06fe969e669b0aa376e064ac2af4f99",
+          "84": "65686852cb8b6b753e3aa9fcd434bcb75fc1502a27386da2d1c8040cb9e3cd4d",
+          "88": "c9653d81e104dcf993dc2db4996d13aaac8fbcd3eab4d3627215fe20ff4f2df0",
+          "92": "fb00b064daf2ba36c9128f7ba3321760141ee445686c6d20293ccf859c1a98a3",
+          "96": "00c70aef8e7da80952d17c59df1bc38a627312ec3be85b5cd996079274f71302",
+          "100": "fe9c99ce281a91ae06c3db9db6d018d6463de5221c059318eab626b4efa80805",
+          "104": "49b5a224904f5017b73b287230a4aed7c7915e25f2d3ef32c86c1c9170ca4ab1",
+          "108": "a05cb145cbd801d67d2854c740e04d0c19166d77cd86b5ad36cd746fd961bc48",
+          "112": "73af6503d70d313a19a6aa3dfd1675a91f4eb72a465beacfd11318e8ce7900d6",
+          "116": "e434f3418ea7eb18afa5ea8e5451456c5f1cbb85cfdaabb51300615fdedcaf39",
+          "120": "decfba4145673f059a5a8b06efd75db9087d143459b3308a3d57248c8457acfd",
+          "124": "e10549336b8d63c94239e38faefd8ee29bee362116df5ae0faa338bda1142375",
+          "128": "c7717005d3e2a3dc40b2bc27c6ae24fb070f4fdd09b927a2e9ed26a08f8973af",
+          "132": "ac1f4131392e0e3e3daf744ecb76a10e2c3c98add8affb51b6d9d2bba7d6f4ae",
+          "136": "d352be53b790d786c8cd82678ed1be96d179d1612c576cd662afb7a4a642dd19",
+          "140": "46afc13389380b0a859718c3f9aabbac46c826b6802eb3687286346843f19b9e",
+          "144": "ab9e99670b0c0a0f187114f8ee7ad87821f1347b29dc8a77972107f50fb32180",
+          "148": "bd3cb95bb2d08bbcde7caca041c5164c2df9f5e9cc766e7fc0258021f5fd227d",
+          "152": "56bed9443f016ab4524fe05c025cb6dee9581f2d654989b8695874621a229175",
+          "156": "609eb8bc2f75ce01dc50d8afcf28b65badaf12f23ddfe0dcb6e5d265e51c176a",
+          "160": "7696b8e551934585280c85cdd37e6d3d3397e58fca662d1c1fe7cd634532c659",
+          "164": "34d788fe2824b608a715f5805615428e26403994624daa0b9fd2693481006d06",
+          "168": "4bbbdc8798bff63bef99e5239f47b1dadfd57a01a1af31b05cbd9d9728981d1f",
+          "172": "84b8e34d7aba2f64adca51f2db3dca1d74582f88a8921a06b3480765f5685172",
+          "176": "d217384413004a5717eed3f21b79d9c45551e67008a961250777c54aa04984df",
+          "180": "2c73e7256fd539be84518cc4c4f219ecfe6346e16de9ffdccc6ee629bc5b7663",
+          "184": "e5b1424fbc14436fe36e6400d23643afeb7a27f6b7592a3dda83ed72cc575e2c",
+          "188": "2e3d6e2ed5fb03f07f2c78e32529fc838409b5d2ba2b35811b10790455a288bc",
+          "192": "926904cdd7a28cd889c5d3c47d3d57a2ec8e98726f03a4de31a0b9a828246077",
+          "196": "9f21c60a89c7f7a64ef0051327fc341447272f7aa966bfcb7c500b72e1f67042",
+          "200": "e5cd9dc93e8dc43b71e21751c2533d73ddb51c9f4eecbb4658aa9407906cc826",
+          "204": "7ec81d869dd215991dcd0e9215cbee6bf3e72eb0d8530c39cb82e19c492c8413",
+          "208": "2954d1a3b4385114fd0f7882ebf1df0c080d520f16efc8cc2ad318b153d62ad3",
+          "212": "5135e18f7e4e36e247023722ddb5522dbeaaeffa456c3df435882e63ff27a1ca",
+          "216": "0e077ac6ed0ac65d8981945ceb5374cea0a066e67b40c5970e0d9bd3e4b08b38",
+          "220": "a6fe6847fa474d4da71d5c725be70ce1ac3ce9c26e597d29b2cf6702573d90b7",
+          "224": "3ad5f3f3a7ac45fc24b002332877cea6900766979974d8d02ecabe8192bb3ab0",
+          "228": "e2fb2e2f445fa345fdda04d02d7953be2d23d775e1bf4bbdd5fe38ff24bf88a5",
+          "232": "643fe550bb246a9b293b858269b3a4e419ee26745008eeda8e1ebe7332e82828",
+          "236": "95c716b65d52527a857349fe00e8827e6d87bacd3332cc3195fedca4bdc25325",
+          "240": "9e9874a41109cce556f1320055fb218e5a163616037c92318ea6edc47ff34dfa",
+          "244": "daafaea99c6587d213c0e1f28ed99c362cadcb106d9304ebb92a67bf7bea9355",
+          "248": "b30ea7de97251e807373e260cf9ffee7483806abc162ef7fa34df58c63db86b6",
+          "252": "ef1a40b724d474dbbdd512c38b718847b83a48fac3166cce728bac0599b81cc0",
+          "256": "7b451a3825c23af5d2541aa64391a93ff7f49f0cd809e9541b414319ee8e6fc8",
+          "260": "721433f46ec978f7a48d250a5a94db827ac955fa46f8bae01c6bf887883b9fa1",
+          "264": "3805086b19289a08bdea5c99769bf69af0be1e416d2c2b43865f75604ecfb6f7",
+          "268": "34fab51919243897c657bed8421a0ab3178ce090005230318fd3d8dfc0569324",
+          "272": "496dd608b194f112765c835effcfb2497e138fd2060af5d3887f9474710e5209",
+          "276": "b9c00bffc83250fd3f4a21f99c28b4cc0b0f8ff1a3b68c2ae077aec8269d0b64",
+          "280": "ea33b2914acb6c257573ab22328b8f6c75655411d2f8721f2ea54de04bae6160",
+          "284": "17df91186b927edfcd30408c707d91b767584d303f088eb7a4701db707ac5985",
+          "288": "4e21d9d6b16c54e7037e4261060494004acd20c4dffeb7a11891ee4af500f1c4",
+          "292": "2846fbf63baa76a08a266c29f75a3a4d7e8131e529c0e344dbacb661b8499649",
+          "296": "b1729c2acbe371bc0dd3afcc001c2a2e448d3acc2a46c61c892edbd533fc6126",
+          "300": "6e0f7d007c7009d5598ba812b2de66341196900d2dd7368bf933d6360924a00b",
+          "304": "3bc20f5be2097aac0cd655508bd526fe298406dcc8789aff04ba80bddfec0bcc",
+          "308": "f9b76c9e4bc9898737468cae79c9325dfdaacf7b3bb5e0e71c8a05da9b447147",
+          "312": "d79ecec815afe03328308b00814fbc3383e61145d57e5c6f12f7100c4e859ded",
+          "316": "45a659ca108d9095e0abf383e32a5efc1f2327059eb377b2006baa19beefbac0",
+          "320": "8ef5cd9481dbffae6d674f6700f883f109acc079d97633833333f61dbc5fdd58",
+          "324": "297c61da71d260d4c802b2cc30ec34a042724c7fa8a2200b9b1c7fce29bda4ee",
+          "328": "72067c21870576db91b33cfd5113fa6d08f3bc93a7ab57bda6aed7c63aa02e4a",
+          "332": "e190599dff6a38573e83b84ee6882fc742f3ad02fb053041e2e95781e2dc87af",
+          "336": "37ea7110fa860e562852aa126a668f3c4af87fb2c687b8e393bb761c09211ff2",
+          "340": "67cf1e1005b0fb504f693ae9ab40835656d0bf956fd1daa9f6bad46301c70358",
+          "344": "070fd4af8553bd4b10d5192526775a333e1d97516a8b69411960899e8d4fc4ef",
+          "348": "caf40036b60bc537311e974a740837b25ebd9a20d8eba77e24b1904bc3db71b2",
+          "352": "d2b69410500f69c3c9d84baabd74bdea556f7900d0d493c77b7eaced95a6da74",
+          "356": "7701a183d79bf8ee1a3e98fd4467dc4366dc9c5de15d3d00656b5262ef292066",
+          "360": "526a4c65521b58ca9269790523ee459bf922e87732a5fa3094448fc3c10699a4",
+          "364": "4f8f55ac38740d381f1ffaedb314e32ec8e64796d6c179a72e60144de8288c45",
+          "368": "9624e50e80670c7af7d91355316f277c6f9de99716ba59807b502cf3f00e4cf7",
+          "372": "152049d3296c4b1ba8fdfacaf8d3ca86c55fce3dcdd4404877489f6ce5749c15",
+          "376": "745ec1fb792845f1654fc1de063200232e33d27f0e3c08744ffdc64e1b9a97bb",
+          "380": "cc8c30b5c6efec0b1ea700bad10180df30c8557d9744a958cf9bdc74121c2af2",
+          "384": "88c66352ce2254908198fd7e78656dbfb151bca9a53c1032fd50403b03c4df8f",
+          "388": "e4df1c76fe8c412bddd108b5454e71cc7de9de1cdba5ebcefed67b5d93084106",
+          "392": "c9ddf9eb694f0306b9cf2bd16e19a7beacbba34a201d83b00bb9792bc202f2db",
+          "396": "f580c72f456acafe808ef649c6a6bef236b5267dd6918b07a93709626c061946",
+          "400": "562e4bc86a2f281f3cd9abd9c5d2186c25e62915501be90e913c213acd539e47",
+          "404": "6dbbea6b1195f74640c979e3113d1456953a06dbb5cdeccd7f55e75854b1a612",
+          "408": "5d4546b59deca36f2814f644eaec857ed307c1c8ddcb4962d8575389800c8b15",
+          "412": "39bd903d7cb40f385a12593140c346d071ec2edffef1af75de058009f387bd71",
+          "416": "ef0e3dd1b806653b009f3f98cd728a93b11ef507d0eb612b5067d0c32a67619f",
+          "420": "322284e14d640de791f7ab758696841a719eb2cff10df222b92f2240eeb99571",
+          "424": "5edb8838df65fa4409529c007e71a838b4c0535d441d7a748d783fb95391c39f",
+          "428": "5063aa34c4a5163e88d05fd305141055fe92d1c0829b167bc97dfb10848087da",
+          "432": "b4963a22134277023357b677c059a92e34df065858303094052a2f4457b263e5",
+          "436": "7bb7589912567c0099e827800a79b16b50a1275a67cd146097e32b22a4b26624",
+          "440": "88f0e9af9be6757d903f6e26bbfc1b78619eae1f8598a5c5d44ce9b62659b4cf",
+          "444": "ef5712a050ccdf96dd371162ec0b3b7da2f54f3008938b041d7accf4e324d8ce",
+          "448": "f60099a1009ef192dc9aa85ea40da99bb8d8bf963b7d96228becd302ef4239e5",
+          "452": "95fe0fef708186b78462d8be31f18cc9608a659e5e32e192f7ffb55c2b7e02cb",
+          "456": "abfa0ea01a1e80e2daa05a4ede697ddad4d9d4d09d42bb1b9b40fb18536a7435",
+          "460": "26fa65f1dae3ef8c3740828de75134f10e54fe9d5377b0062202364a869e5c94",
+          "464": "74837664b466e26eedc66568ed80e827b36f580c0179ec6657e0bf4774b7e853",
+          "468": "a7de67ac9baa949cae622990f37d8bfefc34fbfe1cff6bf4156991f373d450f7",
+          "472": "5f8d25131434b887a9dfc519b2ce230db080fe7bfb8c549700f3807034cc056e",
+          "476": "4fca143d88e7526e60547bc7d719c1eef8ef2c4d3c53854ca0eedd3e885e6b70",
+          "480": "36aa006e1517bf8d7475e5336442560fd39152df5fb69ae84e8a8d49984d57b3",
+          "484": "dd1e3b104337c3dd2f6aeafc3ead7050a7384f9ad8e1326bb24b3a1de6421aa2",
+          "488": "e620a69fa85dd6724a45247b46cf2714e11d4159595cfe5e831576db4567ed54",
+          "492": "91ae72f4d3465aea88f04a4f5473c9482aed6208edcb389868616e39f2e63e55",
+          "496": "be2b253ac6bccd3ddbc584f1bf52a4006dbbaa183a0bf4e928958c73b86298a2",
+          "500": "1c8479cddf06eec29ca5aacea59148e2b7d32735921ccb26f66cdc02d959e02e",
+          "504": "0a1a3b6a5e601c741e81707b225796efe572b2cf115a1bd63e3f166a134e53d3",
+          "508": "90df8b6163d3db90f57830e8b3aa31c20a72978b929b87fb603f7b1fdad65a24",
+          "512": "0b203229190c08dda670145cba4b597a1361e6947567a5299b7fecef0c54a05b",
+          "516": "75d76034cc47da6f2597539bdac18efb4d64a54b8944e32706b0bfda3b81ad35",
+          "520": "4a3ba0c8a6e79d555100ef8524d768acf4fd749384bbc9400795f3f6ecd8a844",
+          "524": "5346015d950265b1311d78beddad8a5af88e93ceedc8114c41654814f8c34e45",
+          "528": "e9810689ca33b29d59ece181570b7f858c0c4030e75868400748419d3d0564cd",
+          "532": "fccd01af26fa12bf4925da875270e1c94e43501da382f0eb004e7a47d015c835",
+          "536": "2c121ac704cf0223f2d4a474fce65334428927ed4d3ac152e5b119bb01ffcf22",
+          "540": "a250473c05c35f87d51d66dd48fa52a48ad3e531bbb7410d8774e90a44c8cf19",
+          "544": "cad40a51ca5c66e46845e48f21e5beb1f4a507e9ad8200743875d8a39c5bd214",
+          "548": "eb23af865ef83d812fc0801f7648f25ebb3e7a87afa2495dd606b84ff247f44a",
+          "552": "7010dad5951f63fb2108234bc763faba26e9d5bdd63d2faa8b6c1b62e17fa6c7",
+          "556": "cfbf39f9978ce4bea055dc8135c538cc5593beb64efe5a08f21400f83acde7fd",
+          "560": "5213b3d69d41c606419f9ad08657057e14464ab471f533c651e13b21b89d17b2",
+          "564": "2ab1125a5f95dc3c37c16d9228a5cdb70c23e85b73d13179ca5827de8fafdbb3",
+          "568": "752e62a40e6d22eaf038d82565a2f7c9ec96d682df08b87300b9730987a3efbb",
+          "572": "bac3ee1c2e1c4af4119388004171424e98e97acada274ba277a845c322f4f4d3",
+          "576": "0ae135ab3e228ff132db7aabd97133b8de07a1819d112a3fda7f8bf2648d0328",
+          "580": "5b0f00eb841a160d758c03f097caaa5052889a28477fb6883b7a86d80ba87803",
+          "584": "8bc5bedeadc1a68cae8351083bcf46d36a5f4b6dcd42e4d0a060f1402f157904",
+          "588": "90c2a8d9c4490798cc70581b89b5e9729aa58d6207bb59d0a7f9aac8c2a2892e",
+          "592": "8512be0d5a7feb388746e27c9c5eb180fae2355c4dbeb9bcf7f0b31f8d047602",
+          "596": "5f49428dc166b0d1f6c9ee5aca7dd4d463423dbf2134a744538bf81724fa6419",
+          "600": "7c5e3dec3f1cd07e20431aaa993d851f5f5272e372c0497720a1788b849d0636",
+          "604": "ba923702c3f6b35a8c0022be9d608cc30786f9ca3b7dcde59a11a8d28c48d979",
+          "608": "0272d8daff89b3cd6f00994f4d9a8b9cbe065d74a2d45a2a78f1660424b12a69",
+          "612": "36af6f2fef25316840d0df8b6592802ccf3d9e68cdfd2442a264f4d4a58f634e",
+          "616": "eb8c9ddf1f8ca57170757bfae87333532d42c9cfbf81dbad26a140613b842d64",
+          "620": "5fec76a736873f5e1b51ee525d63276ec7c044c53a0a09c9d11609eece06af99",
+          "624": "548d8d1239262ef366b87d8b98d3371130e1120bead636d29c6374577b8fe192",
+          "628": "634d9cccd4900d964d7706bb9d90e39aadb50143440ad837cc65edb136445ade",
+          "632": "9f153b07b6cc49d76fff4666a5e08874cd7c971d3f0ffab38cdb312703bd1253",
+          "636": "2dd298ce9f91aea648b95337016bf6bb134762ab30e2c23e5fc6e1eea6bd8990",
+          "640": "2a7896c965e919a38055c11b4490f19950a4880b345ff5605b8106f77479c776",
+          "644": "72dd8c83d5039ed9a480a025b073c3dc58af1a480d4fe1b81d572574f9dd31aa",
+          "648": "7080818c026df1b59788b81e28ded8b356d8d5e271661eadf03e63b3eb56ad74",
+          "652": "fbe90009e1f41f500b94e1be3b2bc70bbeb82f0be226b8e6e5e0aa76d9b6e2e9",
+          "656": "f52519fa4c854d51b1513938ddee4fd5d3047f2dd01260a7914e97f00e6c6a66",
+          "660": "20a9feab8cfa69642c0a3362fa844deac171ac294fb6d09cbb2a47cc5dec0ff9",
+          "664": "72d6e9bc9dba944398206515b99b0ff58452b403b38a05a3b870b9aed0938142",
+          "668": "ea29c3cc38680cda0d7524466d31c0c4ba5898c9b8522340c7af70cf31bc662f",
+          "672": "864addbe971e821a32d7f5c5c7d34729cf8ffc546da996154c6bcfb6cdb5eb11",
+          "676": "b3483c8492d4bffda47033ed098fd4bbfaa535f6202a98281bc35ea79dd99401",
+          "680": "a19f887167d1df82f940a515022f2dffe81f761aece2753668c0eb6ccec92964",
+          "684": "e9613097f68aa8d51e360306019bf029f62f1a7d8ac26045fcd92da9b6bf1aad",
+          "688": "5fd3fb14e1a403b834cf97f9631170f7e112dbe8a74183274a837c56f3b7c072",
+          "692": "cf1f72db3782807be586506b3a81f0969bd434a7b9f0416e13a1b3a6187ad5f9",
+          "696": "844c00c20023e5f3e2eae235358bfdcfd850d8c2b4ba0712a667a4b34f784be4",
+          "700": "5dd10fbdc53e64e10a20f767e0423760b66eeffc27c78fd5c81aaa8570f3c78b",
+          "704": "f34776b8878b05e4c385bfa3cdb9aedab26dd016c3f7c4156bc978d61511c2a6",
+          "708": "532a779dab854e20273b4a92a2883cc324cc0dc0373ba9a9634a3be2527f1ceb",
+          "712": "847954e58558de54f234f089b7a60777e320174b20ffe2b89fe8352abf880214",
+          "716": "8ba3cef4e46a35bb90e770de9cf73c02643f17ecb43b94eb7b184dd444aa53d9",
+          "720": "fea4e9bfb3b8d44130023311039a1d26f692dd0e957c8a5263d0c8d74b813956",
+          "724": "8e7b50275752422b422493b83c20de5b88d1f28fbf51734039a7e1f597ffb55f",
+          "728": "e6e97ac143e14ebfdd43f9cb30bfaa680edb2c3c27292bfe7b3f734ed72dfc71",
+          "732": "5e951e732300f8aa3d21417e5deba219da625b6e32815c0b271cea3feeb93518",
+          "736": "6aa3fde944959d912183ad2071ce31b902edb51d8a34021cc000974de03a0f35",
+          "740": "9cc1adf07910c462180f426f3a798f4fed4676679bf0b2fe6091aef01ecc839d",
+          "744": "a88d068b39dc2726455f2537ecbc2667d8c08736b98d91ab6ed2a7ef3115de1e",
+          "748": "ea507598dc52c0376d3ae99e2aa1d0379da1b31e475c76b2e48f92863b045983",
+          "752": "ab4170aeba14502e66d1d522beb77b645186f3e669ed9ceb9197341336fb3e81",
+          "756": "0473be9ebaad1803e7118ea14806b45a7c651642b44bb90a5949575bad6f0e14",
+          "760": "de3c0e72de7ab412d065e97b2a5a39c30217c634a2e1a6f6104c6a7a1c784ab7",
+          "764": "bea29bea2229b21d98fcf369bdbaadd4cbb791ee423ace3d2b508ff55ea69e11",
+          "768": "6cdf87f5ca840f7f81de7c1f732ca56cb057cc8b84e53cb4ec2a24ac263cbf46",
+          "772": "4475c00d70d432c1f8e6da9bb7567fd89733918da2ed889149388e924af9a725",
+          "776": "6c2d471f901fccabd5ec695ff4d7d2c341a9e31349a5ccf0e4da811e60949e2c",
+          "780": "0be55248ba4e07ebe3f4e8b1ed18a9a7b4ddce805bf5e77f40469f4b442cfba9",
+          "784": "70606f81a4e95e962871e6b2e82b4296f2c0d087a20bcbad6d49e974aa37d803",
+          "788": "82408c7bf4e0f9073d169eb80c239c064702102e48359720ac024d75b2696f52",
+          "792": "6106de2c385004c213b2ea751bb79320f97a5cee5c99b7778670ba0677f5c7fc",
+          "796": "443668276861fd5953f3e77c3972670d53fb1b03f618d69663b6329f1139adbe",
+          "800": "7f68f766dcdd66b719e0bd843954123575829695e49f9051dc529f9b16b83633",
+          "804": "1e19eeeab00888c0716464a09e30cf7d5f1c61a412bd9fc28fb6254098f9f099",
+          "808": "8c819e7e4d9dcddff4c1c94b22a40f7c85658f49b15e81578231a1c98668dc92",
+          "812": "407244e196f1810d9ddf1ae2463c3fb18fc7aca3448776f2465dc431928d32cb",
+          "816": "89f68a736ac2396d46116ac5fd89e58fc85a72915cf1677eba4214180fd4b233",
+          "820": "d7f53dd96744b28ac1b8c17ca23e76a91b1154e757e97c954fa9713df5b3a7a4",
+          "824": "c87f245452ce81fca06b4aee6360d48678752f04fae51270f1c1b22481dc5309",
+          "828": "b455a41c18aeb0b37a24d3367e8deb9ae601b79b0bae078e22d5409480e1da22",
+          "832": "634f1d99e66de6780471851a0061433f190bf9b34340d414642029662465ff47",
+          "836": "6ad2b5529b51e4234f1789e1495ad869fe995f4517adb6e4dd16daff2dcb1ff5",
+          "840": "7fa101980f18092a277dd5ac4ab6775e10e4c86cc911678ceab5905bf1997c5e",
+          "844": "23642393b8a2de8a655657219f999305bc4700ed17044b91afe2d425e0c66078",
+          "848": "3e6add473d2fbdcf0d5e5969ffa1877550bc7f17b8be1d3979aac0be985a4689",
+          "852": "5f4ef02ce50ef87bfc2da39ba353959307d2137060915cdf30a952b3a4b31194",
+          "856": "f50ddae2b9b3aadb1b415641e97351360b09dbf85deb7e10ed4efb6ba12a307b",
+          "860": "fbfc2478f5188837f92ee069bc568836755a15950f0622eb302c65c4b2359702",
+          "864": "ea4300249123a1f982b075bbeeb08c06e6d686f760681b474244459a0819bee9",
+          "868": "4e048decea7ead8b69e53653ed549de23aef7beab539138c1691e761def0ac9f",
+          "872": "566cabbce183b6b8643000cdb12f3daa210859a74a141a4e037d3b7713f3cfb0",
+          "876": "bfd6c5573066a837df6ab2d84c348d14063a6d82d993f092cb52a975ce73a1a9",
+          "880": "3db3e5416f3726ceea0d58cf9b29e468d6300192232b3566b0a1f7bebc3b46dc",
+          "884": "54fc47c592c7ef6ed9604af7ebf9c4b08b499d55e71cb33aff0a2c05d4c400cf",
+          "888": "720a36ab7d8c0902dfad1cb5a55019e0de90fe218557e98e784fce41591b0557",
+          "892": "c3ee445e52a07991c720c2b15e00bd12c769e1bc4b2105b0ee277da0c5d0d5fc",
+          "896": "e457e148f4c9f728e08a0373802bfbf7758ccb1c268e92ff13b45c415c46c8ba",
+          "900": "ef6fb64a5fb10f21d2f9b614bc4be646bf69b95dc6005eee17da5564173d08a8",
+          "904": "07731f176cdfedd98a710423273820efd98248b2a5e96f5574c3152c7e9ad31b",
+          "908": "cd2b13c0d78c3940fc86dac6793c7fb0237b02e36f8837b6a95455e58ac2eca4",
+          "912": "155fb9137f67df90a42bd9e0dd486bf2a33db120caeaf47e1826d53cfd8a87b2",
+          "916": "9d943c55933c6f6d2e9cd5299157a75f58e82d8f311e2b71cbec0d6e41ff886e",
+          "920": "88317569c706295479daa592e7842238ee481607dbf74aaa357fd722b1a43783",
+          "924": "9029b2f76a53ee40acc5383650ab489c66ac7789c1db7b5636adee69b3f1e618",
+          "928": "eab9b4438916eaf133715a7929fd327f2d801af5f461b74a05750e11c873a5a5",
+          "932": "a0d1a01e0dda21ede6b58617cc9cffc2e99e4f96dfdffa3dce0f74d8fdfbbcee",
+          "936": "fdbaf376d3f70a759d73725fc3158fe6c8a2b67db7224d3cbed8f90264fcf747",
+          "940": "e64228e5ea15bdf76eb666385c0f5ff2fd098bfb2ca368b28a0ec5795d1abd38",
+          "944": "31e1f727432c7e970f0f1c2a971de0eadf9a6cb438d78867f52425accf9553da",
+          "948": "6a896224b4f899603e9f9e84d2b27d3d7d8aaa6c5ed9ba528d3ff33f52be58e2",
+          "952": "903aa109a2d2cfb914b3078bc3ed22f40d115e929b5931c7fffc4faa7dcb514e",
+          "956": "f8ae718f142aa98e874a19412f99952d500539ccb621280aebd8157f3260277c",
+          "960": "1c21d8b554495dfe15c1fe5a26f563ce9cac4fce7581af6b4205f65aba40f20b",
+          "964": "49b5fdecd6e02a6918683ece784b997fe0743fcd0529f1a5e1bbe04cf7f71ed9",
+          "968": "8831686296f3d9706b834250540a0d510338cfd2f1a5a04c30c371f373bd1234",
+          "972": "1a63bcdd5844423722c446339320cf7c3611a65bec5f3c23049706c7e97ea871",
+          "976": "acb42bc045882952b0d869f697674661e21641867c85cd6c5ae1c5fe9c799fc4",
+          "980": "3ed254174db9453104ce66e35e0163db1b277572c56fa9e481ebf5259f0a6dad",
+          "984": "a80f6244e0fb2430d06bb9cce34ae3f8f88409a361e724c33cda3d1248145fc9",
+          "988": "2d8b9c7731e746b47eb53f3750e195d14ce17f8d5db558a2a8372e36886be23c",
+          "992": "318e67bdf386ed5390b8700ac2eaa1e0ef2d70d6a1231e64cc0ce0f7e6fe3d5c",
+          "996": "942c20b514a5725b80112ce10e26945137b5d75b9e5a31c80ce0abc5f1ec208e",
+          "1000": "984d50fbb966539f6cbe0166cadac9349671fea53c853b5f46382b44bd8eb523",
+          "1004": "5d8813273d7076c9ec21bf70891e62e4d4d197480e44867a952194380b325549",
+          "1008": "5c21e79d8197bd8d0788d87290375bca2e360f30b5f63f24948adf71d162e242",
+          "1012": "a76b10d544f6a981d837428d1dc3d3863dae164744a386705d9c2959da7e52c0",
+          "1016": "aead05de08c238f92877597bdd8e9e3ae6a41d06c62e1fd496cdc5cb09cc7c75",
+          "1020": "8573b2e2ba02aca4fafc52b3661d9d0eb7875d272d830aacb45df639152bff42",
+          "1024": "60f7d4334088205ec03f6c0cd17dda3db9b0304a16cadbc3e27b064b9470b1c0",
+          "1028": "2c1c06b1980fbfd8d08aee30a5da5682ff88d018577718fa68bc09a20cfdb406",
+          "1032": "df803ef3e1bd6cafa50555b65bf63c1abc0572a60b062f6b70144fde48f8c47e",
+          "1036": "0896be26bc2c4fce4e1f5742ea7ad385a81b8e68c9eb01c7bc79876d3b9e4286",
+          "1040": "4552aec4b35fd7f2acd5039fec87f5f6605accdbd6364ec96d021c46ae417eaf",
+          "1044": "ace42c49979b49cfa480cd1fff76f7ec9efd0056f75a284a3f44d9a7b370252c",
+          "1048": "af9e6e8f750a0b49a02a366bce390278ff9ca9f7e8ca96196bfb8ebbe602023d",
+          "1052": "7ef0800a66bef51a0ca76c1647cf701781283f986e38888195030dd8a3445d93",
+          "1056": "1b850cedca89dcaaa0862639c5d75f93fb966f05258407ef67354f6deec679eb",
+          "1060": "9325cb1f61b81fcaca3666a703c12a829557797348e60425eda61311b661d799",
+          "1064": "18fa43b11ee0bf0010cc796f0e7e39852841038578f5a58fa7635f801b992198",
+          "1068": "635e959a29defcd0c5354e25dceb5723b4812c5fb1582b33f85473e694ba7dfc",
+          "1072": "0d1d8a7d832dd99d9ac411523147d37ccd1b9122296e089b4a418bea5bc29850",
+          "1076": "a1e4378b27b43fe16a8abfa3f616f7e90258104b9e365ed0379ca3955d87e9e8",
+          "1080": "f36725ce6fe701fdce6368e5824808e086efa6f094a7d389b816fbab8d6eb27c",
+          "1084": "c6336485a87833ca7038084cb66f670284099cb591afc004626e6aabda52174b",
+          "1088": "6b55b953e57867ee36a20e64bf9761b1de31a8b85b8b5b16de6ef0f4b08eda47",
+          "1092": "82f1563ed2163cea108b49f12c59e1c77e344e0deeae3417d028d62db19ced7e",
+          "1096": "d0b864875b46dd282c2c51d858b8ccaf227f7fb68410e1e89d1499ee745944f6",
+          "1100": "5cd1e9b75cc72b1ec49a38c91bcc5543c337e3f4e9cb96f3bd795b815a4327c4",
+          "1104": "a65d69ad14d6ec49e252db30bda6204afbf4d45350da5118b8cc3fb2a100aa4c",
+          "1108": "a23dcd54e1baac4077ce10239cf62965b69b1eabb4a079fffcd13244f9e230d3",
+          "1112": "450f1ed85c9ed6b21b7a6cb05cbebe06e6c48d36e96114070b39dc7c70851198",
+          "1116": "860ed7f05203624977a28e6b0482686856fc56020d83b83979bd0d811d8b4c28",
+          "1120": "4106ec4b66053f8e63109f361fc7d4331fed5695b7fe6e9e491a96571d1e3128",
+          "1124": "85960b2ed1b2be11a0dab2aa4e9e18d87ace1c54602780ff062a95a064b64534",
+          "1128": "c55d2e070d486abe2c5436ba134bea7f6ee4e573dd34af6520b07fa6fe33dfc6",
+          "1132": "a314eb8b1e919e5f3d77768474d456c691bc42bd245770a04435fc603f8a9e3c",
+          "1136": "70f3d1078d8593234a312b289f016a1649f0d4d1268a1c787f1446f3605f6d34",
+          "1140": "b4d24f8243c18dedd18e38c5e9c3bbc21fd3d56c3f0c5f2496132c0a717d29d4",
+          "1144": "eed4448bcae9511d2822bfce11f6a0a9357f5d81b3f0ab78cd7359b7c66c40b3",
+          "1148": "83591f01522ee2f33eb5c438b463d6b74e1fa7d93a0cdc8711f6706d69187bb5",
+          "1152": "28f2017e8457b4d6e1f835631d5c4db0795da7af6e9d1230b25f4cbde80dfc09",
+          "1156": "141e31acf131f3d57e27e25de81157345e297d0f27b8e66f886a2f32af61f14f",
+          "1160": "f37fd2ebbce33a52001a68caf67f4951072ddcec6b849b377cd2601bffa0cc13",
+          "1164": "c39346e50f2c2ab2eb677ee1346ce1b5f3e5fe591e856e4063cb89c9ebf7fdba",
+          "1168": "7879e1a440eaf517b448bbd5b176d79a1fd01c4dafd32402278d799f453ec3e9",
+          "1172": "c4a1bfba3a1d281d49f0834bf28b7199d6ecf74465db64a30ad972e40e498c5a",
+          "1176": "ac376cff3104f16345d316a04721702b4b6c80bea31f83833b3a0267aa766831",
+          "1180": "90eef79cd4482008111a92f45414ddb6cba43260c6f74eb5451a15feb2873b3e",
+          "1184": "d104f187342b36691e0eae27c55cf42d0c61be8b2545211bbb166aeab6764b66",
+          "1188": "12553e6e3cf6d14b09047ed5579050ee3ff89be69cfed7561346ad5422ebc2bc",
+          "1192": "326c5fbbd6823fc79b66f66fc42e0e039c7a888b6d293e0f70d0e3b25d0deaff",
+          "1196": "f522762b2390ba83f4148b515d84d8482d8747a03458e4efd163b06179088cd3"
+        },
+        "decision_sequence": [
+          [
+            4,
+            "sequence",
+            {
+              "steps": [
+                {
+                  "y": 356,
+                  "x": 607,
+                  "buttons": [
+                    "left"
+                  ],
+                  "keys": [],
+                  "duration_ms": 96
+                },
+                {
+                  "keys": [],
+                  "buttons": [],
+                  "duration_ms": 44
+                },
+                {
+                  "keys": [],
+                  "buttons": [],
+                  "duration_ms": 1
+                }
+              ]
+            }
+          ],
+          [
+            8,
+            "skip",
+            {}
+          ],
+          [
+            12,
+            "skip",
+            {}
+          ],
+          [
+            16,
+            "click",
+            {
+              "y": 688,
+              "x": 169
+            }
+          ],
+          [
+            20,
+            "skip",
+            {}
+          ],
+          [
+            24,
+            "skip",
+            {}
+          ],
+          [
+            28,
+            "click",
+            {
+              "y": 641,
+              "x": 594
+            }
+          ],
+          [
+            32,
+            "skip",
+            {}
+          ],
+          [
+            36,
+            "skip",
+            {}
+          ],
+          [
+            40,
+            "click",
+            {
+              "y": 490,
+              "x": 509
+            }
+          ],
+          [
+            44,
+            "skip",
+            {}
+          ],
+          [
+            48,
+            "skip",
+            {}
+          ],
+          [
+            52,
+            "skip",
+            {}
+          ],
+          [
+            56,
+            "click",
+            {
+              "y": 420,
+              "x": 249
+            }
+          ],
+          [
+            60,
+            "skip",
+            {}
+          ],
+          [
+            64,
+            "skip",
+            {}
+          ],
+          [
+            68,
+            "click",
+            {
+              "y": 119,
+              "x": 595
+            }
+          ],
+          [
+            72,
+            "skip",
+            {}
+          ],
+          [
+            76,
+            "skip",
+            {}
+          ],
+          [
+            80,
+            "click",
+            {
+              "y": 460,
+              "x": 292
+            }
+          ],
+          [
+            84,
+            "skip",
+            {}
+          ],
+          [
+            88,
+            "skip",
+            {}
+          ],
+          [
+            92,
+            "click",
+            {
+              "y": 417,
+              "x": 1074
+            }
+          ],
+          [
+            96,
+            "skip",
+            {}
+          ],
+          [
+            100,
+            "skip",
+            {}
+          ],
+          [
+            104,
+            "skip",
+            {}
+          ],
+          [
+            108,
+            "click",
+            {
+              "y": 163,
+              "x": 1118
+            }
+          ],
+          [
+            112,
+            "skip",
+            {}
+          ],
+          [
+            116,
+            "skip",
+            {}
+          ],
+          [
+            120,
+            "skip",
+            {}
+          ],
+          [
+            124,
+            "skip",
+            {}
+          ],
+          [
+            128,
+            "click",
+            {
+              "y": 174,
+              "x": 163
+            }
+          ],
+          [
+            132,
+            "skip",
+            {}
+          ],
+          [
+            136,
+            "skip",
+            {}
+          ],
+          [
+            140,
+            "skip",
+            {}
+          ],
+          [
+            144,
+            "skip",
+            {}
+          ],
+          [
+            148,
+            "click",
+            {
+              "y": 218,
+              "x": 162
+            }
+          ],
+          [
+            152,
+            "skip",
+            {}
+          ],
+          [
+            156,
+            "skip",
+            {}
+          ],
+          [
+            160,
+            "skip",
+            {}
+          ],
+          [
+            164,
+            "skip",
+            {}
+          ],
+          [
+            168,
+            "click",
+            {
+              "y": 669,
+              "x": 165
+            }
+          ],
+          [
+            172,
+            "skip",
+            {}
+          ],
+          [
+            176,
+            "skip",
+            {}
+          ],
+          [
+            180,
+            "skip",
+            {}
+          ],
+          [
+            184,
+            "skip",
+            {}
+          ],
+          [
+            188,
+            "click",
+            {
+              "y": 304,
+              "x": 1117
+            }
+          ],
+          [
+            192,
+            "skip",
+            {}
+          ],
+          [
+            196,
+            "skip",
+            {}
+          ],
+          [
+            200,
+            "skip",
+            {}
+          ],
+          [
+            204,
+            "skip",
+            {}
+          ],
+          [
+            208,
+            "click",
+            {
+              "y": 154,
+              "x": 163
+            }
+          ],
+          [
+            212,
+            "skip",
+            {}
+          ],
+          [
+            216,
+            "skip",
+            {}
+          ],
+          [
+            220,
+            "skip",
+            {}
+          ],
+          [
+            224,
+            "skip",
+            {}
+          ],
+          [
+            228,
+            "click",
+            {
+              "y": 319,
+              "x": 162
+            }
+          ],
+          [
+            232,
+            "skip",
+            {}
+          ],
+          [
+            236,
+            "skip",
+            {}
+          ],
+          [
+            240,
+            "skip",
+            {}
+          ],
+          [
+            244,
+            "skip",
+            {}
+          ],
+          [
+            248,
+            "click",
+            {
+              "y": 609,
+              "x": 1118
+            }
+          ],
+          [
+            252,
+            "skip",
+            {}
+          ],
+          [
+            256,
+            "skip",
+            {}
+          ],
+          [
+            260,
+            "skip",
+            {}
+          ],
+          [
+            264,
+            "skip",
+            {}
+          ],
+          [
+            268,
+            "click",
+            {
+              "y": 254,
+              "x": 1117
+            }
+          ],
+          [
+            272,
+            "skip",
+            {}
+          ],
+          [
+            276,
+            "skip",
+            {}
+          ],
+          [
+            280,
+            "skip",
+            {}
+          ],
+          [
+            284,
+            "skip",
+            {}
+          ],
+          [
+            288,
+            "click",
+            {
+              "y": 527,
+              "x": 1119
+            }
+          ],
+          [
+            292,
+            "skip",
+            {}
+          ],
+          [
+            296,
+            "skip",
+            {}
+          ],
+          [
+            300,
+            "skip",
+            {}
+          ],
+          [
+            304,
+            "skip",
+            {}
+          ],
+          [
+            308,
+            "click",
+            {
+              "y": 178,
+              "x": 163
+            }
+          ],
+          [
+            312,
+            "skip",
+            {}
+          ],
+          [
+            316,
+            "skip",
+            {}
+          ],
+          [
+            320,
+            "skip",
+            {}
+          ],
+          [
+            324,
+            "skip",
+            {}
+          ],
+          [
+            328,
+            "click",
+            {
+              "y": 584,
+              "x": 1119
+            }
+          ],
+          [
+            332,
+            "skip",
+            {}
+          ],
+          [
+            336,
+            "skip",
+            {}
+          ],
+          [
+            340,
+            "skip",
+            {}
+          ],
+          [
+            344,
+            "skip",
+            {}
+          ],
+          [
+            348,
+            "click",
+            {
+              "y": 444,
+              "x": 163
+            }
+          ],
+          [
+            352,
+            "skip",
+            {}
+          ],
+          [
+            356,
+            "skip",
+            {}
+          ],
+          [
+            360,
+            "click",
+            {
+              "y": 344,
+              "x": 713,
+              "button": "left"
+            }
+          ],
+          [
+            364,
+            "skip",
+            {}
+          ],
+          [
+            368,
+            "skip",
+            {}
+          ],
+          [
+            372,
+            "click",
+            {
+              "y": 333,
+              "x": 208
+            }
+          ],
+          [
+            376,
+            "skip",
+            {}
+          ],
+          [
+            380,
+            "skip",
+            {}
+          ],
+          [
+            384,
+            "skip",
+            {}
+          ],
+          [
+            388,
+            "click",
+            {
+              "y": 177,
+              "x": 1117
+            }
+          ],
+          [
+            392,
+            "skip",
+            {}
+          ],
+          [
+            396,
+            "skip",
+            {}
+          ],
+          [
+            400,
+            "skip",
+            {}
+          ],
+          [
+            404,
+            "skip",
+            {}
+          ],
+          [
+            408,
+            "click",
+            {
+              "y": 168,
+              "x": 165
+            }
+          ],
+          [
+            412,
+            "skip",
+            {}
+          ],
+          [
+            416,
+            "skip",
+            {}
+          ],
+          [
+            420,
+            "skip",
+            {}
+          ],
+          [
+            424,
+            "skip",
+            {}
+          ],
+          [
+            428,
+            "click",
+            {
+              "y": 229,
+              "x": 1119
+            }
+          ],
+          [
+            432,
+            "skip",
+            {}
+          ],
+          [
+            436,
+            "skip",
+            {}
+          ],
+          [
+            440,
+            "skip",
+            {}
+          ],
+          [
+            444,
+            "skip",
+            {}
+          ],
+          [
+            448,
+            "click",
+            {
+              "y": 581,
+              "x": 163
+            }
+          ],
+          [
+            452,
+            "skip",
+            {}
+          ],
+          [
+            456,
+            "skip",
+            {}
+          ],
+          [
+            460,
+            "skip",
+            {}
+          ],
+          [
+            464,
+            "skip",
+            {}
+          ],
+          [
+            468,
+            "click",
+            {
+              "y": 387,
+              "x": 1119
+            }
+          ],
+          [
+            472,
+            "skip",
+            {}
+          ],
+          [
+            476,
+            "skip",
+            {}
+          ],
+          [
+            480,
+            "click",
+            {
+              "y": 366,
+              "x": 988
+            }
+          ],
+          [
+            484,
+            "skip",
+            {}
+          ],
+          [
+            488,
+            "skip",
+            {}
+          ],
+          [
+            492,
+            "click",
+            {
+              "y": 85,
+              "x": 1075
+            }
+          ],
+          [
+            496,
+            "skip",
+            {}
+          ],
+          [
+            500,
+            "skip",
+            {}
+          ],
+          [
+            504,
+            "skip",
+            {}
+          ],
+          [
+            508,
+            "click",
+            {
+              "y": 317,
+              "x": 163
+            }
+          ],
+          [
+            512,
+            "skip",
+            {}
+          ],
+          [
+            516,
+            "skip",
+            {}
+          ],
+          [
+            520,
+            "click",
+            {
+              "y": 250,
+              "x": 557
+            }
+          ],
+          [
+            524,
+            "skip",
+            {}
+          ],
+          [
+            528,
+            "skip",
+            {}
+          ],
+          [
+            532,
+            "click",
+            {
+              "y": 378,
+              "x": 208
+            }
+          ],
+          [
+            536,
+            "skip",
+            {}
+          ],
+          [
+            540,
+            "skip",
+            {}
+          ],
+          [
+            544,
+            "skip",
+            {}
+          ],
+          [
+            548,
+            "click",
+            {
+              "y": 387,
+              "x": 255
+            }
+          ],
+          [
+            552,
+            "skip",
+            {}
+          ],
+          [
+            556,
+            "skip",
+            {}
+          ],
+          [
+            560,
+            "click",
+            {
+              "y": 363,
+              "x": 126
+            }
+          ],
+          [
+            564,
+            "skip",
+            {}
+          ],
+          [
+            568,
+            "skip",
+            {}
+          ],
+          [
+            572,
+            "click",
+            {
+              "y": 212,
+              "x": 1074
+            }
+          ],
+          [
+            576,
+            "skip",
+            {}
+          ],
+          [
+            580,
+            "skip",
+            {}
+          ],
+          [
+            584,
+            "skip",
+            {}
+          ],
+          [
+            588,
+            "click",
+            {
+              "y": 295,
+              "x": 1119
+            }
+          ],
+          [
+            592,
+            "skip",
+            {}
+          ],
+          [
+            596,
+            "skip",
+            {}
+          ],
+          [
+            600,
+            "click",
+            {
+              "y": 578,
+              "x": 558
+            }
+          ],
+          [
+            604,
+            "skip",
+            {}
+          ],
+          [
+            608,
+            "skip",
+            {}
+          ],
+          [
+            612,
+            "click",
+            {
+              "y": 179,
+              "x": 1074
+            }
+          ],
+          [
+            616,
+            "skip",
+            {}
+          ],
+          [
+            620,
+            "skip",
+            {}
+          ],
+          [
+            624,
+            "skip",
+            {}
+          ],
+          [
+            628,
+            "click",
+            {
+              "y": 574,
+              "x": 1119
+            }
+          ],
+          [
+            632,
+            "skip",
+            {}
+          ],
+          [
+            636,
+            "skip",
+            {}
+          ],
+          [
+            640,
+            "skip",
+            {}
+          ],
+          [
+            644,
+            "skip",
+            {}
+          ],
+          [
+            648,
+            "click",
+            {
+              "y": 532,
+              "x": 162
+            }
+          ],
+          [
+            652,
+            "skip",
+            {}
+          ],
+          [
+            656,
+            "skip",
+            {}
+          ],
+          [
+            660,
+            "skip",
+            {}
+          ],
+          [
+            664,
+            "skip",
+            {}
+          ],
+          [
+            668,
+            "click",
+            {
+              "y": 428,
+              "x": 162
+            }
+          ],
+          [
+            672,
+            "skip",
+            {}
+          ],
+          [
+            676,
+            "skip",
+            {}
+          ],
+          [
+            680,
+            "skip",
+            {}
+          ],
+          [
+            684,
+            "skip",
+            {}
+          ],
+          [
+            688,
+            "click",
+            {
+              "y": 499,
+              "x": 161
+            }
+          ],
+          [
+            692,
+            "skip",
+            {}
+          ],
+          [
+            696,
+            "skip",
+            {}
+          ],
+          [
+            700,
+            "skip",
+            {}
+          ],
+          [
+            704,
+            "skip",
+            {}
+          ],
+          [
+            708,
+            "click",
+            {
+              "y": 270,
+              "x": 1118
+            }
+          ],
+          [
+            712,
+            "skip",
+            {}
+          ],
+          [
+            716,
+            "skip",
+            {}
+          ],
+          [
+            720,
+            "skip",
+            {}
+          ],
+          [
+            724,
+            "skip",
+            {}
+          ],
+          [
+            728,
+            "click",
+            {
+              "y": 491,
+              "x": 1119
+            }
+          ],
+          [
+            732,
+            "skip",
+            {}
+          ],
+          [
+            736,
+            "skip",
+            {}
+          ],
+          [
+            740,
+            "skip",
+            {}
+          ],
+          [
+            744,
+            "skip",
+            {}
+          ],
+          [
+            748,
+            "click",
+            {
+              "y": 644,
+              "x": 160
+            }
+          ],
+          [
+            752,
+            "skip",
+            {}
+          ],
+          [
+            756,
+            "skip",
+            {}
+          ],
+          [
+            760,
+            "skip",
+            {}
+          ],
+          [
+            764,
+            "skip",
+            {}
+          ],
+          [
+            768,
+            "click",
+            {
+              "y": 646,
+              "x": 163
+            }
+          ],
+          [
+            772,
+            "skip",
+            {}
+          ],
+          [
+            776,
+            "skip",
+            {}
+          ],
+          [
+            780,
+            "skip",
+            {}
+          ],
+          [
+            784,
+            "skip",
+            {}
+          ],
+          [
+            788,
+            "click",
+            {
+              "y": 597,
+              "x": 164
+            }
+          ],
+          [
+            792,
+            "skip",
+            {}
+          ],
+          [
+            796,
+            "skip",
+            {}
+          ],
+          [
+            800,
+            "skip",
+            {}
+          ],
+          [
+            804,
+            "skip",
+            {}
+          ],
+          [
+            808,
+            "click",
+            {
+              "y": 191,
+              "x": 1119
+            }
+          ],
+          [
+            812,
+            "skip",
+            {}
+          ],
+          [
+            816,
+            "skip",
+            {}
+          ],
+          [
+            820,
+            "skip",
+            {}
+          ],
+          [
+            824,
+            "skip",
+            {}
+          ],
+          [
+            828,
+            "click",
+            {
+              "y": 471,
+              "x": 1117
+            }
+          ],
+          [
+            832,
+            "skip",
+            {}
+          ],
+          [
+            836,
+            "skip",
+            {}
+          ],
+          [
+            840,
+            "skip",
+            {}
+          ],
+          [
+            844,
+            "skip",
+            {}
+          ],
+          [
+            848,
+            "click",
+            {
+              "y": 385,
+              "x": 1119
+            }
+          ],
+          [
+            852,
+            "skip",
+            {}
+          ],
+          [
+            856,
+            "skip",
+            {}
+          ],
+          [
+            860,
+            "skip",
+            {}
+          ],
+          [
+            864,
+            "skip",
+            {}
+          ],
+          [
+            868,
+            "click",
+            {
+              "y": 417,
+              "x": 164
+            }
+          ],
+          [
+            872,
+            "skip",
+            {}
+          ],
+          [
+            876,
+            "skip",
+            {}
+          ],
+          [
+            880,
+            "skip",
+            {}
+          ],
+          [
+            884,
+            "skip",
+            {}
+          ],
+          [
+            888,
+            "click",
+            {
+              "y": 590,
+              "x": 1116
+            }
+          ],
+          [
+            892,
+            "skip",
+            {}
+          ],
+          [
+            896,
+            "skip",
+            {}
+          ],
+          [
+            900,
+            "skip",
+            {}
+          ],
+          [
+            904,
+            "skip",
+            {}
+          ],
+          [
+            908,
+            "click",
+            {
+              "y": 569,
+              "x": 163
+            }
+          ],
+          [
+            912,
+            "skip",
+            {}
+          ],
+          [
+            916,
+            "skip",
+            {}
+          ],
+          [
+            920,
+            "skip",
+            {}
+          ],
+          [
+            924,
+            "skip",
+            {}
+          ],
+          [
+            928,
+            "click",
+            {
+              "y": 192,
+              "x": 161
+            }
+          ],
+          [
+            932,
+            "skip",
+            {}
+          ],
+          [
+            936,
+            "skip",
+            {}
+          ],
+          [
+            940,
+            "skip",
+            {}
+          ],
+          [
+            944,
+            "skip",
+            {}
+          ],
+          [
+            948,
+            "click",
+            {
+              "y": 402,
+              "x": 1116
+            }
+          ],
+          [
+            952,
+            "skip",
+            {}
+          ],
+          [
+            956,
+            "skip",
+            {}
+          ],
+          [
+            960,
+            "skip",
+            {}
+          ],
+          [
+            964,
+            "skip",
+            {}
+          ],
+          [
+            968,
+            "click",
+            {
+              "y": 573,
+              "x": 1116
+            }
+          ],
+          [
+            972,
+            "skip",
+            {}
+          ],
+          [
+            976,
+            "skip",
+            {}
+          ],
+          [
+            980,
+            "skip",
+            {}
+          ],
+          [
+            984,
+            "skip",
+            {}
+          ],
+          [
+            988,
+            "click",
+            {
+              "y": 413,
+              "x": 165
+            }
+          ],
+          [
+            992,
+            "skip",
+            {}
+          ],
+          [
+            996,
+            "skip",
+            {}
+          ],
+          [
+            1000,
+            "skip",
+            {}
+          ],
+          [
+            1004,
+            "click",
+            {
+              "y": 397,
+              "x": 702,
+              "button": "left"
+            }
+          ],
+          [
+            1008,
+            "skip",
+            {}
+          ],
+          [
+            1012,
+            "skip",
+            {}
+          ],
+          [
+            1016,
+            "click",
+            {
+              "y": 371,
+              "x": 1030
+            }
+          ],
+          [
+            1020,
+            "skip",
+            {}
+          ],
+          [
+            1024,
+            "skip",
+            {}
+          ],
+          [
+            1028,
+            "click",
+            {
+              "y": 254,
+              "x": 1118
+            }
+          ],
+          [
+            1032,
+            "skip",
+            {}
+          ],
+          [
+            1036,
+            "skip",
+            {}
+          ],
+          [
+            1040,
+            "skip",
+            {}
+          ],
+          [
+            1044,
+            "skip",
+            {}
+          ],
+          [
+            1048,
+            "click",
+            {
+              "y": 588,
+              "x": 163
+            }
+          ],
+          [
+            1052,
+            "skip",
+            {}
+          ],
+          [
+            1056,
+            "skip",
+            {}
+          ],
+          [
+            1060,
+            "skip",
+            {}
+          ],
+          [
+            1064,
+            "skip",
+            {}
+          ],
+          [
+            1068,
+            "click",
+            {
+              "y": 546,
+              "x": 1119
+            }
+          ],
+          [
+            1072,
+            "skip",
+            {}
+          ],
+          [
+            1076,
+            "skip",
+            {}
+          ],
+          [
+            1080,
+            "skip",
+            {}
+          ],
+          [
+            1084,
+            "skip",
+            {}
+          ],
+          [
+            1088,
+            "click",
+            {
+              "y": 337,
+              "x": 1119
+            }
+          ],
+          [
+            1092,
+            "skip",
+            {}
+          ],
+          [
+            1096,
+            "skip",
+            {}
+          ],
+          [
+            1100,
+            "skip",
+            {}
+          ],
+          [
+            1104,
+            "skip",
+            {}
+          ],
+          [
+            1108,
+            "click",
+            {
+              "y": 537,
+              "x": 1116
+            }
+          ],
+          [
+            1112,
+            "skip",
+            {}
+          ],
+          [
+            1116,
+            "skip",
+            {}
+          ],
+          [
+            1120,
+            "skip",
+            {}
+          ],
+          [
+            1124,
+            "skip",
+            {}
+          ],
+          [
+            1128,
+            "click",
+            {
+              "y": 218,
+              "x": 163
+            }
+          ],
+          [
+            1132,
+            "skip",
+            {}
+          ],
+          [
+            1136,
+            "skip",
+            {}
+          ],
+          [
+            1140,
+            "skip",
+            {}
+          ],
+          [
+            1144,
+            "skip",
+            {}
+          ],
+          [
+            1148,
+            "click",
+            {
+              "y": 223,
+              "x": 163
+            }
+          ],
+          [
+            1152,
+            "skip",
+            {}
+          ],
+          [
+            1156,
+            "skip",
+            {}
+          ],
+          [
+            1160,
+            "skip",
+            {}
+          ],
+          [
+            1164,
+            "skip",
+            {}
+          ],
+          [
+            1168,
+            "click",
+            {
+              "y": 149,
+              "x": 1119
+            }
+          ],
+          [
+            1172,
+            "skip",
+            {}
+          ],
+          [
+            1176,
+            "skip",
+            {}
+          ],
+          [
+            1180,
+            "skip",
+            {}
+          ],
+          [
+            1184,
+            "skip",
+            {}
+          ],
+          [
+            1188,
+            "click",
+            {
+              "y": 583,
+              "x": 1118
+            }
+          ],
+          [
+            1192,
+            "skip",
+            {}
+          ],
+          [
+            1196,
+            "skip",
+            {}
+          ]
+        ]
+      }
+    }
+  }
+}
