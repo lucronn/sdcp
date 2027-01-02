@@ -2,6 +2,14 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Replaying delivered frames recovered 909 original fast-model actions
+
+Lucron replayed 909 fast-actor decisions and 2 accepted full-frame model corrections from six 40-second GGA 1.3 episodes on Gauntlet 13C and JunoJS. The fast actor keeps three delivered callback frames. The reviewer overlays delivered frames on the organizer’s sampled history. The training reader now reconstructs those histories separately from the retained pictures.
+
+Using the sampled history alone reproduced 383 fast actions and 8 action-and-confidence pairs. With the restored history, the numbered weights reproduced 909 actions and 909 action-and-confidence pairs. Both accepted full-frame corrections also matched their originating requests. Confidence was compared to the five-decimal value reported during the original game.
+
+[Six episode receipts and replay counts](benchmarks/ranked-vision/january2/delivered-history-replay/replay.json) · [Source notebooks and fitted weights](benchmarks/ranked-vision/january2/delivered-history-replay/models.json)
+
 ## The layer mixture tied the intervention-trained pair on six Mac games
 
 Lucron’s learned layer mixture and the teacher-intervention pair tied on all six registered Mac games. Both scored 43 on Falling Down, where independent save 16 scored 0. Each game used a matched opening and a 45-second GGA 1.3 clock. The 18 episodes confirmed 4,003 follow-up inputs and missed 11 decision slots.
