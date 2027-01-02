@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Save 13 improved on three matched Ubuntu practice games
+
+Save 13 added fitted bridge holds, fitted movement and fixed tap timing to save 10. Kaggle matched all 3 cells in private save 13 and returned the verified actor, reviewer, pointer and two specialist weights. [Comparison and receipts](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/comparison.json)
+
+| Fresh Ubuntu game | Clock | Save 10 | Save 13 | Save 13 specialist actions |
+| --- | ---: | ---: | ---: | --- |
+| Bridge the Gap | 32 s | [0](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/bridge-the-gap-save-10.jpg) | [15](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/bridge-the-gap-save-13.jpg) | 12 fitted holds |
+| Reverse Ground Battle | 60 s | [0](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/reverse-ground-battle-save-10.jpg) | [600](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/reverse-ground-battle-save-13.jpg) | 125 fitted movement commands |
+| Cat Out | 90 s | [22](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/cat-out-save-10.jpg) | [55](benchmarks/ranked-vision/january2/owned-vision-save-13-ubuntu/cat-out-save-13.jpg) | 150 fixed-rhythm actions |
+
+Each pair opened on the same JPEG. The referee and camera scores agreed, and all six runs completed their clocks. The audit reconciled 1,808 follow-up receipts across 1,814 decisions with zero missed slots, refusals or drops. Bridge the Gap used a 1440 × 900 viewport and an equivalent brief. Save 10 stayed at the launch prompt in Reverse Ground Battle. The Cat Out regrade recovered save 10’s score of 22 from the original game-over caption. The save 13 still shows the high score of 55.
+
+The four 60-second Ubuntu qualification games tied on the capped mean. Lantern Cave scored 2, Moth Watch 19, and Off Line 348 in both saves. Echo Vault produced identical camera and command sequences, with a confirmed lower bound of 7 and one unconfirmed reading of 8 in each save.
+
 ## Kaggle accepted Lucron’s independently trained save 9
 
 Team Lucron submitted private notebook `lucron/sdcp-owned-game-policy/9` at 2027-01-02T00:01:03.723000+00:00. Kaggle assigned reference **60838686**. Its numbered save returned the fitted fast actor and full-frame reviewer, and all 3 code cells matched the measured participant. [Submission identity](benchmarks/ranked-vision/official/owned-submission-60838686-accepted/submission.json) · [Numbered source and fitted weights](benchmarks/ranked-vision/official/owned-submission-60838686-accepted/numbered-save.json)
