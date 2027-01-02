@@ -16,6 +16,8 @@ The branch passed the registered comparison. The camera and input audit confirme
 
 [Example delivery camera](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/kite_crossing-combined-application.jpg) · [Following score](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/kite_crossing-combined-score.jpg)
 
+The JunoJS arms sent identical commands and matched all 299 decision images. The first optical pass read a thin scenery stroke as a digit. The corrected pictured maximum was 1,943 in both arms. The organizer recorded 1,946 each. [Highest pictured JunoJS score](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/junojs-highest-score.jpg) · [OCR correction](benchmarks/ranked-vision/january2/owned-pointer-fresh-confirmation/junojs-ocr-correction.json)
+
 ## The local judge recovered two platform scores from the original cameras
 
 On Ledge Runner seed 3999638500, the original camera reader required a number to repeat before it would accept it. Its highest repeated reading was 50. The pictured Score and Best then rose together through 96, 97, 98 and 99 on the final four organizer observations. Both counters agree with the organizer’s terminal 99.
