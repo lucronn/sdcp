@@ -1,0 +1,203 @@
+{
+  "registered_utc": "2027-01-02T07:02:51.254240+00:00",
+  "games": {
+    "stay_off_the_line": {
+      "family": "discrete WASD navigation and keyboard attacks",
+      "scoring": {
+        "metric": "reader_value",
+        "direction": "maximize",
+        "reference": 405.0,
+        "idle": 0.0,
+        "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+      }
+    },
+    "junojs": {
+      "family": "continuous cursor steering",
+      "scoring": {
+        "metric": "reader_value",
+        "direction": "maximize",
+        "reference": 2075.0,
+        "idle": 0.0,
+        "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+      }
+    },
+    "pulse": {
+      "family": "timed pointer press and release",
+      "scoring": {
+        "metric": "reader_value",
+        "direction": "maximize",
+        "reference": 16.0,
+        "idle": 0.0,
+        "provenance": "idle = idle agent; reference = best of the agents that ran: random (random); 2 min, 2026-11-24"
+      }
+    },
+    "lovely_drive": {
+      "family": "steering while holding throttle",
+      "scoring": {
+        "metric": "reader_value",
+        "direction": "maximize",
+        "reference": 51.0,
+        "idle": 0.0,
+        "provenance": "idle = idle agent; reference = best of random + fixed policies (fixed_fire_center); 2 min, 2026-11-24"
+      }
+    }
+  },
+  "seconds": 45,
+  "rounds": {
+    "a": {
+      "salt": "lucron-teacher-decoder-confirm-20270102-a",
+      "seeds": {
+        "stay_off_the_line": 284743267,
+        "junojs": 2484786848,
+        "pulse": 781930333,
+        "lovely_drive": 1478361399
+      },
+      "order": [
+        [
+          "stay_off_the_line",
+          "save-16"
+        ],
+        [
+          "stay_off_the_line",
+          "demonstration"
+        ],
+        [
+          "stay_off_the_line",
+          "intervention"
+        ],
+        [
+          "junojs",
+          "demonstration"
+        ],
+        [
+          "junojs",
+          "intervention"
+        ],
+        [
+          "junojs",
+          "save-16"
+        ],
+        [
+          "pulse",
+          "intervention"
+        ],
+        [
+          "pulse",
+          "save-16"
+        ],
+        [
+          "pulse",
+          "demonstration"
+        ],
+        [
+          "lovely_drive",
+          "save-16"
+        ],
+        [
+          "lovely_drive",
+          "demonstration"
+        ],
+        [
+          "lovely_drive",
+          "intervention"
+        ]
+      ]
+    },
+    "b": {
+      "salt": "lucron-teacher-decoder-confirm-20270102-b",
+      "seeds": {
+        "stay_off_the_line": 3014545610,
+        "junojs": 446026051,
+        "pulse": 527652288,
+        "lovely_drive": 612312300
+      },
+      "order": [
+        [
+          "stay_off_the_line",
+          "demonstration"
+        ],
+        [
+          "stay_off_the_line",
+          "intervention"
+        ],
+        [
+          "stay_off_the_line",
+          "save-16"
+        ],
+        [
+          "junojs",
+          "intervention"
+        ],
+        [
+          "junojs",
+          "save-16"
+        ],
+        [
+          "junojs",
+          "demonstration"
+        ],
+        [
+          "pulse",
+          "save-16"
+        ],
+        [
+          "pulse",
+          "demonstration"
+        ],
+        [
+          "pulse",
+          "intervention"
+        ],
+        [
+          "lovely_drive",
+          "demonstration"
+        ],
+        [
+          "lovely_drive",
+          "intervention"
+        ],
+        [
+          "lovely_drive",
+          "save-16"
+        ]
+      ]
+    }
+  },
+  "arms": {
+    "save-16": "24c4cb03b3c48646f186979710571bbd033f2dc4b20e2cdf3c0848baf21b6c49",
+    "demonstration": "ac0e56b390b7e6df40959a01b0f3f8ce7efb4795ccb92abca66ed5cb50e6cfa1",
+    "intervention": "2cc9efa1e26fbd1d006275a078f0b7957734fa879fd6b5d3b3e05cd801ec5900"
+  },
+  "original_crossover": "8a9fc4676018f6f59454fc50886d2ab4884b1d3bbbe21159f66f949f35e561b1",
+  "training_split": "8f9e6c0c7ad8b1b06264ab52dd27285a3ab4d0872db8bb45eda7bc1e85a2f385",
+  "study": "261a50750b70cb023a72a5c206a2510756f012b31af9c81e46caae520093dcba",
+  "evaluator": "f53e8e651426bb199047028bb6fb6ea68aec92e8541500a6b631ac59a646e528",
+  "kali": {
+    "os": "Kali GNU/Linux Rolling",
+    "python": "3.13.12",
+    "platform": "Linux-6.18.12+kali-amd64-x86_64-with-glibc2.43",
+    "packages": {
+      "numpy": "2.1.3",
+      "pillow": "13.0.0",
+      "playwright": "1.60.0",
+      "grpcio": "1.85.1"
+    },
+    "browser_sha256": "7b8e92dca0acf9c24b5974507b3031d6bd18cc009cd431c2595e521430ea747a",
+    "affinity": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11
+    ]
+  },
+  "rule": "Compare all three exact enrolled notebooks on two fresh seeds per title. Require exact opening JPEGs, matching render profiles, full 45-second clocks, and reconciled control receipts. Report raw rewards, capped community rewards, missed decision slots, and model activity. Calculate round and combined means only when the relevant comparisons are complete. Report each fitted pair against save 16 and each other.",
+  "sha256": "f9d339c88a7cd17cbdd7fc1ab70850a276480722b1a6be77e73100933ad784c9"
+}

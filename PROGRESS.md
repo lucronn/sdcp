@@ -2,6 +2,25 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The two teacher fits gained on fresh Kali seeds
+
+Exact save 16 and both teacher fits reused the three enrolled notebooks from the decoder crossover. Each of four games used two fresh seeds and 45-second clocks. The panel covered discrete keyboard navigation, continuous cursor steering, a timed mouse release and steering with held throttle. All eight triplets matched their opening JPEGs and render profiles. The 24 episodes confirmed 5,352 follow-up inputs and missed 0 slots.
+
+Across the eight game-seed pairs, the mean capped reward was **0.4113** for save 16, **0.5209** for the demonstration fit and **0.4979** for the intervention fit. Against save 16, demonstration gained 3, tied 3 and lost 2. Intervention gained 4 and tied 4, improving both Stay Off The Line seeds and both JunoJS seeds.
+
+| Game | Fresh seed | Save 16 | Demonstration | Intervention |
+| --- | ---: | ---: | ---: | ---: |
+| Stay Off The Line | 284743267 | 88 | 0 | 188 |
+| JunoJS | 2484786848 | 1752 | 2251 | 2390 |
+| Pulse | 781930333 | 0 | 1 | 0 |
+| Lovely Drive | 1478361399 | 50 | 50 | 50 |
+| Stay Off The Line | 3014545610 | 9 | 1007 | 99 |
+| JunoJS | 446026051 | 1934 | 1722 | 2399 |
+| Pulse | 527652288 | 0 | 0 | 0 |
+| Lovely Drive | 612312300 | 15 | 15 | 15 |
+
+[Scores and acknowledged inputs](benchmarks/ranked-vision/january2/owned-teacher-decoder-fresh-confirmation/comparison.json) · [Prospective registration](benchmarks/ranked-vision/january2/owned-teacher-decoder-fresh-confirmation/registration.json) · [Notebook and weight identities](benchmarks/ranked-vision/january2/owned-teacher-decoder-transfer/registration.json)
+
 ## Replaying delivered frames recovered 909 original fast-model actions
 
 Lucron replayed 909 fast-actor decisions and 2 accepted full-frame model corrections from six 40-second GGA 1.3 episodes on Gauntlet 13C and JunoJS. The fast actor keeps three delivered callback frames. The reviewer overlays delivered frames on the organizer’s sampled history. The training reader now reconstructs those histories separately from the retained pictures.
