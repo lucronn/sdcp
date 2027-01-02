@@ -2,6 +2,19 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Human-trained reviewers recovered eleven held-out paddle inputs
+
+Lucron pretrained the full-frame reviewer on 5,469 recorded Atari-HEAD decisions with joystick inputs and human gaze. The fast actor used learned gaze crops. Each model then received 1,400 GGA training updates, starting from Lucron’s own save 15. A numbered private weight download matched both fitted exports. [Training and weight identities](benchmarks/ranked-vision/january2/human-pretrained-reviewer-inputs/models.json) · [Atari-HEAD v4 by Ruohan Zhang and colleagues, CC BY 4.0](https://doi.org/10.5281/zenodo.3451402)
+
+The original correction rule compared the same confidence floor and margin for active and idle alternatives. The revised rule fitted those thresholds separately on Vector Rocks and Orchard Keeper. Both participants loaded identical vision weights. Their replays used Paddle Duel and Fair Mines, which had already been evaluated in earlier experiments.
+
+| Replay game | Demonstrated active inputs | First input matched, original → revised | Complete action matched, original → revised | Correct idle, original → revised |
+| --- | ---: | ---: | ---: | ---: |
+| Paddle Duel | 161 | 1 → 12 | 62 → 54 | 62 → 52 |
+| Fair Mines | 94 | 0 → 0 | 94 → 94 | 94 → 94 |
+
+The revised player’s ordinary GGA 1.3 diagnostic returned 10 fast decisions, completed 5 background reviews and accepted 3 corrections. Game rewards are measured on separately registered seeds. [Calibration](benchmarks/ranked-vision/january2/human-pretrained-reviewer-inputs/calibration.json) · [Per-game replay counts](benchmarks/ranked-vision/january2/human-pretrained-reviewer-inputs/replay.json) · [Packaged SDK result](benchmarks/ranked-vision/january2/human-pretrained-reviewer-inputs/sdk.json)
+
 ## Human gaze helped the fast actor place its crop on two held-out games
 
 Lucron trained a 640-parameter crop selector for 900 updates on 5,469 aligned examples from four Atari-HEAD games and calibrated it on Space Invaders. Each crop covers one quarter of the image. The table gives the mean fraction of human fixation samples inside the crop, with each recorded frame weighted equally. [Training and held-out measurements](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/fit.json) · [Recorded trial fingerprints](benchmarks/ranked-vision/january2/human-gaze-crop-transfer/sources.json) · [Atari-HEAD v4 by Ruohan Zhang and colleagues, CC BY 4.0](https://doi.org/10.5281/zenodo.3451402)

@@ -1,0 +1,41 @@
+{
+  "pair": "f71317069d9463ba97060c727399fa7393199816cb00acbf39f32e44130524c0",
+  "gate_source": "0aade10726b1a101ef7621bbce00b14c3878803458751bd01cba835b627f559d",
+  "gaze": "d8e503b9c39fcf78b38c97084c29fa7a8e23ceefb7d38275171c6cf993ad20c6",
+  "development": [
+    "vector_rocks",
+    "orchard_keeper"
+  ],
+  "replay": [
+    "paddle_duel",
+    "fair_mines"
+  ],
+  "fresh_games": [
+    "gauntlet_13c",
+    "reverse_ground_battle",
+    "pulse",
+    "falling_down",
+    "glitched_15"
+  ],
+  "seed_salt": "lucron-human-review-input-gate-20270102",
+  "seconds": 45,
+  "floors": [
+    0.0,
+    0.05,
+    0.15,
+    0.35,
+    0.55,
+    0.75,
+    2.0
+  ],
+  "margins": [
+    -1.0,
+    -0.2,
+    0.0,
+    0.005,
+    0.05,
+    0.15,
+    0.35
+  ],
+  "criterion": "Give each development game and active/idle stratum equal weight. For active targets, average complete-action and first-input correctness. Fit separate confidence and margin cutoffs for an active or idle alternative. Break ties by fewer changes and the prior rule. Use existing replay titles for diagnosis. Compare the two identical-weight players and save 15 on fresh live seeds before ranking."
+}

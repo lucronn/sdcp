@@ -1,0 +1,124 @@
+{
+  "human_encoder": {
+    "registration": "13847935d57fa0e2889e7e47b965a06086d7d828fd7723379e82b7c4643f48f8",
+    "weights": "75b7af0385260e7b4f73fce4c3de03418ef0ca536471f4b52d833a3e3a272c15",
+    "source_receipts": {
+      "ms_pacman": "4f4f848d29cbe06e18ca153742d82c8fe70478f6a8c2dae10e87afbadda7c4bc",
+      "space_invaders": "43deeb694d24aba28c9c487a8e1aa1e8cf01b2b7dbb2342fcba34edee4a1ce6c",
+      "enduro": "5e69529c553a14f37846eb26705119ac58023d6693cfbc6e657b162a6ab01828",
+      "riverraid": "16e4954752d8f2bafec927a6f097456656024b0725d39ad95fc9e5a697b34ff2",
+      "asterix": "23a1ec94f153afc528fcedf054828aedf6169d5dfedb651314fc4ee48fa25f3e",
+      "freeway": "9e3ddbc34437cbc03450c9cf22c461e654410ba051b32ceb5dbb5a8bed62d7e5",
+      "breakout": "9a2206d555391b19b0cb8798f64587178c1e094e0d6e1599993fbbe4784164be"
+    },
+    "training_rows": {
+      "breakout": 1212,
+      "freeway": 1427,
+      "ms_pacman": 1463,
+      "riverraid": 1367
+    },
+    "initial_loss": 3.6338848412036895,
+    "final_loss": 1.9675645619630813,
+    "tensor_changes": {
+      "conv1.weight": 2.491145133972168,
+      "conv1.bias": 0.1308906078338623,
+      "conv2.weight": 3.178906202316284,
+      "conv2.bias": 0.13510505855083466,
+      "conv3.weight": 3.3995444774627686,
+      "conv3.bias": 0.2572784721851349,
+      "conv4.weight": 3.030324935913086,
+      "conv4.bias": 0.141876220703125
+    },
+    "heldout": {
+      "space_invaders": {
+        "samples": 1400,
+        "exact_actions": 287,
+        "training_majority_matches": 222,
+        "macro_action_recall": 0.19568906255653243,
+        "fixation_mass_at_top_cell": 0.05176733806729317
+      },
+      "asterix": {
+        "samples": 1261,
+        "exact_actions": 384,
+        "training_majority_matches": 484,
+        "macro_action_recall": 0.11579168744810121,
+        "fixation_mass_at_top_cell": 0.062458381056785583
+      },
+      "enduro": {
+        "samples": 1378,
+        "exact_actions": 462,
+        "training_majority_matches": 731,
+        "macro_action_recall": 0.1246485550176937,
+        "fixation_mass_at_top_cell": 0.015865987166762352
+      }
+    }
+  },
+  "fast": {
+    "updates": {
+      "optimizer_steps": 1400,
+      "seconds": 56.3387834589812,
+      "first_loss": 2.0175779700279235,
+      "last_loss": 1.0732780829072,
+      "exported_max_logit_error": 0.004187583923339844,
+      "tensor_l2_delta": {
+        "conv1.weight": 1.0777944326400757,
+        "conv1.bias": 0.07547494769096375,
+        "conv2.weight": 1.0875376462936401,
+        "conv2.bias": 0.07315927743911743,
+        "conv3.weight": 1.8086676597595215,
+        "conv3.bias": 0.1271706223487854,
+        "hidden.weight": 9.421710968017578,
+        "hidden.bias": 0.1261453628540039,
+        "output.weight": 7.922695159912109,
+        "output.bias": 0.9618403315544128
+      },
+      "parameters": 77257,
+      "parent_weights": "de75a9aace887b7968236fdf8df4d6c2439774f58f096faa35fa9668b7e8fb0e"
+    },
+    "export": {
+      "sha256": "dda7abe1aa03e74e117465bf390bdbb398054b7d361a5f892e6bdfeabfb15812",
+      "input_sha256": "dda7abe1aa03e74e117465bf390bdbb398054b7d361a5f892e6bdfeabfb15812",
+      "optimizer_steps": 1400,
+      "parameters": 77257
+    }
+  },
+  "reviewer": {
+    "updates": {
+      "optimizer_steps": 1400,
+      "seconds": 93.67220520798583,
+      "first_loss": 7.6552897691726685,
+      "last_loss": 1.62082529515028,
+      "exported_max_logit_error": 0.01038360595703125,
+      "tensor_l2_delta": {
+        "conv1.weight": 1.1222493648529053,
+        "conv1.bias": 0.07741344720125198,
+        "conv2.weight": 1.5537028312683105,
+        "conv2.bias": 0.056215107440948486,
+        "conv3.weight": 1.72346830368042,
+        "conv3.bias": 0.10193946212530136,
+        "conv4.weight": 2.2494771480560303,
+        "conv4.bias": 0.10214051604270935,
+        "hidden.weight": 8.298254013061523,
+        "hidden.bias": 0.1171780377626419,
+        "output.weight": 10.287151336669922,
+        "output.bias": 1.0817923545837402
+      },
+      "parameters": 232965,
+      "parent_weights": "75b7af0385260e7b4f73fce4c3de03418ef0ca536471f4b52d833a3e3a272c15"
+    },
+    "export": {
+      "sha256": "05c0e1331df6b08816f2304b4d4e8b5d4dd5230032310f24ecd228a8d7fe1587",
+      "input_sha256": "05c0e1331df6b08816f2304b4d4e8b5d4dd5230032310f24ecd228a8d7fe1587",
+      "optimizer_steps": 1400,
+      "parameters": 232965
+    }
+  },
+  "source": "357bb38bf15f7f0eb9403c117c9f5e0797cdecd8e5ee6576fe2d471be6057540",
+  "human_joystick_and_gaze_source": "https://doi.org/10.5281/zenodo.3451402",
+  "private_weight_download_sha256": {
+    "owned-policy.npz": "dda7abe1aa03e74e117465bf390bdbb398054b7d361a5f892e6bdfeabfb15812",
+    "owned-review.npz": "05c0e1331df6b08816f2304b4d4e8b5d4dd5230032310f24ecd228a8d7fe1587"
+  },
+  "participant": "81885923cbcc2edaadc0718872bcc774b8ed2332b0010557f81c5d66a687d063",
+  "calibrated_participant": "22c58514f425993d6a8f05015580a7bd9822150cbb7dee140b9e9da67313ce30"
+}
