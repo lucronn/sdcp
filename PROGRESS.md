@@ -2,6 +2,20 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Calibrating reviewer corrections tied the original human-trained pair on five games
+
+The calibrated reviewer tied the human-trained model pair on all five fresh Ubuntu games. On Pulse it accepted 8 corrections against 5 for the original pair. Both scored 5. Across four transfer titles the calibrated pair’s mean capped reward changed by -0.2706 against independent save 15. The fifteen 45-second episodes confirmed 3,342 follow-up inputs and missed 3 decision slots.
+
+| Game | Save 15 | Human-trained pair | Calibrated reviewer |
+| --- | ---: | ---: | ---: |
+| gauntlet 13c | 5 | 0 | 0 |
+| reverse ground battle | 2000 | 200 | 200 |
+| pulse | 0 | 5 | 5 |
+| falling down | 0 | 0 | 0 |
+| glitched 15 | 15 | 15 | 15 |
+
+[Ubuntu scores, original receipt identities and reviewer activity](benchmarks/ranked-vision/january2/calibrated-human-reviewer-ubuntu/comparison.json) · [Registered notebooks and numbered weights](benchmarks/ranked-vision/january2/calibrated-human-reviewer-ubuntu/players.json)
+
 ## Kaggle scored Lucron's two-model player version 9 at 0.163
 
 Kaggle lists team Lucron's entry **60838686** as **COMPLETE**. The verified public score is **0.163** against the 0.600 target. The submission went in at 2027-01-02T00:01:03.723000+00:00 and the terminal receipt was first observed at 2027-01-02T06:54:29.402941+00:00. [Reconciled result](benchmarks/ranked-vision/january1/official/result.json) · [Prior 0.348 entry](benchmarks/ranked-vision/dec31/official/result.json)
