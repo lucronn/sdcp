@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle loaded both independently fitted models from Lucron’s numbered private dataset
+
+Private offline CPU save 14 returned the same actor and reviewer bytes as the training exports and the numbered dataset download. All three notebook cells matched. The GGA 1.3 diagnostic made ten fast decisions and completed five full-frame reviews. Two corrections passed the player’s checks and three were rejected. The organizer produced its private-save placeholder. [Weight fingerprints and SDK counts](benchmarks/ranked-vision/january2/owned-save-14-weight-input/measurement.json)
+
 ## Owned saves 9 and 13 played eight Open Jam games
 
 Exact private Kaggle saves 9 and 13 played 8 registered public games on Ubuntu with fresh paired seeds and 30-second organizer clocks. 8 pairs met the registered comparison rule. The titles were held out from the two notebooks' training and selection. Glitched 15 and Terraform had previously appeared in comparisons of separate branches against save 9. The separate Open Jam referee read the game scores while both entrants received the anonymous organizer observation.
