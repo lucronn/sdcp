@@ -2,6 +2,12 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## The isolated pointer lost one point on the primary Moth Watch seed
+
+Exact save 15 and its pointer-delivery branch completed the registered four 60-second Ubuntu qualification games. Moth Watch fell from 19 to 18. Lantern Cave tied at 2, Off Line tied at 348 and the Echo Vault cameras and commands matched with a pictured lower bound of 7. The capped mean fell by 1/268, which failed the registered primary gate. [Primary score comparison](benchmarks/ranked-vision/january2/owned-save-15-pointer-primary/deltas.json) · [Ubuntu camera and input audit](benchmarks/ranked-vision/january2/owned-save-15-pointer-primary/comparison.json)
+
+The isolated branch ran paired and fast-only arms across the four games. It reconciled 2,382 follow-up inputs and missed 2 decision slots. [Registration](benchmarks/ranked-vision/january2/owned-save-15-pointer-primary/registration.json) · [Fresh transfer results](https://github.com/lucronn/sdcp/issues/399#issuecomment-8300923391)
+
 ## Save 16 tested the measured pointer delivery change
 
 The combined branch added the measured click projection to exact private save 16. The implemented change reused save 16’s fitted weights and left its control exclusions in place. The same Ubuntu organizer ran four fresh seeds with 60 seconds per arm. Falling Down forbids keyboard input and Super Section forbids mouse input. [Registration](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/registration.json) · [Input and camera audit](benchmarks/ranked-vision/january2/owned-save-16-pointer-delivery/audit.json)
