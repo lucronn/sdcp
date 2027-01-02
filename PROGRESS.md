@@ -2,6 +2,10 @@
 
 [Browse the searchable tracker and play the recordings](https://lucronn.github.io/sdcp/)
 
+## Kaggle scored Lucron's two-model player version 9 at 0.163
+
+Kaggle lists team Lucron's entry **60838686** as **COMPLETE**. The verified public score is **0.163** against the 0.600 target. The submission went in at 2027-01-02T00:01:03.723000+00:00 and the terminal receipt was first observed at 2027-01-02T06:54:29.402941+00:00. [Reconciled result](benchmarks/ranked-vision/january1/official/result.json) · [Prior 0.348 entry](benchmarks/ranked-vision/dec31/official/result.json)
+
 ## Human pretraining improved Pulse and lost ground on two keyboard games
 
 Three independent fast actor and full-frame reviewer pairs played five anonymous Ubuntu games, each for 45 seconds. The human-pretrained pair scored 4 on Pulse, where save 15 and the GGA-only refit both scored zero. It lost 5 points on Gauntlet and 1,000 on Reverse Ground Battle against save 15. Its mean capped reward across the four transfer games changed by -0.1941. The GGA-only refit changed that mean by -0.1250.
