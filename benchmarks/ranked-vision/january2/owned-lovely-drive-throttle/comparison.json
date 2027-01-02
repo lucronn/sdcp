@@ -1,0 +1,639 @@
+{
+  "registration": "da6c497a9fa45cbe5d294b3199fd09b30c0491d8c437fae18c67aebe87aa73b7",
+  "notebooks": {
+    "parent": "84435b383731c5cd359bc2932fbd53fd850d644e88e48e5091e6b55b1a511e46",
+    "child": "63ef65925a509fbb7055a36c787ad43ec62dc75c5d5802fefb416e6303139963"
+  },
+  "complete": true,
+  "eligible": true,
+  "pairs": {
+    "a": {
+      "game": "lovely_drive",
+      "seed": 2391798981,
+      "seconds": 90,
+      "opening_matched": true,
+      "complete": true,
+      "route_matched": true,
+      "score_met": true,
+      "arms": {
+        "parent": {
+          "game": "lovely_drive",
+          "seed": 2391798981,
+          "seconds": 90.0,
+          "raw": 0,
+          "normalized": 0.0,
+          "decisions": 449,
+          "missed_slots": 0,
+          "accepted_followups": 448,
+          "opening": "4b515072e00456ff3219ecef006c12814a019ea1dc497f513cb53e19e44836b9",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "tool": "skip",
+            "meta": {
+              "owned_policy": {
+                "review": "scheduled",
+                "fast": "model",
+                "counts": {
+                  "review_rejected": 0,
+                  "review_accepted": 0,
+                  "review_stale": 0,
+                  "review_errors": 0,
+                  "review_completed": 0,
+                  "fast_calls": 1,
+                  "review_started": 1
+                },
+                "mode": "paired"
+              },
+              "model": "fast",
+              "confidence": 0.01452
+            },
+            "params": {}
+          },
+          "first_delivery": {
+            "tool": "skip",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.013,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 3,
+          "actor_calls": 449,
+          "latency_ms": 98.344,
+          "replacements": 0,
+          "receipt": "2938fa203e225f6c3fee8c7f3c09119195bf88bded8f2fc82d6c4bbcf393c8eb",
+          "complete": true,
+          "exact_grid_followups": 448,
+          "action_sequence": "1ca5948f6262058c015af882abe31efbed641e42f8a5bb011536985af2d7b381",
+          "throttle_actions": {},
+          "confirmed_throttle": 0,
+          "examples": [],
+          "opening_file": "capture/lovely_drive/a/parent/episodes/lovely_drive/frame-00004.jpg"
+        },
+        "child": {
+          "game": "lovely_drive",
+          "seed": 2391798981,
+          "seconds": 90.0,
+          "raw": 19,
+          "normalized": 0.37254901960784315,
+          "decisions": 449,
+          "missed_slots": 0,
+          "accepted_followups": 448,
+          "opening": "4b515072e00456ff3219ecef006c12814a019ea1dc497f513cb53e19e44836b9",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "tool": "hold_keys",
+            "meta": {
+              "documented_drive": "straight"
+            },
+            "params": {
+              "keys": [
+                "ArrowDown"
+              ],
+              "duration_ms": 400
+            }
+          },
+          "first_delivery": {
+            "tool": "hold_keys",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.005,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 149,
+          "actor_calls": 0,
+          "latency_ms": 82.359,
+          "replacements": 0,
+          "receipt": "98f2ca72016f3fb7e70d630df677b6faf679fbc4685bba7d6207f22d41150c50",
+          "complete": true,
+          "exact_grid_followups": 448,
+          "action_sequence": "db2e98a27d142988677e2b7ec6f8c443fcc030ea5c21aed885833e0bbe2e958c",
+          "throttle_actions": {
+            "straight": 150,
+            "pending": 298
+          },
+          "confirmed_throttle": 150,
+          "examples": [
+            {
+              "frame": 4,
+              "jpeg": "4b515072e00456ff3219ecef006c12814a019ea1dc497f513cb53e19e44836b9",
+              "command": {
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                },
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 5,
+                "run_frame": 5,
+                "wall_latency_s": 0.005,
+                "frame": 8
+              }
+            },
+            {
+              "frame": 16,
+              "jpeg": "9504fd49ca142324a71d635f81fcc4a257a17d99fce25b1fa39dea103512c1bf",
+              "command": {
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                },
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 17,
+                "run_frame": 17,
+                "wall_latency_s": 0.005,
+                "frame": 20
+              }
+            },
+            {
+              "frame": 28,
+              "jpeg": "fc30ae1e56f1ec013f761440282aba3ab027568951f61c957b9f62c4affb48cb",
+              "command": {
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                },
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 29,
+                "run_frame": 29,
+                "wall_latency_s": 0.005,
+                "frame": 32
+              }
+            },
+            {
+              "frame": 40,
+              "jpeg": "0f434ba502831ccb819b5ac8c0ab3c8edd84eef7a7e028b50db138ffc8ff2bd2",
+              "command": {
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                },
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 41,
+                "run_frame": 41,
+                "wall_latency_s": 0.004,
+                "frame": 44
+              }
+            },
+            {
+              "frame": 52,
+              "jpeg": "895f99896a686561a93a69935af7865bc4e54421f62fe2d9be9e47b0c7628d84",
+              "command": {
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                },
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 53,
+                "run_frame": 53,
+                "wall_latency_s": 0.006,
+                "frame": 56
+              }
+            }
+          ],
+          "opening_file": "capture/lovely_drive/a/child/episodes/lovely_drive/frame-00004.jpg"
+        }
+      },
+      "action_sequence_matched": false,
+      "delta": 0.37254901960784315
+    },
+    "b": {
+      "game": "lovely_drive",
+      "seed": 4075737374,
+      "seconds": 90,
+      "opening_matched": true,
+      "complete": true,
+      "route_matched": true,
+      "score_met": true,
+      "arms": {
+        "parent": {
+          "game": "lovely_drive",
+          "seed": 4075737374,
+          "seconds": 90.0,
+          "raw": 0,
+          "normalized": 0.0,
+          "decisions": 449,
+          "missed_slots": 0,
+          "accepted_followups": 448,
+          "opening": "d5ec5434e60d31296fc92b7b7d59a72b5f518c44b3b90c85e8313b59d322725c",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "tool": "press_key",
+            "meta": {
+              "owned_policy": {
+                "counts": {
+                  "fast_calls": 1,
+                  "review_started": 1,
+                  "review_errors": 0,
+                  "review_completed": 0,
+                  "review_accepted": 0,
+                  "review_rejected": 0,
+                  "review_stale": 0
+                },
+                "fast": "model",
+                "review": "scheduled",
+                "mode": "paired"
+              },
+              "confidence": 0.37472,
+              "model": "fast"
+            },
+            "params": {
+              "hold_ms": 131,
+              "key": "ArrowRight"
+            }
+          },
+          "first_delivery": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.026,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 1,
+          "actor_calls": 449,
+          "latency_ms": 26.319,
+          "replacements": 0,
+          "receipt": "2d94279bd1a5bd2df8dc2848e1453261c4f32405610cc7a3cba2ec7dd79ad74c",
+          "complete": true,
+          "exact_grid_followups": 448,
+          "action_sequence": "38a8d64b5bdd95af3bb294bad4fad875f26ef61bdbc1543f88ee22e8f9867fd7",
+          "throttle_actions": {},
+          "confirmed_throttle": 0,
+          "examples": [],
+          "opening_file": "capture/lovely_drive/b/parent/episodes/lovely_drive/frame-00004.jpg"
+        },
+        "child": {
+          "game": "lovely_drive",
+          "seed": 4075737374,
+          "seconds": 90.0,
+          "raw": 11,
+          "normalized": 0.21568627450980393,
+          "decisions": 449,
+          "missed_slots": 0,
+          "accepted_followups": 448,
+          "opening": "d5ec5434e60d31296fc92b7b7d59a72b5f518c44b3b90c85e8313b59d322725c",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "params": {
+              "keys": [
+                "ArrowDown"
+              ],
+              "duration_ms": 400
+            },
+            "tool": "hold_keys",
+            "meta": {
+              "documented_drive": "straight"
+            }
+          },
+          "first_delivery": {
+            "tool": "hold_keys",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.008,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 149,
+          "actor_calls": 0,
+          "latency_ms": 34.616,
+          "replacements": 0,
+          "receipt": "5d0b17cb4ab7dfcd7962f5cba6db225a0445e3c6115655ae42393c4e796b85de",
+          "complete": true,
+          "exact_grid_followups": 448,
+          "action_sequence": "db2e98a27d142988677e2b7ec6f8c443fcc030ea5c21aed885833e0bbe2e958c",
+          "throttle_actions": {
+            "straight": 150,
+            "pending": 298
+          },
+          "confirmed_throttle": 150,
+          "examples": [
+            {
+              "frame": 4,
+              "jpeg": "d5ec5434e60d31296fc92b7b7d59a72b5f518c44b3b90c85e8313b59d322725c",
+              "command": {
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                },
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 5,
+                "run_frame": 5,
+                "wall_latency_s": 0.008,
+                "frame": 8
+              }
+            },
+            {
+              "frame": 16,
+              "jpeg": "68b27ee74ddfdf709f628373dbe30c679a45fdeaf6ae2ee597aa3c1877e8c7c6",
+              "command": {
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                },
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 17,
+                "run_frame": 17,
+                "wall_latency_s": 0.007,
+                "frame": 20
+              }
+            },
+            {
+              "frame": 28,
+              "jpeg": "c7af5a6168d6acbf500329692fadec6b67fae7bad1484dcbcee45929e075ef80",
+              "command": {
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                },
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 29,
+                "run_frame": 29,
+                "wall_latency_s": 0.027,
+                "frame": 32
+              }
+            },
+            {
+              "frame": 40,
+              "jpeg": "4bf7c8ffd6a08c40150ac995938a97fbee85384d977b6b800a8d03ca181f0e11",
+              "command": {
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                },
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 41,
+                "run_frame": 41,
+                "wall_latency_s": 0.012,
+                "frame": 44
+              }
+            },
+            {
+              "frame": 52,
+              "jpeg": "7e77b9dbc5633ce4683268c3f690a20f690e1eb5696059deb22c15eb53c427a6",
+              "command": {
+                "params": {
+                  "keys": [
+                    "ArrowDown"
+                  ],
+                  "duration_ms": 400
+                },
+                "tool": "hold_keys",
+                "meta": {
+                  "documented_drive": "straight"
+                }
+              },
+              "acknowledgment": {
+                "tool": "hold_keys",
+                "ok": true,
+                "error": null,
+                "received_frame": 53,
+                "run_frame": 53,
+                "wall_latency_s": 0.006,
+                "frame": 56
+              }
+            }
+          ],
+          "opening_file": "capture/lovely_drive/b/child/episodes/lovely_drive/frame-00004.jpg"
+        }
+      },
+      "action_sequence_matched": false,
+      "delta": 0.21568627450980393
+    },
+    "control": {
+      "game": "glitched_15",
+      "seed": 18443381,
+      "seconds": 60,
+      "opening_matched": true,
+      "complete": true,
+      "route_matched": true,
+      "score_met": true,
+      "arms": {
+        "parent": {
+          "game": "glitched_15",
+          "seed": 18443381,
+          "seconds": 60.0,
+          "raw": 1,
+          "normalized": 0.0,
+          "decisions": 299,
+          "missed_slots": 0,
+          "accepted_followups": 298,
+          "opening": "613f8ce4750f67bcbce921d5c8b3cb01b86161fa471bf2cc09bd15ba704094a0",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "tool": "press_key",
+            "params": {
+              "hold_ms": 86,
+              "key": "ArrowDown"
+            },
+            "meta": {
+              "confidence": 0.30628,
+              "model": "fast",
+              "owned_policy": {
+                "fast": "model",
+                "review": "scheduled",
+                "mode": "paired",
+                "counts": {
+                  "review_rejected": 0,
+                  "review_accepted": 0,
+                  "fast_calls": 1,
+                  "review_errors": 0,
+                  "review_started": 1,
+                  "review_completed": 0,
+                  "review_stale": 0
+                }
+              }
+            }
+          },
+          "first_delivery": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.011,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 149,
+          "actor_calls": 299,
+          "latency_ms": 39.355,
+          "replacements": 0,
+          "receipt": "27a462994a2111b70e71a3fdb135242d6e3e155bb162f59c2e0e7c757863bdfc",
+          "complete": true,
+          "exact_grid_followups": 298,
+          "action_sequence": "b84a0804697b93ae8077799ffc91427d9b5325640283d9b916494c6721dcb020",
+          "throttle_actions": {},
+          "confirmed_throttle": 0,
+          "examples": [],
+          "opening_file": "capture/glitched_15/control/parent/episodes/glitched_15/frame-00004.jpg"
+        },
+        "child": {
+          "game": "glitched_15",
+          "seed": 18443381,
+          "seconds": 60.0,
+          "raw": 1,
+          "normalized": 0.0,
+          "decisions": 299,
+          "missed_slots": 0,
+          "accepted_followups": 298,
+          "opening": "613f8ce4750f67bcbce921d5c8b3cb01b86161fa471bf2cc09bd15ba704094a0",
+          "model_replies": null,
+          "problem": null,
+          "first": {
+            "meta": {
+              "model": "fast",
+              "confidence": 0.30628,
+              "owned_policy": {
+                "counts": {
+                  "review_rejected": 0,
+                  "fast_calls": 1,
+                  "review_errors": 0,
+                  "review_accepted": 0,
+                  "review_completed": 0,
+                  "review_started": 1,
+                  "review_stale": 0
+                },
+                "review": "scheduled",
+                "fast": "model",
+                "mode": "paired"
+              }
+            },
+            "tool": "press_key",
+            "params": {
+              "hold_ms": 86,
+              "key": "ArrowDown"
+            }
+          },
+          "first_delivery": {
+            "tool": "press_key",
+            "ok": true,
+            "error": null,
+            "received_frame": 5,
+            "run_frame": 5,
+            "wall_latency_s": 0.014,
+            "frame": 8
+          },
+          "optical_clicks": 0,
+          "act_after_opening": 149,
+          "actor_calls": 299,
+          "latency_ms": 32.059,
+          "replacements": 0,
+          "receipt": "9a97b6fba41c0fa62605a60c9a56ab088c2a6f4d036f54dd4d40f2e5efd23574",
+          "complete": true,
+          "exact_grid_followups": 298,
+          "action_sequence": "b84a0804697b93ae8077799ffc91427d9b5325640283d9b916494c6721dcb020",
+          "throttle_actions": {},
+          "confirmed_throttle": 0,
+          "examples": [],
+          "opening_file": "capture/glitched_15/control/child/episodes/glitched_15/frame-00004.jpg"
+        }
+      },
+      "action_sequence_matched": true,
+      "delta": 0.0
+    }
+  }
+}
